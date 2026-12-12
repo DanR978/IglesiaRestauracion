@@ -110,7 +110,7 @@ export async function saveSection(section) {
   if (!name) return { error: 'Escribe el nombre de la sección.' };
   const row = {
     name,
-    icon:       ICON_RE.test(section.icon || '') ? section.icon : SECTION_ICONS[0],
+    icon:       ICON_RE.test(section.icon || '') ? section.icon : null,
     verse_text: stripQuotes(section.verse_text) || null,
     verse_ref:  String(section.verse_ref ?? '').trim() || null,
   };

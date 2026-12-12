@@ -33,7 +33,7 @@ let _loadSeq  = 0;          // drops a response that a newer loadLeaders() super
 let _moving   = false;      // one Subir/Bajar at a time; a click during one is ignored
 
 let _section = null;        // section open in the modal (null = new)
-let _icon    = SECTION_ICONS[0];
+let _icon    = SECTION_ICONS[0];   // '' = no icon
 
 let _member      = null;    // member open in the modal (null = new)
 let _photoFile   = null;    // pending replacement photo
@@ -110,7 +110,7 @@ function sectionCard(s) {
   return html`
     <section class="ldr-section">
       <header class="ldr-section__head">
-        <span class="ldr-section__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>
+        ${s.icon ? html`<span class="ldr-section__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>` : ''}
         <div class="ldr-section__text">
           <h3 class="ldr-section__name">${s.name}</h3>
           ${s.verse_text
@@ -237,10 +237,14 @@ function selectIcon(icon) {
 
 function openSectionModal(s) {
   _section = s;
-  _icon = s?.icon || SECTION_ICONS[0];
+  _icon = s ? (s.icon || '') : SECTION_ICONS[0];
   // A stored icon outside the picker's set stays selectable.
-  const icons = SECTION_ICONS.includes(_icon) ? SECTION_ICONS : [_icon, ...SECTION_ICONS];
-  render($('ldrSectionIcons'), html`${icons.map(ic => html`
+  const icons = !_icon || SECTION_ICONS.includes(_icon) ? SECTION_ICONS : [_icon, ...SECTION_ICONS];
+  render($('ldrSectionIcons'), html`
+    <button type="button" class="icon-opt" data-icon="" aria-pressed="false" aria-label="Sin ícono" title="Sin ícono">
+      <i class="fas fa-ban" aria-hidden="true"></i>
+    </button>
+    ${icons.map(ic => html`
     <button type="button" class="icon-opt" data-icon="${ic}" aria-pressed="false" aria-label="${ic.slice(3)}">
       <i class="fas ${ic}" aria-hidden="true"></i>
     </button>`)}`);

@@ -69,7 +69,7 @@ function sectionBlock(s) {
   return html`
     <section class="ministry scroll-fade-up">
       <header class="ministry__head">
-        <span class="ministry__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>
+        ${s.icon ? html`<span class="ministry__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>` : ''}
         <div class="ministry__heading">
           <h3 class="ministry__name">${s.name}</h3>
           ${s.verse_text ? html`<p class="ministry__verse">"${s.verse_text}"${s.verse_ref ? html` <cite>${s.verse_ref}</cite>` : ''}</p>` : ''}
