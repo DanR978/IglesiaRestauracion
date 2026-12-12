@@ -59,9 +59,13 @@ function personCard(p) {
         ${mono ? html`<span class="person-card__initials">${mono}</span>` : html`<i class="fas fa-user"></i>`}
         ${src ? html`<img src="${src}" alt="" width="400" height="400" loading="lazy" decoding="async">` : ''}
       </span>
-      <p class="person-card__name">${p.name}</p>
-      ${p.role ? html`<p class="person-card__role">${p.role}</p>` : ''}
-      ${contactButtons(p)}
+      <div class="person-card__info">
+        <div class="person-card__text">
+          <p class="person-card__name">${p.name}</p>
+          ${p.role ? html`<p class="person-card__role">${p.role}</p>` : ''}
+        </div>
+        ${contactButtons(p)}
+      </div>
     </li>`;
 }
 
