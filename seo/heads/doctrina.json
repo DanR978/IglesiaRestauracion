@@ -1,0 +1,49 @@
+{
+  "description": "Conoce las doctrinas sólidas que como iglesia creemos y compartimos. Nuestra fe está fundada en la Palabra de Dios que permanece para siempre.",
+  "canonical": "https://www.irdlex.org/doctrina/",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Nuestra Doctrina",
+      "url": "https://www.irdlex.org/doctrina",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Las Escrituras Inspiradas"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "El Único Dios Verdadero"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "La Deidad del Señor Jesucristo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "La Caída del Hombre"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "La Salvación a Través de Su Hijo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Dios Ha Establecido Su Iglesia"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Jesús Viene por Segunda Vez"
+        }
+      ]
+    }
+  ]
+}

@@ -6,8 +6,10 @@
 // navigation, address, and contact form in the initial HTML.
 //
 // Idempotent: a sentinel comment pair delimits the inlined region, so re-runs
-// refresh content in place without breaking on the nested <footer> inside
-// footer.html or the nested <form> inside contact-form.html.
+// refresh content in place without breaking on the nested <form> inside
+// contact-form.html.
+//
+// Usage: node scripts/inline-includes.mjs [--only <path, e.g. visitanos/index.html>]
 
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
@@ -18,6 +20,14 @@ const SKIP_DIRS = new Set([
   'node_modules', 'dist', '.git', '.github', 'src', 'seo', 'supabase',
   'resources', 'css', 'js', 'scripts', 'admin'
 ]);
+
+// Pages that are not named index.html but share the chrome.
+const EXTRA_FILES = [
+  '404.html',
+  'eventos/evento.html',
+  'eventos/evento-especial.html',
+  'eventos/registro.html',
+];
 
 const INCLUDES = [
   {
@@ -109,11 +119,24 @@ function main() {
     }
   }
 
-  const pages = [];
+  let pages = [];
   findPageHtml(ROOT, 0, pages);
   const rootIndex = resolve(ROOT, 'index.html');
   if (!pages.includes(rootIndex)) {
     try { statSync(rootIndex); pages.push(rootIndex); } catch {}
+  }
+  for (const extra of EXTRA_FILES) {
+    const file = resolve(ROOT, extra);
+    try { statSync(file); pages.push(file); } catch {}
+  }
+  const onlyIdx = process.argv.indexOf('--only');
+  if (onlyIdx > -1) {
+    const only = resolve(ROOT, process.argv[onlyIdx + 1] ?? '');
+    pages = pages.filter((p) => p === only);
+    if (!pages.length) {
+      console.error('[inline] --only: no such page');
+      process.exit(1);
+    }
   }
 
   let totalChanged = 0;

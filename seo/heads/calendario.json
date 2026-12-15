@@ -1,0 +1,36 @@
+{
+  "description": "Calendario de actividades de Iglesia Restauración Divina en Lexington, KY.",
+  "ogImage": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/canonical_website_calendar.png",
+  "canonical": "https://www.irdlex.org/calendario/",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "Calendario de Actividades · Iglesia Restauración Divina",
+      "organizer": {
+        "@type": "Church",
+        "name": "Iglesia Restauración Divina",
+        "url": "https://www.irdlex.org",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2601 Clays Mill Rd",
+          "addressLocality": "Lexington",
+          "addressRegion": "KY",
+          "postalCode": "40503"
+        }
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Iglesia Restauración Divina",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2601 Clays Mill Rd",
+          "addressLocality": "Lexington",
+          "addressRegion": "KY",
+          "postalCode": "40503"
+        }
+      },
+      "url": "https://www.irdlex.org/calendario"
+    }
+  ]
+}

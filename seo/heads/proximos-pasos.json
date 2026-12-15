@@ -1,0 +1,30 @@
+{
+  "description": "Descubre cómo puedes crecer en tu fe, bautizarte, servir, y conectarte con la comunidad en Iglesia Restauración Divina.",
+  "ogImage": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/next_step.jpg",
+  "canonical": "https://www.irdlex.org/proximos-pasos/",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Próximos Pasos",
+      "url": "https://www.irdlex.org/proximos-pasos",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Salvacion"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bautismo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sirve en un ministerio"
+        }
+      ]
+    }
+  ]
+}

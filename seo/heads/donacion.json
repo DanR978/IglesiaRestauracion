@@ -1,0 +1,18 @@
+{
+  "description": "Descubre formas fáciles y seguras de dar. Ofrenda en línea, usando una app o mediante mensaje de texto. Apoya la misión de nuestra iglesia.",
+  "ogImage": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/canonical_website_donate.png",
+  "canonical": "https://www.irdlex.org/donacion/",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "DonateAction",
+      "name": "Donar",
+      "target": "https://www.irdlex.org/donar",
+      "recipient": {
+        "@type": "Organization",
+        "name": "Iglesia Restauración Divina",
+        "url": "https://www.irdlex.org"
+      }
+    }
+  ]
+}
