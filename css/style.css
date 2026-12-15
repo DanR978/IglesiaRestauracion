@@ -2,21 +2,18 @@
 /* -- tokens colors -- */
 :root {
   /* --color-primary is intentionally removed. Use --color-dark instead. */
-  /* Brand gold, darkened from #c89858 (2.6:1) to an AA-compliant caramel.
-     At this luminance it clears 4.5:1 BOTH as white-text-on-gold (the DONAR /
-     PLANEA TU VISITA buttons) AND as gold-text-on-white (<strong>, kickers).
-     The bright original lives on as --gold-bright for decorative, non-text use. */
-  --color-secondary: #9a6a2c;
+  /* Gold INK (text on limestone/surface/vellum, AA ≥ 4.5). Fills use --cta-fill. */
+  --color-secondary: #835A22;
   --gold-bright: #c89858;
   --color-accent: #be660e;
   --color-info: #2d4e57;
-  --color-muted: #736960;
-  --color-dark: #394548;
+  --color-muted: #56605F;
+  --color-dark: #1F3A42;
   /* --color-text is the AUTO-REVERSING foreground text color.
      Light mode → dark slate. Dark mode → light off-white.
      Use this for headings/body text that should always read against the
      page background. (--color-dark is a fixed slate used for surfaces.) */
-  --color-text: #394548;
+  --color-text: #1F3A42;
   /* --color-surface is the AUTO-REVERSING panel color: cards, modals, toasts,
      form fields — anything raised off the page background.
      Light mode → white. Dark mode → a slate lifted just off --color-bg-light.
@@ -24,13 +21,13 @@
      Do NOT use --color-white for a panel: that token stays light in both
      themes on purpose (it is the WHITE INK used on dark/teal fills), so a
      panel built on it strands --color-text as light-on-light in dark mode. */
-  --color-surface: #ffffff;
+  --color-surface: #FAFBF8;
   --color-white: #ffffff;
   --color-black: #000000;
   --color-darkmode-font: #c2e6ff;
 
-  --color-bg-light: #ffffff;
-  --mobile-menu-bg: #ffffff;
+  --color-bg-light: var(--color-paper);
+  --mobile-menu-bg: var(--color-night);
   --color-add: #72BB72;
 
 
@@ -104,8 +101,8 @@
   --gray-0: #FFFFFF;
 
 
-  --color-danger:          #dc2626;
-  --color-success:         #16a34a;
+  --color-danger:          #B42318;
+  --color-success:         #1B6E3E;
   --color-warn:            #d97706;
 
   --cat-servicio:          #e0f0ef;
@@ -123,9 +120,6 @@
 
   --color-transparent: transparent;
 
-  --btn-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  --container-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  --image-shadow: 0 0px 10px rgba(0, 0, 0, 0.25);
 
   /* Decorative rail gradients (home / events / sermons) neutralised from teal
      to slate-gray so they read less "green". Purely decorative — no text. */
@@ -134,8 +128,34 @@
   --rail-g3: #aab2b8;
 
   --static-black: #000000;
+  /* ── Brand «Amar hasta restaurar» (D-042) ─────────────────────────────────
+     Limestone page, deep-teal ink, night bands, one gold line. Pairs and
+     ratios are asserted by scripts/check-contrast.mjs. */
+  color-scheme: light;
+  --color-paper: #EEF0EA;          /* page — Kentucky limestone, cool on purpose */
+  --color-vellum: #F4E8D2;         /* scripture plates only (the mark's cream) */
+  --color-hairline: rgb(31 58 66 / .14);
+  --color-link: #2D4E57;
+  --color-band: #2D4E57;           /* heritage teal band */
+  --band-ink: #F4E8D2;
+  --band-muted: #C9D6DA;
+  --color-night: #10262C;          /* menu, footer, loader, spotlight */
+  --night-ink: #F4E8D2;
+  --night-muted: #B9C9CC;
+  --night-gold: #E2C08F;
+  --gold-ink: #835A22;             /* gold as text */
+  --seam: #B07A35;                 /* la veta — non-text line */
+  --seam-on-night: #C89858;
+  --cta-fill: #C89858;             /* the one gold fill: primary CTA */
+  --cta-ink: #241A10;
+  --cta-fill-hover: #E4BC80;
+  --cta-edge: #835A22;             /* 1px edge: the fill alone is < 3:1 on limestone */
+  --on-photo: #FFFFFF;             /* text over photos, on the scrim */
+  --scrim-rgb: 16 38 44;
+  --shadow-ink: 16 38 44;
+  --mark-cream: #F4E8D2;
+  --static-white: #FFFFFF;
 }
-
 @media (prefers-color-scheme: dark) {
   /* Applies only in "system" theme mode — i.e. when <html> has no data-theme
      override. A forced light/dark theme is handled by the [data-theme] blocks
@@ -144,24 +164,24 @@
     /* --color-primary is intentionally removed. Use --color-dark instead. */
     /* Same AA caramel in dark mode so the gold buttons keep white-text
        contrast (white on the old bright gold was 2.6:1 here too). */
-    --color-secondary: #9a6a2c;
+    --color-secondary: #D9AB66;
     --gold-bright: #c89858;
     --color-accent: #be660e;
     --color-info: #2d4e57;
-    --color-muted: #aa9b8c;     /* warmer light brown that reads on dark */
-    --color-dark: #313537;
+    --color-muted: #B3A898;     /* warmer light brown that reads on dark */
+    --color-dark: #1C3036;
     /* Foreground text auto-reverses to light here. */
-    --color-text: #f0f5f7;
+    --color-text: #F1E9DC;
     /* Panels lift just off --color-bg-light (#121c1f) rather than going white:
        1.12:1 against the page (a visible edge, not a glare), while --color-text
        clears 14.1:1 and --color-muted 5.7:1 on top of it. */
-    --color-surface: #1a262a;
+    --color-surface: #16292E;
     --color-white: #dfdedc;
     --color-black: #dfdedc;
     --color-darkmode-font: #e6faff;
 
-    --color-bg-light: #121c1f !important;
-    --mobile-menu-bg: #121c1f;
+    --color-bg-light: var(--color-paper);
+    --mobile-menu-bg: var(--color-night);
 
     --color-0: #ffffff;
     --color-5: #eef5f6;
@@ -229,12 +249,32 @@
     --gray-0: #ffffff;
 
     --color-transparent: transparent;
-    --btn-shadow: 0 2px 6px rgba(255, 255, 255, 0.25);
-    --container-shadow: 0 10px 30px rgba(255, 255, 255, 0.25);
-    --image-shadow: 0 0px 10px rgba(255, 255, 255, 0.25);
 
     --static-black: #000000;
     --static-white: #ffffff;
+    /* Brand «la vigilia»: gold gains light at night (Juan 1:5). */
+    color-scheme: dark;
+    --color-paper: #0E1D21;
+    --color-vellum: #1D3137;
+    --color-hairline: rgb(241 233 220 / .12);
+    --color-link: #8FC1CF;
+    --color-band: #1D333B;
+    --band-ink: #F4E8D2;
+    --band-muted: #C9D6DA;
+    --color-night: #08171B;
+    --night-ink: #F4E8D2;
+    --night-muted: #B9C9CC;
+    --night-gold: #E2C08F;
+    --gold-ink: #D9AB66;
+    --seam: #C89858;
+    --seam-on-night: #C89858;
+    --cta-fill: #D9AB66;
+    --cta-ink: #241A10;
+    --cta-fill-hover: #E4BC80;
+    --cta-edge: transparent;
+    --shadow-ink: 0 0 0;
+    --color-danger: #F97066;
+    --color-success: #4ADE80;
   }
 
   :root:not([data-theme="light"]):not([data-theme="dark"]) .theme-image-thorns {
@@ -248,7 +288,7 @@
      block needs to restate it, and the low specificity there lets the admin
      (light panels, dark ink) override it cleanly. */
   :root:not([data-theme="light"]):not([data-theme="dark"]) body {
-    background-color: var(--color-bg-light) !important;
+    background-color: var(--color-bg-light);
   }
 }
 
@@ -261,20 +301,20 @@
      can still choose the dark panel. Kept next to the source above so the two
      stay in sync. Public pages never set data-theme, so they are unaffected. */
 :root[data-theme="dark"] {
-  --color-secondary: #9a6a2c;
+  --color-secondary: #D9AB66;
   --gold-bright: #c89858;
   --color-accent: #be660e;
   --color-info: #2d4e57;
-  --color-muted: #aa9b8c;
-  --color-dark: #313537;
-  --color-text: #f0f5f7;
-  --color-surface: #1a262a;
+  --color-muted: #B3A898;
+  --color-dark: #1C3036;
+  --color-text: #F1E9DC;
+  --color-surface: #16292E;
   --color-white: #dfdedc;
   --color-black: #dfdedc;
   --color-darkmode-font: #e6faff;
 
-  --color-bg-light: #121c1f;
-  --mobile-menu-bg: #121c1f;
+  --color-bg-light: var(--color-paper);
+  --mobile-menu-bg: var(--color-night);
 
   --color-0: #ffffff;
   --color-5: #eef5f6;
@@ -340,10 +380,29 @@
   --gray-20: #f0f0f0;
   --gray-10: #f8f8f8;
   --gray-0: #ffffff;
-
-  --btn-shadow: 0 2px 6px rgba(255, 255, 255, 0.25);
-  --container-shadow: 0 10px 30px rgba(255, 255, 255, 0.25);
-  --image-shadow: 0 0px 10px rgba(255, 255, 255, 0.25);
+  /* Brand «la vigilia»: gold gains light at night (Juan 1:5). */
+  color-scheme: dark;
+  --color-paper: #0E1D21;
+  --color-vellum: #1D3137;
+  --color-hairline: rgb(241 233 220 / .12);
+  --color-link: #8FC1CF;
+  --color-band: #1D333B;
+  --band-ink: #F4E8D2;
+  --band-muted: #C9D6DA;
+  --color-night: #08171B;
+  --night-ink: #F4E8D2;
+  --night-muted: #B9C9CC;
+  --night-gold: #E2C08F;
+  --gold-ink: #D9AB66;
+  --seam: #C89858;
+  --seam-on-night: #C89858;
+  --cta-fill: #D9AB66;
+  --cta-ink: #241A10;
+  --cta-fill-hover: #E4BC80;
+  --cta-edge: transparent;
+  --shadow-ink: 0 0 0;
+  --color-danger: #F97066;
+  --color-success: #4ADE80;
 }
 
 :root[data-theme="dark"] .theme-image-thorns {
@@ -352,8 +411,36 @@
 
 /* Ink deliberately omitted — see the note on the media-query block above. */
 :root[data-theme="dark"] body {
-  background-color: var(--color-bg-light) !important;
+  background-color: var(--color-bg-light);
 }
+/* -- tokens motion -- */
+/* ============================================================================
+ * tokens/motion.css — easing and durations (D-042)
+ * House easing is the existing cubic-bezier(.22,1,.36,1). Under reduced motion
+ * every duration collapses; components still guard anything that loops.
+ * ========================================================================== */
+:root {
+    --ease-standard: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out:   cubic-bezier(.65, 0, .35, 1);
+    --ease-curtain:  cubic-bezier(.76, 0, .24, 1);
+
+    --dur-fast:    160ms;
+    --dur-base:    300ms;
+    --dur-curtain: 600ms;
+    --dur-reveal:  900ms;
+    --dur-seam:    1200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur-fast:    .01ms;
+        --dur-base:    .01ms;
+        --dur-curtain: .01ms;
+        --dur-reveal:  .01ms;
+        --dur-seam:    .01ms;
+    }
+}
+
 /* -- tokens radius -- */
 :root {
     --radius-xs:       4px;
@@ -363,24 +450,56 @@
     --radius-xl:       24px;
     --radius-full:     9999px;
 }
-/* -- tokens shadows -- */
+/* Radius follows hierarchy: controls small, cards large, the arch only on
+   imagery that echoes the mark. */
 :root {
-    --btn-shadow:               0 2px 6px rgba(0, 0, 0, 0.2);
-    --dark-theme-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
-    --image-shadow:             0 0px 10px rgba(0, 0, 0, 0.25);
-
-    --container-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
+    --radius-2xl:  28px;
+    --radius-arch: 999px 999px var(--radius-lg) var(--radius-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --btn-shadow:               0 2px 6px rgba(255, 255, 255, 0.2);
-    --dark-theme-shadow:         0 10px 30px rgba(157, 153, 153, 0.15);
-    --image-shadow:             0 0px 10px rgba(255, 255, 255, 0.25);
+/* -- tokens seasons -- */
+/* ============================================================================
+ * tokens/seasons.css — one accent per season / holiday (D-042)
+ * Set by js/app/season-ui.js as <html data-season-key="…">. These accents are
+ * for glyphs and dots on --color-night ONLY (≥ 3:1 there); they fail on the
+ * band and on limestone, so never use them elsewhere or as text.
+ * ========================================================================== */
+:root { --season-accent: #C89858; }
 
-    --container-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
-  }
+:root[data-season-key="adviento"]          { --season-accent: #A99BD6; }
+:root[data-season-key="navidad"]           { --season-accent: #E07A6F; }
+:root[data-season-key="ano-nuevo"]         { --season-accent: #E8D9B0; }
+:root[data-season-key="reyes"]             { --season-accent: #E8D9B0; }
+:root[data-season-key="semana-santa"]      { --season-accent: #C98A9A; }
+:root[data-season-key="resurreccion"]      { --season-accent: #F0A88A; }
+:root[data-season-key="pentecostes"]       { --season-accent: #E8915F; }
+:root[data-season-key="dia-madres"]        { --season-accent: #E3A3B4; }
+:root[data-season-key="dia-padre"]         { --season-accent: #8FBDD0; }
+:root[data-season-key="accion-de-gracias"] { --season-accent: #D99A5B; }
+:root[data-season-key="invierno"]          { --season-accent: #A9C7D6; }
+:root[data-season-key="primavera"]         { --season-accent: #9CCB98; }
+:root[data-season-key="verano"]            { --season-accent: #E9B949; }
+:root[data-season-key="otono"]             { --season-accent: #D58B54; }
+
+/* -- tokens shadows -- */
+/* ============================================================================
+ * tokens/shadows.css — the one shadow definition (D-020, D-042)
+ * Built on --shadow-ink (colors.css), so dark mode darkens instead of glowing.
+ * ========================================================================== */
+:root {
+    --shadow-sm:    0 1px 2px rgb(var(--shadow-ink) / .12);
+    --shadow-md:    0 4px 12px -2px rgb(var(--shadow-ink) / .16);
+    --shadow-lg:    0 12px 32px -8px rgb(var(--shadow-ink) / .24);
+    --shadow-soft:  0 30px 60px -40px rgb(var(--shadow-ink) / .45);
+    --shadow-float: 0 40px 80px -30px rgb(var(--shadow-ink) / .55);
+
+    /* Legacy names */
+    --btn-shadow:        var(--shadow-sm);
+    --image-shadow:      var(--shadow-md);
+    --container-shadow:  var(--shadow-lg);
+    --dark-theme-shadow: var(--shadow-lg);
 }
+
 /* -- tokens sizes -- */
 :root {
     --size-xxs:             0.5rem;
@@ -430,38 +549,77 @@
 
     --min-div-size: 320px;
 }
-/* -- tokens typography -- */
+/* Page rhythm (D-042). Fluid, so most layouts need no breakpoint. */
 :root {
-    --fs-xxs:                clamp(0.625rem, 0.5vw, 0.75rem);           /* 10–12px */
-    --fs-xs:                 clamp(0.75rem, 0.6vw, 0.875rem);           /* 12–14px */
-    --fs-sm:                 clamp(0.55rem, 0.05rem + 1vw, 0.9rem);     /* 14–16px */
-    --fs-base:               clamp(1rem, 0.9vw, 1.125rem);              /* 16–18px */
-    --fs-md:                 clamp(0.69rem, 0.07rem + 1.65vw, 1.13rem); /* 18–20px */
-    --fs-lg:                 clamp(0.88rem, -0.72rem + 4.25vw, 2rem);             /* 20–24px */
-    --fs-xl:                 clamp(1.125rem, -0.2031em + 4.25vw, 2.1875rem);                  /* 24–32px */
-    --fs-2xl:                clamp(1.38rem, -0.66rem + 5.42vw, 2rem);                  /* 32–40px */
-    --fs-3xl:                clamp(2.5rem, 4vw, 3rem);                  /* 40–48px */
-    --fs-4xl:                clamp(3rem, 5vw, 4rem);                    /* 48–64px */
-    --fs-btn:                clamp(0.875rem, 0.5vw + 0.5rem, 1.125rem); /* 14–18px */
-
-    --font-Lexend:           "Lexend Deca", sans-serif;
-    --font-Helvetica-Neue:   "Helvetica Neue", sans-serif;
-    --font-DM-Sans:          "DM Sans", sans-serif;
-    --font-Carattere:        "Carattere", cursive;
-    --font-Geist:            "Geist", sans-serif;
-    --font-Signika:          "Signika", sans-serif;
-    --font-base:             "Geist", "Lexend Deca", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-    --fw-thin:               100;
-    --fw-extralight:         200;
-    --fw-light:              300;
-    --fw-regular:            400;
-    --fw-medium:             500;
-    --fw-semibold:           600;
-    --fw-bold:               700;
-    --fw-extrabold:          800;
-    --fw-black:              900;
+    --space-section:       clamp(4.5rem, 3.326rem + 5.217vw, 9rem);
+    --space-section-tight: clamp(3rem, 2.413rem + 2.609vw, 5.25rem);
+    --gutter:              clamp(1.25rem, 0.565rem + 3.043vw, 4rem);
+    --container:           80rem;
+    --container-wide:      100rem;
+    --header-h:            4.5rem;
 }
+
+/* -- tokens typography -- */
+/* ============================================================================
+ * tokens/typography.css — type scale, families, weights (D-042)
+ * ----------------------------------------------------------------------------
+ * --fs-* is ONE monotonic 360→1280px ramp (port values, MIGRATION.md D-015):
+ * every step is larger than the one below it at every viewport width.
+ *
+ * Two voices: Geist is the church speaking (UI, body, headings). Newsreader is
+ * the Word and whole pastoral statements — set entire, never as a one-word
+ * accent inside a sans headline. Never set font-size in px or raw rem.
+ * ========================================================================== */
+:root {
+    --fs-xxs:  clamp(0.625rem, 0.576rem + 0.217vw, 0.75rem);   /* 10–12 */
+    --fs-xs:   clamp(0.75rem, 0.701rem + 0.217vw, 0.875rem);   /* 12–14 */
+    --fs-sm:   clamp(0.875rem, 0.826rem + 0.217vw, 1rem);      /* 14–16 */
+    --fs-base: clamp(1rem, 0.951rem + 0.217vw, 1.125rem);      /* 16–18 */
+    --fs-md:   clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);   /* 18–20 */
+    --fs-lg:   clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);     /* 20–24 */
+    --fs-xl:   clamp(1.5rem, 1.304rem + 0.87vw, 2rem);         /* 24–32 */
+    --fs-2xl:  clamp(2rem, 1.804rem + 0.87vw, 2.5rem);         /* 32–40 */
+    --fs-3xl:  clamp(2.5rem, 2.304rem + 0.87vw, 3rem);         /* 40–48 */
+    --fs-4xl:  clamp(3rem, 2.609rem + 1.739vw, 4rem);          /* 48–64 */
+    --fs-5xl:  clamp(3.25rem, 2.467rem + 3.478vw, 5.25rem);    /* 52–84: page titles */
+    --fs-6xl:  clamp(3.5rem, 2.130rem + 6.087vw, 7rem);        /* 56–112: home statement */
+    --fs-mega: clamp(4rem, 0.870rem + 13.913vw, 12rem);        /* 64–192: footer wordmark */
+    --fs-btn:  clamp(0.9375rem, 0.889rem + 0.217vw, 1.0625rem);
+
+    --font-sans:  "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+
+    /* Legacy names, re-pointed so CSS not yet rewritten speaks the new voices. */
+    --font-base:           var(--font-sans);
+    --font-Geist:          var(--font-sans);
+    --font-Signika:        var(--font-sans);
+    --font-Lexend:         var(--font-sans);
+    --font-lexend:         var(--font-sans);
+    --font-DM-Sans:        var(--font-sans);
+    --font-Helvetica-Neue: var(--font-sans);
+    --font-Carattere:      var(--font-serif);
+
+    --lh-display: 1;
+    --lh-snug:    1.15;
+    --lh-body:    1.6;
+    --lh-prose:   1.7;
+
+    --tracking-display: -0.03em;
+    --tracking-tight:   -0.015em;
+    --tracking-label:   0.02em;
+    --measure:          66ch;
+
+    --fw-thin:       100;
+    --fw-extralight: 200;
+    --fw-light:      300;
+    --fw-regular:    400;
+    --fw-medium:     500;
+    --fw-semibold:   600;
+    --fw-bold:       700;
+    --fw-extrabold:  800;
+    --fw-black:      900;
+}
+
 /* -- tokens z-index -- */
 :root {
     --z-negative:      -1;
@@ -481,21 +639,32 @@
     --z-splash:            9999;   /* first-load splash / auth animation */
     --z-lightbox:          10000;  /* gallery lightbox (topmost) */
 }
+/* Chrome tiers (D-042): the header sits above the floating UI so the open
+   menu always covers it; wizards and the lightbox stay above both. */
+:root {
+    --z-floating: 980;
+    --z-header:   990;
+    --z-intro:    var(--z-splash);
+}
+
 /* -- base base -- */
+/* ============================================================================
+ * base/base.css — element defaults (no classes except the skip link).
+ * Body ink lives here once: --color-text already reverses with the theme.
+ * ========================================================================== */
 *,
 :before,
 :after {
   box-sizing: border-box;
-  border: 0 solid #e5e7eb;
-}
-
-#header {
-  min-height: 100svh;
-  background-color: #000;        /* black backdrop until poster/video paints */
+  border: 0 solid currentColor;
 }
 
 html {
   scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: var(--header-h);
 }
 
 html.ready {
@@ -504,62 +673,37 @@ html.ready {
 
 body {
   margin: 0;
-  /* Default ink. --color-text reverses with the palette, so this one rule is
-     correct under prefers-color-scheme AND a forced [data-theme]. Deliberately
-     low specificity (0,0,1) so the admin — whose panels are --color-white and
-     therefore light in both themes — can keep its dark ink by simply declaring
-     `body { color: var(--color-dark) }` later in the cascade (shell.css). */
   color: var(--color-text);
-  /* Native system-font stack — matches the body font that Bootstrap's reboot
-     supplied before it was removed (the previous "General Sans" was never
-     loaded, so Bootstrap's stack was what actually rendered). */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  /* Kill any stray horizontal scrollbar caused by descendants overflowing
-     (Bootstrap .row -15px margins, edge-of-viewport ambient gradients, etc).
-     `clip` behaves like `hidden` but doesn't create a scroll container,
-     so sticky/fixed positioning still works correctly. */
+  background-color: var(--color-bg-light);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* clip (not hidden): stops stray horizontal overflow without creating a
+     scroll container, so sticky/fixed positioning keeps working. */
   overflow-x: clip;
 }
 
-/* Fallback for older browsers that don't yet support overflow:clip */
 @supports not (overflow-x: clip) {
   body { overflow-x: hidden; }
 }
 
-::-webkit-scrollbar {
-  width: 17px;
+::selection {
+  color: var(--night-ink);
+  background-color: var(--color-band);
 }
 
-::-webkit-scrollbar-track {
-  background-color: transparent;
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-dark);
-  border-radius: 20px;
-  border: 5px solid transparent;
-  background-clip: content-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-info);
-}
-
-a[href^="tel"],
-a[href^="mailto"] {
-  text-decoration: inherit;
-  color: white;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-a[href^="tel"]:hover,
-a[href^="mailto"]:hover,
-a[href^="tel"]:focus-visible,
-a[href^="mailto"]:focus-visible {
-  color: var(--color-secondary);
-  text-decoration: underline;
-  text-decoration-color: var(--color-dark);
-  text-decoration: none;
+:where(p) {
+  text-wrap: pretty;
 }
 
 img,
@@ -569,7 +713,10 @@ canvas,
 svg {
   display: block;
   max-width: 100%;
-  user-select: none;
+}
+
+img {
+  height: auto;
 }
 
 button {
@@ -577,74 +724,132 @@ button {
   padding: 0;
   border: none;
   background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 
 a {
-  /* --color-40 instead of --color-50: clears 4.5:1 on white (the old #5797a8
-     was 3.28:1). The ramp auto-reverses in dark mode, so this stays readable
-     against dark backgrounds too. */
-  color: var(--color-40);
+  color: var(--color-link);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--color-text);
 }
 
 strong {
-  color: var(--color-secondary);
-  font-weight: var(--fw-bold) !important;
+  font-weight: var(--fw-semibold);
 }
 
-.section {
-  padding: var(--spacing-5xl) 0;
+a,
+button,
+[role="button"],
+summary,
+label {
+  touch-action: manipulation;
 }
 
-.email-link {
-  text-decoration: underline;
-  color: inherit;
-  cursor: pointer;
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
 }
 
-.email-link:hover {
-  color: inherit;
-}
-
-:where(h1, h2, h3, h4, h5, h6) {
-  margin-block: 0;
-}
-
-/* Only suppress the focus ring for pointer interactions; keyboard users
-   (:focus-visible) keep a visible focus indicator (WCAG 2.4.7). */
-button:focus:not(:focus-visible),
-button:active {
-  border: none;
+button:focus:not(:focus-visible) {
   outline: none;
-}
-
-/* Skip link — first focusable element, visually hidden until focused. */
-.skip-link {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: var(--z-max, 999);
-  margin: 0.5rem;
-  padding: 0.7rem 1.1rem;
-  border-radius: var(--radius-md, 8px);
-  background: var(--color-dark, #1a2c33);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transform: translateY(-150%);
-  transition: transform 0.18s ease;
-}
-
-.skip-link:focus-visible,
-.skip-link:focus {
-  transform: translateY(0);
-  outline: 2px solid #fff;
-  outline-offset: 2px;
 }
 
 main:focus {
   outline: none;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-lightbox);
+  margin: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-night);
+  color: var(--night-ink);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.skip-link:focus-visible,
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+}
+
+/* -- base fonts -- */
+/* ============================================================================
+ * base/fonts.css — self-hosted faces (D-042)
+ * Geist (UI) and Newsreader (the Word), OFL — licences live beside the files
+ * in /fonts/. Only the latin slice downloads for Spanish text; latin-ext is
+ * fetched by the browser only if a page uses one of its characters.
+ * The *Fallback faces are metric-adjusted system fonts so the swap to the web
+ * font barely moves the layout.
+ * ========================================================================== */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  size-adjust: 96%;
+  ascent-override: 95%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 /* -- base forms -- */
 /* css/base/forms.css
    Global form-control baseline.
@@ -768,17 +973,149 @@ main:focus {
 
 .map { width: 100%; height: 100%; }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-@media (max-width: var(--bp-xs)) {
-  .wrapper,
-  .wrapper--footer { margin: var(--mg-sm); }
-
-  header { height: 50vh; }
-
-  .info-container { flex-direction: column; }
+/* -- layout page -- */
+/* ============================================================================
+ * layout/page.css — page rhythm primitives (D-042)
+ * .container / .section / .section-head / .prose / .split. Surfaces:
+ * --night (menu-dark), --band (heritage teal), --surface, --vellum.
+ * Text tokens are paired with each surface here so children inherit ink that
+ * reads on it (surface vs ink rule, CLAUDE.md §4).
+ * ========================================================================== */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
 }
+
+.container--wide {
+  width: min(100% - 2 * var(--gutter), var(--container-wide));
+}
+
+.container--narrow {
+  width: min(100% - 2 * var(--gutter), 46rem);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+
+.section--tight {
+  padding-block: var(--space-section-tight);
+}
+
+.section--surface {
+  background-color: var(--color-surface);
+}
+
+.section--vellum {
+  background-color: var(--color-vellum);
+}
+
+.section--band {
+  background-color: var(--color-band);
+  color: var(--band-ink);
+  --color-text: var(--band-ink);
+  --color-muted: var(--band-muted);
+  --color-link: var(--band-ink);
+}
+
+.section--night {
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
+  --color-link: var(--night-ink);
+  --gold-ink: var(--night-gold);
+  --seam: var(--seam-on-night);
+}
+
+/* Section heading: title on the left, a short note on the right when wide. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.section-head__title {
+  max-width: 18ch;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.section-head__title--serif {
+  max-width: 20ch;
+  font-family: var(--font-serif);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.01em;
+}
+
+.section-head__note {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+}
+
+/* A small label carries information (a day, a step, a category) — it is not
+   put above every heading. Sentence case, no tracking games. */
+.label {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.prose {
+  max-width: var(--measure);
+  line-height: var(--lh-prose);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose :where(h2, h3) {
+  margin-top: 2em;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 6rem);
+}
+
+.split--start {
+  align-items: start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* -- layout zigzag -- */
 
 /* =========================================================
@@ -1061,206 +1398,153 @@ main:focus {
 .kebab-btn i { font-size: 0.95rem; line-height: 1; }
 
 /* -- components buttons -- */
-/* === Base Button === */
+/* ============================================================================
+ * components/buttons.css — the one button family (.ird-btn) (D-042)
+ * --primary is the only gold fill on a page (the invitation). --ink is the
+ * quiet solid, --ghost the outline. On night/band/photo surfaces use
+ * --ghost-light. Legacy variant names stay as aliases because JS renders them.
+ * ========================================================================== */
 .ird-btn {
+  --btn-bg: var(--color-text);
+  --btn-ink: var(--color-paper);
+  --btn-edge: transparent;
+  --btn-bg-hover: var(--color-link);
+
   display: inline-flex;
-  padding: 0.7em 1em;
-  font-weight: var(--fw-medium);
-  font-size: var(--size-base);
-  text-decoration: none;
-  text-align: center;
-  justify-content: center;
   align-items: center;
-  color: var(--color-white);
-  border-radius: var(--radius-md);
-  transition: color 0.3s, transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
-  width: clamp(8rem, 25vw, 12rem);
-  transform: translateY(0);
-  border: 2px solid transparent;
-  outline: none;
-}
-
-/* === Button Color Variants === */
-.ird-btn--teal {
-  background-color: var(--color-dark);
-  box-shadow: 0 10px 20px rgba(45, 78, 87, 0.5),
-              0 6px 6px rgba(45, 78, 87, 0.5),
-              0 0 100px -10px var(--color-dark);
-}
-.ird-btn--teal:hover {
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 2.875rem;
+  padding: 0.7em 1.35em;
+  border: 1px solid var(--btn-edge);
+  border-radius: var(--radius-full);
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-align: center;
   text-decoration: none;
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(45, 78, 87, 0.25),
-              0 10px 10px rgba(45, 78, 87, 0.22),
-              0 0 120px -10px var(--color-dark);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard);
 }
 
+.ird-btn:hover {
+  background-color: var(--btn-bg-hover);
+  color: var(--btn-ink);
+  text-decoration: none;
+}
+
+.ird-btn:active {
+  transform: scale(.98);
+}
+
+.ird-btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.ird-btn:disabled,
+.ird-btn[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ird-btn svg,
+.ird-btn i {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* The invitation: gold fill, dark ink (6.6:1), a 1px edge for the boundary. */
+.ird-btn--primary,
+.ird-btn--donate,
 .ird-btn--orange {
-  text-decoration: none;
-  color: var(--color-white);
-  background-color: var(--color-secondary);
-  box-shadow: 0 5px 20px rgba(200, 152, 88, 0.5),
-              0 4px 10px rgba(200, 152, 88, 0.5),
-              0 0 100px -10px var(--color-secondary);
-}
-.ird-btn--orange:hover {
-  text-decoration: none;
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(200, 152, 88, 0.25),
-              0 10px 10px rgba(200, 152, 88, 0.22),
-              0 0 120px -10px var(--color-secondary);
+  --btn-bg: var(--cta-fill);
+  --btn-ink: var(--cta-ink);
+  --btn-edge: var(--cta-edge);
+  --btn-bg-hover: var(--cta-fill-hover);
 }
 
-.ird-btn--donate {
-  width:6rem;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-  background-color: var(--color-secondary);
-  font-weight: var(--fw-bold);
-  box-shadow: 0 5px 20px rgba(200, 152, 88, 0.5),
-              0 4px 10px rgba(200, 152, 88, 0.5),
-              0 0 100px -10px var(--color-secondary);
+.ird-btn--ink,
+.ird-btn--teal {
+  --btn-bg: var(--color-text);
+  --btn-ink: var(--color-paper);
+  --btn-bg-hover: var(--color-link);
 }
-.ird-btn--donate:hover {
-  text-decoration: none;
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(200, 152, 88, 0.25),
-              0 10px 10px rgba(200, 152, 88, 0.22),
-              0 0 120px -10px var(--color-secondary);
+
+.ird-btn--ghost,
+.ird-btn--outline {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-text);
+  --btn-edge: currentColor;
+  --btn-bg-hover: rgb(127 127 127 / .12);
+}
+
+.ird-btn--ghost-light,
+.ird-btn--outline.ird-btn--white-fill {
+  --btn-bg: transparent;
+  --btn-ink: var(--night-ink);
+  --btn-edge: rgb(244 232 210 / .55);
+  --btn-bg-hover: rgb(244 232 210 / .12);
+}
+
+.ird-btn--ghost-light:focus-visible,
+.ird-btn--outline.ird-btn--white-fill:focus-visible {
+  outline-color: var(--night-ink);
+}
+
+/* Light pill on a dark fill (legacy --white-empty). */
+.ird-btn--light,
+.ird-btn--outline.ird-btn--white-empty {
+  --btn-bg: var(--night-ink);
+  --btn-ink: var(--color-night);
+  --btn-edge: transparent;
+  --btn-bg-hover: #FFFFFF;
 }
 
 .ird-btn--add {
-  text-decoration: none;
-  color: var(--color-white);
-  background-color: var(--color-add);
-  box-shadow: 0 5px 20px rgba(114, 187, 114, 0.5),
-              0 4px 10px rgba(114, 187, 114, 0.5),
-              0 0 100px -10px var(--color-add);
-}
-.ird-btn--add:hover {
-  text-decoration: none;
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(114, 187, 114, 0.25),
-              0 10px 10px rgba(114, 187, 114, 0.22),
-              0 0 120px -10px var(--color-add);
+  --btn-bg: var(--color-success);
+  --btn-ink: #FFFFFF;
+  --btn-bg-hover: var(--color-success);
 }
 
-/* === Outline Modifier (Base) === */
-.ird-btn--outline {
-  background-color: transparent;
-  border: 2px solid currentColor;
-  box-shadow: none;
-  text-decoration: none;
-  transition: transform 0.3s, box-shadow 0.3s, background-color 0.4s, color 0.4s;
-  width: clamp(9rem, 25vw, 15rem);
+/* Text action: no box, an underline that grows on hover. */
+.ird-btn--link {
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  --btn-ink: var(--color-text);
+  min-height: 2.75rem;
+  padding-inline: 0.15em;
+  border-radius: var(--radius-xs);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
-/* === Color Variants for Outline === */
-.ird-btn--outline.ird-btn--orange {
-  color: var(--color-secondary);
-  border-color: var(--color-secondary);
+.ird-btn--link:hover {
+  text-decoration-thickness: 2px;
 }
 
-.ird-btn--outline.ird-btn--teal {
-  color: var(--color-text);
-  border-color: var(--color-dark);
+.ird-btn--sm {
+  min-height: 2.5rem;
+  padding: 0.55em 1.05em;
+  font-size: var(--fs-sm);
 }
 
-.ird-btn--outline.ird-btn--white-fill {
-  color: var(--color-white);
-  border-color: var(--color-white);
-}
-
-.ird-btn--outline.ird-btn--white-empty {
-  /* Filled with --color-white, which stays light in both themes, so the label
-     needs fixed dark ink. (This previously said `var(--transparent)` — no such
-     token, so the declaration was invalid and the label silently inherited
-     body's colour, which only looked right while body was dark.) */
-  color: var(--color-dark);
-  background-color: var(--color-white);
-  border-color: transparent;
-}
-
-/* === Hover Effects (Shared Base) === */
-.ird-btn--outline:hover {
-  transform: translateY(-3px);
-  text-decoration: none;
-}
-
-/* === Specific Hover Variants === */
-.ird-btn--outline.ird-btn--orange:hover {
-  background-color: var(--color-secondary);
-  color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(243, 166, 89, 0.3);
-}
-
-.ird-btn--outline.ird-btn--teal:hover {
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(45, 78, 87, 0.3);
-}
-
-.ird-btn--outline.ird-btn--white-fill:hover {
-  background-color: var(--color-white);
-  color: var(--color-dark);
-  border-color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(45, 78, 87, 0.3);
-}
-
-.ird-btn--outline.ird-btn--white-empty:hover,
-.ird-btn--outline.ird-btn--white-empty:active,
-.ird-btn--outline.ird-btn--white-empty:focus {
-  background-color: var(--transparent);
-  border-color: var(--color-white);
-  color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(45, 78, 87, 0.3);
-}
-
-
-/* === Buttons Container === */
-.buttons {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: var(--pd-sm);
+.ird-btn--block {
   width: 100%;
-  max-width: 100%;
-  margin: var(--mg-md);
-  padding: 0 1rem;
 }
 
-.buttons a {
-  text-align: center;
-}
-
-@media (max-width: 768px) {
-  .ird-btn--donate  {
-    font-size: var(--size-md);
-    width: 50%;
-  }
-
-  .ird-btn {
-    font-size: var(--size-xs);
-    padding: 1em 0.5em;
-  }
-}
-
-
-/* Mouse focus: no ring (avoids a lingering outline after click). */
-.ird-btn:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Keyboard focus: a clearly visible ring on every button variant. */
-.ird-btn:focus-visible {
-  outline: 3px solid var(--color-dark);
-  outline-offset: 3px;
-}
 /* -- components captcha -- */
 /* Verification-code dialog shown before the contact form sends (js/lib/captcha.js).
    The rem floors under the fluid --fs-* tokens matter at phone width, where
@@ -1457,6 +1741,120 @@ main:focus {
     pointer-events: none;
 }
 
+/* -- components cards -- */
+/* ============================================================================
+ * components/cards.css — raised content and hairline grids (D-042)
+ * Elevation means interactivity: only navigable cards move on hover. Static
+ * groups use the hairline grid (.tiles) instead of a pile of floating boxes.
+ * ========================================================================== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.card__body {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+a.card {
+  text-decoration: none;
+  transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+    color: var(--color-text);
+  }
+}
+
+/* Hairline grid: gap:1px over the hairline colour draws the rules. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background-color: var(--color-hairline);
+}
+
+.tiles__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 100%;
+  padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  background-color: var(--color-paper);
+  color: var(--color-text);
+}
+
+.section--surface .tiles__item {
+  background-color: var(--color-surface);
+}
+
+.section--night .tiles {
+  background-color: rgb(244 232 210 / .14);
+}
+
+.section--night .tiles__item {
+  background-color: var(--color-night);
+}
+
+a.tiles__item {
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+a.tiles__item:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.section--night a.tiles__item:hover {
+  background-color: rgb(244 232 210 / .06);
+  color: var(--night-ink);
+}
+
+.tiles__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.tiles__body {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Sequence numerals, only for content that really is a sequence. */
+.step-num {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  color: var(--gold-ink);
+  font-variant-numeric: lining-nums;
+}
+
 /* -- components celebrate -- */
 /* =========================================================
    CELEBRATION ANIMATIONS
@@ -1639,6 +2037,65 @@ main:focus {
   text-transform: uppercase;
   color: var(--color-text);
 }
+/* -- components closing-cta -- */
+/* ============================================================================
+ * components/closing-cta.css — every page ends with one invitation (D-042)
+ * A heritage-teal band right above the night footer: a whole statement in
+ * Newsreader, one primary action, the seam ending under it.
+ * ========================================================================== */
+.closing-cta {
+  padding-block: var(--space-section);
+  background-color: var(--color-band);
+  color: var(--band-ink);
+  --color-text: var(--band-ink);
+  --color-muted: var(--band-muted);
+  --seam: var(--seam-on-night);
+}
+
+.closing-cta__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 1rem + 4vw, 6rem);
+}
+
+.closing-cta__statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-medium);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.closing-cta__body {
+  margin: 0 0 1.5rem;
+  color: var(--band-muted);
+  font-size: var(--fs-md);
+}
+
+.closing-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.closing-cta__action {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.closing-cta .seam {
+  margin-block: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .closing-cta__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* -- components floating-ui -- */
 /* =============================================================================
    FLOATING UI — dismiss × button + peek tab + reduced-motion fallback
@@ -1664,12 +2121,12 @@ main:focus {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(20, 30, 35, 0.92);
-  color: var(--color-white);
-  border: 1.5px solid var(--color-white);
+  background: var(--color-night);
+  color: var(--night-ink);
+  border: 1.5px solid var(--night-ink);
   cursor: pointer;
   padding: 0;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md);
   transition:
     transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.18s ease;
@@ -1689,8 +2146,12 @@ main:focus {
 .floating-ui__dismiss:hover,
 .floating-ui__dismiss:focus-visible {
   transform: scale(1.1);
-  background: var(--color-dark, #394548);
-  outline: none;
+  background: var(--color-band);
+}
+
+.floating-ui__dismiss:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 /* ── Peek tab — only shown while dismissed AND past the hero ──────── */
@@ -1704,13 +2165,13 @@ main:focus {
   align-items: center;
   justify-content: center;
   border-radius: 14px 14px 4px 4px;
-  background: var(--color-dark, #394548);
-  color: var(--color-white);
+  background: var(--color-night);
+  color: var(--night-ink);
   border: 0;
   cursor: pointer;
   padding: 0;
-  z-index: 997;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  z-index: var(--z-floating);
+  box-shadow: var(--shadow-md);
   opacity: 0;
   transform: translateY(60%);
   transition:
@@ -1736,14 +2197,14 @@ body.floating-ui--past-hero.floating-ui--dismissed .floating-ui__peek {
   transform: none;
 }
 
-.floating-ui__peek:hover,
-.floating-ui__peek:focus-visible {
-  background: var(--color-secondary, #c89858);
-  outline: none;
+.floating-ui__peek:hover {
+  background: var(--color-band);
 }
 
-/* Kill the pulsing halo on the FAB while it's dismissed */
-body.floating-ui--dismissed .whatsapp-fab { animation: none; }
+.floating-ui__peek:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
 
 /* ── Reduced motion: no slide, just opacity ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -1766,6 +2227,151 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
   box-shadow: var(--container-shadow);
   max-width: 100%;
 }
+/* -- components intro -- */
+/* ============================================================================
+ * components/intro.css — the homepage welcome (D-042)
+ * html.intro is set pre-paint by the head boot script (once per session, never
+ * with reduced motion). Its ::after covers the page in night until
+ * js/app/intro.js mounts the real overlay — and hides itself after 3.2s if
+ * the module never runs, so the page can never stay covered.
+ * ========================================================================== */
+html.intro::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background-color: var(--color-night);
+  animation: ird-intro-failsafe 0s 3.2s forwards;
+}
+
+@keyframes ird-intro-failsafe {
+  to { visibility: hidden; }
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  place-items: center;
+  color: var(--night-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.intro__half {
+  position: absolute;
+  inset-inline: 0;
+  background-color: var(--color-night);
+}
+
+.intro__half--top {
+  top: 0;
+  height: 50.5%;
+}
+
+.intro__half--bottom {
+  bottom: 0;
+  height: 50%;
+}
+
+.intro__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  width: min(100% - 2 * var(--gutter), 40rem);
+  text-align: center;
+}
+
+.intro__mark {
+  width: min(100%, 30rem);
+  height: auto;
+  overflow: visible;
+}
+
+.intro__trace {
+  fill: none;
+  stroke: var(--seam-on-night);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.intro__fill {
+  fill: var(--night-ink);
+  opacity: 0;
+}
+
+.intro__words {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.intro__line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+}
+
+.intro__line > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.intro__name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+}
+
+.intro__tagline {
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+}
+
+.intro__greeting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  opacity: 0;
+}
+
+.intro__greeting .season-glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--season-accent);
+}
+
+.intro__skip {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(244 232 210 / .35);
+  border-radius: var(--radius-full);
+  color: var(--night-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  opacity: 0;
+}
+
+.intro__skip:hover {
+  background-color: rgb(244 232 210 / .1);
+}
+
+.intro__skip:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+}
+
 /* -- components listcard -- */
 /* =========================================================
    LIST / CARD GRID
@@ -1954,132 +2560,363 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
         color: var(--color-25);
     }
 }
+/* -- components media -- */
+/* ============================================================================
+ * components/media.css — image treatments (D-042)
+ * .media-arch: the arch of the mark, used on imagery of people and places.
+ * .offset-frame: a hairline frame offset behind sermon / pastor media.
+ * ========================================================================== */
+.media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-night);
+}
+
+.media > img,
+.media > video,
+.media > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.media-arch {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-arch);
+}
+
+.media--wide {
+  aspect-ratio: 16 / 9;
+}
+
+.media--square {
+  aspect-ratio: 1;
+}
+
+.offset-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.offset-frame::before {
+  content: "";
+  position: absolute;
+  inset: -0.875rem 0.875rem 0.875rem -0.875rem;
+  z-index: -1;
+  border: 1px solid currentColor;
+  border-radius: calc(var(--radius-xl) + 0.25rem);
+  opacity: .45;
+  pointer-events: none;
+}
+
+/* YouTube "lite" poster: a button that becomes the iframe on activation. */
+.lite-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  cursor: pointer;
+}
+
+.lite-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-reveal) var(--ease-standard);
+}
+
+.lite-video__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.lite-video__play span {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background-color: var(--night-ink);
+  color: var(--color-night);
+  box-shadow: var(--shadow-lg);
+}
+
+.lite-video__play svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: 0.2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lite-video:hover img {
+    transform: scale(1.03);
+  }
+}
+
 /* -- components mobile-bar -- */
 /* =============================================================================
-   COMPONENT — Mobile bottom action bar
-   Phone-only. Three persistent CTAs: Ver (online) / Donar / Visítanos.
-   Pattern lifted from Life.Church, Elevation, etc. — keeps the highest-
-   value actions one tap away regardless of scroll position.
+   COMPONENT — Mobile bottom action bar (D-042)
+   Phone-only. Three persistent actions: Ver / Dar / Visítanos (the one gold
+   fill). Revealed past the page hero by js/app/floating-ui.js; the footer
+   reserves room for it at the very bottom of the page.
    ============================================================================= */
 
 .mobile-bar {
-  display: none;     /* shown only on mobile via media query below */
+  display: none;
 }
 
 @media (max-width: 768px) {
   .mobile-bar {
     position: fixed;
-    left: 0.6rem;
     right: 0.6rem;
     bottom: calc(0.6rem + env(safe-area-inset-bottom));
-    z-index: 90;
+    left: 0.6rem;
+    z-index: var(--z-floating);
     display: flex;
     align-items: stretch;
     justify-content: space-between;
     gap: 0.4rem;
     padding: 0.4rem;
-    background: rgba(28, 36, 39, 0.86);
-    backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgb(244 232 210 / .12);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-night) 92%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.36),
-      0 6px 16px rgba(0, 0, 0, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    /* Default: HIDDEN. Floating-ui state machine (floating-ui.js + .css)
-       reveals + dismisses via body classes. */
+    backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: var(--shadow-float);
     opacity: 0;
     transform: translateY(140%);
     pointer-events: none;
     transition:
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity   0.26s ease;
+      transform var(--dur-base) var(--ease-standard),
+      opacity var(--dur-base) var(--ease-standard);
   }
 
-  /* Visible — user has scrolled past the hero */
   body.floating-ui--past-hero .mobile-bar {
     opacity: 1;
     transform: none;
     pointer-events: auto;
   }
 
-  /* Dismissed — user tapped × on the FAB */
   body.floating-ui--dismissed .mobile-bar {
     opacity: 0;
     transform: translateY(140%);
     pointer-events: none;
   }
 
-  /* Hide the bar when the mobile menu overlay is open (it'd float on top) */
-  body:has(#mainNav.open) .mobile-bar { display: none; }
-
   /* Fade out while a floating popup (e.g. calendar day-sheet) is open. */
   body.has-floating-popup .mobile-bar {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
   }
 
   .mobile-bar__btn {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;            /* meet the 44px touch-target guideline */
     display: inline-flex;
+    flex: 1 1 0;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
+    min-width: 0;
+    min-height: 2.75rem;
     padding: 0.6rem 0.75rem;
-    border-radius: 999px;
-    color: rgba(255, 255, 255, 0.85);
-    text-decoration: none;
-    font-family: var(--font-Signika);
-    font-weight: var(--fw-bold);
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    border-radius: var(--radius-full);
     background: transparent;
-    transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
-    -webkit-tap-highlight-color: transparent;
+    color: rgb(244 232 210 / .9);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
   }
 
-  .mobile-bar__btn i { font-size: 0.85rem; opacity: 0.85; }
+  .mobile-bar__btn:hover,
+  .mobile-bar__btn:active {
+    background: rgb(244 232 210 / .1);
+    color: var(--night-ink);
+  }
 
   .mobile-bar__btn:active {
-    background: rgba(255, 255, 255, 0.10);
-    transform: scale(0.97);
+    transform: scale(.97);
   }
 
-  /* Primary CTA — solid amber fill, the visual anchor */
-  .mobile-bar__btn--primary {
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    box-shadow:
-      0 6px 16px rgba(200, 152, 88, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  .mobile-bar__btn i {
+    opacity: .85;
   }
 
+  .mobile-bar__btn--primary,
+  .mobile-bar__btn--primary:hover,
   .mobile-bar__btn--primary:active {
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    transform: scale(0.97);
-    box-shadow: 0 4px 10px rgba(200, 152, 88, 0.42);
+    background: var(--cta-fill);
+    color: var(--cta-ink);
   }
 
-  .mobile-bar__btn--primary i { opacity: 1; }
+  .mobile-bar__btn--primary i {
+    opacity: 1;
+  }
 
-  /* Tiny phones: drop the labels, just the icons */
+  .mobile-bar__btn:focus-visible {
+    outline: 2px solid var(--night-ink);
+    outline-offset: 2px;
+  }
+
   @media (max-width: 360px) {
     .mobile-bar__label { display: none; }
     .mobile-bar__btn { padding: 0.7rem 0.6rem; }
   }
 }
 
-/* Add bottom padding to <main> on mobile so the bar doesn't cover content.
-   Includes the home-indicator safe area so the last content isn't hidden
-   behind the bar on notched phones. */
+/* -- components page-hero -- */
+/* ============================================================================
+ * components/page-hero.css — how every inner page opens (D-042)
+ * Wide screens: the photo fills the band and the title sits on a scrim.
+ * Phones (≤768): the photo is a band under the header and the title sits on
+ * the page below it — no text-on-photo contrast gamble on small screens.
+ * <section class="page-hero" data-hero>
+ *   <div class="page-hero__media"><img class="page-hero__img" …></div>
+ *   <div class="page-hero__body container"> label? h1.page-hero__title
+ *     p.page-hero__lead .actions? </div></section>
+ * --plain: no photo (hubs, tools, legal).
+ * ========================================================================== */
+.page-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(30rem, 70svh, 50rem);
+  padding-top: var(--header-h);
+  /* Night under the photo: if the image fails, the light title still reads. */
+  background-color: var(--color-night);
+  color: var(--on-photo);
+  isolation: isolate;
+}
+
+.page-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.page-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-focus, 50% 40%);
+}
+
+/* Scrim: ≥ .62 behind the text zone (white text ≥ 4.5:1 over any pixel). */
+.page-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgb(var(--scrim-rgb) / .55) 0%,
+      rgb(var(--scrim-rgb) / .2) 26%,
+      rgb(var(--scrim-rgb) / .45) 55%,
+      rgb(var(--scrim-rgb) / .82) 100%),
+    linear-gradient(90deg, rgb(var(--scrim-rgb) / .55), transparent 62%);
+}
+
+.page-hero__body {
+  position: relative;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+
+.page-hero__label,
+.page-hero .label {
+  color: inherit;
+  opacity: .9;
+}
+
+.page-hero__title,
+.page-hero .hero__page-title {
+  max-width: 16ch;
+  margin: 0;
+  color: inherit;
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-semibold);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.page-hero__lead,
+.page-hero .hero__page-subtitle {
+  max-width: 46ch;
+  margin: 1.25rem 0 0;
+  color: inherit;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.page-hero .ird-btn--ghost {
+  --btn-ink: var(--on-photo);
+  --btn-edge: rgb(255 255 255 / .6);
+  --btn-bg-hover: rgb(255 255 255 / .12);
+}
+
+.page-hero--plain {
+  min-height: 0;
+  padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem));
+  background-color: var(--color-paper);
+  color: var(--color-text);
+}
+
+.page-hero--plain .page-hero__body {
+  padding-block: 0 clamp(2rem, 1rem + 3vw, 3.5rem);
+}
+
+.page-hero--plain .ird-btn--ghost {
+  --btn-ink: var(--color-text);
+  --btn-edge: currentColor;
+  --btn-bg-hover: rgb(127 127 127 / .12);
+}
+
 @media (max-width: 768px) {
-  body main { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .page-hero:not(.page-hero--plain) {
+    min-height: 0;
+    padding-top: 0;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+  }
+
+  .page-hero:not(.page-hero--plain) .page-hero__media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    height: 46svh;
+    min-height: 16rem;
+    background-color: var(--color-night);
+  }
+
+  /* Only a top scrim remains, for the header's light ink. */
+  .page-hero:not(.page-hero--plain) .page-hero__media::after {
+    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / .6) 0%, transparent 38%);
+  }
+
+  .page-hero:not(.page-hero--plain) .page-hero__body {
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .page-hero:not(.page-hero--plain) .ird-btn--ghost {
+    --btn-ink: var(--color-text);
+    --btn-edge: currentColor;
+    --btn-bg-hover: rgb(127 127 127 / .12);
+  }
 }
 
 /* -- components page-transition -- */
@@ -2147,6 +2984,230 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   #ird-transition { display: none !important; }
 }
+/* -- components rhythm -- */
+/* ============================================================================
+ * components/rhythm.css — the weekly rhythm (D-042)
+ * Static markup lists the services; js/app/rhythm.js only adds a status
+ * (Hoy / Mañana / Reunidos ahora) computed in church time.
+ * <ul class="rhythm" data-rhythm><li class="rhythm__item" data-dow="0"
+ *   data-start="14:00" data-end="16:00">…</li></ul>
+ * ========================================================================== */
+.rhythm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-hairline);
+}
+
+.rhythm__item {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--color-surface);
+}
+
+.section--band .rhythm,
+.section--night .rhythm {
+  background-color: rgb(244 232 210 / .16);
+}
+
+.section--band .rhythm__item {
+  background-color: var(--color-band);
+}
+
+.section--night .rhythm__item {
+  background-color: var(--color-night);
+}
+
+.rhythm__day {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.rhythm__time {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.rhythm__name {
+  font-size: var(--fs-sm);
+}
+
+.rhythm__status {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2em 0.65em;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text);
+  color: var(--color-paper);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.section--band .rhythm__status,
+.section--night .rhythm__status {
+  background-color: var(--night-ink);
+  color: var(--color-night);
+}
+
+.rhythm__status--now::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Compact list form (menu, footer). */
+.rhythm--compact {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.rhythm--compact .rhythm__item {
+  grid-template-columns: 5.5rem 4.5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgb(127 127 127 / .22);
+  background: none;
+}
+
+.rhythm--compact .rhythm__time {
+  font-size: var(--fs-base);
+}
+
+.rhythm--compact .rhythm__status {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 480px) {
+  .rhythm--compact .rhythm__item {
+    grid-template-columns: 5rem 4.25rem 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* -- components seam -- */
+/* ============================================================================
+ * components/seam.css — «la veta», the gold line (D-042)
+ * The one signature device: a short stretch of the mark's horizon. Gold joins,
+ * it never decorates — at most four per page, only under a statement or verse
+ * reference, between two sections, or ending under the primary CTA.
+ * Markup: <span class="seam" data-seam aria-hidden="true"></span>
+ * js/app/motion.js swaps in the SVG and draws it once; without JS the span
+ * renders as a plain gold rule.
+ * ========================================================================== */
+.seam {
+  display: block;
+  width: clamp(6rem, 4.5rem + 6vw, 10rem);
+  height: 0.875rem;
+  margin-block: 1.25rem;
+  color: var(--seam);
+}
+
+.seam:empty {
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+}
+
+.seam svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.seam path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+html.motion .seam:not(.is-drawn) path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.seam.is-drawn path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-seam) var(--ease-in-out);
+}
+
+.seam--center {
+  margin-inline: auto;
+}
+
+.seam--wide {
+  width: min(100%, 22rem);
+}
+
+/* Joint between two sections: the line runs vertically into the next one. */
+.seam--joint {
+  width: 0.875rem;
+  height: clamp(3rem, 2rem + 4vw, 5rem);
+  margin: 0 auto;
+}
+
+/* -- components season-pill -- */
+/* ============================================================================
+ * components/season-pill.css — the in-season link in header and menu (D-042)
+ * Always its own night chip, so it reads over a photo, limestone or night.
+ * The dot is the only place a season accent appears in the chrome.
+ * ========================================================================== */
+.season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.5rem;
+  padding: 0.4em 0.95em 0.4em 0.8em;
+  border-radius: var(--radius-full);
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.season-pill::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background-color: var(--season-accent);
+  box-shadow: 0 0 0 3px rgb(244 232 210 / .1);
+}
+
+.season-pill:hover {
+  color: #FFFFFF;
+}
+
+.season-pill:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+}
+
 /* -- components states -- */
 /* ═══════════════════════════════════════════════════════════════
    EMPTY / LOADING STATES — calm, professional
@@ -2406,6 +3467,80 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
     }
   }
 }
+/* -- components verse -- */
+/* ============================================================================
+ * components/verse.css — scripture plates (D-042)
+ * "Dios habla en serif": the Word is always Newsreader, set whole. Vellum is
+ * the scripture surface and nothing else sits on it.
+ * <figure class="verse"><blockquote class="verse__text"><p>…</p></blockquote>
+ *   <figcaption class="verse__ref">Juan 1:14</figcaption></figure>
+ * ========================================================================== */
+.verse {
+  margin: 0;
+  padding: clamp(2rem, 1.25rem + 3vw, 4rem);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-vellum);
+  color: var(--color-text);
+}
+
+.verse__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  font-optical-sizing: auto;
+}
+
+.verse__text p {
+  margin: 0;
+  max-width: 34ch;
+}
+
+.verse__ref {
+  display: block;
+  margin-top: 1.25rem;
+  color: var(--gold-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  font-style: normal;
+}
+
+/* Inline scripture inside running text or a card. */
+.verse--inline {
+  padding: 0;
+  background: none;
+}
+
+.verse--inline .verse__text {
+  font-size: var(--fs-lg);
+}
+
+/* On a night band (menu, spotlight, footer). */
+.verse--night {
+  background: none;
+  color: var(--night-ink);
+}
+
+.verse--night .verse__ref {
+  color: var(--night-gold);
+}
+
+/* Whole pastoral statement, larger than scripture body. */
+.statement {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-medium);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
 /* -- components whatsapp-fab -- */
 /* =============================================================================
    COMPONENT — Floating WhatsApp button
@@ -2426,10 +3561,8 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
   background: #25d366;
   color: var(--color-white);
   text-decoration: none;
-  z-index: 998;     /* below modal, above content */
-  box-shadow:
-    0 12px 30px rgba(37, 211, 102, 0.42),
-    0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: var(--z-floating);
+  box-shadow: var(--shadow-lg);
   /* Default: HIDDEN. The floating-ui state machine in floating-ui.css /
      floating-ui.js reveals + dismisses this via body classes. */
   opacity: 0;
@@ -2467,33 +3600,12 @@ body.floating-ui--past-hero:not(.floating-ui--dismissed) .whatsapp-fab:focus-vis
   transform: translateY(-3px) scale(1.04);
   color: var(--color-white);
   text-decoration: none;
-  box-shadow:
-    0 18px 40px rgba(37, 211, 102, 0.52),
-    0 6px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-float);
 }
 
 .whatsapp-fab:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--color-text);
   outline-offset: 4px;
-}
-
-/* Pulsing halo for the first 2 visits (handled by CSS animation; subtle) */
-@keyframes whatsappPulse {
-  0%   { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0.5),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-  70%  { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-  100% { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-}
-
-.whatsapp-fab { animation: whatsappPulse 2.4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .whatsapp-fab { animation: none; }
 }
 
 /* While a floating popup (e.g. the calendar day-sheet) is open, OR the
@@ -3246,1633 +4358,799 @@ textarea {
   }
 }
 /* -- sections footer -- */
-/* ═══════════════════════════════════════════════════════════════
-   FOOTER
-   ───────────────────────────────────────────────────────────────
-   NOTE on dark mode: the footer is INTENTIONALLY always-dark in both
-   color schemes. The slate `.footer-dark` background + light text is
-   the visual anchor of the page bottom regardless of the surrounding
-   page theme. The static hex colors (#f0f9ff, --static-white) are
-   intentional, not bugs.
-   ═══════════════════════════════════════════════════════════════ */
-
-.footer-dark {
-  padding: var(--pd-lg);
-  color: #f0f9ff;
-  background-color: var(--color-dark);
+/* ============================================================================
+ * sections/footer.css — the night footer (D-042)
+ * Markup: src/footer.html. Pages end with their own closing band
+ * (components/closing-cta.css); the footer is information: rhythm, map of the
+ * site, contact, newsletter, and the wordmark rising out of the bottom edge.
+ * ========================================================================== */
+.site-footer {
+  overflow: hidden;
+  padding-top: var(--space-section-tight);
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
 }
 
-/* ── Headings ── */
-.footer__subheading {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-weight: var(--fw-bold);
-  font-size: var(--size-3xl);
-  padding: var(--pd-auto);
-  position: relative;
-  padding-bottom: 0.75rem;
-}
-
-.footer__subheading::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 30px;
-  height: 2px;
-  background: var(--orange-55);
-  border-radius: 2px;
-}
-
-.footer__subheading-iglesia {
-  margin: 0 auto;
-  font-weight: var(--fw-bold);
-  font-size: var(--size-lg);
-  padding: 0;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--static-white);
-  line-height: 1.8;
-}
-
-.footer__subheading-iglesia--sub {
-  font-size: var(--size-lg);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.2em;
-  opacity: 0.6;
-}
-
-/* ── Nav lists ── */
-.footer-dark ul {
-  padding: var(--pd-auto);
-  list-style: none;
-  line-height: 2;
-  font-size: clamp(1.1rem, 1.5vw + 0.4rem, 1.5rem);
-  margin-bottom: 0;
-}
-
-.footer-dark ul a {
-  color: var(--static-white);
+.site-footer a {
+  color: var(--night-ink);
   text-decoration: none;
-  opacity: 0.6;
-  font-size: var(--size-lg);
-  font-weight: var(--fw-bold);
+}
+
+.site-footer a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--night-ink);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(2rem, 1rem + 4vw, 6rem);
+}
+
+.site-footer__brand {
   display: inline-block;
-  position: relative;
-  transition: opacity 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+  width: 10rem;
 }
 
-.footer-dark ul a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  width: 0;
-  height: 3px;
-  border-radius: 10px;
-  background: var(--orange-55);
-  transition: width 0.3s ease, left 0.3s ease;
-}
-
-.footer-dark ul a:hover {
-  opacity: 1;
-  color: var(--orange-55);
-  padding-left: 4px;
-}
-
-.footer-dark ul a:hover::after {
+.site-footer__brand svg {
   width: 100%;
-  left: 0;
+  height: auto;
+  fill: currentColor;
 }
 
-.footer-dark .item.text {
-  margin-bottom: 36px;
+.site-footer__tagline {
+  margin: 1.25rem 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  line-height: 1.1;
 }
 
-.footer-dark .item.text p {
-  opacity: 0.6;
-  margin-bottom: 0;
+.site-footer__note {
+  margin: 0.75rem 0 0;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   CONTACT CARD — Glass Business Card
-   ═══════════════════════════════════════════════════════════════ */
+.site-footer__nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
 
-.contact-card {
-  min-width: 280px;
-  max-width: 340px !important;
-  padding: var(--pd-lg) var(--pd-md);
+.site-footer__heading {
+  margin: 0 0 0.85rem;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+}
+
+.site-footer__col ul {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__col li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.site-footer address {
+  display: grid;
+  gap: 0.6rem;
+  font-style: normal;
+}
+
+.site-footer__social {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(244 232 210 / .25);
+  border-radius: 50%;
+}
+
+.site-footer__social a:hover {
+  background-color: rgb(244 232 210 / .1);
+  text-decoration: none;
+}
+
+.site-footer__news {
+  grid-column: 2;
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(244 232 210 / .14);
+}
+
+.site-footer__news p {
+  margin: 0;
+  color: var(--night-muted);
+}
+
+.site-footer__wordmark {
+  margin: clamp(3rem, 2rem + 4vw, 6rem) 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 0.4rem + 10.6vw, 12rem);
+  font-weight: var(--fw-regular);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
   text-align: center;
-  background: linear-gradient(
-    160deg,
-    rgba(100, 140, 160, 0.25) 0%,
-    rgba(60, 80, 95, 0.35) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow:
-    0 12px 48px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+  color: var(--night-ink);
+  opacity: .92;
+  /* The descenders sink below the bar line: the word rises out of the edge. */
+  margin-bottom: -0.14em;
+}
+
+.site-footer__bottom {
   position: relative;
+  background-color: var(--color-night);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(244 232 210 / .14);
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__bottom p {
+  margin: 0;
+}
+
+.site-footer__bottom ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1024px) {
+  .site-footer__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__news {
+    grid-column: auto;
+  }
+
+  /* Room for the mobile action bar. */
+  .site-footer__bottom {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer__nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1rem;
+  }
+
+  .site-footer__col--contact {
+    grid-column: 1 / -1;
+  }
+}
+
+/* -- sections header -- */
+/* ============================================================================
+ * sections/header.css — site bar, mega menu, mobile curtain (D-042)
+ * Markup: src/header.html · Behaviour: js/app/site-nav.js
+ *
+ * #header is a fixed, transparent host. Only .site-bar moves (hide on scroll)
+ * and its glass lives on ::before — #siteMenu must never sit inside a
+ * transformed/filtered ancestor, or its position:fixed would be trapped.
+ * Tone: <header id="header" data-tone="over-hero|solid">.
+ * ========================================================================== */
+#header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+}
+
+.site-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
   overflow: hidden;
 }
 
-.contact-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.03) 0%,
-    transparent 100%
-  );
-  pointer-events: none;
-  border-radius: 24px 24px 0 0;
-}
-
-/* ── Card logo ── */
-.contact-card__logo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 0 1rem var(--pd-lg);
+/* ── Bar ─────────────────────────────────────────────────────────────────── */
+.site-bar {
   position: relative;
-  z-index: 1;
+  color: var(--color-text);
+  transition:
+    transform var(--dur-base) var(--ease-standard),
+    color var(--dur-base) var(--ease-standard);
 }
 
-.contact-card__logo svg {
-  margin-bottom: var(--pd-sm);
-  width: 70px;
-  height: auto;
-  color: var(--static-white);
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
-}
-
-.glass-effect svg {
-  margin-bottom: var(--pd-lg);
-  width: 60px;
-  height: auto;
-}
-
-/* ── Contact items ── */
-.contact-us-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 0 1.5rem;
-  margin-bottom: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.contact-us-content p {
-  font-size: var(--size-lg);
-  opacity: 1;
-  margin: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  line-height: 1.55;
-}
-
-.contact-us-content p i {
-  color: var(--orange-55);
-  font-size: 1.15rem;
-  margin-top: 0.15rem;
-  width: 24px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.contact-us-content p a {
-  color: var(--static-white);
-  text-decoration: none;
-  opacity: 0.7;
-  position: relative;
-  display: inline-block;
-  transition: opacity 0.25s ease, color 0.25s ease;
-}
-
-.contact-us-content p a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  width: 0;
-  height: 3px;
-  border-radius: 10px;
-  background: var(--orange-55);
-  transition: width 0.3s ease, left 0.3s ease;
-}
-
-.contact-us-content p a:hover {
-  opacity: 1;
-  color: var(--orange-55);
-}
-
-.contact-us-content p a:hover::after {
-  width: 100%;
-  left: 0;
-}
-
-.contact-us-content p span {
-  color: var(--static-white);
-  opacity: 0.7;
-}
-
-/* ── Copyright ── */
-.footer-dark .contact-card .copyright {
-  text-align: left;
-  font-size: 0.88rem;
-  margin-bottom: var(--pd-sm);
-  opacity: 0.45;
-  padding: var(--pd-md) 1.5rem 0;
-  line-height: 1.7;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-  z-index: 1;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SOCIAL ICONS — General
-   ═══════════════════════════════════════════════════════════════ */
-
-.item.social a {
-  border: 1px solid var(--color-white);
-  transition: all 0.3s ease;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
-  text-decoration: none;
-}
-
-.item.social a:hover {
-  text-decoration: none;
-}
-
-.item.social a[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
-  transform: translateY(-5px);
-}
-
-.item.social a[aria-label="TikTok"]:hover {
-  background: linear-gradient(to right, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
-  transform: translateY(-5px);
-}
-
-.item.social a[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
-  transform: translateY(-5px);
-}
-
-.item.social a[aria-label="Instagram"]:hover {
-  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
-  transform: translateY(-5px);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SOCIAL ICONS — Inside Card (overrides)
-   ═══════════════════════════════════════════════════════════════ */
-
-.footer-dark .contact-card .item.social {
-  text-align: left;
-  width: auto;
-  margin: 0;
-  padding: 0 1.5rem;
-  display: flex;
-  gap: 0.75rem;
-  position: relative;
-  z-index: 1;
-}
-
-.footer-dark .contact-card .item.social > a {
-  font-size: 16px;
-  width: 48px;
-  height: 48px;
-  line-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: none;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.5);
-  opacity: 1;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-
-.footer-dark .contact-card .item.social > a:hover {
-  color: var(--static-white);
-  transform: translateY(-3px);
-  border-color: transparent;
-  text-decoration: none;
-}
-
-.footer-dark .contact-card .item.social a[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
-}
-
-.footer-dark .contact-card .item.social a[aria-label="TikTok"]:hover {
-  background: linear-gradient(135deg, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 12px rgba(238, 29, 82, 0.4);
-}
-
-.footer-dark .contact-card .item.social a[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
-}
-
-.footer-dark .contact-card .item.social a[aria-label="Instagram"]:hover {
-  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 12px rgba(253, 29, 29, 0.4);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   GRID + SECTIONS
-   ═══════════════════════════════════════════════════════════════ */
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  margin-right: -15px;
-  margin-left: -15px;
-  justify-content: center;
-}
-
-.footer-grid {
-  display: grid;
-  gap: var(--size-4xl);
-  padding: var(--pd-sm);
-  justify-content: center;
-  align-items: start;
-  max-width: 70%;
-  margin: 0 auto;
-  justify-items: center;
-}
-
-/* 4 nav columns: stacks on mobile, 2x2 on tablet, 4-wide on desktop */
-.left-group {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem 1.5rem;
-  width: 100%;
-}
-
-.footer-section {
-  text-align: left;
-}
-
-/* Nav-column headings + items shrink a touch since 4 columns share the row */
-.left-group .footer__subheading {
-  font-size: var(--size-2xl);
-  letter-spacing: 0.04em;
-}
-
-.left-group ul a {
-  font-size: var(--size-base);
-  font-weight: var(--fw-semibold);
-}
-
-.left-group ul {
-  line-height: 1.85;
-}
-
-.footer-section.iglesia p {
-  padding: var(--pd-auto);
-  line-height: 1.6;
-  opacity: 0.6;
-  max-width: 460px;
-  min-width: 300px;
-  font-size: var(--size-xl);
-}
-
-.footer-section.glass-effect {
-  align-self: start;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════════════════ */
-
-/* ===== Mobile (<768px) ===== */
-@media (max-width: 767px) {
-  .left-group {
-    grid-template-columns: 1fr 1fr;   /* keep 2-up on phones — better space use */
-    gap: 1.8rem 1.2rem;
-  }
-
-  .footer-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    max-width: 100%;
-    margin-top: 1.5rem;
-  }
-
-  .footer-section.iglesia {
-    max-width: 640px;
-  }
-
-  .footer-section.contact-card {
-    margin-inline: auto;
-    margin-bottom: 4rem;
-    margin-top: 2rem;
-  }
-
-  .footer-dark {
-    padding: var(--pd-xs);
-  }
-
-  .footer__subheading {
-    font-size: var(--size-2xl);
-  }
-
-  .footer__subheading::after {
-    left: 5%;
-    transform: translateX(-50%);
-  }
-
-  .footer-dark ul a {
-    font-size: var(--size-base);
-  }
-
-  .footer-dark ul a:hover {
-    padding-left: 0;
-  }
-
-  .footer-section.iglesia p {
-    font-size: var(--size-lg);
-  }
-
-  .footer-dark .contact-card .item.social {
-    justify-content: center;
-  }
-}
-
-/* ===== Tablet / iPad (768–1199px): two columns × three rows ===========
-   Nav fills rows 1–2 as a 2×2 grid (Nosotros | Conéctate / Eventos | Media),
-   then the description and contact card sit side-by-side as row 3. This
-   keeps the footer to two tidy columns instead of cramming nav + text +
-   card into a single cramped row. */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem 2rem;
-    align-items: start;
-    justify-items: start;
-    max-width: min(94%, 860px);
-    margin-inline: auto;
-  }
-
-  /* Row 1–2: the four nav columns span the full width as a 2×2 grid. */
-  .left-group {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem 2rem;
-    width: 100%;
-    margin: 0;
-  }
-
-  /* Row 3, column 1: church description. */
-  .footer-section.iglesia {
-    grid-column: 1;
-    margin: 0;
-    max-width: none;
-    text-align: left;
-  }
-
-  .footer-section.iglesia p {
-    min-width: 0;
-    max-width: none;
-  }
-
-  /* Row 3, column 2: contact card. */
-  .footer-section.contact-card {
-    grid-column: 2;
-    margin: 0;
-    justify-self: start;
-    width: 100%;
-    max-width: 360px !important;
-  }
-}
-
-/* ===== Desktop (≥1200px) ===== */
-@media (min-width: 1200px) {
-  .footer-grid {
-    display: grid;
-    grid-template-columns: minmax(360px, 1.4fr) minmax(250px, 1fr) auto;
-    gap: 2.5rem;
-    align-items: start;
-    justify-items: start;
-    max-width: 100%;
-  }
-
-  .left-group {
-    grid-column: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
-    width: 100%;
-  }
-
-  .footer-section.iglesia {
-    grid-column: 2;
-    margin: 0;
-    max-width: none;
-  }
-
-  .footer-section.contact-card {
-    grid-column: 3;
-    margin: 0;
-    max-width: none;
-  }
-}
-/* -- sections header -- */
-/* -- sections header -- */
-.header-grid {
-  position: relative;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  height: 100vh;              
-}
-
-/* .header-container {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: var(--pd-md);
-  position: absolute;
-  z-index: var(--z-menu);
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  flex-basis: 400px;
-  flex-shrink: 0;
-} */
-
-.header-container a {
-  text-decoration: none;
-  color: var(--color-white);
-  font-size: var(--fs-sm);
-  font-family: var(--font-Helvetica-Neue);
-  font-weight: var(--fw-medium);
-}
-
-.header-container a:hover {
-  text-decoration: none;
-  color: var(--color-white)
-}
-
-.header-container nav {
-  display: flex;
-  margin-right: 50px;
-}
-
-.header-container nav a:hover {
-  color: var(--orange-55);
-  transition: color 0.3s ease;
-  text-decoration: none;
-}
-
-.nav-container {
-  position: fixed;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--pd-md);
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: var(--z-menu);
-  background-color: var(--transparent);
-  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow      0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              transform       0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  /* IMPORTANT: NO transform here by default. A transformed ancestor traps
-     position:fixed descendants (like the mobile menu .nav), which would
-     cause it to be scoped to this 80px header strip instead of the viewport.
-     Scroll-hide adds .nav-hidden which applies its own transform — that's
-     fine because at that point the menu isn't open. */
-  text-decoration: none;
-  max-width: 100vw;
-}
-
-.nav-container.scrolled {
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: saturate(1.1) blur(80px);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
-  opacity: 1;
-}
-
-.nav-container.scrolled::before {
-  opacity: .95;
-}
-
-.nav-container.nav-hidden {
-  transform: translateY(-100%);
-}
-
-/* CRITICAL: while the mobile menu is open, NOTHING on .nav-container may
-   create a containing block (transform / backdrop-filter / filter / etc),
-   otherwise position:fixed .nav re-anchors to the 80px header strip.
-   The scrolled-state styling isn't relevant while a full-screen menu is up. */
-.nav-container:has(.burger.open) {
-  transform: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  filter: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.nav-container::before {
+.site-bar::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: #000;
+  z-index: -1;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: color-mix(in srgb, var(--color-paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
   opacity: 0;
-  pointer-events: none;
-  transition: opacity .75s ease;
+  transition: opacity var(--dur-base) var(--ease-standard);
 }
 
-.logo {
-  color: var(--color-white);
-  font-weight: var(--fw-bold);
-  text-decoration: none;
-  font-size: var(--size-sm);
-  z-index: var(--z-menu);
-  transition: color 0.25s ease;
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-bar::before {
+    background-color: var(--color-paper);
+  }
 }
 
-.logo:hover {
-  text-decoration: none;
-  color: var(--color-white);
+.site-bar.is-scrolled::before,
+#header[data-tone="solid"] .site-bar::before {
+  opacity: 1;
 }
 
-.nav-container:has(.burger.open) .logo {
-  color: var(--color-text);
-  transition: color 0.25s ease;
+#header[data-tone="over-hero"] .site-bar:not(.is-scrolled) {
+  color: var(--night-ink);
 }
 
-/* Menu Styles */
-.nav {
+.site-bar.is-hidden {
+  transform: translateY(-105%);
+}
+
+.site-bar__inner {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 2.3rem;
-  margin: 0 2rem;
+  gap: 1.5rem;
+  width: min(100% - 2 * var(--gutter), var(--container-wide));
+  height: var(--header-h);
+  margin-inline: auto;
 }
 
-.menu {
+/* ── Brand ───────────────────────────────────────────────────────────────── */
+.site-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: inherit;
+}
+
+.site-brand__mark {
+  width: auto;
+  height: 2rem;
+  aspect-ratio: 2142 / 858;
+  fill: currentColor;
+  color: inherit;
+}
+
+.site-brand__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.site-brand__pre {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  opacity: .8;
+}
+
+/* ── Desktop mega menu ───────────────────────────────────────────────────── */
+.site-mega {
+  flex: 1;
+}
+
+.site-mega__list {
   display: flex;
-  align-items: center;          /* keep all top-level items on one baseline */
-  list-style: none;
-  gap: var(--mg-sm);
+  justify-content: center;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
-  gap: 2rem;
-}
-
-.menu-item {
-  position: relative;
-  color: var(--color-white);
-}
-
-.menu a,
-.menu-item>a,
-.submenu-toggle {
-  text-decoration: none;
-  color: var(--color-white);
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-md);
-  transition: color 0.3s ease;
-}
-
-.menu a:hover,
-.menu a:focus,
-.menu a:active {
-  color: var(--orange-55);
-  text-decoration: none;
-}
-
-/* === SUBMENU WRAPPER === */
-.menu-item.has-submenu {
-  position: relative;
-}
-
-/* Invisible hover bridge below the menu item */
-.menu-item.has-submenu::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 0;
-  height: 30px;
-  width: 100%;
-  background: transparent;
-  pointer-events: auto;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════
-   SUBMENU — base rule
-   ───────────────────────────────────────────────────────────────
-   Intentionally minimal. The mobile @media block below overrides
-   position/transform; the desktop hover redesign lives entirely
-   inside @media (min-width: 769px) so it can't leak to mobile.
-   ═══════════════════════════════════════════════════════════════ */
-.submenu {
-  position: absolute;
-  top: calc(100% + 0.75rem);
-  left: 0;
-  border-radius: 10px;
-  padding: 0.5rem 0;
-  display: block;
-  z-index: var(--z-menu);
-  min-width: 220px;
-  background: rgba(57, 69, 72, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--color-white);
-  box-shadow: var(--container-shadow);
-  max-width: 100%;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-
-.submenu li {
   list-style: none;
-  width: 100%;
 }
 
-.submenu li a {
-  display: block;
-  width: calc(100% - 1rem);
-  box-sizing: border-box;
-  padding: 0.75rem 1.5rem;
-  color: var(--color-white);
-  text-decoration: none;
-  font-weight: 600;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  margin: 0 auto;
+.site-mega__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 
-.submenu li a:hover {
-  background-color: var(--color-dark);
-  border-radius: 15px;
+.site-mega__trigger:hover,
+.site-mega__item.is-open .site-mega__trigger {
+  background-color: rgb(127 127 127 / .14);
 }
 
-body.no-scroll {
-  overflow: hidden;
+.site-mega__chevron {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--dur-base) var(--ease-standard);
 }
 
-/* === CENTER-OUT UNDERLINE === */
-.menu-item>a {
-  position: relative;
-  display: inline-block;
-  color: var(--color-white);
-  text-decoration: none;
-  font-weight: bold;
-  padding: 1rem;
+.site-mega__item.is-open .site-mega__chevron {
+  transform: rotate(180deg);
 }
 
-.menu-item>a::after {
-  content: '';
+.site-mega__panel {
   position: absolute;
+  top: calc(100% + 0.25rem);
   left: 50%;
-  bottom: 0.5rem;
-  transform: translateX(-50%);
-  width: 0;
-  height: 3px;
-  background-color: var(--orange-55, #fca311);
-  border-radius: 999px;
-  transition: width 0.4s ease-in-out;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 0.5rem;
+  width: min(46rem, 92vw);
+  padding: 0.75rem;
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--color-hairline);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px) scale(.98);
+  transform-origin: top center;
+  transition:
+    opacity 280ms var(--ease-standard),
+    transform 280ms var(--ease-standard),
+    visibility 0s linear 280ms;
 }
 
-.menu-item:hover>a::after {
+.site-mega__item.is-open .site-mega__panel,
+html:not(.js) .site-mega__item:is(:hover, :focus-within) .site-mega__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition:
+    opacity 280ms var(--ease-standard),
+    transform 280ms var(--ease-standard),
+    visibility 0s;
+}
+
+.site-mega__links {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-mega__link {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.site-mega__link:hover {
+  background-color: rgb(127 127 127 / .1);
+  color: var(--color-text);
+}
+
+.site-mega__label {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+}
+
+.site-mega__blurb {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-mega__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-night);
+}
+
+.site-mega__photo img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .72;
 }
 
-.burger {
+.site-mega__photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(transparent, rgb(var(--scrim-rgb) / .85));
+  color: var(--night-ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  line-height: 1.2;
+}
+
+/* ── Actions ─────────────────────────────────────────────────────────────── */
+.site-bar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.site-bar__give {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-full);
+  color: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.site-bar__give:hover {
+  background-color: rgb(127 127 127 / .14);
+  color: inherit;
+}
+
+.site-menu-toggle {
   display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem 0 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
 }
 
-.accordion-toggle {
+.site-menu-toggle__icon {
+  position: relative;
+  width: 1.1rem;
+  height: 0.6rem;
+  border-block: 1.75px solid currentColor;
+}
+
+.site-menu-fallback {
+  display: none;
+  color: inherit;
+}
+
+html:not(.js) .site-menu-fallback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+html:not(.js) .site-menu-toggle {
+  display: none !important;
+}
+
+/* ── Mobile curtain ──────────────────────────────────────────────────────── */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding:
+    env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right))
+    max(2.5rem, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dur-curtain) var(--ease-standard);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
+}
+
+.site-menu.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+.site-menu__top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.site-menu__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  border: 1px solid rgb(244 232 210 / .5);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.site-menu__close-icon {
+  position: relative;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.site-menu__close-icon::before,
+.site-menu__close-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.75px;
+  background-color: currentColor;
+  transform: rotate(45deg);
+}
+
+.site-menu__close-icon::after {
+  transform: rotate(-45deg);
+}
+
+.site-menu :focus-visible {
+  outline-color: var(--night-ink);
+}
+
+.site-menu__nav {
+  padding-top: 1.5rem;
+}
+
+.site-menu__groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu__group {
+  border-bottom: 1px solid rgb(244 232 210 / .14);
+}
+
+html.motion .site-menu__group {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+html.motion .site-menu.is-open .site-menu__group {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-curtain) var(--ease-standard),
+    transform var(--dur-curtain) var(--ease-standard);
+  transition-delay: calc(120ms + var(--i, 0) * 50ms);
+}
+
+.site-menu__group:nth-child(1) { --i: 0; }
+.site-menu__group:nth-child(2) { --i: 1; }
+.site-menu__group:nth-child(3) { --i: 2; }
+.site-menu__group:nth-child(4) { --i: 3; }
+.site-menu__group:nth-child(5) { --i: 4; }
+
+.site-menu__group-toggle,
+.site-menu__direct {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   width: 100%;
-  text-decoration: none;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-bold) !important;
-  border: none;
-  color: var(--color-white);
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
+  color: inherit;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
   text-align: left;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.accordion-toggle:hover {
-  color: var(--color-secondary);
+.site-menu__direct:hover {
+  color: inherit;
 }
 
-.accordion-toggle svg {
-  display: none;
+.site-menu__group-toggle svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--night-muted);
+  transition: transform var(--dur-base) var(--ease-standard);
 }
 
-/* EVENTOS is a direct link (no submenu) rendered as <a class="accordion-toggle">.
-   The base `.menu-item>a` rule adds display:inline-block + padding:1rem that the
-   <button> toggles never get, dropping it out of line on the desktop bar. Match
-   it to the button toggles (desktop only — the mobile drawer keeps its own). */
+.site-menu__group-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.site-menu__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-standard);
+}
+
+.site-menu__group.is-open .site-menu__panel {
+  grid-template-rows: 1fr;
+}
+
+.site-menu__links {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.site-menu__group:not(.is-open) .site-menu__links {
+  visibility: hidden;
+}
+
+.site-menu__links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  color: rgb(244 232 210 / .88);
+  font-size: var(--fs-lg);
+  text-decoration: none;
+}
+
+.site-menu__links li:last-child a {
+  margin-bottom: 0.75rem;
+}
+
+.site-menu__links a:hover {
+  color: var(--night-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-menu__foot {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+
+.site-menu__foot .season-pill {
+  justify-self: start;
+  border: 1px solid rgb(244 232 210 / .2);
+}
+
+.site-menu__cta {
+  justify-self: start;
+}
+
+.site-menu__address {
+  margin: 0;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-menu__address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-left: 0.5rem;
+  color: var(--night-ink);
+  font-weight: var(--fw-semibold);
+}
+
+.site-menu__social {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(244 232 210 / .25);
+  border-radius: 50%;
+  color: var(--night-ink);
+  text-decoration: none;
+}
+
+.site-menu__social a:hover {
+  background-color: rgb(244 232 210 / .1);
+  color: var(--night-ink);
+}
+
+/* ── Breakpoints ─────────────────────────────────────────────────────────── */
 @media (min-width: 1181px) {
-  .menu-item > a.accordion-toggle { display: flex; padding: 0; width: auto; }
-  .menu-item > a.accordion-toggle::after { content: none; }
+  .site-menu {
+    display: none !important;
+  }
 }
 
-/* The ← Atrás header is injected by JS for the mobile menu's nested-pane flow.
-   It must NOT appear in the desktop hover dropdown — hide it by default and
-   re-show inside the mobile @media block. */
-.submenu__head { display: none; }
+@media (max-width: 1359px) {
+  .site-bar__season {
+    display: none !important;
+  }
+}
 
-/* MOBILE MENU - nested panes, true horizontal swipe.   (max-width: 1180px)
-   Pattern: Southland Christian / iOS Settings.
-   - Root pane shows category names only
-   - Tapping a category slides root out left, sub-pane in from right
-   - Back button returns to root
-   Why 1180px: iPad mini (768/1024), iPad regular (820/1080), and iPad Air
-   (820/1180) all hit the burger in BOTH orientations. iPad Pro 11" landscape
-   (1194) and 12.9" landscape (1366) are juuust above and keep the desktop
-   nav — their primary keyboard-attached orientation. */
 @media (max-width: 1180px) {
-
-  /* Burger button */
-  .burger {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    /* 44x44 hit area (the visible bars stay 26px wide, centered) to meet the
-       44px touch-target guideline. */
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    z-index: var(--z-max);
-    -webkit-tap-highlight-color: transparent;
+  .site-mega,
+  .site-bar__give {
+    display: none;
   }
 
-  .burger:focus-visible {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  .burger .bar {
-    width: 26px;
-    height: 2px;
-    background: var(--color-white);
-    border-radius: 999px;
-    transform-origin: center;
-    transition: transform 0.32s cubic-bezier(.65,.05,.36,1), opacity 0.22s ease, background-color 0.25s ease;
-  }
-
-  .burger.open {
-    position: fixed;
-    top: calc(var(--pd-md) + env(safe-area-inset-top));
-    right: var(--pd-md);
-    z-index: calc(var(--z-modal, 100) + 10);
-  }
-
-  .burger.open .bar { background: var(--color-dark, #394548); }
-  .burger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .burger.open .bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
-  .burger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-  /* (.nav-container has no default transform now — see the rule near the top
-     of this file — so position:fixed .nav is correctly anchored to the
-     viewport. No workaround needed here.) */
-
-  /* When the menu is open, only the COLOR of the logo changes (white → black).
-     position:relative + z-index keeps it visible above the white .nav panel,
-     but no font-size/letter-spacing changes — so the text doesn't shift. */
-  .nav-container:has(.burger.open) .logo {
-    position: relative;
-    z-index: calc(var(--z-modal, 100) + 10);
-    color: var(--color-text);
-    transition: color 0.25s ease;
-  }
-
-  /* Panel: pure white, slides in from the right.
-     Layout uses flex-column so .menu (flex:1) sits between the brand bar at
-     top and .menu-donate at the bottom. Crucially, .menu is NOT position:absolute
-     — that way it doesn't become a containing block and submenus correctly
-     attach to .nav. */
-  .nav {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-modal, 100);
-    margin: 0;
-    background: #ffffff;
-    color: var(--color-dark, #394548);
-    display: flex;
-    flex-direction: column;
-    transform: translateX(100%);
-    pointer-events: none;
-    will-change: transform;
-    transition: transform 0.32s cubic-bezier(.4, 0, .2, 1);
-    overflow: hidden;
-    padding: 0;
-  }
-
-  .nav.open {
-    transform: translateX(0);
-    pointer-events: auto;
-  }
-
-  /* Break menu-item containing block so submenus attach to .nav */
-  .menu-item.has-submenu { position: static; }
-
-  /* Don't transform .menu when a submenu opens — applying transform to .menu
-     would make it a containing block for the submenu inside it, which would
-     drag the submenu off-screen along with it. The submenu has a white bg
-     and slides in on top, so .menu doesn't need to animate out. */
-  .nav.has-open-submenu .menu {
-    pointer-events: none;
-  }
-
-  /* Root menu = a flex item taking all available height between brand bar
-     and donate; items vertically centered inside it.
-     IMPORTANT: keep it position:static so submenus inside it walk past it
-     and attach to .nav as their containing block. */
-  .menu {
-    flex: 1 1 auto;
-    min-height: 0;
-    margin: 0;
-    padding: calc(5rem + env(safe-area-inset-top)) 1.6rem 1rem;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.25rem;
-    overflow-y: auto;
-    /* hide scrollbar visually (still scrollable) */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .menu::-webkit-scrollbar { display: none; }
-
-  .menu-item { width: 100%; padding: 0; color: var(--color-text); }
-
-  /* Category row — centered horizontally (text + chevron together in the middle) */
-  .accordion-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.85rem;
-    width: 100%;
-    margin: 0;
-    padding: 0.85rem 0;
-    background: transparent;
-    border: 0;
-    color: var(--color-dark, #394548);
-    font-family: var(--font-Signika, inherit);
-    font-size: 1.7rem;
-    font-weight: var(--fw-bold);
-    line-height: 1.15;
-    letter-spacing: -0.005em;
-    text-align: center;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    pointer-events: auto;
-    outline: none;                   /* kill black focus border on tap */
-    transition: color 0.22s ease;
-  }
-
-  /* EVENTOS is a direct link <a class="accordion-toggle">. The global `.menu a` /
-     `.menu-item>a` rules outrank .accordion-toggle and force white, padding, the
-     small desktop font-size and an orange hover — invisible and undersized on the
-     white drawer. Match it to the button toggles here. */
-  .menu-item > a.accordion-toggle {
-    display: flex; justify-content: center; width: 100%;
-    padding: 0.85rem 0;
-    color: var(--color-dark, #394548);
-    font-size: 1.7rem;
-    font-weight: var(--fw-bold);
-  }
-  .menu-item > a.accordion-toggle::after { content: none; }
-  .menu-item > a.accordion-toggle:hover,
-  .menu-item > a.accordion-toggle:focus,
-  .menu-item > a.accordion-toggle:active { color: var(--color-secondary, #c89858); }
-
-  /* Keyboard-only focus ring (taps don't show this) */
-  .accordion-toggle:focus-visible {
-    outline: 2px solid var(--color-secondary, #c89858);
-    outline-offset: 4px;
-    border-radius: 6px;
-  }
-
-  .accordion-toggle:hover,
-  .accordion-toggle:focus-visible,
-  .accordion-toggle:active { color: var(--color-secondary, #c89858); }
-
-  .accordion-toggle .chevron-icon {
-    display: block;
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-    order: 2;                       /* push the chevron to the right of the label */
-    color: rgba(52, 90, 101, 0.40);
-    transition: color 0.22s ease, transform 0.22s ease;
-  }
-
-  .accordion-toggle:hover .chevron-icon,
-  .accordion-toggle:focus-visible .chevron-icon,
-  .accordion-toggle:active .chevron-icon {
-    color: var(--color-secondary);
-    transform: translateX(3px);
-  }
-
-  /* DONAR pill — last flex item of .nav, anchored at the bottom.
-     z-index puts it above the submenu so it stays visible on any pane. */
-  .menu-donate {
-    position: relative;        /* needed for z-index */
-    flex: 0 0 auto;
-    z-index: 5;
-    margin: 0;
-    padding: 1rem 1.6rem calc(1.5rem + env(safe-area-inset-bottom));
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: linear-gradient(to top, #fff 75%, rgba(255,255,255,0));
-  }
-
-  .menu-donate .ird-btn--donate {
+  html.js .site-menu-toggle {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    width: 100%;
-    max-width: none;
-    padding: 1.05rem 1.5rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    font-size: 0.95rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.18em;
-    text-align: center;
-    text-decoration: none;
-    box-shadow: 0 12px 32px rgba(200, 152, 88, 0.32);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-bar__cta {
+    display: none;
   }
 
-  .menu-donate .ird-btn--donate::after {
-    content: "\2192";
-    font-size: 1.05rem;
-    transition: transform 0.2s ease;
+  .site-bar__inner {
+    gap: 0.75rem;
   }
 
-  .menu-donate .ird-btn--donate:hover,
-  .menu-donate .ird-btn--donate:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 40px rgba(200, 152, 88, 0.42);
-    color: var(--color-white);
-    text-decoration: none;
+  .site-brand__mark {
+    height: 1.7rem;
   }
+}
 
-  .menu-donate .ird-btn--donate:hover::after { transform: translateX(4px); }
-
-  /* Sub-pane: positioned absolute inside .nav (since .menu is now flex, not
-     positioned, the absolute walks up past it to .nav). Stops above the DONAR
-     area so the pill stays visible. */
-  .submenu {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: calc(6rem + env(safe-area-inset-bottom));
-    z-index: 2;
-    margin: 0;
-    list-style: none;
-    background: #ffffff;
-    color: var(--color-dark, #394548);
-    /* Reset the visibility/opacity from the desktop submenu rule so the
-       mobile pane is actually rendered (the desktop rule hides it for the
-       hover-dropdown animation, but mobile uses its own slide-in pattern). */
-    visibility: visible;
-    opacity: 1;
-    transform: translateX(100%);
-    transition: transform 0.32s cubic-bezier(.4, 0, .2, 1);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    /* hide scrollbar visually (still scrollable) */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding: calc(5.25rem + env(safe-area-inset-top)) 1.6rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    opacity: 1;
-    pointer-events: none;
-    max-width: 100%;
-    min-width: 0;
-    max-height: none;
-    will-change: transform;
+@media (max-width: 360px) {
+  .site-brand__pre {
+    display: none;
   }
+}
 
-  .submenu::-webkit-scrollbar { display: none; }
-
-  .menu-item.is-open .submenu {
-    transform: translateX(0);
-    pointer-events: auto;
-  }
-
-  /* Used by the JS FLIP morph: position the submenu into its resting state
-     for a single frame WITHOUT making it visible, so we can measure the
-     title element's final position. visibility:hidden keeps it out of
-     pointer events and paint, while still computing layout. */
-  .submenu.is-measuring {
-    transform: translateX(0);
-    visibility: hidden;
+@media (prefers-reduced-motion: reduce) {
+  .site-bar,
+  .site-menu,
+  .site-mega__panel,
+  .site-menu__panel {
     transition: none;
   }
-
-  /* Back button + items appear ALL TOGETHER (no stagger) AFTER the title
-     morph completes (~0.4s). Going OUT has no delay — they disappear with
-     the slide. */
-  .submenu .submenu-back,
-  .submenu li:not(.submenu__head) a {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    transition-delay: 0s;
-  }
-
-  .menu-item.is-open .submenu .submenu-back,
-  .menu-item.is-open .submenu li:not(.submenu__head) a {
-    opacity: 1;
-    transform: translateY(0);
-    transition-duration: 0.3s;
-    transition-delay: 0.4s;     /* wait for the morph to settle */
-  }
-
-  .submenu li { list-style: none; width: 100%; }
-
-  /* Back row */
-  .submenu .submenu__head {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin: 0 0 1.75rem;
-    padding: 0;
-  }
-
-  .submenu-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.4rem 0.3rem 0.4rem 0;
-    background: transparent;
-    border: 0;
-    color: var(--color-dark, #394548);
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    /* opacity + transform needed for staggered fade-in; color for hover */
-    transition: color 0.22s ease, opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .submenu-back i {
-    color: var(--color-secondary, #c89858);
-    font-size: 0.8rem;
-    transition: transform 0.22s ease;
-  }
-
-  .submenu-back:hover,
-  .submenu-back:focus-visible,
-  .submenu-back:active { color: var(--color-secondary, #c89858); }
-  .submenu-back:hover i,
-  .submenu-back:focus-visible i,
-  .submenu-back:active i { transform: translateX(-4px); }
-
-  .submenu__title {
-    font-family: var(--font-Signika, inherit);
-    font-size: 0.72rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(52, 90, 101, 0.55);
-    position: relative;
-    padding-left: 1rem;
-  }
-
-  .submenu__title::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1px;
-    height: 1rem;
-    background: rgba(52, 90, 101, 0.18);
-  }
-
-  /* Sub-pane items */
-  .submenu li:not(.submenu__head) a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    margin: 0;
-    padding: 0.65rem 0;
-    background: transparent;
-    color: var(--color-dark, #394548);
-    font-family: var(--font-Signika, inherit);
-    font-size: 1.55rem;
-    font-weight: var(--fw-bold);
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-    text-decoration: none;
-    /* opacity + transform are needed for the staggered fade-in earlier in
-       this stylesheet; color is for the hover state. Keep all three. */
-    transition: color 0.22s ease, opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .submenu li:not(.submenu__head) a::after {
-    content: "\2192";
-    margin-left: 0.6rem;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-    color: var(--color-secondary);
-    font-weight: 400;
-  }
-
-  .submenu li:not(.submenu__head) a:hover,
-  .submenu li:not(.submenu__head) a:focus-visible,
-  .submenu li:not(.submenu__head) a:active {
-    color: var(--color-secondary, #c89858);
-    background: transparent;
-    padding-left: 0;
-  }
-
-  .submenu li:not(.submenu__head) a:hover::after,
-  .submenu li:not(.submenu__head) a:focus-visible::after,
-  .submenu li:not(.submenu__head) a:active::after {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   DESKTOP SUBMENU — cinematic glass-card redesign  (≥769px only)
-   ───────────────────────────────────────────────────────────────
-   Wrapped entirely in this media query so it can't bleed to the
-   mobile menu — mobile keeps its own slide-in pane.
-   • Glass card drops down with origin-aware scale
-   • Amber hairline at the top draws in after the card lands
-   • Items stagger-fade-up from below
-   • Item hover: 4px amber accent slides up the left edge + label slides right
-   ═══════════════════════════════════════════════════════════════ */
-/* Desktop nav (hover dropdowns) starts ABOVE the burger breakpoint (1180px).
-   Previously this was min-width:769px, which overlapped the max-width:1180px
-   burger block — so between 769–1180px the desktop styles won and the mobile
-   menu couldn't open. */
-@media (min-width: 1181px) {
-
-  /* ── Card itself (overrides the simple base styling on desktop) ── */
-  .submenu {
-    top: calc(100% + 0.5rem);
-    left: 50%;
-    border-radius: 14px;
-    padding: 0.55rem 0;
-    min-width: 240px;
-    background: rgba(28, 36, 39, 0.78);
-    backdrop-filter: blur(22px) saturate(1.4);
-    -webkit-backdrop-filter: blur(22px) saturate(1.4);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow:
-      0 20px 50px rgba(0, 0, 0, 0.45),
-      0 6px 18px rgba(0, 0, 0, 0.30),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transform: translateX(-50%) translateY(-8px) scale(0.96);
-    transform-origin: top center;
-    transition:
-      opacity   0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: hidden;
-  }
-
-  /* Amber hairline at the very top of the card — draws in after the
-     card has landed (slight delay) for a layered feel. */
-  .submenu::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--color-secondary, #c89858), transparent);
-    transform: translateX(-50%);
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-  }
-
-  /* ── Items: hidden by default, stagger-fade-up when card opens ── */
-  .submenu li {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity   0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .submenu li a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: calc(100% - 0.85rem);
-    padding: 0.7rem 1.4rem 0.7rem 1.6rem;
-    color: rgba(255, 255, 255, 0.86);
-    font-family: var(--font-Geist);
-    font-size: 0.96rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-    border-radius: 9px;
-    transition:
-      color 0.22s ease,
-      background-color 0.25s ease,
-      padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* 4px amber accent bar that slides up the left edge on hover */
-  .submenu li a::before {
-    content: "";
-    position: absolute;
-    left: 0.55rem;
-    top: 50%;
-    width: 4px;
-    height: 0;
-    border-radius: 999px;
-    background: var(--color-secondary, #c89858);
-    transform: translateY(-50%);
-    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .submenu li a:hover,
-  .submenu li a:focus-visible {
-    color: var(--color-white);
-    background: rgba(255, 255, 255, 0.06);
-    padding-left: 1.85rem;
-    border-radius: 9px;
-  }
-
-  .submenu li a:hover::before,
-  .submenu li a:focus-visible::before {
-    height: 60%;
-  }
-
-  /* ── OPEN STATE: drives all the layered animations ────────────── */
-  .menu-item.has-submenu:hover .submenu,
-  .menu-item.has-submenu:focus-within .submenu {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-    pointer-events: auto;
-  }
-
-  .menu-item.has-submenu:hover .submenu::before,
-  .menu-item.has-submenu:focus-within .submenu::before {
-    width: 56%;
-  }
-
-  .menu-item.has-submenu:hover .submenu li,
-  .menu-item.has-submenu:focus-within .submenu li {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .menu-item.has-submenu:hover .submenu li:nth-child(1),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(1) { transition-delay: 0.08s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(2),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(2) { transition-delay: 0.14s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(3),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(3) { transition-delay: 0.20s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(4),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(4) { transition-delay: 0.26s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(5),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(5) { transition-delay: 0.32s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(6),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(6) { transition-delay: 0.38s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .submenu, .submenu li, .submenu::before { transition: none !important; }
-    .submenu li { opacity: 1; transform: none; }
-  }
-}
-
-.menu-donate {
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.menu-auth {
-  display: flex;
-  gap: .6rem;
-  align-items: center;
-}
-
-.icon-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background-color: var(--color-secondary);
-  color: var(--color-100);
-  text-decoration: none;
-  transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease;
-  box-shadow: 0 5px 20px rgba(200, 152, 88, 0.5),
-    0 4px 10px rgba(200, 152, 88, 0.5),
-    0 0 100px -10px var(--color-secondary);
-}
-
-.icon-btn:hover {
-  transform: translateY(-3px);
-  color: var(--color-white);
-  cursor: pointer;
-  box-shadow: 0 14px 28px rgba(200, 152, 88, 0.25),
-    0 10px 10px rgba(200, 152, 88, 0.22),
-    0 0 120px -10px var(--color-secondary);
-}
-
-.icon-btn:focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: 3px;
-}
-
-.icon {
-  width: 22px;
-  height: 22px;
-  display: block;
-  color: var(--color-white);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-#nav-login[data-state="in"] {
-  background: var(--orange-40);
-}
-
-@media (max-width: 1180px) {
-  .icon-btn {
-    width: auto;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    max-width: 100%;
-    width: 50%;
-  }
-
-  .menu-donate {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 2rem;
-    max-width: 100%;
-    width: 100%;
-    padding: var(--mg-md);
-  }
-}
-/* -- sections hero -- */
-.hero {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  z-index: 0;
-  overflow: hidden;
-  inset: 0;
-}
-
-/* Hero Content */
-.hero-content {
-  position: absolute;
-  top: 75%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: var(--z-base);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.hero-content .hero-kicker {
-  font-size: var(--fs-md);
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-  color: var(--color-white);
-}
-
-.hero-content .hero-title {
-  font-size: var(--size-xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
-}
-
-.hero__page-title {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  
-}
-
-.hero__page-subtitle {
-  font-size: var(--size-xs);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 90vw;
-}
-
-@media (min-width: 768px) {
-  .hero-content .hero-title {
-    font-size: var(--size-4xl);
-  }
-}
-
-
-/* ═══════════════════════════════════════════════════════════════
-   HERO SIZE VARIANTS
-   ───────────────────────────────────────────────────────────────
-   Home page  →  <header id="header" data-hero="..."></header>
-   Interior   →  <header id="header" data-hero-size="page" data-hero="...">
-                   <div class="hero-content ...">...</div>
-                 </header>
-
-   The actual sizing for `data-hero-size="page"` lives in hero.css (scoped to
-   `#header`, no `!important`). This block used to duplicate it here at 40vh,
-   but hero.css concatenates after header.css so this was dead/overridden —
-   removed to keep a single source of truth.
-═══════════════════════════════════════════════════════════════ */
 /* -- sections hero -- */
 .hero {
   position: absolute;
@@ -6499,99 +6777,48 @@ body.no-scroll {
   }
 }
 /* -- sections newsletter -- */
-/* ═══════════════════════════════════════════════
-   NEWSLETTER — event news & reminders sign-up
-   A self-contained card on the page background, so it reads as its own
-   block — clearly separate from the dark donation band above it.
-   ═══════════════════════════════════════════════ */
-
-.newsletter {
-  padding: clamp(3rem, 6vw + 1rem, 5rem) 1.25rem;
-  background: transparent;          /* page background, NOT the dark donation band */
-  color: var(--color-text);
-}
-
-.newsletter__inner {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-  /* The card surface + border + shadow visually contain it. The translucent
-     tint adapts to both light and dark page backgrounds. */
-  background: rgba(57, 69, 72, 0.05);
-  border: 1px solid rgba(57, 69, 72, 0.14);
-  border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
-}
-
-.newsletter__title {
-  margin: 0;
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.newsletter__sub {
-  margin: 0;
-  max-width: 44ch;
-  font-size: var(--fs-md);
-  line-height: 1.55;
-  opacity: 0.85;   /* was 0.72 (~4.4:1); clears AA on the section background */
-}
-
+/* ============================================================================
+ * sections/newsletter.css — the sign-up form (D-042)
+ * Lives in the footer now; js/lib/newsletter.js wires any form[data-newsletter].
+ * Colours come from the surrounding surface, so it works on night or limestone.
+ * ========================================================================== */
 .newsletter__form {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   width: 100%;
-  max-width: 460px;
-  margin-top: 0.5rem;
+  max-width: 30rem;
 }
 
 .newsletter__input {
-  flex: 1;
+  flex: 1 1 14rem;
   min-width: 0;
-  padding: 0.85rem 1rem;
-  border: 1px solid rgba(57, 69, 72, 0.25);
-  border-radius: 10px;
-  background: var(--color-bg-light, #fff);
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  opacity: 1;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid rgb(127 127 127 / .45);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-base);
 }
 
-.newsletter__input::placeholder { color: rgba(57, 69, 72, 0.7); }  /* was 0.5 (~2.9:1) */
+.newsletter__input::placeholder {
+  color: inherit;
+  opacity: .7;
+}
 
 .newsletter__input:focus-visible {
-  outline: 2px solid var(--color-secondary, #c89858);
-  outline-offset: 1px;
-  border-color: transparent;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
-.newsletter__form .ird-btn { white-space: nowrap; }
-
-.newsletter__note {
-  margin: 0;
-  font-size: var(--fs-xs);
-  opacity: 0.78;   /* was 0.55 (~2.9:1) */
-}
-
-/* Honeypot — off-screen so bots fill it, humans don't. */
 .newsletter__hp {
-  position: absolute;
-  left: -9999px;
+  position: absolute !important;
+  left: -10000px;
   width: 1px;
   height: 1px;
   opacity: 0;
-  pointer-events: none;
-}
-
-@media (max-width: 540px) {
-  .newsletter__form { flex-direction: column; }
-  .newsletter__form .ird-btn { width: 100%; }
 }
 
 /* -- sections section--accordion-faq -- */
@@ -12979,6 +13206,36 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
     grid-template-columns: 1fr;
   }
 }
+/* -- utilities a11y -- */
+/* ============================================================================
+ * utilities/a11y.css — screen-reader text and the scroll lock (D-042)
+ * html.is-locked is toggled by js/app/a11y.js (reference-counted); fixing the
+ * body at its offset is what stops iOS from scrolling the page behind a modal.
+ * ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.is-locked body {
+  position: fixed;
+  top: var(--lock-top, 0);
+  right: 0;
+  left: 0;
+  overflow-y: scroll;
+}
+
+html.site-menu-open :is(.mobile-bar, .whatsapp-fab, .floating-ui__peek) {
+  visibility: hidden;
+}
+
 /* -- utilities animations -- */
 /*****************************
  * ANIMATIONS: UTIL CLASSES
@@ -13290,6 +13547,115 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
     scroll-behavior: auto !important;
   }
 }
+/* -- utilities grain -- */
+/* ============================================================================
+ * utilities/grain.css — paper grain on night surfaces only (D-042)
+ * A pseudo-element on the surface itself (never a fixed full-page blend
+ * layer, which costs every scroll frame on phones).
+ * ========================================================================== */
+/* Zero specificity: a component's own position (fixed menu, absolute curtain
+   halves) must win over this default even though utilities load last. */
+:where(.grain) {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active), print {
+  .grain::after {
+    display: none;
+  }
+}
+
+/* -- utilities motion -- */
+/* ============================================================================
+ * utilities/motion.css — reveal hooks driven by js/app/motion.js (D-042)
+ * Content is hidden ONLY under html.motion (set pre-paint when reduced motion
+ * is off). No JS or reduced motion → everything simply shows. If motion.js
+ * never initialises (html.motion without .motion-ok) a 3s failsafe reveals.
+ *
+ *   [data-reveal]        fade + 18px rise, once, on entering the viewport
+ *   [data-rise]          a heading rises as ONE phrase from behind a mask
+ *                        (never split per word: that breaks page translation)
+ *   [data-lit]           sentences move from muted to ink as you read
+ * ========================================================================== */
+html.motion [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+html.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-reveal) var(--ease-standard),
+    transform var(--dur-reveal) var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-rise] {
+  overflow: clip;
+  overflow-clip-margin: 0.25em;
+  padding-bottom: 0.08em;
+}
+
+[data-rise] > .rise__inner {
+  display: block;
+}
+
+html.motion [data-rise]:not(.is-in) > .rise__inner {
+  transform: translateY(108%);
+}
+
+html.motion [data-rise].is-in > .rise__inner {
+  transform: none;
+  transition: transform 1000ms var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-lit] .lit {
+  color: var(--color-muted);
+  transition: color 450ms var(--ease-standard);
+}
+
+[data-lit] .lit.is-lit {
+  color: var(--color-text);
+}
+
+html:not(.motion) [data-lit] .lit {
+  color: inherit;
+}
+
+/* Failsafe: motion.js did not run — show everything after 3s. */
+html.motion:not(.motion-ok) :is([data-reveal], [data-rise] > .rise__inner) {
+  animation: ird-show 0s 3s forwards;
+}
+
+@keyframes ird-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion [data-reveal]:not(.is-in),
+  html.motion [data-rise]:not(.is-in) > .rise__inner {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* -- utilities scroll-reveal -- */
 /* =============================================================================
    SCROLL REVEAL — modern, premium feel
