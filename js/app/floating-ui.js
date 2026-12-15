@@ -4,7 +4,7 @@
 // bottom action bar). Behavior:
 //
 //   • On page load, both are HIDDEN (the hero owns the screen).
-//   • Once the user scrolls past the hero (<header id="header">), both
+//   • Once the user scrolls past the page hero ([data-hero]), both
 //     reveal together with a smooth slide-in.
 //   • If the user scrolls back to the hero, both re-hide.
 //   • A small × on the WhatsApp FAB lets the user dismiss the whole cluster.
@@ -32,7 +32,9 @@ let _heroObserver = null;     // module-level so we can disconnect on re-init
 
 export function initFloatingUI() {
   const body = document.body;
-  const hero = document.getElementById('header');     // hero <header>
+  // The page hero (section[data-hero]). The site header is a slim fixed bar
+  // now, so it can no longer stand in for the hero.
+  const hero = document.querySelector('[data-hero]');
   const fab  = document.querySelector('.whatsapp-fab');
   const bar  = document.querySelector('.mobile-bar');
 
