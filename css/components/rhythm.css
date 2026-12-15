@@ -1,0 +1,118 @@
+/* ============================================================================
+ * components/rhythm.css — the weekly rhythm (D-042)
+ * Static markup lists the services; js/app/rhythm.js only adds a status
+ * (Hoy / Mañana / Reunidos ahora) computed in church time.
+ * <ul class="rhythm" data-rhythm><li class="rhythm__item" data-dow="0"
+ *   data-start="14:00" data-end="16:00">…</li></ul>
+ * ========================================================================== */
+.rhythm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-hairline);
+}
+
+.rhythm__item {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--color-surface);
+}
+
+.section--band .rhythm,
+.section--night .rhythm {
+  background-color: rgb(244 232 210 / .16);
+}
+
+.section--band .rhythm__item {
+  background-color: var(--color-band);
+}
+
+.section--night .rhythm__item {
+  background-color: var(--color-night);
+}
+
+.rhythm__day {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.rhythm__time {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.rhythm__name {
+  font-size: var(--fs-sm);
+}
+
+.rhythm__status {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2em 0.65em;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text);
+  color: var(--color-paper);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.section--band .rhythm__status,
+.section--night .rhythm__status {
+  background-color: var(--night-ink);
+  color: var(--color-night);
+}
+
+.rhythm__status--now::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Compact list form (menu, footer). */
+.rhythm--compact {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.rhythm--compact .rhythm__item {
+  grid-template-columns: 5.5rem 4.5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgb(127 127 127 / .22);
+  background: none;
+}
+
+.rhythm--compact .rhythm__time {
+  font-size: var(--fs-base);
+}
+
+.rhythm--compact .rhythm__status {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 480px) {
+  .rhythm--compact .rhythm__item {
+    grid-template-columns: 5rem 4.25rem 1fr;
+    gap: 0.5rem;
+  }
+}

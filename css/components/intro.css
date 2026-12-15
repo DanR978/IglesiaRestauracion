@@ -1,0 +1,143 @@
+/* ============================================================================
+ * components/intro.css — the homepage welcome (D-042)
+ * html.intro is set pre-paint by the head boot script (once per session, never
+ * with reduced motion). Its ::after covers the page in night until
+ * js/app/intro.js mounts the real overlay — and hides itself after 3.2s if
+ * the module never runs, so the page can never stay covered.
+ * ========================================================================== */
+html.intro::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background-color: var(--color-night);
+  animation: ird-intro-failsafe 0s 3.2s forwards;
+}
+
+@keyframes ird-intro-failsafe {
+  to { visibility: hidden; }
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  place-items: center;
+  color: var(--night-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.intro__half {
+  position: absolute;
+  inset-inline: 0;
+  background-color: var(--color-night);
+}
+
+.intro__half--top {
+  top: 0;
+  height: 50.5%;
+}
+
+.intro__half--bottom {
+  bottom: 0;
+  height: 50%;
+}
+
+.intro__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  width: min(100% - 2 * var(--gutter), 40rem);
+  text-align: center;
+}
+
+.intro__mark {
+  width: min(100%, 30rem);
+  height: auto;
+  overflow: visible;
+}
+
+.intro__trace {
+  fill: none;
+  stroke: var(--seam-on-night);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.intro__fill {
+  fill: var(--night-ink);
+  opacity: 0;
+}
+
+.intro__words {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.intro__line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+}
+
+.intro__line > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.intro__name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+}
+
+.intro__tagline {
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+}
+
+.intro__greeting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  opacity: 0;
+}
+
+.intro__greeting .season-glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--season-accent);
+}
+
+.intro__skip {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(244 232 210 / .35);
+  border-radius: var(--radius-full);
+  color: var(--night-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  opacity: 0;
+}
+
+.intro__skip:hover {
+  background-color: rgb(244 232 210 / .1);
+}
+
+.intro__skip:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+}

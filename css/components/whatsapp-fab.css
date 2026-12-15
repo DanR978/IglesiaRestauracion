@@ -17,10 +17,8 @@
   background: #25d366;
   color: var(--color-white);
   text-decoration: none;
-  z-index: 998;     /* below modal, above content */
-  box-shadow:
-    0 12px 30px rgba(37, 211, 102, 0.42),
-    0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: var(--z-floating);
+  box-shadow: var(--shadow-lg);
   /* Default: HIDDEN. The floating-ui state machine in floating-ui.css /
      floating-ui.js reveals + dismisses this via body classes. */
   opacity: 0;
@@ -58,33 +56,12 @@ body.floating-ui--past-hero:not(.floating-ui--dismissed) .whatsapp-fab:focus-vis
   transform: translateY(-3px) scale(1.04);
   color: var(--color-white);
   text-decoration: none;
-  box-shadow:
-    0 18px 40px rgba(37, 211, 102, 0.52),
-    0 6px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-float);
 }
 
 .whatsapp-fab:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--color-text);
   outline-offset: 4px;
-}
-
-/* Pulsing halo for the first 2 visits (handled by CSS animation; subtle) */
-@keyframes whatsappPulse {
-  0%   { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0.5),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-  70%  { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-  100% { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-}
-
-.whatsapp-fab { animation: whatsappPulse 2.4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .whatsapp-fab { animation: none; }
 }
 
 /* While a floating popup (e.g. the calendar day-sheet) is open, OR the

@@ -1,0 +1,143 @@
+/* ============================================================================
+ * components/page-hero.css — how every inner page opens (D-042)
+ * Wide screens: the photo fills the band and the title sits on a scrim.
+ * Phones (≤768): the photo is a band under the header and the title sits on
+ * the page below it — no text-on-photo contrast gamble on small screens.
+ * <section class="page-hero" data-hero>
+ *   <div class="page-hero__media"><img class="page-hero__img" …></div>
+ *   <div class="page-hero__body container"> label? h1.page-hero__title
+ *     p.page-hero__lead .actions? </div></section>
+ * --plain: no photo (hubs, tools, legal).
+ * ========================================================================== */
+.page-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(30rem, 70svh, 50rem);
+  padding-top: var(--header-h);
+  /* Night under the photo: if the image fails, the light title still reads. */
+  background-color: var(--color-night);
+  color: var(--on-photo);
+  isolation: isolate;
+}
+
+.page-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.page-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-focus, 50% 40%);
+}
+
+/* Scrim: ≥ .62 behind the text zone (white text ≥ 4.5:1 over any pixel). */
+.page-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgb(var(--scrim-rgb) / .55) 0%,
+      rgb(var(--scrim-rgb) / .2) 26%,
+      rgb(var(--scrim-rgb) / .45) 55%,
+      rgb(var(--scrim-rgb) / .82) 100%),
+    linear-gradient(90deg, rgb(var(--scrim-rgb) / .55), transparent 62%);
+}
+
+.page-hero__body {
+  position: relative;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+
+.page-hero__label,
+.page-hero .label {
+  color: inherit;
+  opacity: .9;
+}
+
+.page-hero__title,
+.page-hero .hero__page-title {
+  max-width: 16ch;
+  margin: 0;
+  color: inherit;
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-semibold);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.page-hero__lead,
+.page-hero .hero__page-subtitle {
+  max-width: 46ch;
+  margin: 1.25rem 0 0;
+  color: inherit;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.page-hero .ird-btn--ghost {
+  --btn-ink: var(--on-photo);
+  --btn-edge: rgb(255 255 255 / .6);
+  --btn-bg-hover: rgb(255 255 255 / .12);
+}
+
+.page-hero--plain {
+  min-height: 0;
+  padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem));
+  background-color: var(--color-paper);
+  color: var(--color-text);
+}
+
+.page-hero--plain .page-hero__body {
+  padding-block: 0 clamp(2rem, 1rem + 3vw, 3.5rem);
+}
+
+.page-hero--plain .ird-btn--ghost {
+  --btn-ink: var(--color-text);
+  --btn-edge: currentColor;
+  --btn-bg-hover: rgb(127 127 127 / .12);
+}
+
+@media (max-width: 768px) {
+  .page-hero:not(.page-hero--plain) {
+    min-height: 0;
+    padding-top: 0;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+  }
+
+  .page-hero:not(.page-hero--plain) .page-hero__media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    height: 46svh;
+    min-height: 16rem;
+    background-color: var(--color-night);
+  }
+
+  /* Only a top scrim remains, for the header's light ink. */
+  .page-hero:not(.page-hero--plain) .page-hero__media::after {
+    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / .6) 0%, transparent 38%);
+  }
+
+  .page-hero:not(.page-hero--plain) .page-hero__body {
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .page-hero:not(.page-hero--plain) .ird-btn--ghost {
+    --btn-ink: var(--color-text);
+    --btn-edge: currentColor;
+    --btn-bg-hover: rgb(127 127 127 / .12);
+  }
+}

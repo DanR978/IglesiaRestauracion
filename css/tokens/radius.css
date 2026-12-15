@@ -6,3 +6,9 @@
     --radius-xl:       24px;
     --radius-full:     9999px;
 }
+/* Radius follows hierarchy: controls small, cards large, the arch only on
+   imagery that echoes the mark. */
+:root {
+    --radius-2xl:  28px;
+    --radius-arch: 999px 999px var(--radius-lg) var(--radius-lg);
+}

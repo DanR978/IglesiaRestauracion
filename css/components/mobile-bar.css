@@ -1,126 +1,108 @@
 /* =============================================================================
-   COMPONENT — Mobile bottom action bar
-   Phone-only. Three persistent CTAs: Ver (online) / Donar / Visítanos.
-   Pattern lifted from Life.Church, Elevation, etc. — keeps the highest-
-   value actions one tap away regardless of scroll position.
+   COMPONENT — Mobile bottom action bar (D-042)
+   Phone-only. Three persistent actions: Ver / Dar / Visítanos (the one gold
+   fill). Revealed past the page hero by js/app/floating-ui.js; the footer
+   reserves room for it at the very bottom of the page.
    ============================================================================= */
 
 .mobile-bar {
-  display: none;     /* shown only on mobile via media query below */
+  display: none;
 }
 
 @media (max-width: 768px) {
   .mobile-bar {
     position: fixed;
-    left: 0.6rem;
     right: 0.6rem;
     bottom: calc(0.6rem + env(safe-area-inset-bottom));
-    z-index: 90;
+    left: 0.6rem;
+    z-index: var(--z-floating);
     display: flex;
     align-items: stretch;
     justify-content: space-between;
     gap: 0.4rem;
     padding: 0.4rem;
-    background: rgba(28, 36, 39, 0.86);
-    backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgb(244 232 210 / .12);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-night) 92%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.36),
-      0 6px 16px rgba(0, 0, 0, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    /* Default: HIDDEN. Floating-ui state machine (floating-ui.js + .css)
-       reveals + dismisses via body classes. */
+    backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: var(--shadow-float);
     opacity: 0;
     transform: translateY(140%);
     pointer-events: none;
     transition:
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity   0.26s ease;
+      transform var(--dur-base) var(--ease-standard),
+      opacity var(--dur-base) var(--ease-standard);
   }
 
-  /* Visible — user has scrolled past the hero */
   body.floating-ui--past-hero .mobile-bar {
     opacity: 1;
     transform: none;
     pointer-events: auto;
   }
 
-  /* Dismissed — user tapped × on the FAB */
   body.floating-ui--dismissed .mobile-bar {
     opacity: 0;
     transform: translateY(140%);
     pointer-events: none;
   }
 
-  /* Hide the bar when the mobile menu overlay is open (it'd float on top) */
-  body:has(#mainNav.open) .mobile-bar { display: none; }
-
   /* Fade out while a floating popup (e.g. calendar day-sheet) is open. */
   body.has-floating-popup .mobile-bar {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
   }
 
   .mobile-bar__btn {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;            /* meet the 44px touch-target guideline */
     display: inline-flex;
+    flex: 1 1 0;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
+    min-width: 0;
+    min-height: 2.75rem;
     padding: 0.6rem 0.75rem;
-    border-radius: 999px;
-    color: rgba(255, 255, 255, 0.85);
-    text-decoration: none;
-    font-family: var(--font-Signika);
-    font-weight: var(--fw-bold);
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    border-radius: var(--radius-full);
     background: transparent;
-    transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
-    -webkit-tap-highlight-color: transparent;
+    color: rgb(244 232 210 / .9);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
   }
 
-  .mobile-bar__btn i { font-size: 0.85rem; opacity: 0.85; }
+  .mobile-bar__btn:hover,
+  .mobile-bar__btn:active {
+    background: rgb(244 232 210 / .1);
+    color: var(--night-ink);
+  }
 
   .mobile-bar__btn:active {
-    background: rgba(255, 255, 255, 0.10);
-    transform: scale(0.97);
+    transform: scale(.97);
   }
 
-  /* Primary CTA — solid amber fill, the visual anchor */
-  .mobile-bar__btn--primary {
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    box-shadow:
-      0 6px 16px rgba(200, 152, 88, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  .mobile-bar__btn i {
+    opacity: .85;
   }
 
+  .mobile-bar__btn--primary,
+  .mobile-bar__btn--primary:hover,
   .mobile-bar__btn--primary:active {
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    transform: scale(0.97);
-    box-shadow: 0 4px 10px rgba(200, 152, 88, 0.42);
+    background: var(--cta-fill);
+    color: var(--cta-ink);
   }
 
-  .mobile-bar__btn--primary i { opacity: 1; }
+  .mobile-bar__btn--primary i {
+    opacity: 1;
+  }
 
-  /* Tiny phones: drop the labels, just the icons */
+  .mobile-bar__btn:focus-visible {
+    outline: 2px solid var(--night-ink);
+    outline-offset: 2px;
+  }
+
   @media (max-width: 360px) {
     .mobile-bar__label { display: none; }
     .mobile-bar__btn { padding: 0.7rem 0.6rem; }
   }
-}
-
-/* Add bottom padding to <main> on mobile so the bar doesn't cover content.
-   Includes the home-indicator safe area so the last content isn't hidden
-   behind the bar on notched phones. */
-@media (max-width: 768px) {
-  body main { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }

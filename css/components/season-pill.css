@@ -1,0 +1,38 @@
+/* ============================================================================
+ * components/season-pill.css — the in-season link in header and menu (D-042)
+ * Always its own night chip, so it reads over a photo, limestone or night.
+ * The dot is the only place a season accent appears in the chrome.
+ * ========================================================================== */
+.season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.5rem;
+  padding: 0.4em 0.95em 0.4em 0.8em;
+  border-radius: var(--radius-full);
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.season-pill::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background-color: var(--season-accent);
+  box-shadow: 0 0 0 3px rgb(244 232 210 / .1);
+}
+
+.season-pill:hover {
+  color: #FFFFFF;
+}
+
+.season-pill:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+}

@@ -22,12 +22,12 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(20, 30, 35, 0.92);
-  color: var(--color-white);
-  border: 1.5px solid var(--color-white);
+  background: var(--color-night);
+  color: var(--night-ink);
+  border: 1.5px solid var(--night-ink);
   cursor: pointer;
   padding: 0;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md);
   transition:
     transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.18s ease;
@@ -47,8 +47,12 @@
 .floating-ui__dismiss:hover,
 .floating-ui__dismiss:focus-visible {
   transform: scale(1.1);
-  background: var(--color-dark, #394548);
-  outline: none;
+  background: var(--color-band);
+}
+
+.floating-ui__dismiss:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 /* ── Peek tab — only shown while dismissed AND past the hero ──────── */
@@ -62,13 +66,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px 14px 4px 4px;
-  background: var(--color-dark, #394548);
-  color: var(--color-white);
+  background: var(--color-night);
+  color: var(--night-ink);
   border: 0;
   cursor: pointer;
   padding: 0;
-  z-index: 997;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  z-index: var(--z-floating);
+  box-shadow: var(--shadow-md);
   opacity: 0;
   transform: translateY(60%);
   transition:
@@ -94,14 +98,14 @@ body.floating-ui--past-hero.floating-ui--dismissed .floating-ui__peek {
   transform: none;
 }
 
-.floating-ui__peek:hover,
-.floating-ui__peek:focus-visible {
-  background: var(--color-secondary, #c89858);
-  outline: none;
+.floating-ui__peek:hover {
+  background: var(--color-band);
 }
 
-/* Kill the pulsing halo on the FAB while it's dismissed */
-body.floating-ui--dismissed .whatsapp-fab { animation: none; }
+.floating-ui__peek:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
 
 /* ── Reduced motion: no slide, just opacity ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
