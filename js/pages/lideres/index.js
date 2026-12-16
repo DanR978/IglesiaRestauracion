@@ -71,7 +71,7 @@ function personCard(p) {
 
 function sectionBlock(s) {
   return html`
-    <section class="ministry scroll-fade-up">
+    <section class="ministry">
       <header class="ministry__head">
         ${s.icon ? html`<span class="ministry__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>` : ''}
         <div class="ministry__heading">

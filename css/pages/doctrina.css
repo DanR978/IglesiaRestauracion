@@ -1,24 +1,307 @@
-/* =========================================================
-   PAGE: DOCTRINA
-   ========================================================= */
+/* ============================================================================
+ * pages/doctrina.css — /doctrina/ (D-042)
+ * «El camino de lo que creemos» (js/pages/doctrina/camino.js): seven stops
+ * on a road. No JS: an ordered list. >768: the road is a tablist over one
+ * open panel (.is-tabs). ≤768: an accordion (.is-accordion).
+ * ========================================================================== */
 
-/* Finale section eyebrow */
-.doctrina-finale__eyebrow {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  font-family: var(--font-DM-Sans);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--color-secondary);
-  padding-bottom: var(--pd-xs);
+/* ── Intro ──────────────────────────────────────────────────────────────── */
+.doc-intro__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 1rem + 5vw, 7rem);
 }
 
-.doctrina-finale__ref {
-  font-size: var(--fs-xs);
-  font-family: var(--font-Signika);
+.doc-intro__verse .verse__text {
+  font-size: var(--fs-xl);
+}
+
+.doc-intro__verse .seam {
+  margin-bottom: 0;
+}
+
+/* ── Stops: shared by every mode ────────────────────────────────────────── */
+.doc-road__stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.doc-stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem clamp(2rem, 1rem + 5vw, 6rem);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.doc-stop__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.doc-stop__num {
+  flex: none;
+  min-width: 1.5ch;
+}
+
+.doc-stop__body {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.doc-stop__text {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.doc-stop__verse {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.doc-stop__verse .verse__text {
+  font-size: var(--fs-lg);
+}
+
+/* ── Tabs (>768) ────────────────────────────────────────────────────────── */
+.doc-road__tabs {
+  --doc-dot: 0.875rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+/* The road: a hairline from the first stop to the last, and the stretch
+   already walked drawn in ink over it. Each tab is 1/7 wide and its dot sits
+   at its centre, so the road runs from 1/14 to 13/14 of the width. */
+.doc-road__tabs::before,
+.doc-road__tabs::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--doc-dot) / 2 - 1px);
+  left: calc(100% / 14);
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.doc-road__tabs::before {
+  right: calc(100% / 14);
+  background-color: var(--color-hairline);
+}
+
+.doc-road__tabs::after {
+  width: calc((100% - 100% / 7) * var(--doc-progress, 0));
+  background-color: var(--color-text);
+  transition: width var(--dur-reveal) var(--ease-standard);
+}
+
+.doc-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+/* The stop on the road. */
+.doc-tab::before {
+  content: "";
+  width: var(--doc-dot);
+  height: var(--doc-dot);
+  border: 2px solid var(--color-muted);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard);
+}
+
+.doc-tab.is-passed::before {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+}
+
+.doc-tab[aria-selected="true"] {
+  color: var(--color-text);
+}
+
+.doc-tab[aria-selected="true"]::before {
+  border-color: var(--color-text);
+  background-color: var(--color-surface);
+  transform: scale(1.45);
+  box-shadow: 0 0 0 4px var(--color-surface);
+}
+
+.doc-tab__num {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.doc-tab__label {
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--color-white);
-  opacity: 0.6;
-  letter-spacing: 0.5px;
-  padding-top: 0.5rem;
+  line-height: 1.25;
+}
+
+.doc-tab[aria-selected="true"] .doc-tab__label {
+  font-weight: var(--fw-semibold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .doc-tab:hover {
+    color: var(--color-text);
+  }
+}
+
+.doc-tab:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.is-tabs .doc-road__stops {
+  /* Room for the longest stop, so switching stops never moves the page. */
+  min-height: 32rem;
+  border-top: 0;
+}
+
+.is-tabs .doc-stop {
+  padding-block: 0;
+  border-bottom: 0;
+}
+
+.is-tabs .doc-stop:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.is-tabs .doc-stop__head {
+  flex-direction: column;
+  gap: 1rem;
+  font-size: var(--fs-3xl);
+}
+
+.is-tabs .doc-stop__num {
+  font-size: var(--fs-4xl);
+}
+
+/* ── Accordion (≤768) ───────────────────────────────────────────────────── */
+.doc-stop__toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.doc-stop__toggle .doc-stop__title {
+  flex: 1;
+}
+
+.doc-stop__chevron {
+  flex: none;
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+.doc-stop__toggle[aria-expanded="true"] .doc-stop__chevron {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.doc-stop__toggle:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.is-accordion .doc-stop {
+  gap: 0;
+  padding-block: 1.25rem;
+}
+
+.is-accordion .doc-stop__head {
+  font-size: var(--fs-lg);
+}
+
+.is-accordion .doc-stop__body {
+  padding: 1.25rem 0 0.5rem;
+}
+
+/* ── Finale ─────────────────────────────────────────────────────────────── */
+.doc-finale__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem clamp(2rem, 1rem + 5vw, 7rem);
+}
+
+.doc-finale__lead {
+  margin-bottom: 2rem;
+  color: var(--color-muted);
+}
+
+.doc-finale__verse {
+  padding: 0;
+}
+
+.doc-finale .seam {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-road__tabs::after,
+  .doc-tab,
+  .doc-tab::before,
+  .doc-stop__chevron {
+    transition: none;
+  }
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .doc-intro__inner,
+  .doc-stop,
+  .doc-finale__inner {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,47 +1,47 @@
 {
-  "description": "Conoce las doctrinas sólidas que como iglesia creemos y compartimos. Nuestra fe está fundada en la Palabra de Dios que permanece para siempre.",
+  "description": "Lo que creemos en Iglesia Restauración Divina, con la Biblia abierta: siete verdades de la Palabra de Dios, que permanece para siempre.",
   "canonical": "https://www.irdlex.org/doctrina/",
   "jsonld": [
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Nuestra Doctrina",
-      "url": "https://www.irdlex.org/doctrina",
+      "name": "Nuestra doctrina",
+      "url": "https://www.irdlex.org/doctrina/",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Las Escrituras Inspiradas"
+          "name": "Las Escrituras inspiradas"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "El Único Dios Verdadero"
+          "name": "El único Dios verdadero"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "La Deidad del Señor Jesucristo"
+          "name": "La deidad de Jesucristo"
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "La Caída del Hombre"
+          "name": "La caída del hombre"
         },
         {
           "@type": "ListItem",
           "position": 5,
-          "name": "La Salvación a Través de Su Hijo"
+          "name": "La salvación"
         },
         {
           "@type": "ListItem",
           "position": 6,
-          "name": "Dios Ha Establecido Su Iglesia"
+          "name": "Su Iglesia"
         },
         {
           "@type": "ListItem",
           "position": 7,
-          "name": "Jesús Viene por Segunda Vez"
+          "name": "Jesús viene por segunda vez"
         }
       ]
     }

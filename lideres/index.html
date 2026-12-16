@@ -268,60 +268,63 @@
 <!-- /BUILD-INLINE:header -->
 </header>
 
-  <main>
+  <main id="main">
+
       <section class="page-hero" data-hero>
-        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/personas-1280.webp" srcset="/resources/media/img/personas-640.webp 640w, /resources/media/img/personas-1280.webp 1280w, /resources/media/img/personas-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/home-hero-1280.webp" srcset="/resources/media/img/home-hero-640.webp 640w, /resources/media/img/home-hero-1280.webp 1280w, /resources/media/img/home-hero-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
         <div class="page-hero__body container">
-          <h1 class="page-hero__title hero__page-title">NUESTROS LÍDERES</h1>
-          <p class="page-hero__lead hero__page-subtitle">PERSONAS REALES QUE SIRVEN</p>
+          <h1 class="page-hero__title" data-rise>Nuestros líderes</h1>
+          <p class="page-hero__lead">Personas reales que sirven, en cada ministerio y en cada etapa de la vida.</p>
         </div>
       </section>
 
-    <section class="lideres">
-      <div class="lideres__inner">
-        <header class="lideres__head">
-          <p class="lideres__kicker animate-fade-in" data-threshold="1">MINISTERIOS</p>
-          <h2 class="lideres__title animate-fade-in" data-threshold="1">
-            Una familia que sirve a una familia
-          </h2>
-          <p class="lideres__lead animate-fade-in" data-threshold="1">
-            Cada ministerio existe para cuidar, formar y caminar contigo en cada
-            etapa de la vida. Estas son las personas que Dios ha puesto al frente.
-          </p>
-        </header>
+      <section class="section lideres" aria-labelledby="lideres-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-head__title" id="lideres-title">Una familia que sirve a una familia</h2>
+            <p class="section-head__note">Cada ministerio existe para cuidar, formar y caminar contigo. Estas son las personas que Dios ha puesto al frente.</p>
+          </div>
 
-        <!--
-          Filled by js/pages/lideres/index.js from the roster admins edit in the
-          Líderes tab (leaders_directory()). No names live in this file, so a
-          person removed in the admin is gone from the page, view-source included.
-        -->
-        <div class="lideres__directory" id="leadersDirectory" aria-busy="true">
-          <noscript>
-            <p class="lideres__noscript">Activa JavaScript para ver a las personas que sirven en cada ministerio.</p>
-          </noscript>
+          <!--
+            Filled by js/pages/lideres/index.js from the roster admins edit in the
+            Líderes tab (leaders_directory()). No names live in this file, so a
+            person removed in the admin is gone from the page, view-source included.
+          -->
+          <div class="lideres__directory" id="leadersDirectory" aria-busy="true">
+            <noscript>
+              <p class="lideres__noscript">Activa JavaScript para ver a las personas que sirven en cada ministerio.</p>
+            </noscript>
+          </div>
         </div>
+      </section>
 
-        <div class="lideres__cta-row animate-fade-in" data-threshold="1">
-          <p class="lideres__cta-text">¿Sientes el llamado a servir con nosotros?</p>
-          <a href="/contacto/" class="ird-btn ird-btn--teal">Quiero servir</a>
+      <section class="closing-cta">
+        <div class="container closing-cta__inner">
+          <p class="closing-cta__statement">¿Sientes el llamado a servir?</p>
+          <div>
+            <p class="closing-cta__body">Cuéntanos un poco de ti y conversemos sobre dónde puedes servir con nosotros.</p>
+            <div class="closing-cta__actions">
+              <span class="closing-cta__action"><a class="ird-btn ird-btn--primary" href="/contacto/">Quiero servir</a><span class="seam" data-seam aria-hidden="true"></span></span>
+              <a class="ird-btn ird-btn--ghost-light" href="/proximos-pasos/">Próximos pasos</a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
   <footer id="footer">
 <!-- BUILD-INLINE:footer -->
 <!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
 <nav class="mobile-bar" aria-label="Acciones rápidas">
-  <a href="/sermones/" class="mobile-bar__btn">
+  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
     <i class="fas fa-play" aria-hidden="true"></i>
     <span class="mobile-bar__label">Ver</span>
   </a>
-  <a href="/donacion/" class="mobile-bar__btn">
+  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
     <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
     <span class="mobile-bar__label">Dar</span>
   </a>
-  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary">
+  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
     <i class="fas fa-location-dot" aria-hidden="true"></i>
     <span class="mobile-bar__label">Visítanos</span>
   </a>
@@ -423,10 +426,9 @@
 
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/include.js"></script>
-  <script type="module" src="/js/app/scroll-reveal.js"></script>
   <script type="module" src="/js/utils/load-icons.js"></script>
   <script type="module" src="/js/components/page-transition.js"></script>
   <script type="module" src="/js/pages/lideres/index.js"></script>
-</body>
+  </body>
 
 </html>
