@@ -38,7 +38,7 @@ Client-side role checks are **UX only** — never the guard. Every table needs R
 | `js/utils/` | Zero-dependency, domain-free primitives. Must not import Supabase. |
 | `js/lib/` | App-domain services: knows the DB, the church, the CDN engines. |
 | `js/components/` | Reusable UI widgets. |
-| `js/app/` | Public-site chrome only, consumed by `js/main.js`. |
+| `js/app/` | Public-site chrome. `site.js` (loaded from every head; header/menu, seasons UI, motion, rhythm — no Supabase import) and `intro.js` (home), plus the legacy `ui.js`/`floating-ui.js` used by `js/main.js`. |
 | `js/pages/<page>/` | Page entry modules. One HTML page ⇄ one entry script. |
 | `js/pages/admin/` | The admin SPA — the only part that's a real "app". |
 | `css/tokens/` | `:root` custom properties **only**. |
@@ -50,7 +50,11 @@ Client-side role checks are **UX only** — never the guard. Every table needs R
 | `css/utilities/` | Single-purpose helpers + `@keyframes`. Last in the cascade. |
 | `src/` | **Source** HTML partials (`header.html`, `footer.html`, `contact-form.html`). |
 | `supabase/migrations/` | `YYYYMMDD_snake_case.sql`, idempotent, applied **manually**. |
-| `scripts/` | Build generators. |
+| `scripts/` | Build generators, plus `check-contrast.mjs` / `check-verses.mjs` and the brand/media asset builders. |
+| `fonts/` | Self-hosted OFL faces (Geist, Newsreader) with their licences. |
+| `resources/brand/` | The owner's mark (`ird-mark-original.svg` is the source of truth), icons, share cards. |
+| `resources/media/` | Same-origin, right-sized images and the home video (`scripts/media/build-media.mjs`). |
+| `seo/heads/` | Per-page head data (description, robots, canonical, og image, JSON-LD) read by `build-heads.mjs`. |
 
 ---
 
@@ -60,10 +64,11 @@ Client-side role checks are **UX only** — never the guard. Every table needs R
 |---|---|
 | `css/style.css` | `scripts/build.sh` (+ CI) — edit the source file under `css/*/` |
 | `sitemap.xml` | `scripts/build-sitemap.mjs` |
-| `<!-- BUILD-HEAD -->` … `<!-- /BUILD-HEAD -->` in any page | `scripts/build-heads.mjs` |
+| `<!-- BUILD-HEAD -->` … `<!-- /BUILD-HEAD -->` in any page | `scripts/build-heads.mjs` — edit the page's `seo/heads/<slug>.json`; FAQPage is generated from the visible FAQ |
 | `<!-- BUILD-INLINE:x -->` … `<!-- /BUILD-INLINE:x -->` | `scripts/inline-includes.mjs` (source: `src/*.html`) |
 | `js/lib/config.js` | gitignored; CI writes it from GitHub secrets |
 | `dist/` | `vite build` |
+| `css/admin-base.css` | **Frozen** byte copy of the pre-redesign bundle, linked only by `admin/index.html` so the legacy admin keeps its look (D-042). Never edit, rebuild or link it from a public page; it goes with the admin in S65. |
 
 `css/admin.css` is a **dead, orphaned artifact** — tracked in git, built by nothing, linked by
 nothing. Never edit it, never link it. (See open questions.)
@@ -83,6 +88,11 @@ public visitors don't download it. A new admin CSS file **must be added as a `<l
 
 ### Tokens — use them, don't retype their values
 
+- **Brand (D-042):** limestone page `--color-paper`, `--color-surface`, `--color-vellum` (scripture only), ink
+  `--color-text`/`--color-muted`, `--color-night` + `--night-*`, `--color-band` + `--band-*`, and gold only as
+  `--seam` / `--gold-ink` / `--cta-fill`+`--cta-ink` (one primary CTA per view). Season accents
+  (`--season-accent`) on `--color-night` only. Spec: [BRAND-RESTAURACION.md](docs/migration/BRAND-RESTAURACION.md);
+  every pair is asserted by `node scripts/check-contrast.mjs`.
 - **Color:** `var(--color-*)`, `var(--cat-*)`, `var(--gray-*)`. House style keeps a literal fallback:
   `background: var(--color-dark, #394548)`.
   - `--color-primary` **does not exist and is intentionally removed** — use `--color-dark`.
@@ -91,12 +101,14 @@ public visitors don't download it. A new admin CSS file **must be added as a `<l
 - **Spacing:** `--pd-*` (padding), `--mg-*` (margin), `--gap-*` (gap). These are **fluid**
   (`calc()`/`clamp()` with `vw`), not a linear px scale — that's why little of the site needs
   media queries. Reach for a token before a breakpoint.
-- **Type:** `var(--fs-*)`. **Never set `font-size` in px.**
+- **Type:** `var(--fs-*)` (one monotonic ramp). **Never set `font-size` in px.** Faces: `--font-sans` (Geist)
+  for the church's voice, `--font-serif` (Newsreader) for scripture and whole pastoral statements — never a
+  single serif accent word inside a sans headline. Legacy font variables alias to these.
 - **Radius:** `var(--radius-*)`. **Z-index:** `var(--z-*)`. **Shadows:** define only in `shadows.css`.
-- **There are no breakpoint tokens and no motion tokens.** `var()` is illegal in a media query —
-  don't try (there's already a dead block doing this at
-  [container.css:108](css/layout/container.css#L108)).
-- House easing is `cubic-bezier(0.22, 1, 0.36, 1)` (used ~100×). Match it.
+- **There are no breakpoint tokens.** `var()` is illegal in a media query — don't try.
+- Motion: `--ease-standard` (the house curve `cubic-bezier(0.22, 1, 0.36, 1)`), `--ease-in-out`,
+  `--ease-curtain` and `--dur-*` in `css/tokens/motion.css` (they collapse under reduced motion).
+  Reveal hooks are attributes (`data-reveal`, `data-rise`, `data-lit`, `data-seam`) driven by `js/app/motion.js`.
 
 ### Dark mode — one mechanism only
 
@@ -116,6 +128,8 @@ of the pair behave the same way.** Getting this backwards is what made every eve
 | The surface the text sits on | Body ink | Dimmed ink |
 |---|---|---|
 | The page background, or `--color-surface` (reverses) | `--color-text` | `--color-muted` |
+| `--color-night` (menu, footer, spotlight) | `--night-ink` | `--night-muted` |
+| `--color-band` (heritage teal) | `--band-ink` | `--band-muted` |
 | `--color-white` / a literal `#fff` pill (always light) | `--color-dark` | — |
 | A `--color-dark` / category fill (always dark) | `--color-white` | — |
 
@@ -144,7 +158,9 @@ of the pair behave the same way.** Getting this backwards is what made every eve
   namespace is what keeps 24 unbundled files from colliding. Keep it.
 - Global button component is the one `ird-` family: `.ird-btn`, `.ird-btn--teal`.
 - The CSS is **desktop-first** (`max-width`, 73×) despite docs claiming otherwise. Don't invent new
-  breakpoints — reuse the canonical set: **768 / 640 / 600 / 480**.
+  breakpoints — reuse the canonical set: **768 / 640 / 600 / 480** (plus 1180/1181, the menu switch).
+- Utilities load last, so a utility that sets layout (`position`, `display`, `isolation`) is written as
+  `:where(.x)` — otherwise it silently beats the component (MIGRATION.md G-052).
 - **Every animation gets a `@media (prefers-reduced-motion: reduce)` guard.**
 - Admin UI/UX rules (collapsible panels, no horizontal scroll, contrast, ≥16px inputs) live in
   [docs/admin-ux.md](docs/admin-ux.md) — follow it for any admin work.
@@ -159,6 +175,9 @@ of the pair behave the same way.** Getting this backwards is what made every eve
 - **Relative `./x.js` for same-directory siblings:** `import { toast } from './ui.js'`
 - **Always include the `.js` extension.**
 - **Named exports.** Only 5 `export default` exist, all legacy compat shims. Don't add more.
+- **Never add, remove or rename an export of a deployed shared module** that a changed page imports:
+  the service worker and Pages' 10-minute cache can pair a new page with the old module and the page
+  fails to link (blank). New code goes in a NEW file.
 
 ### Files & naming
 
@@ -326,8 +345,11 @@ feat/<slug>  →  develop  →  main
 
 ### Page wiring
 
-- **New public page ⇒ update four places:** `vite.config.js` `pageDirs`, `build-heads.mjs` `PAGES` +
-  `CRUMB`, `build-sitemap.mjs` `PAGES`. (Six existing pages already violate this — see open questions.)
+- **New public page ⇒ update five places:** `vite.config.js` `pageDirs`, `build-heads.mjs` `PAGES` +
+  `CRUMB`, `build-sitemap.mjs` `PAGES`, and a `seo/heads/<slug>.json` sidecar. Start the page with an
+  empty `<head></head>`, `<header id="header" data-tone="over-hero|solid"></header>` and
+  `<footer id="footer"></footer>`; the builders fill them. Single page: `node scripts/build-heads.mjs --only <path>`
+  and `node scripts/inline-includes.mjs --only <path>`.
 - **Changed anything in the SW app shell? Bump `CACHE_VERSION` in [sw.js:14](sw.js#L14).**
 
 ### Commands
@@ -397,18 +419,12 @@ checks are "`build.sh` succeeds" and "Pages deploys". So:
    rule for new code and left existing code alone. Confirm — or authorize a migration.
 3. **Repository modules.** Only `discipleship.js` / `gallery.js` follow it; 30+ admin files inline
    `sb.from()`. I made the repo pattern the rule for *new* features. Confirm scope.
-4. **Dead code to delete?** `css/admin.css` (4,887 lines, orphaned); the dead `@media (max-width: var(--bp-xs))`
-   block at [container.css:108](css/layout/container.css#L108); the vestigial `qrcode` npm dependency
+4. **Dead code to delete?** `css/admin.css` (4,887 lines, orphaned); the vestigial `qrcode` npm dependency
    (it's loaded from CDN); the broken "Build CSS" task in `.vscode/tasks.json` (points at `build.sh`,
    file is at `scripts/build.sh`).
-5. **Two type scales.** `--fs-*` (fluid) vs `--size-*` (static rem); `.ird-btn` uses `--size-base` while
-   a `--fs-btn` exists. Also `--fs-2xl`'s max (2rem) is **smaller than** `--fs-xl`'s (2.1875rem) — the
-   scale is non-monotonic. Which scale wins, and should the clamps be re-tuned?
-6. **Duplicate shadow tokens** defined in both `colors.css` and `shadows.css`; `shadows.css` is
-   effectively dead in dark mode. Consolidate?
-7. **Six pages missing from the build config** (`calendario`, `contacto`, `doctrina`, `lideres`,
-   `pastor`, `vision-valores`) — absent from `vite.config.js` `pageDirs`. Harmless in prod (raw deploy)
-   but they're missing from `npm run build` output. Intentional?
+5. ~~**Two type scales.**~~ Resolved by D-042: one monotonic `--fs-*` ramp; `--size-*` remains only for legacy rules.
+6. ~~**Duplicate shadow tokens**~~ Resolved by D-042: shadows are defined once in `shadows.css` on `--shadow-ink`.
+7. ~~**Six pages missing from the build config**~~ Resolved by D-042: every page is in `vite.config.js` `pageDirs`.
 8. **No tests, lint, or formatter.** Want ESLint/Prettier and a smoke-test setup, or deliberately staying
    zero-tooling?
 9. **Stale docs.** `README.md` and `.claude/PROJECT_CONTEXT.md` both describe a `css/admin.css` bundle
