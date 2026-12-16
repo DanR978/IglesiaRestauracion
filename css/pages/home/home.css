@@ -1,0 +1,504 @@
+/* ============================================================================
+ * pages/home/home.css — the homepage sections after the hero (D-042)
+ * Prefix .hm-. Shared pieces (section, section-head, tiles, rhythm, verse,
+ * seam, closing-cta) come from layout/ and components/; only what is
+ * particular to the homepage lives here.
+ * ========================================================================== */
+
+/* ── Primera vez ─────────────────────────────────────────────────────────── */
+.hm-first__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2.5rem, 1rem + 6vw, 7rem);
+}
+
+/* Square arch: the three faces sit in the middle band, clear of the curve. */
+.hm-first__media {
+  max-width: 32rem;
+  aspect-ratio: 1;
+}
+
+.hm-first__media img {
+  object-position: 45% 50%;
+}
+
+.hm-first__title {
+  max-width: 14ch;
+}
+
+.hm-first__lead {
+  margin-top: 1.25rem;
+  color: var(--color-muted);
+}
+
+.hm-first__list {
+  margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.hm-first__item {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.hm-first__name {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+}
+
+.hm-first__text {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--color-muted);
+}
+
+.hm-first__more {
+  margin-top: 1.25rem;
+}
+
+/* ── Misión ──────────────────────────────────────────────────────────────── */
+.hm-mission__title {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.hm-mission__statement {
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+  text-wrap: pretty;
+}
+
+.hm-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: clamp(3rem, 2rem + 4vw, 5.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.hm-steps__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem 1.25rem 0.5rem 0;
+}
+
+.hm-steps__item + .hm-steps__item {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-hairline);
+}
+
+.hm-steps__text {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+}
+
+.hm-mission__more {
+  margin-top: 2rem;
+}
+
+/* ── Ritmo + último mensaje (heritage band) ──────────────────────────────── */
+.hm-sermon {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: center;
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+}
+
+.hm-sermon__player {
+  margin: 0.875rem 0 0 0.875rem;
+  color: var(--band-ink);
+}
+
+.hm-sermon__player .loading,
+.hm-sermon__player .empty-state {
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgb(244 232 210 / .2);
+  border-radius: var(--radius-xl);
+  background-color: rgb(var(--scrim-rgb) / .35);
+  color: var(--band-muted);
+}
+
+.hm-sermon__player .empty-state i {
+  color: var(--band-ink);
+}
+
+.hm-sermon__player .empty-state a {
+  color: var(--band-ink);
+}
+
+.hm-sermon__frame {
+  aspect-ratio: 16 / 9;
+}
+
+.hm-sermon__frame iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.hm-sermon__heading {
+  margin: 0 0 1rem;
+  color: var(--band-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.hm-sermon__info {
+  margin-bottom: 1.75rem;
+}
+
+.hm-sermon__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+.hm-sermon__date {
+  margin: 0.75rem 0 0;
+  color: var(--band-muted);
+  font-size: var(--fs-sm);
+}
+
+.hm-sermon__desc {
+  margin: 1rem 0 0;
+  color: var(--band-muted);
+  max-width: 42ch;
+}
+
+/* ── Versículo del día ───────────────────────────────────────────────────── */
+.hm-verse__wrap {
+  max-width: 62rem;
+}
+
+.hm-verse__plate {
+  padding: clamp(2.25rem, 1.25rem + 4.5vw, 5.5rem);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-vellum);
+  color: var(--color-text);
+}
+
+.hm-verse__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.hm-verse__title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.hm-verse__date {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.hm-verse__figure .verse__text {
+  font-size: var(--fs-2xl);
+  line-height: 1.28;
+}
+
+.hm-verse__figure .verse__text p {
+  max-width: 30ch;
+}
+
+.hm-verse__figure .verse__ref {
+  margin-top: 1.75rem;
+}
+
+.hm-verse__plate .seam {
+  margin-block: 1rem 0;
+}
+
+/* ── Eventos wrapper ─────────────────────────────────────────────────────── */
+.hm-events {
+  padding-top: 0;
+}
+
+/* ── Conéctate ───────────────────────────────────────────────────────────── */
+.hm-connect__tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--color-hairline);
+}
+
+.hm-connect__tiles > li {
+  display: flex;
+}
+
+.hm-connect__tiles .tiles__item {
+  flex: 1;
+  min-height: 13rem;
+}
+
+.hm-connect__tiles .tiles__title {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard);
+}
+
+.hm-connect__tiles .tiles__item:hover .tiles__title,
+.hm-connect__tiles .tiles__item:focus-visible .tiles__title {
+  text-decoration-color: currentColor;
+}
+
+.hm-connect__tiles .tiles__item:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -4px;
+}
+
+.hm-connect__tiles .tiles__body {
+  margin-top: auto;
+}
+
+/* ── Visítanos (night band) ──────────────────────────────────────────────── */
+.hm-visit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+}
+
+.hm-visit__body {
+  align-self: center;
+}
+
+.hm-visit__title {
+  max-width: 12ch;
+}
+
+.hm-visit__address {
+  margin: 1.75rem 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.hm-visit__facts {
+  margin: 2rem 0 0;
+  border-top: 1px solid rgb(244 232 210 / .16);
+}
+
+.hm-visit__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgb(244 232 210 / .16);
+}
+
+.hm-visit__fact dt {
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+}
+
+.hm-visit__fact dd {
+  margin: 0;
+}
+
+.hm-visit__map.home-location__map,
+.hm-visit__map .home-location__map {
+  min-height: 26rem;
+  height: 100%;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background-color: rgb(244 232 210 / .06);
+}
+
+/* The church pin: the seam's gold, ringed in the mark's cream. */
+.hm-visit__map .ird-pin__dot {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 3px solid var(--mark-cream);
+  background-color: var(--seam);
+  box-shadow: 0 0 0 1px rgb(var(--shadow-ink) / .35), 0 6px 14px rgb(var(--shadow-ink) / .35);
+}
+
+.hm-visit__map .maplibregl-popup-content {
+  border-radius: var(--radius-md);
+  color: var(--color-night);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+
+/* ── FAQ ─────────────────────────────────────────────────────────────────── */
+.section.hm-faq {
+  padding-block: var(--space-section);
+  padding-inline: 0;
+}
+
+.hm-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 2rem clamp(2.5rem, 1rem + 5vw, 6rem);
+}
+
+.hm-faq__note {
+  max-width: 30ch;
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+}
+
+.hm-faq__note a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hm-faq .accordion-faq__wrapper {
+  max-width: none;
+  margin: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.hm-faq .accordion-faq__item {
+  margin: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.hm-faq .accordion-faq__question,
+.hm-faq .accordion-faq__question:hover {
+  gap: 1.5rem;
+  min-height: 3.5rem;
+  padding: 1.35rem 0;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+}
+
+.hm-faq .accordion-faq__question:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.hm-faq .accordion-faq__icon {
+  flex: none;
+  transform: none;
+  color: var(--color-muted);
+}
+
+.hm-faq .accordion-faq__answer {
+  padding-inline: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+}
+
+.hm-faq .accordion-faq__answer.open {
+  padding: 0 0 1.5rem;
+}
+
+.hm-faq .accordion-faq__answer a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hm-first__grid,
+  .hm-sermon,
+  .hm-visit__grid,
+  .hm-faq__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-first__media {
+    max-width: 22rem;
+  }
+
+  .hm-mission__statement {
+    font-size: var(--fs-2xl);
+  }
+
+  .hm-first__item {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-steps__item,
+  .hm-steps__item + .hm-steps__item {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.1rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .hm-steps .step-num {
+    min-width: 1.5ch;
+  }
+
+  .hm-connect__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-visit__map.home-location__map,
+  .hm-visit__map .home-location__map {
+    min-height: 20rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hm-connect__tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-connect__tiles .tiles__item {
+    min-height: 0;
+  }
+
+  .hm-visit__fact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Closing CTA: keep the ghost button its own height beside the seam ───── */
+.page-home .closing-cta__actions {
+  align-items: flex-start;
+}

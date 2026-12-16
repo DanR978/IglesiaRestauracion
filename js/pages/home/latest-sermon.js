@@ -24,7 +24,7 @@ async function resolveChannelId() {
       };
     }
   } catch (err) {
-    console.warn('forHandle lookup failed:', err);
+    console.warn('[latest-sermon] forHandle lookup failed:', err);
   }
 
   // Fallback: search
@@ -46,7 +46,7 @@ async function resolveChannelId() {
       };
     }
   } catch (err) {
-    console.warn('Search fallback failed:', err);
+    console.warn('[latest-sermon] search fallback failed:', err);
   }
 
   return { channelId: '', uploadsPlaylistId: '' };
@@ -106,7 +106,9 @@ async function fetchLatestVideo(uploadsPlaylistId) {
     videoId:     item.contentDetails.videoId,
     title:       item.snippet.title,
     description: item.snippet.description || '',
-    thumbnail:   item.snippet.thumbnails?.high?.url || '',
+    thumbnail:   item.snippet.thumbnails?.maxres?.url
+              || item.snippet.thumbnails?.standard?.url
+              || item.snippet.thumbnails?.high?.url || '',
     publishedAt: item.snippet.publishedAt,
   };
 }
@@ -126,6 +128,27 @@ function fmtDate(iso) {
 }
 
 // ── Render ──────────────────────────────────────────────────────────────────
+const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15L19.5 12z"/></svg>';
+const SERMONS_LINK = '<a href="/sermones/">Ver todos los mensajes</a>';
+
+function playerUrl(videoId) {
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+}
+
+function mountPlayer(playerEl, video) {
+  const frame = document.createElement('div');
+  frame.className = 'media media--wide hm-sermon__frame';
+  const iframe = document.createElement('iframe');
+  iframe.src = playerUrl(video.videoId);
+  iframe.title = video.title || 'Último mensaje';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.append(iframe);
+  playerEl.replaceChildren(frame);
+  iframe.focus();
+}
+
 function renderLatestSermon(video) {
   const playerEl = document.getElementById('latestSermonPlayer');
   const infoEl   = document.getElementById('latestSermonInfo');
@@ -134,52 +157,53 @@ function renderLatestSermon(video) {
 
   if (!video) {
     playerEl.innerHTML = `
-      <div class="sermon-empty">
-        <i class="fas fa-video-slash"></i>
-        <p>No hay videos disponibles.</p>
+      <div class="empty-state">
+        <i class="fas fa-video" aria-hidden="true"></i>
+        <p>Pronto publicaremos el próximo mensaje. Mientras tanto, ${SERMONS_LINK}.</p>
       </div>`;
     infoEl.innerHTML = '';
     return;
   }
 
-  playerEl.innerHTML = `
-    <div class="latest-sermon__frame">
-      <iframe
-        src="https://www.youtube.com/embed/${encodeURIComponent(video.videoId)}?rel=0"
-        title="${esc(video.title)}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
-    </div>`;
+  const thumb = video.thumbnail
+    || `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`;
 
+  playerEl.innerHTML = `
+    <button type="button" class="lite-video" aria-label="${esc(`Reproducir: ${video.title}`)}">
+      <img src="${esc(thumb)}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="lite-video__play"><span>${PLAY_ICON}</span></span>
+    </button>`;
+  playerEl.querySelector('.lite-video')
+    ?.addEventListener('click', () => mountPlayer(playerEl, video), { once: true });
+
+  const desc = video.description.split(/\n\s*\n/)[0].trim();
   infoEl.innerHTML = `
-    <h3 class="latest-sermon__title">${esc(video.title)}</h3>
-    <p class="latest-sermon__date">${esc(fmtDate(video.publishedAt))}</p>
-    ${video.description
-      ? `<p class="latest-sermon__desc">${esc(video.description.slice(0, 200))}${video.description.length > 200 ? '...' : ''}</p>`
+    <p class="hm-sermon__title">${esc(video.title)}</p>
+    <p class="hm-sermon__date">${esc(fmtDate(video.publishedAt))}</p>
+    ${desc
+      ? `<p class="hm-sermon__desc">${esc(desc.slice(0, 180))}${desc.length > 180 ? '…' : ''}</p>`
       : ''}
   `;
 }
 
-function renderError(message) {
+function renderError() {
   const playerEl = document.getElementById('latestSermonPlayer');
   if (playerEl) {
     playerEl.innerHTML = `
-      <div class="sermon-empty">
-        <i class="fas fa-exclamation-triangle"></i>
-        <p>${esc(message)}</p>
+      <div class="empty-state">
+        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>No pudimos cargar el último mensaje. Inténtalo más tarde o ${SERMONS_LINK}.</p>
       </div>`;
   }
 }
 
 // ── Boot ────────────────────────────────────────────────────────────────────
 export async function initLatestSermon() {
-  const container = document.getElementById('latestSermon');
-  if (!container) return;
+  if (!document.getElementById('latestSermonPlayer')) return;
 
   if (!YT_API_KEY) {
-    renderError('YouTube API key no configurada.');
+    console.warn('[latest-sermon] YouTube API key is not configured');
+    renderError();
     return;
   }
 
@@ -187,15 +211,16 @@ export async function initLatestSermon() {
     const { uploadsPlaylistId } = await resolveChannelId();
 
     if (!uploadsPlaylistId) {
-      renderError('No se pudo encontrar el canal.');
+      console.warn('[latest-sermon] channel not found');
+      renderError();
       return;
     }
 
     const video = await fetchLatestVideo(uploadsPlaylistId);
     renderLatestSermon(video);
   } catch (err) {
-    console.error('Latest sermon error:', err);
-    renderError(`Error: ${err.message}`);
+    console.warn('[latest-sermon]', err?.message ?? err);
+    renderError();
   }
 }
 

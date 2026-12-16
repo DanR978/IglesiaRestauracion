@@ -1,0 +1,253 @@
+/* ============================================================================
+ * pages/home/hero.css — the homepage opening (D-042)
+ * Full-viewport Sunday-service photo (the poster <img> is always in the HTML;
+ * js/app/hero-video.js layers the short loop on top when it is welcome).
+ * The one orchestrated moment of the page: intro lifts → the statement rises
+ * (motion.js, data-rise="hero") → the seam draws → lead and actions settle.
+ * Everything keys off the h1's .is-in, so no extra script is needed and the
+ * reduced-motion / no-JS end state is simply "all shown".
+ * ========================================================================== */
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  background-color: var(--color-night);
+  color: var(--on-photo);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.home-hero__img,
+.home-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.home-hero__video {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-standard);
+}
+
+.home-hero__video.is-playing {
+  opacity: 1;
+}
+
+/* Scrim: heavy where the words sit (bottom-left), light where the people are. */
+.home-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgb(var(--scrim-rgb) / .5) 0%,
+      rgb(var(--scrim-rgb) / .08) 24%,
+      rgb(var(--scrim-rgb) / .3) 52%,
+      rgb(var(--scrim-rgb) / .88) 100%),
+    linear-gradient(90deg, rgb(var(--scrim-rgb) / .55) 0%, transparent 70%);
+}
+
+.home-hero__body {
+  position: relative;
+  padding-block: clamp(3rem, 2rem + 5vw, 6.5rem);
+}
+
+.home-hero__place {
+  margin: 0 0 1.25rem;
+  color: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  opacity: .92;
+}
+
+.home-hero__title {
+  max-width: 11ch;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-serif);
+  font-size: var(--fs-6xl);
+  font-weight: var(--fw-regular);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.home-hero__seam {
+  --seam: var(--seam-on-night);
+  width: clamp(7rem, 5rem + 9vw, 13rem);
+  margin-block: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}
+
+.home-hero__lead {
+  max-width: 40ch;
+  margin: 0;
+  color: inherit;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.home-hero__actions {
+  margin-top: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+}
+
+/* Pause / play for the background loop (shown by hero-video.js). */
+.home-hero__toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 50%;
+  background-color: rgb(var(--scrim-rgb) / .35);
+  color: var(--on-photo);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.home-hero__toggle[hidden] {
+  display: none;
+}
+
+.home-hero__toggle:hover {
+  background-color: rgb(var(--scrim-rgb) / .6);
+}
+
+.home-hero__toggle:focus-visible {
+  outline: 2px solid var(--on-photo);
+  outline-offset: 3px;
+}
+
+.home-hero__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.home-hero__icon--pause path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.home-hero__icon--play path {
+  fill: currentColor;
+}
+
+.home-hero__toggle[aria-pressed="false"] .home-hero__icon--play,
+.home-hero__toggle[aria-pressed="true"] .home-hero__icon--pause {
+  display: none;
+}
+
+/* ── The entrance (motion only) ───────────────────────────────────────────── */
+html.motion .home-hero__title:not(.is-in) ~ .home-hero__seam path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+
+.home-hero__title.is-in ~ .home-hero__seam.is-drawn path {
+  transition-delay: 450ms;
+}
+
+html.motion .home-hero__place,
+html.motion .home-hero__title:not(.is-in) ~ :is(.home-hero__lead, .home-hero__actions) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.motion .home-hero__body:has(.home-hero__title.is-in) .home-hero__place,
+html.motion .home-hero__title.is-in ~ :is(.home-hero__lead, .home-hero__actions) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-reveal) var(--ease-standard),
+    transform var(--dur-reveal) var(--ease-standard);
+}
+
+html.motion .home-hero__title.is-in ~ .home-hero__lead {
+  transition-delay: 750ms;
+}
+
+html.motion .home-hero__title.is-in ~ .home-hero__actions {
+  transition-delay: 900ms;
+}
+
+html.motion .home-hero__img {
+  transform: scale(1.06);
+}
+
+html.motion .home-hero:has(.home-hero__title.is-in) .home-hero__img {
+  transform: none;
+  transition: transform 2200ms var(--ease-standard);
+}
+
+/* Failsafe: motion.js never ran (or :has() is unsupported) — show it all. */
+html.motion:not(.motion-ok) .home-hero :is(.home-hero__place, .home-hero__lead, .home-hero__actions) {
+  animation: ird-show 0s 3s forwards;
+}
+
+@supports not selector(:has(*)) {
+  html.motion .home-hero__place,
+  html.motion .home-hero__img {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__video {
+    display: none;
+  }
+
+  html.motion .home-hero :is(.home-hero__place, .home-hero__lead, .home-hero__actions, .home-hero__img) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero__media::after {
+    background: linear-gradient(180deg,
+      rgb(var(--scrim-rgb) / .62) 0%,
+      rgb(var(--scrim-rgb) / .12) 22%,
+      rgb(var(--scrim-rgb) / .45) 48%,
+      rgb(var(--scrim-rgb) / .92) 100%);
+  }
+
+  .home-hero__img,
+  .home-hero__video {
+    object-position: 38% 50%;
+  }
+
+  .home-hero__body {
+    padding-bottom: clamp(5.5rem, 20vw, 7rem);
+  }
+
+  .home-hero__toggle {
+    bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero__actions .ird-btn {
+    flex: 1 1 100%;
+  }
+}
