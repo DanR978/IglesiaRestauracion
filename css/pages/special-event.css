@@ -1,159 +1,73 @@
-/* css/pages/special-event.css
-   Public special-event detail (clean two-column layout) + standalone
-   registration page. Uses existing tokens and the shared .ird-btn / wizard. */
-
-/* Rich-text content rendered into the legacy event-detail (.ed-*) page. */
-.ed-section__body ul,
-.ed-section__body ol { margin: 0 0 1rem; padding-left: 1.5rem; }
-.ed-section__body li { margin: .2rem 0; }
-.ed-section__body a { color: var(--color-secondary); text-decoration: underline; }
-.ed-section__body h3,
-.ed-section__body h4 { font-family: var(--font-Signika); margin: 1rem 0 .4rem; }
-.ed-section__body p { margin: 0 0 .75rem; }
-
-/* Simple, minimal header for the standalone event/registration pages. */
-.ev2-topbar {
-  display: flex; align-items: center; justify-content: center;
-  padding: 1rem; border-bottom: 1px solid var(--gray-40, rgba(127, 127, 127, .15));
-  background: var(--color-surface);
-}
-.ev2-topbar__brand {
-  font-family: var(--font-Signika); font-weight: 700; letter-spacing: .02em;
-  font-size: var(--fs-md); color: var(--color-text); text-decoration: none;
-}
-
-/* ── Event detail — clean two-column (main: title/date/details · side: image/location) ── */
-.ev2 {
-  width: min(1240px, 94vw);
-  margin-inline: auto;
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-}
-/* The legacy event-detail.css clamps #event-content to 720px (the old single,
-   narrow column). The new two-column .ev2 layout owns its own width, so release
-   that cap — otherwise the whole grid (and the Detalles column) stays thin. */
-#event-content.ev2__wrap { max-width: none; width: auto; margin: 0; padding: 0; }
-.ev2__status { text-align: center; padding: 3rem 1rem; }
-
-.ev2__crumbs {
-  display: flex; align-items: center; gap: .5rem;
-  font-size: var(--fs-base); color: var(--color-muted);
-  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
-}
-.ev2__crumbs a { color: var(--color-text); text-decoration: none; font-weight: 600; }
-.ev2__crumbs a:hover { text-decoration: underline; }
-
-.ev2__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;   /* wider main column */
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
-}
-@media (max-width: 820px) {
-  /* Flatten both columns so their children interleave in the Church Center
-     order: image → title → date → location → details. */
-  .ev2__grid { display: flex; flex-direction: column; gap: 0; }
-  .ev2__main, .ev2__side { display: contents; }
-  .ev2 { width: 100%; padding-inline: 1rem; }   /* use the full width on phones */
-  .ev2__media { order: 1; margin-bottom: 1.25rem; }
-  .ev2__title { order: 2; }
-  .ev2__when  { order: 3; }
-  #event-location-row { order: 4; }
-  /* Register CTA sits inline right under the location / "Cómo llegar" block,
-     with a clear gap, then the event details follow below it. */
-  .ev2__action,
-  #event-register-closed { order: 5; margin: 2rem 0 .5rem; }
-  #event-description-section { order: 6; }
-  #event-information-section { order: 7; }
-  #event-organizer-section   { order: 8; }
-
-  .ev2__action-note { display: none; }   /* full-width button, no inline note */
-  .ev2__register { width: 100%; justify-content: center; margin: 0; font-size: var(--fs-lg); padding: 0.6rem 1.25rem; }
-}
-
-/* Main column */
-.ev2__title {
-  font-family: var(--font-Signika);
-  font-weight: 700; line-height: 1.1;
-  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
-  margin: 0; color: var(--color-text);
-}
-.ev2__when { color: var(--color-muted); margin: .6rem 0 0; font-size: var(--fs-lg); }
-
-.ev2__section { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
-.ev2__h {
-  font-family: var(--font-Signika); font-weight: 700;
-  font-size: var(--fs-xl); margin: 0 0 .85rem;
-  padding-bottom: .6rem;
-  border-bottom: 1px solid var(--gray-40, rgba(127, 127, 127, .22));
-}
-.ev2__body { color: var(--color-text); line-height: 1.75; font-size: clamp(1.05rem, 1rem + .45vw, 1.2rem); }
-.ev2__orglink { color: var(--color-text); text-decoration: underline; word-break: break-word; }
-
-/* Sidebar */
-.ev2__media {
-  border-radius: var(--radius-lg); overflow: hidden;
-  margin-bottom: 1.25rem; background: var(--gray-10, #f3f3f3);
-}
-.ev2__media img { display: block; width: 100%; height: auto; }
-
-.ev2__panel {
-  border: 1px solid var(--gray-40, rgba(127, 127, 127, .18));
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  background: var(--color-surface);
-  box-shadow: 0 8px 26px rgba(14, 45, 56, .06);
-}
-/* Plain location section in the sidebar (replaces the old bordered card). */
-.ev2__sidesec { margin-top: 1.5rem; margin-bottom: 1.5rem; }
-.ev2__field-label {
-  font-family: var(--font-Signika); font-weight: 700;
-  font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--color-muted); margin-bottom: .3rem;
-}
-.ev2__field-value { color: var(--color-text); font-size: var(--fs-md); }
-.ev2__time { color: var(--color-muted); margin-left: .25rem; }
-
-.ev2__pill {
-  display: inline-flex; align-items: center; gap: .45rem;
-  margin-top: .6rem; padding: .4rem .85rem;
-  border: 1.5px solid var(--gray-50, rgba(127, 127, 127, .3));
-  border-radius: var(--radius-full);
-  font-size: .82rem; font-weight: 600; color: var(--color-text);
-  text-decoration: none; transition: border-color .2s, color .2s;
-}
-.ev2__pill:hover { border-color: var(--color-text); }
-
-/* Hide the floating WhatsApp cluster on these focused event pages to keep the
-   single register CTA the clear, uncluttered call to action. */
-.page-event-detail .whatsapp-fab,
-.page-event-detail .mobile-bar,
-.page-event-detail .floating-ui__peek { display: none !important; }
-
-.ev2__action-note { display: none; }   /* desktop: button only — note shows in the mobile footer bar */
-.ev2__register { width: 100%; justify-content: center; margin-top: .35rem; font-size: var(--fs-md); }
-.ev2__closed {
-  display: flex; align-items: center; justify-content: center; gap: .5rem;
-  margin: .35rem 0 0; padding: .6rem;
-  color: var(--color-muted); font-weight: 600; font-size: var(--fs-sm);
-}
-
-/* ── Standalone registration page (hosts the step-by-step wizard) ─────────── */
+/* ============================================================================
+ * pages/special-event.css — /eventos/registro.html (D-042)
+ * A quiet page behind the registration wizard (js/pages/eventos/registro.js
+ * opens it on arrival): the event name and one button to reopen the wizard.
+ * The wizard itself is styled in css/pages/discipulado-wizard.css.
+ * ========================================================================== */
 .ee-reg {
-  width: min(620px, 92vw);
-  margin: var(--mg-2xl) auto;
+  display: grid;
+  min-height: 70svh;
+  place-items: center;
+  padding: calc(var(--header-h) + var(--space-section-tight)) var(--gutter) var(--space-section);
 }
+
 .ee-reg-card {
+  width: min(100%, 36rem);
+  padding: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   text-align: center;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  border: 1px solid var(--gray-40, rgba(127, 127, 127, .18));
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: 0 12px 32px rgba(14, 45, 56, .08);
+  box-shadow: var(--shadow-soft);
 }
-.ee-reg-card .ed-title { margin: .35rem 0 0; }
-.ee-reg-card__sub {
+
+.ed-tag {
+  display: inline-block;
+  margin-bottom: 0.75rem;
   color: var(--color-muted);
-  margin: .5rem auto 1.4rem;
-  max-width: 38ch;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.ed-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+.ee-reg-card__sub {
+  max-width: 36ch;
+  margin: 1rem auto 1.75rem;
+  color: var(--color-muted);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+}
+
+.ee-reg-card .ird-btn {
+  min-width: min(100%, 16rem);
+}
+
+/* Loading and "not available" states share the centre of the page. */
+.ed-status {
+  width: min(100%, 36rem);
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  text-align: center;
+}
+
+.ed-status h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.ed-status p {
+  margin: 0 0 1.75rem;
 }

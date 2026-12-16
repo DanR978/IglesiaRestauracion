@@ -1,215 +1,166 @@
-/* calendar/day-sheet.css
-   Centered popup modal — shown when a day cell is tapped.
-   Replaces the old mobile bottom-drawer pattern with a single unified
-   popup that works the same on every viewport. CalendarGrid injects this
-   into the DOM automatically. */
-
+/* ============================================================================
+ * pages/calendar/day-sheet.css — the popup for a tapped day in the Mes grid
+ * CalendarGrid injects the markup. A surface panel over a night scrim; rows
+ * are hairline-separated, each with a category dot beside its words.
+ * ========================================================================== */
 .day-sheet-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.48);
-  -webkit-backdrop-filter: blur(6px);
-          backdrop-filter: blur(6px);
-  /* Above WhatsApp FAB (998) + mobile action bar (90). Matches the
-     desktop calendar modal at css/pages/calendar/modal.css. */
   z-index: var(--z-max);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  background-color: rgb(var(--scrim-rgb) / .62);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-standard);
 }
 
 .day-sheet-backdrop.open {
   opacity: 1;
-  pointer-events: all;
+  pointer-events: auto;
 }
 
-/* ── The popup itself ─────────────────────────────────────────────── */
 .day-sheet {
   position: relative;
-  width: 100%;
-  max-width: 520px;
-  max-height: min(82vh, 720px);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg, 1rem);
-  padding: 1.5rem 1.5rem calc(1.75rem + env(safe-area-inset-bottom));
+  width: min(32rem, 100%);
+  max-height: min(82svh, 45rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  opacity: 0;
-  transform: scale(0.94) translateY(8px);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity   0.22s ease;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.32),
-    0 8px 20px rgba(0, 0, 0, 0.20);
+  padding: clamp(1.5rem, 1rem + 2vw, 2rem) clamp(1.25rem, 1rem + 1.5vw, 2rem) calc(1.5rem + env(safe-area-inset-bottom));
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float);
+  transform: translateY(0.75rem);
+  transition: transform var(--dur-base) var(--ease-standard);
 }
 
 .day-sheet-backdrop.open .day-sheet {
-  opacity: 1;
   transform: none;
 }
 
-/* The grab handle isn't meaningful for a centered popup — hide it. The
-   JS still renders it for legacy/backward-compat. */
 .day-sheet__handle { display: none; }
 
 .day-sheet__date {
-  font-size: 0.74rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  margin-bottom: 1.25rem;
-  color: var(--color-muted);
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
 }
 
-/* ── Event row — unified for all events (public + admin) ─────────── */
+/* ── Rows (anchor or button, styled alike) ───────────── */
 .day-sheet__ev {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.95rem 0.25rem;
-  border-bottom: 1px solid var(--gray-30, #f0f0f0);
-  /* Reset anchor / button styles so <a> and <button> look identical */
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.9rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
   background: transparent;
-  border-left: 0;
-  border-right: 0;
-  border-top: 0;
-  font: inherit;
   color: inherit;
+  font: inherit;
   text-align: left;
   text-decoration: none;
-  cursor: default;
-  width: 100%;
 }
-.day-sheet__ev:last-child { border-bottom: none; }
 
 .day-sheet__ev--clickable {
   cursor: pointer;
-  transition: background-color 0.18s ease;
-  border-radius: var(--radius-md);
-  padding: 0.95rem 0.7rem;
-  margin: 0 -0.7rem;
-  border-bottom: 1px solid var(--gray-30, #f0f0f0);
 }
 
-.day-sheet__ev--clickable:hover,
 .day-sheet__ev--clickable:focus-visible {
-  background: rgba(57, 69, 72, 0.05);
-  outline: none;
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 .day-sheet__ev-thumb {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
   flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
 }
 
 .day-sheet__ev-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: var(--radius-full);
   flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
 }
 
-.day-sheet__ev-info { flex: 1; min-width: 0; }
+.day-sheet__ev-info {
+  flex: 1;
+  min-width: 0;
+}
 
 .day-sheet__ev-title {
-  font-weight: var(--fw-bold);
-  font-size: 1rem;
-  color: var(--color-text);
-  letter-spacing: -0.005em;
-  line-height: 1.25;
-  white-space: nowrap;
   overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.day-sheet__ev-title--cancelled {
+.day-sheet__ev--clickable:hover .day-sheet__ev-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.day-sheet__ev-title--cancelled,
+.day-sheet__ev--cancelled .day-sheet__ev-title {
+  color: var(--color-muted);
   text-decoration: line-through;
-  opacity: 0.55;
 }
 
 .day-sheet__ev-cancelled-badge {
   display: inline-block;
-  font-size: 0.62rem;
-  font-weight: var(--fw-bold);
-  background: var(--cat-especial, #fde8ea);
-  color: var(--cat-especial-t, #b02030);
-  padding: 2px 7px;
-  border-radius: var(--radius-full);
   margin-left: 0.4rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  color: var(--color-danger);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
   vertical-align: middle;
 }
 
 .day-sheet__ev-time {
-  font-size: 0.82rem;
-  color: var(--color-muted);
-  margin-top: 3px;
-  white-space: nowrap;
+  margin-top: 0.2rem;
   overflow: hidden;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-/* "Ver detalles →" affordance on every public row */
 .day-sheet__ev-link {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-secondary, #c89858);
+  color: var(--color-link);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.day-sheet__ev--clickable:hover .day-sheet__ev-link,
-.day-sheet__ev--clickable:focus-visible .day-sheet__ev-link {
-  color: var(--color-text);
-  transform: translateX(2px);
-}
-
-/* Admin action buttons (kept) */
 .day-sheet__ev-actions {
   display: flex;
-  gap: 0.3rem;
   flex-shrink: 0;
+  gap: 0.3rem;
 }
 
-.day-sheet__ev--cancelled .day-sheet__ev-title {
-  text-decoration: line-through;
-  color: var(--color-muted);
-  opacity: 0.6;
+@media (max-width: 480px) {
+  .day-sheet-backdrop { padding: 0.75rem; }
+  .day-sheet__ev-link { font-size: var(--fs-xs); }
 }
 
-/* ── Dark mode ──────────────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  .day-sheet {
-    background: #1e272b;
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.6),
-      0 8px 20px rgba(0, 0, 0, 0.4);
-  }
-  .day-sheet__ev { border-bottom-color: rgba(255, 255, 255, 0.08); }
-  .day-sheet__ev--clickable { border-bottom-color: rgba(255, 255, 255, 0.08); }
-  .day-sheet__ev--clickable:hover,
-  .day-sheet__ev--clickable:focus-visible {
-    background: rgba(255, 255, 255, 0.04);
-  }
-}
-
-/* ── Tiny viewports: keep popup readable, allow full-width with margin ── */
-@media (max-width: 400px) {
-  .day-sheet-backdrop { padding: 0.6rem; }
-  .day-sheet { padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) {
+  .day-sheet-backdrop,
+  .day-sheet { transition: none; }
 }

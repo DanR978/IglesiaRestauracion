@@ -250,7 +250,7 @@
 <!-- /BUILD-INLINE:header -->
 </header>
 
-    <main class="ee-reg">
+    <main id="main" class="ee-reg">
 
       <div id="reg-loading" class="ed-status">
         <p>Cargando inscripción...</p>
@@ -259,14 +259,14 @@
       <div id="reg-error" class="ed-status" style="display: none;">
         <h2>Inscripción no disponible</h2>
         <p id="reg-error-msg">Este evento no existe o las inscripciones están cerradas.</p>
-        <a href="/eventos" class="ird-btn ird-btn--teal">Ver todos los eventos</a>
+        <a href="/eventos/" class="ird-btn ird-btn--ink">Ver todos los eventos</a>
       </div>
 
       <article id="reg-content" class="ee-reg-card" style="display: none;">
         <span class="ed-tag">Inscripción</span>
         <h1 class="ed-title" id="reg-event-title">Evento</h1>
         <p class="ee-reg-card__sub">Completa los pasos para inscribirte. Solo toma un minuto.</p>
-        <button type="button" class="ird-btn ird-btn--teal" id="reg-open-btn">Comenzar inscripción</button>
+        <button type="button" class="ird-btn ird-btn--primary" id="reg-open-btn">Comenzar inscripción</button>
       </article>
 
     </main>
@@ -275,15 +275,15 @@
 <!-- BUILD-INLINE:footer -->
 <!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
 <nav class="mobile-bar" aria-label="Acciones rápidas">
-  <a href="/sermones/" class="mobile-bar__btn">
+  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
     <i class="fas fa-play" aria-hidden="true"></i>
     <span class="mobile-bar__label">Ver</span>
   </a>
-  <a href="/donacion/" class="mobile-bar__btn">
+  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
     <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
     <span class="mobile-bar__label">Dar</span>
   </a>
-  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary">
+  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
     <i class="fas fa-location-dot" aria-hidden="true"></i>
     <span class="mobile-bar__label">Visítanos</span>
   </a>
