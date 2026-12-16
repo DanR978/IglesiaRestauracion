@@ -1,0 +1,144 @@
+/* ============================================================================
+ * pages/proximos-pasos.css — «Tu próximo paso» (D-042)
+ * Three steps set as a real sequence: the numerals sit on «la veta», a gold
+ * line that joins one step to the next. Where scroll-driven animation exists
+ * (and motion is allowed) the gold fills in as the reader walks down the
+ * steps; otherwise it is simply drawn whole.
+ * ========================================================================== */
+.pp-intro {
+  padding-bottom: 0;
+}
+
+.pp-intro__statement {
+  max-width: 24ch;
+}
+
+.pp-steps {
+  --num-w: 3.5rem;
+  position: relative;
+  display: grid;
+  gap: clamp(4rem, 2rem + 6vw, 8rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line under the numerals: a hairline, with the gold laid over it. */
+.pp-steps::before,
+.pp-steps::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--num-w) / 2);
+  bottom: calc(var(--num-w) / 2);
+  left: calc(var(--num-w) / 2);
+  width: 2px;
+  border-radius: 2px;
+  translate: -50% 0;
+}
+
+.pp-steps::before {
+  background-color: var(--color-hairline);
+}
+
+.pp-steps::after {
+  background-color: var(--seam);
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  html.motion .pp-steps::after {
+    animation: pp-veta linear both;
+    animation-timeline: view();
+    animation-range: cover 15% cover 75%;
+  }
+}
+
+@keyframes pp-veta {
+  from {
+    scale: 1 0;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+.pp-step {
+  display: grid;
+  grid-template-columns: var(--num-w) minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 0 clamp(1.5rem, 1rem + 3vw, 5rem);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.pp-step__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: var(--num-w);
+  height: var(--num-w);
+  border: 1px solid var(--color-hairline);
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  font-size: var(--fs-xl);
+}
+
+.pp-step__title {
+  margin: 0.35rem 0 1.5rem;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.pp-step__verse {
+  margin-bottom: 1.5rem;
+}
+
+.pp-step__body {
+  max-width: 52ch;
+  margin: 0 0 1.75rem;
+  color: var(--color-muted);
+  line-height: var(--lh-prose);
+}
+
+.pp-step__media {
+  justify-self: end;
+  width: 100%;
+  max-width: 24rem;
+  box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-steps::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .pp-steps {
+    --num-w: 2.75rem;
+  }
+
+  .pp-step {
+    grid-template-columns: var(--num-w) minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .pp-step__num {
+    font-size: var(--fs-lg);
+  }
+
+  .pp-step__title {
+    margin-top: 0.15rem;
+  }
+
+  .pp-step__media {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 17rem;
+    margin-top: 2.5rem;
+  }
+}
