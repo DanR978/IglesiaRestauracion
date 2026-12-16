@@ -91,9 +91,9 @@ export const SEASON_CONTENT = Object.freeze({
     name: 'Acción de Gracias',
     greeting: 'Dad gracias en todo',
     glyph: 'wheat',
-    verse: { ref: '1 Tesalonicenses 5:18', text: 'Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.' },
-    message: 'Contamos lo que Dios ha hecho este año. Ven a dar gracias con nosotros.',
-    cta: { label: 'Dar gracias en todo', href: '/accion-de-gracias/' },
+    verse: { ref: 'Salmos 107:1', text: 'Alabad a Jehová, porque él es bueno; Porque para siempre es su misericordia.' },
+    message: 'Hacemos memoria de lo que Dios ha hecho y se lo agradecemos juntos. Ven a dar gracias con nosotros.',
+    cta: { label: 'Razones para dar gracias', href: '/accion-de-gracias/' },
   },
   invierno: {
     name: 'Invierno',

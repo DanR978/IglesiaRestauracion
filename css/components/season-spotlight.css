@@ -1,0 +1,134 @@
+/* ============================================================================
+ * components/season-spotlight.css — the homepage season band (D-042)
+ * Filled by js/app/season-spotlight.js on <section id="seasonSpotlight"
+ * class="season-spotlight section--night grain" hidden>. Night surface, so
+ * this is the one place --season-accent is allowed (the glyph only).
+ * Wide: greeting and message on the left, the verse on the right behind a
+ * hairline. ≤768: greeting, verse, message, action, stacked.
+ * ========================================================================== */
+.season-spotlight {
+  padding-block: var(--space-section-tight);
+}
+
+.season-spotlight[hidden] {
+  display: none;
+}
+
+.season-spotlight__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "head verse"
+    "foot verse";
+  align-items: start;
+  gap: 2rem clamp(2.5rem, 1rem + 5vw, 7rem);
+}
+
+.season-spotlight__head {
+  grid-area: head;
+}
+
+.season-spotlight__foot {
+  grid-area: foot;
+  align-self: end;
+}
+
+.season-spotlight__name {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0 0 1.5rem;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.season-spotlight__glyph {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--season-accent);
+}
+
+.season-spotlight__glyph .season-glyph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Candle light (Adviento, Navidad): a soft halo that breathes slowly. Held
+   still until the band is on screen (.is-live), and under reduced motion. */
+.season-spotlight__glyph[data-ambient="candle"]::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--season-accent) 34%, transparent) 0%, transparent 68%);
+  opacity: 0.7;
+  animation: season-candle 6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  animation-play-state: paused;
+}
+
+.season-spotlight.is-live .season-spotlight__glyph[data-ambient="candle"]::before {
+  animation-play-state: running;
+}
+
+@keyframes season-candle {
+  from { opacity: 0.45; transform: scale(0.92); }
+  to   { opacity: 0.9;  transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-spotlight__glyph[data-ambient="candle"]::before {
+    animation: none;
+  }
+}
+
+.season-spotlight__title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--night-ink);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.season-spotlight__message {
+  max-width: 42ch;
+  margin: 0 0 1.75rem;
+  color: var(--night-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.season-spotlight .season-spotlight__verse {
+  grid-area: verse;
+  align-self: center;
+  padding: 0.5rem 0 0.5rem clamp(2rem, 1rem + 3vw, 4rem);
+  border-left: 1px solid rgb(244 232 210 / .16);
+  border-radius: 0;
+}
+
+.season-spotlight__verse .verse__text p {
+  max-width: 30ch;
+}
+
+@media (max-width: 768px) {
+  .season-spotlight__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "verse"
+      "foot";
+    gap: 2rem;
+  }
+
+  .season-spotlight .season-spotlight__verse {
+    padding: 0 0 0 1.25rem;
+  }
+}
