@@ -1,0 +1,156 @@
+/* ============================================================================
+ * pages/privacy.css — /poliza-de-privacidad/ (D-042)
+ * The legal notice is a Termly export pasted verbatim (it must stay
+ * byte-identical), full of inline font sizes, greys, Arial and black table
+ * borders. Inline styles can only be beaten with !important, so this file is
+ * the one sanctioned place for it: everything inside .prv-legal speaks the
+ * site's type and ink instead.
+ * ========================================================================== */
+.prv-section {
+  padding-top: 0;
+}
+
+.prv-legal {
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  line-height: var(--lh-prose);
+  overflow-wrap: break-word;
+}
+
+.prv-legal :is([style], [data-custom-class], [data-custom-class] *, li):not(h1, h2, h3, a) {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+.prv-legal h1,
+.prv-legal h2,
+.prv-legal h3 {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+.prv-legal h1 {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-xl);
+}
+
+/* The notice title is an h2 (the page title is the h1); keep its title look. */
+.prv-legal [data-custom-class="title"] h2 {
+  margin: 0 0 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: var(--fs-xl);
+}
+
+.prv-legal h2 {
+  margin: 2.5rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-hairline);
+  font-size: var(--fs-lg);
+}
+
+.prv-legal h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: var(--fs-md);
+}
+
+.prv-legal span[data-custom-class="subtitle"][data-custom-class] {
+  color: var(--color-muted) !important;
+  font-size: var(--fs-sm) !important;
+}
+
+.prv-legal a,
+.prv-legal a * {
+  color: var(--color-link) !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  overflow-wrap: anywhere;
+}
+
+.prv-legal a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.prv-legal a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prv-legal ul {
+  margin-block: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.prv-legal li + li {
+  margin-top: 0.4rem;
+}
+
+.prv-legal [id] {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+/* The export renders each row as its own <table>; margin 0 lets them read
+   as one. */
+.prv-legal table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.prv-legal :is(td, th) {
+  padding: 0.75rem;
+  border-color: var(--color-hairline) !important;
+  vertical-align: top;
+}
+
+.prv-credit {
+  max-width: var(--measure);
+  margin-top: var(--space-section-tight);
+  opacity: .7;
+}
+
+@media (max-width: 600px) {
+  .prv-legal thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .prv-legal table,
+  .prv-legal tbody,
+  .prv-legal tr,
+  .prv-legal td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .prv-legal tr {
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .prv-legal td {
+    padding: 0.35rem 0;
+    border: 0 !important;
+    text-align: left !important;
+  }
+}
+
+/* The export spaces paragraphs with empty <div><br></div>s; keep a small,
+   even rhythm instead of the stacked line-height gaps. */
+.prv-legal div:has(> br:only-child) {
+  height: 0.5em;
+}
+
+.prv-legal div:has(> br:only-child) > br {
+  display: none;
+}

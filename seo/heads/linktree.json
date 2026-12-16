@@ -1,6 +1,5 @@
 {
-  "description": "Todos nuestros enlaces en un solo lugar: Sitio web, Facebook, TikTok, YouTube e Instagram. Abre dentro de la app en redes sociales.",
-  "ogImage": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/churchLogo_coloredBG.png",
+  "description": "Todos los enlaces de Iglesia Restauración Divina en un solo lugar: planea tu visita, sermones, Facebook, Instagram, YouTube, TikTok y WhatsApp.",
   "canonical": "https://www.irdlex.org/linktree/",
   "jsonld": [
     {
@@ -15,12 +14,12 @@
         "postalCode": "40503"
       },
       "telephone": "+1 859 270 8521",
-      "url": "https://www.irdlex.org/links",
+      "url": "https://www.irdlex.org/",
       "sameAs": [
-        "https://www.facebook.com/iglesia.restauracion2016/",
+        "https://www.facebook.com/iglesiarestauracionlex1/",
         "https://www.instagram.com/iglesiarestauracion.divina",
         "https://www.tiktok.com/@iglesia.restaurac91",
-        "https://www.youtube.com/channel/UCIrKtgR89PjeEJMHPDuomQw"
+        "https://www.youtube.com/@Lex.IglesiaRestauracionDivina"
       ]
     }
   ]

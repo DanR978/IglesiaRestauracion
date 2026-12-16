@@ -60,23 +60,360 @@
     <!-- /BUILD-HEAD -->
   </head>
 
-<body>
-  <main class="nf">
-    <img class="nf__logo"
-         src="https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/light-church-logo.ico"
-         alt="Iglesia Restauración Divina">
-    <p class="nf__code">404</p>
-    <h1 class="nf__title">No encontramos esta página</h1>
-    <p class="nf__text">
-      Puede que el enlace haya cambiado o que la página ya no exista.
-      Te llevamos de vuelta a casa.
-    </p>
-    <div class="nf__actions">
-      <a href="/" class="ird-btn ird-btn--teal">Volver al inicio</a>
-      <a href="/visitanos" class="ird-btn ird-btn--outline ird-btn--teal">Planea tu visita</a>
-      <a href="/contacto/" class="ird-btn ird-btn--outline ird-btn--teal">Contáctanos</a>
+<body class="page-not-found">
+  <header id="header" data-tone="solid">
+<!-- BUILD-INLINE:header -->
+<svg class="site-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="ird-mark" viewBox="0 0 2142 858"><g transform="matrix(1,0,0,1,-1114.9,-121.047)"><g transform="matrix(1.5051,0,0,1.5051,-523.55,-451.944)"><path d="M2327.78,949.76C2315.34,947.87 2300.96,942.16 2278.11,930.02C2236.35,907.84 2218.45,902.95 2182.79,903.99C2155.9,904.77 2135.14,908.84 2095.5,921.13C2064.66,930.68 2047.69,934.65 2021.25,938.53C2012.02,939.88 2002.63,940.3 1981.11,940.31C1951.94,940.32 1941.63,939.37 1923.28,934.98L1915.63,933.14L1904.22,936.94C1880.69,944.78 1859.76,947.95 1831.83,947.92C1796.23,947.88 1763.73,942.34 1724.89,929.68C1703.46,922.7 1700.77,919.88 1704.18,907.99C1706.3,900.61 1709.86,894.49 1715.65,888.3C1725.87,877.35 1740.55,869.93 1777.42,857.05C1804.42,847.62 1815.43,842.67 1824.01,836.13C1829.51,831.92 1835.12,824.47 1835.12,821.35C1835.12,818.93 1829.32,816.87 1810.03,812.4C1784.33,806.44 1778.4,802.83 1775.88,791.64C1773.72,782.09 1778.59,773.6 1794,760.06C1799.23,755.46 1805.2,750.06 1807.27,748.06L1811.04,744.41L1811.04,604.7L1757.66,604.7L1754.25,601.29L1750.83,597.88L1750.83,576.43C1750.83,545.91 1748.93,547.51 1785.35,547.51L1810.93,547.51L1811.23,508.08C1811.51,471.89 1811.69,468.43 1813.37,465.86C1816.71,460.77 1819.81,460.22 1844.87,460.22C1869.87,460.22 1873.3,460.89 1875.98,466.24C1876.91,468.11 1877.23,478.67 1877.25,508.13L1877.26,547.51L1903.4,547.51C1940.43,547.51 1938.73,546.05 1938.27,577.65L1937.96,598.64L1932.4,604.2L1877.26,604.8L1877.26,677.13C1877.26,761.13 1878.5,752.1 1864.95,766.85L1857,775.52L1859.86,777.42C1864.24,780.36 1874.53,783.09 1887.8,784.86C1894.42,785.74 1901.87,786.94 1904.35,787.54C1919.66,791.21 1929.44,802.85 1929.44,817.39C1929.44,830.59 1922.85,844.18 1904.81,868.2C1897.39,878.08 1890.31,888.1 1889.06,890.49L1886.79,894.82L1889.8,897.27C1893.57,900.32 1908.19,907.54 1912.25,908.35C1918.33,909.57 1943.03,893.83 1958.86,878.66C1979.41,858.96 1993.19,836.04 2000.49,809.39L2003.1,799.86L2003.43,654.37C2003.74,519.97 2003.64,508.35 2002.06,501.87C1999.15,489.99 1992.73,475.75 1985.31,464.73C1979.72,456.45 1962.66,439.72 1953.24,433.28C1935.19,420.95 1910.51,411.17 1885.61,406.46C1868.73,403.27 1840.51,402.11 1823.48,403.9C1781.16,408.35 1743.73,424.08 1718.5,448.02C1703.21,462.54 1692.42,479.25 1686.67,497.35C1684.61,503.84 1684.59,505.1 1684.32,676.46C1684.06,837.61 1683.93,849.43 1682.28,855.05C1677.92,869.95 1670.47,881.67 1657.39,894.21C1617.63,932.32 1538.16,951.09 1466.88,939.21C1442.05,935.07 1422.05,928.18 1394.63,914.33C1367.13,900.44 1351.23,895 1324.9,890.49C1313.64,888.56 1308.22,888.25 1285.27,888.26C1257.94,888.26 1250.74,888.92 1225.56,893.68C1194.13,899.63 1157.88,910.92 1116.7,927.61C1100.82,934.04 1099.71,934.29 1095.33,932.46C1091.28,930.77 1088.6,926.49 1088.6,921.72C1088.6,916.29 1093.35,912.82 1109.67,906.3C1163.75,884.74 1200.43,874.19 1243.15,867.92C1253.16,866.45 1261.7,866.09 1285.77,866.12C1312.29,866.15 1317.42,866.42 1328.91,868.4C1357.12,873.26 1375.98,879.72 1405.31,894.57C1415.17,899.56 1427.64,905.23 1433.02,907.17C1467.51,919.62 1504.63,923.28 1544.14,918.13C1597.83,911.13 1642.72,887.49 1656.73,858.83L1661.03,850.03L1662.05,499.85L1664.21,493.16C1679.45,445.84 1716.79,410.38 1770.17,392.55C1795.12,384.21 1818.16,380.64 1846.66,380.7C1873.6,380.76 1896.62,384.36 1919.75,392.12C1973.78,410.26 2010.18,446.59 2023.7,495.89C2025.82,503.61 2025.88,505.65 2026.4,589.61C2026.69,636.82 2026.48,704.34 2025.94,739.66C2025.02,799.86 2024.82,804.41 2022.83,812.4C2012.94,852.08 1988.02,888.02 1953.69,912.13L1947.34,916.59L1953.19,917.43C1963.57,918.91 2003.01,918.28 2016.73,916.42C2041.98,912.99 2056.67,909.59 2088.97,899.69C2126.41,888.21 2147.76,883.63 2173.19,881.64C2209.88,878.75 2240.02,885.21 2275.6,903.59C2309.49,921.09 2315.17,923.74 2323.17,925.77C2351.69,933.03 2406.72,919.3 2478.42,887.04C2500.29,877.2 2502.75,876.8 2508.11,882.17C2511.4,885.45 2511.61,886.05 2511.12,890.44C2510.72,894.08 2509.93,895.72 2507.74,897.49C2501.54,902.49 2445.88,925.85 2420.11,934.27C2382.36,946.61 2346.58,952.61 2327.78,949.76ZM1868.7,922.86C1875.31,921.69 1881.06,920.38 1881.48,919.96C1881.9,919.54 1879.58,917.25 1876.32,914.88C1873.05,912.5 1869.11,908.71 1867.55,906.46C1865.09,902.9 1864.72,901.45 1864.74,895.27C1864.76,889.01 1865.21,887.32 1868.5,881.14C1870.55,877.27 1876.05,869.15 1880.72,863.08C1898.63,839.8 1905.93,827.84 1906.44,820.93C1907.23,810.28 1907.13,810.23 1879.77,806.38C1848.64,802 1831.19,788.56 1835.01,771.91C1836.34,766.14 1838.19,763.34 1847.6,752.79L1854.68,744.86L1855.19,666.67L1855.69,588.49L1858.96,585.56L1862.24,582.63L1916.49,582.63L1915.89,570.09L1888.46,569.59L1861.04,569.08L1858.11,565.81L1855.19,562.53L1855.19,483.3L1834.11,483.3L1834.11,521.98C1834.11,554.33 1833.87,561.13 1832.62,563.56C1829.53,569.52 1829.17,569.59 1799.78,569.59L1772.91,569.59L1772.91,582.63L1799.05,582.63C1820.45,582.63 1825.72,582.91 1828.13,584.15C1834.36,587.37 1834.12,583.85 1834.11,670.63C1834.11,749.05 1834.09,749.72 1832.01,753.13C1829.6,757.09 1818.09,768.72 1806.7,778.7C1802.39,782.48 1799.23,785.94 1799.68,786.39C1800.13,786.84 1808.37,789.03 1817.98,791.26C1836.9,795.65 1845.82,799.18 1850.96,804.32C1856.1,809.46 1857.62,813.13 1857.66,820.48C1857.71,829.36 1852.75,839.62 1844.46,847.79C1832.38,859.7 1819.25,866.34 1782.44,879.17C1752.98,889.44 1742.19,894.55 1734.12,902.06L1728.28,907.5L1735.29,909.69C1757.02,916.49 1786.08,922.63 1806.52,924.72C1821.85,926.29 1854.93,925.3 1868.7,922.86Z" fill="currentColor" fill-rule="evenodd"/></g></g></symbol>
+    <symbol id="ird-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ird-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="site-bar">
+    <div class="site-bar__inner">
+        <a class="site-brand" href="/" aria-label="Iglesia Restauración Divina, inicio">
+            <svg class="site-brand__mark" viewBox="0 0 2142 858" aria-hidden="true" focusable="false"><use href="#ird-mark"/></svg>
+            <span class="site-brand__name" aria-hidden="true"><span class="site-brand__pre">Iglesia</span> Restauración Divina</span>
+        </a>
+
+        <nav class="site-mega" aria-label="Principal">
+            <ul class="site-mega__list">
+                <li class="site-mega__item">
+                    <button class="site-mega__trigger" type="button" aria-expanded="false" aria-controls="mega-nosotros">
+                        Nosotros<svg class="site-mega__chevron" aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                    </button>
+                    <div class="site-mega__panel" id="mega-nosotros">
+                        <ul class="site-mega__links">
+                            <li><a class="site-mega__link" href="/quienes-somos/"><span class="site-mega__label">Quiénes somos</span><span class="site-mega__blurb">Nuestra historia y nuestro pastor.</span></a></li>
+                            <li><a class="site-mega__link" href="/lideres/"><span class="site-mega__label">Nuestros líderes</span><span class="site-mega__blurb">Las personas que sirven en cada ministerio.</span></a></li>
+                            <li><a class="site-mega__link" href="/vision-valores/"><span class="site-mega__label">Visión y valores</span><span class="site-mega__blurb">Para qué existimos y qué nos guía.</span></a></li>
+                            <li><a class="site-mega__link" href="/doctrina/"><span class="site-mega__label">Doctrina</span><span class="site-mega__blurb">Lo que creemos, con la Biblia abierta.</span></a></li>
+                        </ul>
+                        <figure class="site-mega__photo">
+                            <img src="/resources/media/img/iglesia-640.webp" alt="" loading="lazy" decoding="async" width="640" height="279">
+                            <figcaption>Una familia en Lexington</figcaption>
+                        </figure>
+                    </div>
+                </li>
+                <li class="site-mega__item">
+                    <button class="site-mega__trigger" type="button" aria-expanded="false" aria-controls="mega-conectate">
+                        Conéctate<svg class="site-mega__chevron" aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                    </button>
+                    <div class="site-mega__panel" id="mega-conectate">
+                        <ul class="site-mega__links">
+                            <li><a class="site-mega__link" href="/visitanos/"><span class="site-mega__label">Visítanos</span><span class="site-mega__blurb">Horarios, cómo llegar y qué esperar.</span></a></li>
+                            <li><a class="site-mega__link" href="/proximos-pasos/"><span class="site-mega__label">Próximos pasos</span><span class="site-mega__blurb">Salvación, bautismo y servir.</span></a></li>
+                            <li><a class="site-mega__link" href="/discipulado/"><span class="site-mega__label">Discipulado</span><span class="site-mega__blurb">Grupos que crecen juntos cada semana.</span></a></li>
+                            <li><a class="site-mega__link" href="/contacto/"><span class="site-mega__label">Contáctanos</span><span class="site-mega__blurb">Escríbenos o llámanos.</span></a></li>
+                        </ul>
+                        <figure class="site-mega__photo">
+                            <img src="/resources/media/img/hermanos-640.webp" alt="" loading="lazy" decoding="async" width="640" height="533">
+                            <figcaption>Hay un lugar para ti</figcaption>
+                        </figure>
+                    </div>
+                </li>
+                <li class="site-mega__item">
+                    <button class="site-mega__trigger" type="button" aria-expanded="false" aria-controls="mega-eventos">
+                        Eventos<svg class="site-mega__chevron" aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                    </button>
+                    <div class="site-mega__panel" id="mega-eventos">
+                        <ul class="site-mega__links">
+                            <li><a class="site-mega__link" href="/eventos/"><span class="site-mega__label">Próximos eventos</span><span class="site-mega__blurb">Lo que viene en la familia.</span></a></li>
+                            <li><a class="site-mega__link" href="/eventos/?view=month"><span class="site-mega__label">Calendario</span><span class="site-mega__blurb">El mes de un vistazo.</span></a></li>
+                        </ul>
+                        <figure class="site-mega__photo">
+                            <img src="/resources/media/img/personas-640.webp" alt="" loading="lazy" decoding="async" width="640" height="1137">
+                            <figcaption>Celebramos juntos</figcaption>
+                        </figure>
+                    </div>
+                </li>
+                <li class="site-mega__item">
+                    <button class="site-mega__trigger" type="button" aria-expanded="false" aria-controls="mega-media">
+                        Media<svg class="site-mega__chevron" aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                    </button>
+                    <div class="site-mega__panel" id="mega-media">
+                        <ul class="site-mega__links">
+                            <li><a class="site-mega__link" href="/sermones/"><span class="site-mega__label">Sermones</span><span class="site-mega__blurb">La Palabra de cada domingo.</span></a></li>
+                            <li><a class="site-mega__link" href="/galeria/"><span class="site-mega__label">Galería</span><span class="site-mega__blurb">Momentos de la familia.</span></a></li>
+                        </ul>
+                        <figure class="site-mega__photo">
+                            <img src="/resources/media/img/home-hero-640.webp" alt="" loading="lazy" decoding="async" width="640" height="360">
+                            <figcaption>Cada domingo, en español</figcaption>
+                        </figure>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="site-bar__actions">
+            <a class="season-pill site-bar__season" data-season-pill href="/navidad/" hidden>Navidad</a>
+            <a class="site-bar__give" href="/donacion/">Dar</a>
+            <a class="ird-btn ird-btn--primary ird-btn--sm site-bar__cta" href="/visitanos/">Planea tu visita</a>
+            <button id="siteMenuToggle" class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu">
+                <span class="site-menu-toggle__icon" aria-hidden="true"></span>
+                <span class="site-menu-toggle__label">Menú</span>
+            </button>
+            <a class="site-menu-fallback" href="#footer-nav">Menú</a>
+        </div>
     </div>
+</div>
+
+<div id="siteMenu" class="site-menu grain" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="site-menu__top">
+        <a class="site-brand" href="/" aria-label="Iglesia Restauración Divina, inicio">
+            <svg class="site-brand__mark" viewBox="0 0 2142 858" aria-hidden="true" focusable="false"><use href="#ird-mark"/></svg>
+        </a>
+        <button class="site-menu__close" type="button" data-menu-close>
+            Cerrar<span class="site-menu__close-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <nav class="site-menu__nav" aria-label="Menú principal">
+        <ul class="site-menu__groups">
+            <li class="site-menu__group">
+                <button class="site-menu__group-toggle" type="button" aria-expanded="false" aria-controls="menu-nosotros">
+                    Nosotros<svg aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                </button>
+                <div class="site-menu__panel" id="menu-nosotros">
+                    <ul class="site-menu__links">
+                        <li><a href="/quienes-somos/">Quiénes somos</a></li>
+                        <li><a href="/lideres/">Nuestros líderes</a></li>
+                        <li><a href="/vision-valores/">Visión y valores</a></li>
+                        <li><a href="/doctrina/">Doctrina</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="site-menu__group">
+                <button class="site-menu__group-toggle" type="button" aria-expanded="false" aria-controls="menu-conectate">
+                    Conéctate<svg aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                </button>
+                <div class="site-menu__panel" id="menu-conectate">
+                    <ul class="site-menu__links">
+                        <li><a href="/visitanos/">Visítanos</a></li>
+                        <li><a href="/proximos-pasos/">Próximos pasos</a></li>
+                        <li><a href="/discipulado/">Discipulado</a></li>
+                        <li><a href="/contacto/">Contáctanos</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="site-menu__group">
+                <button class="site-menu__group-toggle" type="button" aria-expanded="false" aria-controls="menu-eventos">
+                    Eventos<svg aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                </button>
+                <div class="site-menu__panel" id="menu-eventos">
+                    <ul class="site-menu__links">
+                        <li><a href="/eventos/">Próximos eventos</a></li>
+                        <li><a href="/eventos/?view=month">Calendario</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="site-menu__group">
+                <button class="site-menu__group-toggle" type="button" aria-expanded="false" aria-controls="menu-media">
+                    Media<svg aria-hidden="true" focusable="false"><use href="#ird-chevron"/></svg>
+                </button>
+                <div class="site-menu__panel" id="menu-media">
+                    <ul class="site-menu__links">
+                        <li><a href="/sermones/">Sermones</a></li>
+                        <li><a href="/galeria/">Galería</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="site-menu__group">
+                <a class="site-menu__direct" href="/donacion/">Dar</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="site-menu__foot">
+        <a class="season-pill" data-season-pill href="/navidad/" hidden>Navidad</a>
+        <a class="ird-btn ird-btn--primary site-menu__cta" href="/visitanos/">Planea tu visita</a>
+        <ul class="rhythm rhythm--compact" data-rhythm aria-label="Horario semanal">
+            <li class="rhythm__item" data-dow="0" data-start="14:00" data-end="16:00"><span class="rhythm__day">Domingo</span><span class="rhythm__time">2:00 PM</span><span class="rhythm__name">Adoración</span></li>
+            <li class="rhythm__item" data-dow="2" data-start="19:00" data-end="20:30"><span class="rhythm__day">Martes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Estudio bíblico</span></li>
+            <li class="rhythm__item" data-dow="5" data-start="19:00" data-end="20:30"><span class="rhythm__day">Viernes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Oración</span></li>
+        </ul>
+        <p class="site-menu__address">
+            2601 Clays Mill Rd, Lexington, KY 40503
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503" target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        </p>
+        <ul class="site-menu__social">
+            <li><a href="https://www.facebook.com/iglesiarestauracionlex1/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/iglesiarestauracion.divina" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/@Lex.IglesiaRestauracionDivina" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+            <li><a href="https://wa.me/18592708521?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20de%20Iglesia%20Restauraci%C3%B3n%20Divina." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a></li>
+        </ul>
+    </div>
+</div>
+<!-- /BUILD-INLINE:header -->
+</header>
+
+  <main id="main" class="nf" data-nf>
+    <section class="nf__intro container">
+      <p class="label nf__code">Error 404</p>
+      <h1 class="nf__title" data-rise>Te saliste del camino.</h1>
+      <p class="lead nf__lead">
+        La página que buscas no existe o cambió de dirección. No pasa nada:
+        el camino de vuelta está aquí.
+      </p>
+    </section>
+
+    <div class="nf-path" data-nf-path>
+      <svg class="nf-path__line" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="nfGroundClip" clipPathUnits="userSpaceOnUse"><rect x="-10" y="-40" width="410" height="140"/><rect x="600" y="-40" width="410" height="140"/></clipPath>
+          <clipPath id="nfBridgeClip" clipPathUnits="userSpaceOnUse"><rect class="nf-path__reach" x="400" y="-40" width="200" height="140"/></clipPath>
+        </defs>
+        <path class="nf-path__ground" d="M0 34C70 22 132 20 204 28S330 44 410 38 528 18 604 22 742 44 820 40 942 26 1000 30"/>
+        <path class="nf-path__bridge" clip-path="url(#nfBridgeClip)" d="M0 34C70 22 132 20 204 28S330 44 410 38 528 18 604 22 742 44 820 40 942 26 1000 30"/>
+      </svg>
+      <div class="nf-path__handle" role="slider" tabindex="0" hidden
+           aria-label="Une la línea" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           aria-valuetext="La línea está rota"></div>
+    </div>
+
+    <section class="nf__ways container" aria-labelledby="nfWaysTitle">
+      <div class="nf__prompt" hidden>
+        <p class="nf__hint">Arrastra el punto hasta el otro lado, o deja que te llevemos.</p>
+        <button type="button" class="ird-btn ird-btn--ghost nf__join">Volver al camino</button>
+      </div>
+      <nav class="nf__nav" aria-labelledby="nfWaysTitle">
+        <p class="nf__nav-title" id="nfWaysTitle">¿A dónde quieres ir?</p>
+        <ul class="nf__links">
+          <li><a class="ird-btn ird-btn--primary" href="/">Ir al inicio</a></li>
+          <li><a class="ird-btn ird-btn--ghost" href="/visitanos/">Planea tu visita</a></li>
+          <li><a class="ird-btn ird-btn--ghost" href="/contacto/">Contáctanos</a></li>
+        </ul>
+      </nav>
+      <p class="sr-only" data-nf-status aria-live="polite"></p>
+    </section>
+
+    <section class="section nf__word">
+      <div class="container">
+        <figure class="verse nf__verse" data-verse-ref="Lucas 19:10">
+          <blockquote class="verse__text"><p>Porque el Hijo del Hombre vino a buscar y a salvar lo que se había perdido.</p></blockquote>
+          <figcaption class="verse__ref">Lucas 19:10</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
+
+  <footer id="footer">
+<!-- BUILD-INLINE:footer -->
+<!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
+<nav class="mobile-bar" aria-label="Acciones rápidas">
+  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
+    <i class="fas fa-play" aria-hidden="true"></i>
+    <span class="mobile-bar__label">Ver</span>
+  </a>
+  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
+    <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+    <span class="mobile-bar__label">Dar</span>
+  </a>
+  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
+    <i class="fas fa-location-dot" aria-hidden="true"></i>
+    <span class="mobile-bar__label">Visítanos</span>
+  </a>
+</nav>
+
+<!-- ─── Floating WhatsApp button — Spanish-speaking audience prefers WA ── -->
+<a href="https://wa.me/18592708521?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20de%20Iglesia%20Restauraci%C3%B3n%20Divina."
+   class="whatsapp-fab"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contáctanos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.745.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.495 2.49-1.27.158-.355.158-.66.114-1.04-.13-.92-2.6-1.7-2.6-1.7zM16 .5C7.45.5.5 7.45.5 16c0 3.04.857 5.95 2.485 8.45L.5 31.5l7.05-2.486A15.41 15.41 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5zm0 28.395c-2.572 0-5.06-.688-7.265-2.005l-.515-.315-5.36 1.92 1.92-5.36-.315-.515A12.85 12.85 0 0 1 2.605 16C2.605 8.605 8.605 2.605 16 2.605S29.395 8.605 29.395 16 23.395 28.895 16 28.895z"/>
+  </svg>
+</a>
+
+<div class="site-footer grain">
+  <div class="site-footer__inner container container--wide">
+    <div class="site-footer__intro">
+      <a class="site-footer__brand" href="/" aria-label="Iglesia Restauración Divina, inicio">
+        <svg viewBox="0 0 2142 858" aria-hidden="true" focusable="false"><use href="#ird-mark"/></svg>
+      </a>
+      <p class="site-footer__tagline">Amar hasta restaurar.</p>
+      <ul class="rhythm rhythm--compact" data-rhythm aria-label="Horario semanal">
+        <li class="rhythm__item" data-dow="0" data-start="14:00" data-end="16:00"><span class="rhythm__day">Domingo</span><span class="rhythm__time">2:00 PM</span><span class="rhythm__name">Servicio de adoración</span></li>
+        <li class="rhythm__item" data-dow="2" data-start="19:00" data-end="20:30"><span class="rhythm__day">Martes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Estudio bíblico</span></li>
+        <li class="rhythm__item" data-dow="5" data-start="19:00" data-end="20:30"><span class="rhythm__day">Viernes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Servicio de oración</span></li>
+      </ul>
+      <p class="site-footer__note">Todos los servicios son en español, en hora del Este.</p>
+    </div>
+
+    <nav id="footer-nav" class="site-footer__nav" aria-label="Mapa del sitio">
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Nosotros</h2>
+        <ul>
+          <li><a href="/quienes-somos/">Quiénes somos</a></li>
+          <li><a href="/lideres/">Nuestros líderes</a></li>
+          <li><a href="/vision-valores/">Visión y valores</a></li>
+          <li><a href="/doctrina/">Doctrina</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Conéctate</h2>
+        <ul>
+          <li><a href="/visitanos/">Visítanos</a></li>
+          <li><a href="/proximos-pasos/">Próximos pasos</a></li>
+          <li><a href="/discipulado/">Discipulado</a></li>
+          <li><a href="/contacto/">Contáctanos</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Eventos y media</h2>
+        <ul>
+          <li><a href="/eventos/">Próximos eventos</a></li>
+          <li><a href="/eventos/?view=month">Calendario</a></li>
+          <li><a href="/sermones/">Sermones</a></li>
+          <li><a href="/galeria/">Galería</a></li>
+          <li><a href="/donacion/">Dar</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col site-footer__col--contact">
+        <h2 class="site-footer__heading">Encuéntranos</h2>
+        <address>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503" target="_blank" rel="noopener">2601 Clays Mill Rd<br>Lexington, KY 40503<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="tel:+18592708521">(859) 270-8521</a>
+          <a href="mailto:contactanos@irdlex.org">contactanos@irdlex.org</a>
+        </address>
+        <ul class="site-footer__social">
+          <li><a href="https://www.facebook.com/iglesiarestauracionlex1/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.instagram.com/iglesiarestauracion.divina" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@Lex.IglesiaRestauracionDivina" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="site-footer__news">
+      <h2 class="site-footer__heading" id="footerNewsTitle">Recibe nuestras noticias</h2>
+      <p>Eventos y avisos de la iglesia en tu correo, una o dos veces al mes.</p>
+      <form class="newsletter__form site-footer__form" data-newsletter novalidate aria-labelledby="footerNewsTitle">
+        <input type="text" name="company" class="newsletter__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" name="email" class="newsletter__input" placeholder="tu@correo.com" autocomplete="email" aria-label="Correo electrónico" required>
+        <button type="submit" class="ird-btn ird-btn--light">Suscribirme</button>
+      </form>
+    </div>
+  </div>
+
+  <p class="site-footer__wordmark" aria-hidden="true" data-reveal>Restauración Divina</p>
+
+  <div class="site-footer__bottom container container--wide">
+    <p>© <span id="currentYear"></span> Iglesia Restauración Divina. Lexington, Kentucky.</p>
+    <ul>
+      <li><a href="/poliza-de-privacidad/">Política de privacidad</a></li>
+      <li><a href="/linktree/">Enlaces</a></li>
+    </ul>
+  </div>
+</div>
+<!-- /BUILD-INLINE:footer -->
+</footer>
+
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/pages/not-found.js"></script>
+  <script type="module" src="/js/utils/load-icons.js"></script>
+  <script type="module" src="/js/include.js"></script>
+  <script type="module" src="/js/components/page-transition.js"></script>
 </body>
 
 </html>

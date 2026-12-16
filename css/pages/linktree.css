@@ -1,188 +1,214 @@
-/* Local custom props scoped to this page only */
+/* ============================================================================
+ * pages/linktree.css — /linktree/, the link-in-bio page (D-042)
+ * A standalone night page (no site header/footer): the mark, the tagline,
+ * one column of large links. Opened mostly inside Instagram/TikTok/Facebook
+ * in-app browsers, so every target is ≥ 44px and the column is ≤ 30rem.
+ * ========================================================================== */
+html:has(body.page-linktree) {
+  background-color: var(--color-night);
+}
+
+body.page-linktree {
+  background-color: var(--color-night);
+}
+
 .lt {
-  --stagger-step: 340ms;
-  --fade-ease: cubic-bezier(.22, .61, .36, 1);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
+  --color-link: var(--night-ink);
+  --gold-ink: var(--night-gold);
+  --seam: var(--seam-on-night);
+  min-height: 100svh;
+  padding:
+    max(clamp(2.5rem, 2rem + 3vw, 4.5rem), env(safe-area-inset-top))
+    var(--gutter)
+    max(2.5rem, env(safe-area-inset-bottom));
+  background-color: var(--color-night);
+  color: var(--night-ink);
 }
 
-/* Page background + layout wrapper */
-.lt {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 30px 15px;
-  background: url("https://raw.githubusercontent.com/DanR978/IglesiaRestauracion/refs/heads/main/resources/media/images/linktree.png") no-repeat center center fixed;
-  background-size: cover;
-}
-
-/* Dark overlay for readability */
-.lt::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 0;
-}
-
-/* Container */
-.lt .linktree-container {
-  max-width: 420px;
+.lt__inner {
   width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+/* ── The mark and the name ───────────────────────────────────────────────── */
+.lt__head {
   text-align: center;
-  position: relative;
-  z-index: 1;
-  /* above overlay */
 }
 
-/* Optional logo (kept here if you add it later) */
-.lt .logo {
-  width: 100px;
+.lt__brand {
+  display: inline-block;
+  border-radius: var(--radius-sm);
+  color: var(--mark-cream);
+}
+
+.lt__brand:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 6px;
+}
+
+.lt__mark {
+  display: block;
+  width: clamp(9rem, 7rem + 8vw, 11.5rem);
+  height: auto;
+  aspect-ratio: 2142 / 858;
+  fill: currentColor;
+}
+
+.lt__name {
+  margin: 1.75rem 0 0;
+  color: var(--night-ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.lt__tagline {
+  margin: 0.35rem 0 0;
+  color: var(--night-ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.lt__head .seam {
+  margin-block: 1.25rem 0;
+}
+
+/* ── Links ───────────────────────────────────────────────────────────────── */
+.lt__group {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+}
+
+.lt__group-title {
+  margin: 0 0 0.75rem;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+}
+
+.lt__list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lt-link {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.875rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgb(244 232 210 / .22);
+  border-radius: var(--radius-lg);
+  color: var(--night-ink);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.lt-link i {
+  grid-row: 1 / span 2;
+  justify-self: center;
+  color: var(--night-muted);
+  font-size: var(--fs-md);
+}
+
+.lt-link__label,
+.lt-link__note {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.lt-link__note {
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+}
+
+.lt-link:hover {
+  border-color: rgb(244 232 210 / .5);
+  background-color: rgb(244 232 210 / .06);
+  color: var(--night-ink);
+  text-decoration: none;
+}
+
+.lt-link:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 3px;
+}
+
+/* The invitation: the page's one gold fill. */
+.lt-link--primary {
+  border-color: var(--cta-edge);
+  background-color: var(--cta-fill);
+  color: var(--cta-ink);
+}
+
+.lt-link--primary i,
+.lt-link--primary .lt-link__note {
+  color: var(--cta-ink);
+}
+
+.lt-link--primary:hover {
+  border-color: var(--cta-edge);
+  background-color: var(--cta-fill-hover);
+  color: var(--cta-ink);
+}
+
+/* In-season holiday page (filled by js/app/season-ui.js). The accent dot is
+   the only season colour on the page — it sits on night, as the brand asks. */
+.lt-link--season {
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  background-color: rgb(244 232 210 / .05);
+}
+
+.lt-link--season[hidden] {
+  display: none;
+}
+
+.lt-link--season::before {
+  content: "";
+  justify-self: center;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
-  margin-bottom: 15px;
-  border: 3px solid var(--color-white);
+  background-color: var(--season-accent);
 }
 
-/* Titles */
-.lt .lt-title {
-  margin: 2rem 0 0.5rem;
-  font-size: var(--fs-2xl);
-  font-family: var(--font-Signika);
-  color: var(--color-white);
+/* ── Address ─────────────────────────────────────────────────────────────── */
+.lt__foot {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(244 232 210 / .14);
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  text-align: center;
 }
 
-.lt .lt-connect {
-  font-size: var(--fs-2xl);
-  font-family: var(--font-Signika);
-  color: var(--color-white);
+.lt__foot p {
   margin: 0;
 }
 
-/* Links layout */
-.lt .links {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  justify-content: center;
-  height: 80vh;
-  max-height: 100%;
-}
-
-/* Buttons */
-.lt .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  text-decoration: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-weight: bold;
-  transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s;
-  width: 100%;
-  max-width: 350px;
-  /* fixed; replaced invalid minmax() usage */
-  margin: 0 auto;
-  /* center within column */
-  font-family: var(--font-Signika);
-}
-
-/* Icon size */
-.lt .btn i {
-  font-size: 1.2rem;
-}
-
-/* Mobile title sizing */
-@media (max-width: 480px) {
-  .lt .lt-connect {
-    font-size: var(--fs-3xl);
-  }
-}
-
-/* Platform hover styles */
-.lt .btn[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="TikTok"]:hover {
-  background: linear-gradient(to right, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="Instagram"]:hover {
-  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="Website"]:hover {
-  background: linear-gradient(to right, #2a6e4d, #34a853);
-  box-shadow: 0 4px 10px rgba(15, 157, 88, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-/* Animations */
-.lt .fade-in {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: fadeInUp .55s var(--fade-ease) forwards;
-}
-
-/* Cascading order */
-.lt .links>.btn:nth-of-type(1) {
-  animation-delay: calc(var(--stagger-step) * 1);
-}
-
-.lt .links>.btn:nth-of-type(2) {
-  animation-delay: calc(var(--stagger-step) * 2);
-}
-
-.lt .links>.btn:nth-of-type(3) {
-  animation-delay: calc(var(--stagger-step) * 3);
-}
-
-.lt .links>.btn:nth-of-type(4) {
-  animation-delay: calc(var(--stagger-step) * 4);
-}
-
-.lt .links>.btn:nth-of-type(5) {
-  animation-delay: calc(var(--stagger-step) * 5);
-}
-
-/* CONNECTATE comes after buttons */
-.lt .lt-connect.fade-in {
-  animation-delay: calc(var(--stagger-step) * 6);
-}
-
-/* Keyframes (global by spec, but harmless) */
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .lt .fade-in {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  .lt-link {
+    transition: none;
   }
 }
