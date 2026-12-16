@@ -87,7 +87,7 @@
     <!-- /BUILD-HEAD -->
   </head>
 
-  <body class="page-album-detail">
+  <body class="page-album-detail page-galeria-album">
 
     <header id="header" data-tone="over-hero">
 <!-- BUILD-INLINE:header -->
@@ -275,30 +275,41 @@
 <!-- /BUILD-INLINE:header -->
 </header>
 
-    <main>
-      <section class="page-hero" data-hero id="galAlbumHero">
-        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/adoracion-2-1280.webp" srcset="/resources/media/img/adoracion-2-640.webp 640w, /resources/media/img/adoracion-2-1280.webp 1280w, /resources/media/img/adoracion-2-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+    <main id="main">
+      <section class="page-hero" data-hero id="galAlbumHero" data-cover="pending">
+        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/iglesia-1280.webp" srcset="/resources/media/img/iglesia-640.webp 640w, /resources/media/img/iglesia-1280.webp 1280w, /resources/media/img/iglesia-1920.webp 1920w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
         <div class="page-hero__body container">
-          <h1 class="page-hero__title hero__page-title" id="galAlbumTitle">ÁLBUM</h1>
-          <p class="page-hero__lead hero__page-subtitle" id="galAlbumSubtitle">Cargando…</p>
+          <h1 class="page-hero__title" id="galAlbumTitle">Álbum</h1>
+          <p class="page-hero__lead" id="galAlbumSubtitle">Cargando…</p>
         </div>
       </section>
 
+      <section class="section section--tight gal-album-page">
+        <div class="container">
+          <a href="/galeria/" class="ird-btn ird-btn--link gal-back">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver a la galería
+          </a>
 
-      <section class="dg-back-section">
-        <a href="/galeria" class="dg-back">
-          <i class="fas fa-arrow-left"></i> Volver a la galería
-        </a>
+          <div class="gal-album-detail" id="galAlbumDetail">
+            <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando álbum...</div>
+          </div>
+
+          <div class="gal-grid" id="galGrid"></div>
+        </div>
       </section>
 
-      <section class="gal-album-detail" id="galAlbumDetail">
-        <div class="dscp-loading"><i class="fas fa-spinner fa-spin"></i> Cargando álbum…</div>
+      <section class="closing-cta">
+        <div class="container closing-cta__inner">
+          <p class="closing-cta__statement">Hay un lugar para ti en esta familia.</p>
+          <div>
+            <p class="closing-cta__body">La próxima vez que nos reunamos, nos encantaría verte. Domingos a las 2:00 PM, en español.</p>
+            <div class="closing-cta__actions">
+              <span class="closing-cta__action"><a class="ird-btn ird-btn--primary" href="/visitanos/">Planea tu visita</a><span class="seam" data-seam aria-hidden="true"></span></span>
+              <a class="ird-btn ird-btn--ghost-light" href="/galeria/">Más álbumes</a>
+            </div>
+          </div>
+        </div>
       </section>
-
-      <section class="gal-grid-section">
-        <div class="gal-grid" id="galGrid"></div>
-      </section>
-
     </main>
 
     <!-- Lightbox (filled by /js/components/lightbox.js) -->
@@ -326,15 +337,15 @@
 <!-- BUILD-INLINE:footer -->
 <!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
 <nav class="mobile-bar" aria-label="Acciones rápidas">
-  <a href="/sermones/" class="mobile-bar__btn">
+  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
     <i class="fas fa-play" aria-hidden="true"></i>
     <span class="mobile-bar__label">Ver</span>
   </a>
-  <a href="/donacion/" class="mobile-bar__btn">
+  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
     <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
     <span class="mobile-bar__label">Dar</span>
   </a>
-  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary">
+  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
     <i class="fas fa-location-dot" aria-hidden="true"></i>
     <span class="mobile-bar__label">Visítanos</span>
   </a>

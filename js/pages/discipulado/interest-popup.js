@@ -158,7 +158,7 @@ function renderSuccess(name) {
       <h2 class="sw-thanks__title">¡Gracias${first ? ', ' + escapeHtml(first) : ''}!</h2>
       <p class="sw-thanks__body">El pastor recibió tu interés y se pondrá en contacto contigo pronto.</p>
       <blockquote class="sw-thanks__verse">
-        "Confía en Jehová de todo tu corazón, y no te apoyes en tu propia prudencia."
+        «Fíate de Jehová de todo tu corazón, Y no te apoyes en tu propia prudencia.»
         <footer>— Proverbios 3:5</footer>
       </blockquote>
       <button type="button" class="sw-btn sw-btn--primary" id="ipClose">Cerrar</button>

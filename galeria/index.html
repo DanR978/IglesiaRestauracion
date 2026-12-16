@@ -119,7 +119,7 @@
     <!-- /BUILD-HEAD -->
   </head>
 
-  <body>
+  <body class="page-galeria">
 
     <header id="header" data-tone="over-hero">
 <!-- BUILD-INLINE:header -->
@@ -307,118 +307,109 @@
 <!-- /BUILD-INLINE:header -->
 </header>
 
-    <main>
+    <main id="main">
       <section class="page-hero" data-hero>
-        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/adoracion-2-1280.webp" srcset="/resources/media/img/adoracion-2-640.webp 640w, /resources/media/img/adoracion-2-1280.webp 1280w, /resources/media/img/adoracion-2-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/iglesia-1280.webp" srcset="/resources/media/img/iglesia-640.webp 640w, /resources/media/img/iglesia-1280.webp 1280w, /resources/media/img/iglesia-1920.webp 1920w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
         <div class="page-hero__body container">
-          <h1 class="page-hero__title hero__page-title">GALERÍA</h1>
-          <p class="page-hero__lead hero__page-subtitle">MOMENTOS DE NUESTRA FAMILIA EN CRISTO</p>
+          <h1 class="page-hero__title" data-rise>Galería</h1>
+          <p class="page-hero__lead">Momentos de nuestra familia en Cristo.</p>
         </div>
       </section>
 
-
-      <!-- ─── Intro ─── -->
-      <section class="container--centered-text-block">
-        <div class="centered-text-block__inner">
-          <h5 class="centered-text-block__subtitle animate-fade-in" data-threshold="1">EL ARCHIVO DE LA FAMILIA</h5>
-          <h2 class="centered-text-block__title animate-fade-in" data-threshold="1">
-            CADA FOTO ES UN TESTIMONIO <br> DE LA OBRA DE DIOS EN NUESTRA IGLESIA
-          </h2>
-          <p class="centered-text-block__body animate-fade-in" data-threshold="1">
-            Aquí guardamos los momentos donde Dios nos ha hablado, transformado y unido como familia.
-            Bautismos, noches de adoración, conferencias, jóvenes, evangelismo y todas las veces que
+      <section class="section gal-intro">
+        <div class="container split split--start">
+          <h2 class="section-head__title gal-intro__title">Cada foto es un testimonio de la obra de Dios en nuestra iglesia.</h2>
+          <p class="lead gal-intro__lead">
+            Aquí guardamos los momentos donde Dios nos ha hablado, transformado y unido como familia:
+            bautismos, noches de adoración, conferencias, jóvenes, evangelismo y todas las veces que
             simplemente nos hemos reunido para celebrar Su gracia.
           </p>
         </div>
       </section>
 
-      <!-- ─── Filters ─── -->
-      <section class="gal-filters">
-        <div class="gal-filterbar">
-          <button type="button" class="gal-fbtn" id="galFilterBtn" aria-haspopup="dialog">
-            <svg class="gal-fbtn__icon" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"/><circle cx="8" cy="6" r="2.5"/>
-              <line x1="3" y1="12" x2="21" y2="12"/><circle cx="16" cy="12" r="2.5"/>
-              <line x1="3" y1="18" x2="21" y2="18"/><circle cx="10" cy="18" r="2.5"/>
-            </svg>
-            <span>Filtrar</span>
-            <span class="gal-fbtn__badge" id="galFilterBadge" hidden>0</span>
-          </button>
-          <button type="button" class="gal-fbtn gal-fbtn--year" id="galYearBtn" aria-haspopup="dialog">
-            <span>Año: <strong id="galYearLabel">2026</strong></span>
-            <svg class="gal-fbtn__caret" viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
+      <!-- Most recent album: filled by js/pages/galeria/index.js -->
+      <section class="gal-featured" id="galFeatured" aria-labelledby="galFeaturedTitle" hidden>
+        <div class="container">
+          <h2 class="gal-featured__title" id="galFeaturedTitle">El álbum más reciente</h2>
+          <div class="gal-featured__strip" id="galFeaturedStrip"></div>
         </div>
       </section>
 
-      <!-- Filter popup -->
-      <div class="gal-modal" id="galFilterPop" hidden>
-        <div class="gal-modal__backdrop" data-gal-close></div>
-        <div class="gal-modal__panel" role="dialog" aria-label="Filtrar álbumes">
-          <div class="gal-modal__head">
-            <h3 class="gal-modal__title">Filtrar álbumes</h3>
-            <button type="button" class="gal-modal__close" data-gal-close aria-label="Cerrar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-            </button>
+      <section class="section gal-archive" aria-labelledby="galArchiveTitle">
+        <div class="container">
+          <div class="gal-archive__head">
+            <h2 class="section-head__title" id="galArchiveTitle">Todos los álbumes</h2>
+            <div class="gal-filterbar">
+              <button type="button" class="gal-fbtn" id="galFilterBtn" aria-haspopup="dialog">
+                <svg class="gal-fbtn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"/><circle cx="8" cy="6" r="2.5"/>
+                  <line x1="3" y1="12" x2="21" y2="12"/><circle cx="16" cy="12" r="2.5"/>
+                  <line x1="3" y1="18" x2="21" y2="18"/><circle cx="10" cy="18" r="2.5"/>
+                </svg>
+                <span>Filtrar</span>
+                <span class="gal-fbtn__badge" id="galFilterBadge" hidden>0</span>
+              </button>
+              <button type="button" class="gal-fbtn gal-fbtn--year" id="galYearBtn" aria-haspopup="dialog">
+                <span>Año: <strong id="galYearLabel">2026</strong></span>
+                <svg class="gal-fbtn__caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="gal-modal__body">
-            <label class="gal-search">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-              <input type="search" id="galSearch" placeholder="Buscar por título…" aria-label="Buscar álbumes">
-            </label>
-            <div class="gal-modal__label">Tipo de evento</div>
-            <div class="gal-checks" id="galTypeChecks"></div>
-          </div>
-          <div class="gal-modal__foot">
-            <button type="button" class="gal-btn gal-btn--ghost" id="galFilterClear">Limpiar</button>
-            <button type="button" class="gal-btn gal-btn--solid" id="galFilterApply">Ver álbumes</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- Year picker -->
-      <div class="gal-modal" id="galYearPop" hidden>
-        <div class="gal-modal__backdrop" data-gal-close></div>
-        <div class="gal-modal__panel gal-modal__panel--year" role="dialog" aria-label="Seleccionar año">
-          <div class="gal-modal__head">
-            <h3 class="gal-modal__title">Seleccionar año</h3>
-            <button type="button" class="gal-modal__close" data-gal-close aria-label="Cerrar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-            </button>
+          <!-- Dialogs sit right after their buttons so Tab reaches them. -->
+          <!-- Filter popup -->
+          <div class="gal-modal" id="galFilterPop" hidden>
+            <div class="gal-modal__backdrop" data-gal-close></div>
+            <div class="gal-modal__panel" role="dialog" aria-modal="true" aria-labelledby="galFilterTitle">
+              <div class="gal-modal__head">
+                <h3 class="gal-modal__title" id="galFilterTitle">Filtrar álbumes</h3>
+                <button type="button" class="gal-modal__close" data-gal-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+              <div class="gal-modal__body">
+                <label class="gal-search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <input type="search" id="galSearch" placeholder="Buscar por título" aria-label="Buscar álbumes">
+                </label>
+                <div class="gal-modal__label">Tipo de evento</div>
+                <div class="gal-checks" id="galTypeChecks"></div>
+              </div>
+              <div class="gal-modal__foot">
+                <button type="button" class="gal-btn gal-btn--ghost" id="galFilterClear">Limpiar</button>
+                <button type="button" class="gal-btn gal-btn--solid" id="galFilterApply">Ver álbumes</button>
+              </div>
+            </div>
           </div>
-          <div class="gal-wheel">
-            <div class="gal-wheel__scroll" id="galYearScroll"></div>
-            <div class="gal-wheel__band" aria-hidden="true"></div>
-          </div>
-          <div class="gal-modal__foot">
-            <button type="button" class="gal-btn gal-btn--solid gal-btn--full" id="galYearApply">Aceptar</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- ─── Featured (only if albums are flagged is_featured) ─── -->
-      <section class="gal-featured" id="galFeatured" hidden>
-        <div class="container--centered-text-block">
-          <div class="centered-text-block__inner">
-            <h5 class="centered-text-block__subtitle animate-fade-in" data-threshold="1">DESTACADOS</h5>
+          <!-- Year picker -->
+          <div class="gal-modal" id="galYearPop" hidden>
+            <div class="gal-modal__backdrop" data-gal-close></div>
+            <div class="gal-modal__panel gal-modal__panel--year" role="dialog" aria-modal="true" aria-labelledby="galYearTitle">
+              <div class="gal-modal__head">
+                <h3 class="gal-modal__title" id="galYearTitle">Elegir año</h3>
+                <button type="button" class="gal-modal__close" data-gal-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+              <div class="gal-wheel">
+                <div class="gal-wheel__scroll" id="galYearScroll" tabindex="0" aria-label="Años. Desliza o usa las flechas para elegir."></div>
+                <div class="gal-wheel__band" aria-hidden="true"></div>
+              </div>
+              <div class="gal-modal__foot">
+                <button type="button" class="gal-btn gal-btn--solid gal-btn--full" id="galYearApply">Aceptar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gal-years" id="galYears">
+            <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando galería...</div>
           </div>
         </div>
-        <div class="gal-featured__strip" id="galFeaturedStrip"></div>
       </section>
 
-      <!-- ─── Albums grouped by year ─── -->
-      <section class="gal-years" id="galYears">
-        <div class="dscp-loading"><i class="fas fa-spinner fa-spin"></i> Cargando galería…</div>
-      </section>
-
-          <!-- FAQ:auto -->
+      <!-- FAQ:auto -->
       <section class="section--accordion-faq">
         <div class="accordion-faq__wrapper">
           <div class="section-divider">
             <hr class="section-divider__line" />
-            <h2 class="section-divider__text animate-fade-in" data-threshold="1">Preguntas Frecuentes</h2>
+            <h2 class="section-divider__text">Preguntas frecuentes</h2>
             <hr class="section-divider__line" />
           </div>
 
@@ -458,21 +449,33 @@
         </div>
       </section>
 
+      <section class="closing-cta">
+        <div class="container closing-cta__inner">
+          <p class="closing-cta__statement">Estos momentos se viven mejor en persona.</p>
+          <div>
+            <p class="closing-cta__body">Te esperamos el domingo a las 2:00 PM. El servicio es en español y hay ministerio para niños durante todo el servicio.</p>
+            <div class="closing-cta__actions">
+              <span class="closing-cta__action"><a class="ird-btn ird-btn--primary" href="/visitanos/">Planea tu visita</a><span class="seam" data-seam aria-hidden="true"></span></span>
+              <a class="ird-btn ird-btn--ghost-light" href="/eventos/">Próximos eventos</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer id="footer">
 <!-- BUILD-INLINE:footer -->
 <!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
 <nav class="mobile-bar" aria-label="Acciones rápidas">
-  <a href="/sermones/" class="mobile-bar__btn">
+  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
     <i class="fas fa-play" aria-hidden="true"></i>
     <span class="mobile-bar__label">Ver</span>
   </a>
-  <a href="/donacion/" class="mobile-bar__btn">
+  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
     <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
     <span class="mobile-bar__label">Dar</span>
   </a>
-  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary">
+  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
     <i class="fas fa-location-dot" aria-hidden="true"></i>
     <span class="mobile-bar__label">Visítanos</span>
   </a>

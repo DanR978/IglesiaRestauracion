@@ -277,63 +277,55 @@
 
     <!-- Hero is filled by JS once the group loads -->
 
-    <main>
+    <main id="main">
       <section class="page-hero" data-hero id="dgHero">
-        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/estudio-1280.webp" srcset="/resources/media/img/estudio-640.webp 640w, /resources/media/img/estudio-1280.webp 1280w, /resources/media/img/estudio-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="page-hero__media"><img class="page-hero__img" src="/resources/media/img/estudio-1280.webp" srcset="/resources/media/img/estudio-640.webp 640w, /resources/media/img/estudio-1280.webp 1280w, /resources/media/img/estudio-1920.webp 1920w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
         <div class="page-hero__body container">
-          <h1 class="page-hero__title hero__page-title" id="dgHeroTitle">DISCIPULADO</h1>
-          <p class="page-hero__lead hero__page-subtitle" id="dgHeroSubtitle">Cargando grupo…</p>
+          <h1 class="page-hero__title" id="dgHeroTitle">Discipulado</h1>
+          <p class="page-hero__lead" id="dgHeroSubtitle">Cargando grupo…</p>
         </div>
       </section>
 
+      <section class="section section--tight dg-page">
+        <div class="container">
+          <a href="/discipulado/#grupos" class="ird-btn ird-btn--link dg-back">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Ver todos los grupos
+          </a>
 
-      <!-- Back link -->
-      <section class="dg-back-section">
-        <a href="/discipulado" class="dg-back">
-          <i class="fas fa-arrow-left"></i> Ver todos los grupos
-        </a>
-      </section>
+          <div class="dg-layout">
+            <!-- Loading / not-found / detail -->
+            <div class="dg-detail" id="dgDetail">
+              <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando detalles...</div>
+            </div>
 
-      <!-- Loading / error / not-found / detail container -->
-      <section class="dg-detail" id="dgDetail">
-        <div class="dscp-loading">
-          <i class="fas fa-spinner fa-spin"></i> Cargando detalles…
+            <!-- Signup CTA: opens the multi-step wizard popup -->
+            <aside class="dg-signup-cta" id="dgSignupWrap" hidden>
+              <h2 class="dg-signup-cta__title">¿Listo para unirte?</h2>
+              <p class="dg-signup-cta__lead">Llena un formulario corto y el pastor se pondrá en contacto contigo.</p>
+              <button type="button" class="ird-btn ird-btn--primary ird-btn--block" id="dgSubmit">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span>Quiero unirme a este grupo</span>
+              </button>
+              <p class="dg-signup-cta__legal">Tu información solo la verá el pastor y el liderazgo de la iglesia.</p>
+            </aside>
+          </div>
         </div>
       </section>
-
-      <!-- Signup form (filled in / shown only when group loads) -->
-      <!-- ─── Signup CTA — opens the multi-step wizard popup ───────────── -->
-      <section class="dg-signup-cta" id="dgSignupWrap" hidden>
-        <div class="dg-signup-cta__inner">
-          <h2 class="dg-signup-cta__title">¿Listo para unirte?</h2>
-          <p class="dg-signup-cta__lead">
-            Llena un formulario corto y el pastor se pondrá en contacto contigo.
-          </p>
-          <button type="button" class="ird-btn ird-btn--teal" id="dgSubmit">
-            <i class="fas fa-hand-holding-heart"></i>
-            <span>Quiero unirme a este grupo</span>
-          </button>
-          <p class="dg-signup-cta__legal">
-            Tu información solo la verá el pastor y el liderazgo de la iglesia.
-          </p>
-        </div>
-      </section>
-
     </main>
 
     <footer id="footer">
 <!-- BUILD-INLINE:footer -->
 <!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
 <nav class="mobile-bar" aria-label="Acciones rápidas">
-  <a href="/sermones/" class="mobile-bar__btn">
+  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
     <i class="fas fa-play" aria-hidden="true"></i>
     <span class="mobile-bar__label">Ver</span>
   </a>
-  <a href="/donacion/" class="mobile-bar__btn">
+  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
     <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
     <span class="mobile-bar__label">Dar</span>
   </a>
-  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary">
+  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
     <i class="fas fa-location-dot" aria-hidden="true"></i>
     <span class="mobile-bar__label">Visítanos</span>
   </a>
