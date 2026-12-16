@@ -76,7 +76,7 @@ function build() {
     const greeting = document.createElement('p');
     greeting.className = 'intro__greeting';
     greeting.innerHTML = seasonGlyph(holiday.glyph);
-    greeting.append(`${holiday.name}: ${holiday.greeting}`);
+    greeting.append(holiday.greeting);
     overlay.querySelector('.intro__stage').append(greeting);
   }
   return overlay;

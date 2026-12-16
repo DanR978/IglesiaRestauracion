@@ -92,7 +92,7 @@
   font-style: normal;
 }
 
-.site-footer__social {
+.site-footer__col .site-footer__social {
   display: flex;
   gap: 0.5rem;
   margin: 1.25rem 0 0;

@@ -7,7 +7,7 @@
  * ========================================================================== */
 .rhythm {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   margin: 0;
   padding: 0;
@@ -70,7 +70,9 @@
 }
 
 .section--band .rhythm__status,
-.section--night .rhythm__status {
+.section--night .rhythm__status,
+.site-footer .rhythm__status,
+.site-menu .rhythm__status {
   background-color: var(--night-ink);
   color: var(--color-night);
 }
@@ -108,6 +110,12 @@
   position: static;
   grid-column: 1 / -1;
   justify-self: start;
+}
+
+@media (max-width: 640px) {
+  .rhythm:not(.rhythm--compact) {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {

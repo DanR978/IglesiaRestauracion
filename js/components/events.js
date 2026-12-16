@@ -45,7 +45,10 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
   // MM/DD/YYYY
   const fmtDate = (dateStr) => {
     const [y, m, d] = (dateStr || '').split('-').map(Number);
-    return (y && m && d) ? `${pad(m)}/${pad(d)}/${y}` : (dateStr || '');
+    if (!(y && m && d)) return dateStr || '';
+    // "jueves, 18 de diciembre" — a calendar date, so no timezone conversion.
+    const s = new Date(y, m - 1, d).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+    return s.charAt(0).toUpperCase() + s.slice(1);
   };
 
   /* ========== time parsing & calendar link (Google) ========== */
@@ -156,7 +159,7 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
     const hrefAttr = hasLink ? `href="${href}"` : '';
 
     article.innerHTML = `
-      <${tag} class="event__linkwrap" ${hrefAttr} aria-label="${esc(title)}">
+      <${tag} class="event__linkwrap" ${hrefAttr}>
         <div class="event__media">
           <img src="${esc(ev.image || '')}" alt="${esc(title)}" loading="lazy" decoding="async">
         </div>
@@ -310,7 +313,13 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
       getSections().forEach(sec => renderInto(sec, allEvents));
     },
     init(section) {
-      if (section) renderInto(section, []);
+      // Loading until main.js hands over the rows (an empty array then shows
+      // the empty message; a failed fetch does the same).
+      if (!section) return;
+      const grid = section.querySelector('.events__grid, #events-grid');
+      const empty = section.querySelector('.events__empty');
+      if (empty) empty.hidden = true;
+      if (grid) grid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>';
     },
     buildGoogleCalUrl
   });
