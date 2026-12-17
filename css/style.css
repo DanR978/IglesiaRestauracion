@@ -9806,6 +9806,15 @@ a.biz-card__row:hover > span {
     var(--color-bg-light, #fff);
 }
 
+/* With no group to show, the groups and their schedule are hidden
+   (js/pages/discipulado/index.js) and this band comes straight after the
+   study notebooks' stone band: it carries it on instead of stacking a second
+   one under it. */
+.dscp-groups[hidden] ~ .dscp-schedule[hidden] ~ .dscp-interest-cta {
+  padding-top: 0;
+  background: var(--color-95);
+}
+
 .dscp-interest-cta__inner {
   max-width: 560px;
   margin: 0 auto;
@@ -13029,13 +13038,15 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
   background: rgba(127, 127, 127, 0.12);
 }
 
-/* The youth ministry's logo stands in the icon's place, big enough for its
-   lettering to read (js/lib/youth-logo.js). Level with the name, not centred
-   on a verse that runs to several lines on a phone. */
+/* The youth ministry's logo is a badge at the right end of its heading
+   (js/lib/youth-logo.js), so the name lines up with every other ministry's.
+   Its top is level with the name, not centred on a verse that runs to several
+   lines on a phone; still big enough for its lettering to read. */
 .ministry__logo {
   flex: none;
   align-self: flex-start;
-  width: clamp(4.75rem, 3.5rem + 4vw, 7rem);
+  margin-left: auto;
+  width: clamp(4.25rem, 3.25rem + 3vw, 5.5rem);
 }
 
 /* Names, verses and citations are typed in the admin — never let one widen the page. */

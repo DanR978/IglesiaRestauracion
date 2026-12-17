@@ -70,21 +70,23 @@ function personCard(p) {
     </li>`;
 }
 
-// The youth ministry shows its own logo where the others show an icon.
-function sectionMark(s) {
-  if (isYouthSection(s.name)) return youthLogo('ministry__logo');
-  return s.icon ? html`<span class="ministry__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>` : '';
+// The youth ministry carries its own logo instead of an icon — as a badge at
+// the right end of the heading, so its name starts where every other one does.
+function sectionIcon(s) {
+  if (!s.icon || isYouthSection(s.name)) return '';
+  return html`<span class="ministry__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>`;
 }
 
 function sectionBlock(s) {
   return html`
     <section class="ministry scroll-fade-up">
       <header class="ministry__head">
-        ${sectionMark(s)}
+        ${sectionIcon(s)}
         <div class="ministry__heading">
           <h3 class="ministry__name">${s.name}</h3>
           ${s.verse_text ? html`<p class="ministry__verse">"${s.verse_text}"${s.verse_ref ? html` <cite>${s.verse_ref}</cite>` : ''}</p>` : ''}
         </div>
+        ${isYouthSection(s.name) ? youthLogo('ministry__logo') : ''}
       </header>
       ${s.members.length ? html`<ul class="ministry__people">${s.members.map(personCard)}</ul>` : ''}
     </section>`;
