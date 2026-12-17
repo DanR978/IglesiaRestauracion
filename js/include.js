@@ -38,10 +38,7 @@
   };
 
   // --------- assets: CSS + renderer with YOUR paths first ---------
-  // css/sections/events.css is part of the css/style.css bundle; injecting a
-  // second copy let a stale cached file override fresh rules (D-042).
   async function ensureEventsCSS() {
-    return;
     const tried = [];
     const tryHref = async (href) => {
       tried.push(href);

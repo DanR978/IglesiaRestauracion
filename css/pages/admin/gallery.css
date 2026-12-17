@@ -1,8 +1,5 @@
 /* =============================================================================
-   ADMIN: Galería tab (D-043)
-   Album library (filters + cover cards) and the album editor (form card,
-   drop zone, upload queue, sortable photo grid). Chips that sit on a photo
-   use the night pair, which reads on any image in either theme.
+   ADMIN: Galería tab
    ============================================================================= */
 
 .gal-admin__view { display: none; }
@@ -14,170 +11,138 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .gal-admin__filters select {
-  min-height: 2.75rem;
-  padding: 0.5rem 2rem 0.5rem 0.85rem;
-  border: 1px solid var(--adm-edge);
-  border-radius: var(--radius-md);
-  background-color: var(--adm-field);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--fs-sm);
+  height: 38px;
+  padding: 0 0.7rem;
+  font-family: var(--font-Geist);
+  font-size: 0.88rem;
+  background: var(--color-bg-light);
+  border: 1px solid var(--gray-30);
+  border-radius: var(--radius-md, 0.625rem);
+  color: var(--color-dark);
   cursor: pointer;
-}
-
-/* ≥ 16px on phones (iOS zooms below that). */
-@media (max-width: 768px) {
-  .gal-admin__filters select { font-size: var(--fs-base); }
-}
-
-.gal-admin__filters select:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 1px;
-  border-color: var(--adm-focus);
 }
 
 .gal-admin__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  font-size: var(--fs-sm);
-  color: var(--color-text);
+  gap: 0.45rem;
+  font-family: var(--font-Geist);
+  font-size: 0.85rem;
+  color: var(--color-muted);
   cursor: pointer;
 }
 
-.gal-admin__toggle input {
-  width: 1.05rem;
-  height: 1.05rem;
-  margin: 0;
-}
+.gal-admin__toggle input { accent-color: var(--color-dark); }
 
-/* ── Library grid: album cards ─────────────────────────────────────────── */
+/* ── Library grid: album cards in admin ────────────────────────────── */
 /* auto-fill + max-cap keeps a lone card at a sensible width instead of
    stretching to the full viewport.                                        */
 .gal-admin__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 18.75rem));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 300px));
   justify-content: start;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
-/* On phones, let album cards span the full width (no cap / side gap). */
+/* On phones, let album cards span the full width (no 300px cap / side gap). */
 @media (max-width: 600px) {
-  .gal-admin__list { grid-template-columns: minmax(0, 1fr); }
+  .gal-admin__list { grid-template-columns: 1fr; }
 }
 
 .gal-adm-card {
   display: flex;
   flex-direction: column;
+  background: var(--color-bg-light);
+  border: 1px solid var(--gray-30);
+  border-radius: var(--radius-md, 0.625rem);
   overflow: hidden;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  transition: border-color var(--dur-fast) var(--ease-standard);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.gal-adm-card:hover { border-color: var(--adm-edge); }
+.gal-adm-card:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
 
 .gal-adm-card__cover {
   position: relative;
-  overflow: hidden;
   aspect-ratio: 4 / 3;
-  background-color: var(--adm-hover);
+  background: var(--gray-20);
+  overflow: hidden;
 }
 
 .gal-adm-card__cover img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .gal-adm-card__empty {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  font-size: var(--fs-2xl);
-  color: var(--color-muted);
+  color: var(--gray-100);
+  font-size: 2rem;
 }
 
 .gal-adm-card__badge {
   position: absolute;
-  top: 0.6rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  min-height: 1.6rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
-  background-color: var(--color-night);
-  color: var(--night-ink);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-transform: none;
+  top: 0.5rem;
+  padding: 0.18rem 0.55rem;
+  font-family: var(--font-Signika);
+  font-size: 0.62rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
 }
 
-.gal-adm-card__badge--draft { left: 0.6rem; }
-
-/* The featured star: a round night chip with the night gold. */
-.gal-adm-card__badge--featured {
-  right: 0.6rem;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  color: var(--night-gold);
-}
+.gal-adm-card__badge--draft    { left: 0.5rem;  background: rgba(0, 0, 0, 0.55); color: #fff; }
+.gal-adm-card__badge--featured { right: 0.5rem; background: var(--color-secondary); color: #fff; padding: 0.18rem 0.45rem; }
 
 .gal-adm-card__body {
+  padding: 0.7rem 0.9rem 0;
   flex: 1;
-  padding: 0.85rem 1rem 0;
 }
 
 .gal-adm-card__body h3 {
   margin: 0 0 0.25rem;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-  color: var(--color-text);
-  overflow-wrap: anywhere;
+  font-family: var(--font-Signika);
+  font-size: 0.95rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
 }
 
 .gal-adm-card__meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-muted);
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin: 0;
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
 }
 
 .gal-adm-card > .btn {
+  margin: 0.7rem 0.9rem 0.9rem;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.75rem;
   align-self: flex-start;
-  min-height: 2.25rem;
-  margin: 0.75rem 1rem 1rem;
-  padding: 0.4rem 0.9rem;
-  font-size: var(--fs-xs);
-}
-
-@media (pointer: coarse) {
-  .gal-adm-card > .btn { min-height: 2.75rem; }
 }
 
 /* ── Album editor: photos section ──────────────────────────────────── */
-.gal-admin__photos { margin-top: 1.75rem; }
+.gal-admin__photos {
+  margin-top: 1.5rem;
+}
 
 .gal-admin__photos-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
@@ -186,84 +151,87 @@
 
 .gal-admin__photos-head h3 {
   margin: 0;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
+  font-family: var(--font-Signika);
+  font-size: 1.05rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
 }
 
 /* ── Drop zone ─────────────────────────────────────────────────────── */
 .gal-dropzone {
   display: block;
-  padding: 2.25rem 1.5rem;
-  border: 1.5px dashed var(--adm-edge);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  text-align: center;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  padding: 2.25rem 1.5rem;
+  background: var(--gray-20);
+  border: 2px dashed var(--gray-100);
+  border-radius: var(--radius-lg, 1rem);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  text-align: center;
 }
 
 .gal-dropzone:hover,
 .gal-dropzone--active {
-  border-color: var(--color-dark);
-  background-color: var(--adm-hover);
+  border-color: var(--color-secondary);
+  background: var(--orange-95);
 }
 
 .gal-dropzone__inner i {
   display: inline-block;
+  font-size: 2.4rem;
+  color: var(--color-secondary);
   margin-bottom: 0.6rem;
-  font-size: var(--fs-2xl);
-  color: var(--color-muted);
 }
 
 .gal-dropzone__title {
   margin: 0 0 0.35rem;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  font-family: var(--font-Signika);
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
 }
 
 .gal-dropzone__hint {
   margin: 0;
-  font-size: var(--fs-xs);
-  line-height: 1.5;
+  font-family: var(--font-Geist);
+  font-size: 0.8rem;
   color: var(--color-muted);
+  line-height: 1.5;
 }
 
 /* ── Upload queue ──────────────────────────────────────────────────── */
 .gal-upload-queue {
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-top: 1rem;
+  gap: 0.3rem;
 }
 
 .gal-upload-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-white);
-  font-size: var(--fs-xs);
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--color-bg-light);
+  border: 1px solid var(--gray-30);
+  border-radius: var(--radius-sm, 0.375rem);
+  font-family: var(--font-Geist);
+  font-size: 0.8rem;
 }
 
 .gal-upload-item__name {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: var(--color-text);
-  white-space: nowrap;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-dark);
 }
 
 .gal-upload-item__status {
-  flex-shrink: 0;
-  font-size: var(--fs-xs);
   color: var(--color-muted);
+  font-size: 0.78rem;
+  flex-shrink: 0;
 }
 
 .gal-upload-item__status--ok  { color: var(--color-success); font-weight: var(--fw-semibold); }
@@ -271,47 +239,44 @@
 
 /* ── Photo grid in editor ──────────────────────────────────────────── */
 .gal-adm-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr));
-  gap: 0.5rem;
   margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
 }
 
 .gal-adm-grid__empty {
   grid-column: 1 / -1;
   padding: 1.5rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
   text-align: center;
+  color: var(--color-muted);
+  font-family: var(--font-Geist);
+  font-size: 0.85rem;
+  background: var(--gray-20);
+  border-radius: var(--radius-md, 0.625rem);
 }
 
 .gal-adm-photo {
   position: relative;
-  overflow: hidden;
   aspect-ratio: 1 / 1;
+  background: var(--gray-20);
   border: 2px solid transparent;
-  border-radius: var(--radius-md);
-  background-color: var(--adm-hover);
+  border-radius: var(--radius-md, 0.625rem);
+  overflow: hidden;
   cursor: grab;
-  transition: border-color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.gal-adm-photo:active         { cursor: grabbing; }
-.gal-adm-photo.is-cover       { border-color: var(--color-dark); }
-.gal-adm-photo.is-dragging    { opacity: .4; }
-.gal-adm-photo.is-drop-target {
-  border-color: var(--color-dark);
-  border-style: dashed;
-}
+.gal-adm-photo:active   { cursor: grabbing; }
+.gal-adm-photo.is-cover { border-color: var(--color-secondary); }
+.gal-adm-photo.is-dragging    { opacity: 0.4; }
+.gal-adm-photo.is-drop-target { border-color: var(--color-dark); transform: scale(1.03); }
 
 .gal-adm-photo img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   pointer-events: none;
 }
 
@@ -319,74 +284,55 @@
   position: absolute;
   top: 0.4rem;
   left: 0.4rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-full);
-  background-color: var(--color-night);
-  color: var(--night-ink);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-  letter-spacing: 0;
-  text-transform: none;
+  padding: 0.18rem 0.5rem;
+  background: var(--color-secondary);
+  color: #fff;
+  font-family: var(--font-Signika);
+  font-size: 0.62rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
   pointer-events: none;
 }
 
-.gal-adm-photo__badge i { color: var(--night-gold); }
-
-/* Actions: shown on hover / keyboard focus, always on touch screens (no
-   hover there). Each button is its own night chip — no scrim over the photo. */
 .gal-adm-photo__actions {
   position: absolute;
-  inset: auto 0.35rem 0.35rem auto;
+  inset: 0;
   display: flex;
-  gap: 0.3rem;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), rgba(0,0,0,0) 50%);
   opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-standard);
+  transition: opacity 0.2s ease;
 }
 
-.gal-adm-photo:hover .gal-adm-photo__actions,
-.gal-adm-photo:focus-within .gal-adm-photo__actions { opacity: 1; }
-
-@media (hover: none) {
-  .gal-adm-photo__actions { opacity: 1; }
-}
+.gal-adm-photo:hover .gal-adm-photo__actions { opacity: 1; }
 
 .gal-adm-photo__btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-dark);
+  font-size: 0.75rem;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background-color: var(--color-night);
-  color: var(--night-ink);
-  font-size: var(--fs-xs);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  transition: background-color 0.15s ease;
 }
 
-.gal-adm-photo__btn:hover { background-color: var(--color-band); }
-.gal-adm-photo__btn--danger:hover { background-color: var(--color-danger); color: var(--color-white); }
-
-.gal-adm-photo__btn:focus-visible {
-  outline: 2px solid var(--night-ink);
-  outline-offset: 1px;
-}
-
-@media (pointer: coarse) {
-  .gal-adm-photo__btn { width: 2.75rem; height: 2.75rem; }
-}
+.gal-adm-photo__btn:hover { background: #fff; }
+.gal-adm-photo__btn--danger { color: var(--color-danger); }
 
 /* Field hint under a form control — e.g. what linking an album to an event does. */
 .gal-hint {
   display: block;
-  margin: 0.4rem 0 0;
-  font-size: var(--fs-xs);
-  line-height: 1.45;
+  font-size: .72rem;
   color: var(--color-muted);
+  margin: .35rem 0 0;
 }

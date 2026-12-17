@@ -151,23 +151,25 @@ function albumCard(a, { isRecent = false } = {}) {
   const typeLabel = a.event_type ? EVENT_TYPE_LABEL[a.event_type] : '';
   const dateLabel = a.event_date ? formatEventDate(a.event_date) : `Año ${a.year}`;
   const photoCount = a.photo_count ?? 0;
-  const desc = richToPlain(a.description);
 
-  // The title names the album, so the cover is decorative (alt="").
   return `
-    <a class="gal-album" href="${detailUrl}">
+    <a class="gal-album animate-fade-in" data-threshold="0.2" href="${detailUrl}">
       <div class="gal-album__cover">
-        <img loading="${isRecent ? 'eager' : 'lazy'}" decoding="async" src="${escapeHtml(cover)}" alt="">
+        <img loading="lazy" decoding="async"
+             src="${escapeHtml(cover)}"
+             alt="${escapeHtml(a.title)}"
+             sizes="(min-width: 1180px) 360px, (min-width: 720px) 33vw, 90vw" />
+        <div class="gal-album__overlay"></div>
+        ${typeLabel ? `<span class="gal-album__tag">${escapeHtml(typeLabel)}</span>` : ''}
+        ${isRecent ? `<span class="gal-album__featured"><i class="fas fa-clock"></i> Más reciente</span>` : ''}
       </div>
       <div class="gal-album__body">
         <h3 class="gal-album__title">${escapeHtml(a.title)}</h3>
         <p class="gal-album__meta">
-          <span>${escapeHtml(dateLabel)}</span>
-          <span>${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'}</span>
-          ${typeLabel ? `<span class="gal-album__type">${escapeHtml(typeLabel)}</span>` : ''}
+          <span><i class="far fa-calendar-alt"></i> ${escapeHtml(dateLabel)}</span>
+          <span class="gal-album__count">${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'}</span>
         </p>
-        ${desc ? `<p class="gal-album__desc">${escapeHtml(desc)}</p>` : ''}
-        ${isRecent ? `<span class="gal-album__open">Ver el álbum</span>` : ''}
+        ${richToPlain(a.description) ? `<p class="gal-album__desc">${escapeHtml(richToPlain(a.description))}</p>` : ''}
       </div>
     </a>`;
 }

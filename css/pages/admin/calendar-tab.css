@@ -1,496 +1,123 @@
 /* admin/calendar-tab.css
-   Eventos → Calendario (D-043): the month grid (CalendarGrid markup, base
-   rules in admin-base.css), the day sheet it opens, the upcoming rows under
-   the grid (adm-list__*) and the sub-view tabs (.adm-tabs — also used by
-   Discipulado and Usuarios).
-   admin-base.css paints the grid with fixed light colours plus an OS-dark
-   @media block that ignores the Apariencia override; every colour below is a
-   token, so the grid follows <html data-theme> in both directions. */
+   Admin-only UI below the calendar grid:
+   upcoming-list tabs (adm-tabs/adm-tab) and adm-list__* row cards. */
 
-/* ── Month grid ──────────────────────────────────────── */
-.cal-grid-wrap {
-  padding: clamp(0.75rem, 1.6vw, 1.25rem);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  box-shadow: none;
-}
+/* ── Upcoming tab bar ────────────────────────────────── */
+.cal-upcoming-wrap { margin-top: 1.25rem; }
 
-.cal-nav {
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-  padding: 0;
-}
-
-.cal-nav__label {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-}
-
-.cal-nav__btn {
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--adm-edge);
-  border-radius: var(--radius-full);
-  background-color: transparent;
-  color: var(--color-text);
-  transition: background-color var(--dur-fast) var(--ease-standard);
-}
-
-.cal-nav__btn:hover {
-  border-color: var(--adm-edge);
-  background-color: var(--adm-tint);
-  color: var(--color-text);
-}
-
-.cal-nav__btn:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
-
-.cal-nav__btn svg { width: 1.125rem; height: 1.125rem; }
-
-.cal-grid {
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  box-shadow: none;
-}
-
-/* minmax(0, 1fr): admin-base's plain 1fr columns can't shrink below their
-   widest no-wrap pill, so on tablets the grid outgrew its box and the
-   clipped Saturday column disappeared. Pills ellipsize instead. */
-.cal-grid__weekdays,
-.cal-grid__days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-
-.cal-grid__weekdays {
-  border-bottom: 1px solid var(--color-hairline);
-  background-color: var(--adm-hover);
-}
-
-.cal-grid__weekday {
-  padding: 0.55rem 0.25rem;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-muted);
-}
-
-.cal-day {
-  min-height: 5.5rem;
-  padding: 0.4rem 0.4rem 0.35rem;
-  border-right: 1px solid var(--color-hairline);
-  border-bottom: 1px solid var(--color-hairline);
-  background-color: var(--color-white);
-  transition: background-color var(--dur-fast) var(--ease-standard);
-}
-
-/* The grid always renders whole weeks; the last row sits on the grid's own edge. */
-.cal-grid__days .cal-day:nth-last-child(-n + 7) { border-bottom: 0; }
-
-/* Days that are done, and the neighbour months, recede to the page tone. */
-.cal-day--past,
-.cal-day--empty,
-.cal-day--neighbor,
-.cal-day--neighbor:hover { background-color: var(--color-bg-light); }
-
-.cal-day--today { background-color: var(--color-white); }
-
-.cal-day--has-events:hover,
-.cal-day--today.cal-day--has-events:hover { background-color: var(--adm-hover); }
-
-.cal-day--admin:active { background-color: var(--adm-active); }
-
-.cal-day__num {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-bottom: 0.2rem;
-  border-radius: var(--radius-full);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  line-height: 1;
-  color: var(--color-text);
-}
-
-.cal-day--today .cal-day__num {
-  width: 1.75rem;
-  height: 1.75rem;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  font-weight: var(--fw-semibold);
-}
-
-.cal-day--past .cal-day__num,
-.cal-day--neighbor .cal-day__num { color: var(--color-muted); }
-
-/* Neighbour months: regular weight instead of admin-base's 0.7 opacity,
-   which dropped the numbers under 3:1. */
-.cal-day--neighbor .cal-day__num {
-  opacity: 1;
-  font-weight: var(--fw-regular);
-}
-
-/* Event pills: the category token pairs, in both themes. */
-.cal-day__events { gap: 0.15rem; }
-
-.cal-event-pill {
-  gap: 0.2rem;
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-xs);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.5;
-}
-
-.cal-event-pill.cat--servicio       { background-color: var(--cat-servicio);       color: var(--cat-servicio-t); }
-.cal-event-pill.cat--estudio        { background-color: var(--cat-estudio);        color: var(--cat-estudio-t); }
-.cal-event-pill.cat--oracion        { background-color: var(--cat-oracion);        color: var(--cat-oracion-t); }
-.cal-event-pill.cat--evangelizacion { background-color: var(--cat-evangelizacion); color: var(--cat-evangelizacion-t); }
-.cal-event-pill.cat--especial       { background-color: var(--cat-especial);       color: var(--cat-especial-t); }
-.cal-event-pill.cat--otro           { background-color: var(--cat-otro);           color: var(--cat-otro-t); }
-
-/* The neutral fill sits close to the panel; a hairline keeps the pill's shape. */
-.cal-event-pill.cat--otro { box-shadow: inset 0 0 0 1px var(--color-hairline); }
-
-/* Cancelled: an empty, struck-through pill in the dimmed ink (admin-base's
-   0.45 opacity left the title near 2:1). */
-.cal-event-pill.cal-event-pill--cancelled {
-  background-color: transparent;
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
-  color: var(--color-muted);
-  opacity: 1;
-  text-decoration: line-through;
-}
-
-.cal-day__more {
-  margin-top: 0.1rem;
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  color: var(--color-muted);
-}
-
-/* Hover actions inside a pill (edit · cancel/undo · delete). */
-.cal-ev__btn {
-  width: 1.125rem;
-  height: 1.125rem;
-  border-radius: var(--radius-xs);
-  font-size: var(--fs-xxs);
-  transition: box-shadow var(--dur-fast) var(--ease-standard);
-}
-
-.cal-ev__btn:hover     { filter: none; box-shadow: inset 0 0 0 1px currentColor; }
-.cal-ev__btn--edit     { background-color: var(--color-white);       color: var(--color-text); }
-.cal-ev__btn--cancel   { background-color: var(--adm-warn-tint);    color: var(--color-warn); }
-.cal-ev__btn--delete   { background-color: var(--adm-danger-tint);  color: var(--color-danger); }
-.cal-ev__btn--undo     { background-color: var(--adm-success-tint); color: var(--color-success); }
-
-@media (pointer: coarse) {
-  .cal-nav__btn { width: 2.75rem; height: 2.75rem; }
-}
-
-/* Phones: dots instead of pills (admin-base), the number centred over them. */
-@media (max-width: 480px) {
-  .cal-grid-wrap { padding: 0.6rem; }
-
-  .cal-day {
-    min-height: 3.5rem;
-    padding: 0.3rem 0.15rem 0.25rem;
-  }
-
-  .cal-day__num,
-  .cal-day--today .cal-day__num {
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-inline: auto;
-    font-size: var(--fs-xxs);
-    line-height: 1;
-  }
-
-  .cal-day__dot-row {
-    justify-content: center;
-    padding: 0 0.15rem;
-  }
-}
-
-/* ── Day sheet (tap a day) ───────────────────────────── */
-.day-sheet-backdrop {
-  background-color: rgb(var(--shadow-ink) / .45);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  transition: opacity var(--dur-base) var(--ease-standard);
-}
-
-.day-sheet {
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: var(--shadow-float);
-  transition:
-    transform var(--dur-base) var(--ease-standard),
-    opacity var(--dur-fast) var(--ease-standard);
-}
-
-.day-sheet__date {
-  margin-bottom: 0.5rem;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  text-transform: none;
-  color: var(--color-text);
-}
-
-.day-sheet__ev,
-.day-sheet__ev--clickable { border-bottom-color: var(--color-hairline); }
-
-.day-sheet__ev--clickable:hover,
-.day-sheet__ev--clickable:focus-visible { background-color: var(--adm-hover); }
-
-.day-sheet__ev-title {
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-}
-
-.day-sheet__ev-time {
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
-}
-
-/* Cancelled rows: struck through in the dimmed ink, at full opacity (the
-   «Cancelado» badge carries the state). */
-.day-sheet__ev-title--cancelled,
-.day-sheet__ev--cancelled .day-sheet__ev-title {
-  color: var(--color-muted);
-  opacity: 1;
-}
-
-.day-sheet__ev-cancelled-badge {
-  padding: 0.1rem 0.5rem;
-  background-color: var(--adm-danger-tint);
-  color: var(--color-danger);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.day-sheet__ev-link {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-link);
-}
-
-/* The admin row actions reuse the public .icon-btn (a gold glowing header
-   button in admin-base.css); here they take the admin icon-button look. */
-.day-sheet__ev-actions { gap: 0.4rem; }
-
-.day-sheet__ev-actions .icon-btn {
-  width: 2.25rem;
-  max-width: none;
-  height: 2.25rem;
-  padding: 0;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: transparent;
-  box-shadow: none;
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
-  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-}
-
-.day-sheet__ev-actions .icon-btn:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: var(--adm-edge);
-  background-color: var(--adm-hover);
-  color: var(--color-text);
-}
-
-.day-sheet__ev-actions .icon-btn.warn:hover    { border-color: var(--color-warn);    background-color: var(--adm-warn-tint);    color: var(--color-warn); }
-.day-sheet__ev-actions .icon-btn.success:hover { border-color: var(--color-success); background-color: var(--adm-success-tint); color: var(--color-success); }
-.day-sheet__ev-actions .icon-btn.danger:hover  { border-color: var(--color-danger);  background-color: var(--adm-danger-tint);  color: var(--color-danger); }
-
-.day-sheet__ev-actions .icon-btn:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
-
-@media (pointer: coarse) {
-  .day-sheet__ev-actions .icon-btn { width: 2.75rem; height: 2.75rem; }
-}
-
-/* ── Sub-view tabs: the .ev-pills segmented control ──── */
 .adm-tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  max-width: 100%;
-  margin-bottom: 1rem;
-  padding: 0.25rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface);
+  display: flex;
+  border-bottom: 1.5px solid var(--gray-50);
+  margin-bottom: 0.75rem;
 }
 
 .adm-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  margin: 0;
-  padding: 0.4rem 1.05rem;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  line-height: 1.2;
+  padding: 0.6rem 1rem;
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--color-muted);
-  white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-}
-
-.adm-tab i { font-size: 0.95em; }
-
-.adm-tab:hover:not(.active) {
-  background-color: var(--adm-hover);
-  color: var(--color-text);
+  transition: color 0.15s, border-color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: inherit;
+  white-space: nowrap;
 }
 
 .adm-tab.active {
-  background-color: var(--color-dark);
-  color: var(--color-white);
+  color: var(--color-dark);
+  border-bottom-color: var(--color-dark);
 }
-
-.adm-tab:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
-
-@media (pointer: coarse) {
-  .adm-tab { min-height: 2.75rem; }
-}
-
-/* Phones: labels only, sharing the row; a third tab wraps instead of
-   pushing the page sideways (hence the softer corner). */
-@media (max-width: 480px) {
-  .adm-tabs {
-    display: flex;
-    border-radius: var(--radius-lg);
-  }
-
-  .adm-tab {
-    flex: 1 1 auto;
-    padding-inline: 0.75rem;
-  }
-
-  .adm-tab i { display: none; }
-}
-
-/* ── Upcoming rows under the grid ────────────────────── */
-.cal-upcoming-wrap { margin-top: 1.5rem; }
 
 .adm-list__empty {
-  padding: 0.75rem 0.25rem;
-  font-size: var(--fs-sm);
   color: var(--color-muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
 }
 
-.adm-list__day-group { margin-bottom: 1rem; }
+/* ── Upcoming list rows ───────────────────────────────── */
+.adm-list__day-group { margin-bottom: 0.5rem; }
 
 .adm-list__day-label {
-  padding: 0.25rem 0.25rem 0.45rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   color: var(--color-muted);
+  text-transform: uppercase;
+  padding: 0.4rem 0 0.2rem;
 }
 
 .adm-list__item {
+  background: var(--color-white);
+  border: 1.5px solid var(--gray-50);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.35rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.4rem;
-  padding: 0.6rem 0.6rem 0.6rem 0.85rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  transition: border-color var(--dur-fast) var(--ease-standard);
+  gap: 0.7rem;
+  transition: border-color 0.15s;
 }
 
-.adm-list__item:hover { border-color: var(--adm-edge); }
+.adm-list__item:hover { border-color: var(--color-dark); }
 
 .adm-list__item.cancelled .adm-list__name {
-  color: var(--color-muted);
   text-decoration: line-through;
+  opacity: 0.5;
 }
 
 .adm-list__dot {
-  flex-shrink: 0;
-  width: 0.625rem;
-  height: 0.625rem;
+  width: 10px;
+  height: 10px;
   border-radius: var(--radius-full);
+  flex-shrink: 0;
 }
 
 .adm-list__thumb {
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-sm);
+  width: 44px;
+  height: 44px;
   object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
-.adm-list__info { flex: 1; min-width: 0; }
+.adm-list__info  { flex: 1; min-width: 0; }
 
 .adm-list__name {
-  overflow: hidden;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
-  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.88rem;
   white-space: nowrap;
+  overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--static-black);
 }
 
 .adm-list__meta {
+  font-size: 0.73rem;
+  color: var(--color-muted);
+  margin-top: 2px;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 0.5rem;
-  margin-top: 0.15rem;
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
+  gap: 0.2rem 0.5rem;
 }
 
 .adm-list__actions {
   display: flex;
-  flex-shrink: 0;
   gap: 0.3rem;
+  flex-shrink: 0;
 }
 
-/* inline-block so a cancelled name's line-through doesn't run through it. */
 .adm-list__cancelled-badge {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.1rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 6px;
   border-radius: var(--radius-full);
-  background-color: var(--adm-danger-tint);
-  color: var(--color-danger);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
-  vertical-align: 0.1em;
+  background: var(--cat-especial, #fde8ea);
+  color: var(--cat-especial-t, #b02030);
+  margin-left: 0.35rem;
 }

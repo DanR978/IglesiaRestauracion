@@ -1,105 +1,95 @@
 /* admin/filters.css
-   The ministry filter: a toggle button (outline, like .btn--ghost) and the
-   collapsible checkbox panel it opens (D-043, docs/admin-ux.md §1). */
+   Ministry filter bar and checkbox panel. */
 
 .filter-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 1rem;
 }
 
 .filter-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--adm-edge);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border: 1.5px solid var(--gray-50);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
-.filter-btn:hover { background-color: var(--adm-tint); }
-
-.filter-btn.active,
-.filter-btn.is-active,
-.filter-btn[aria-expanded="true"] {
-  border-color: var(--color-dark);
-  background-color: var(--adm-active);
-}
-
-.filter-btn:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
+.filter-btn:hover  { border-color: var(--color-dark); color: var(--color-dark); }
+.filter-btn.active { border-color: var(--color-dark); color: var(--color-dark); background: rgba(52, 90, 101, 0.06); }
 
 .filter-btn__badge {
-  min-width: 1.25rem;
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-full);
-  background-color: var(--color-dark);
+  background: var(--color-dark);
   color: var(--color-white);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.2;
+  border-radius: var(--radius-full);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  margin-left: 2px;
+  min-width: 16px;
   text-align: center;
 }
 
 .filter-btn__badge.hidden { display: none; }
 
 .filter-panel {
-  display: none;
+  background: var(--color-white);
+  border: 1.5px solid var(--gray-50);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
   margin-bottom: 1rem;
-  padding: 0.9rem 1rem 1rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
+  display: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .filter-panel.open { display: block; }
 
 .filter-panel__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   margin-bottom: 0.6rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
 }
 
 .filter-checks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.4rem 0.85rem;
 }
 
 .filter-check {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  font-size: var(--fs-sm);
-  color: var(--color-text);
+  gap: 0.4rem;
   cursor: pointer;
+  font-size: 0.85rem;
   user-select: none;
+  padding: 0.2rem 0;
 }
 
 .filter-check input[type=checkbox] {
-  flex-shrink: 0;
-  width: 1rem;
-  height: 1rem;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-dark);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .filter-check__dot {
-  flex-shrink: 0;
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 9px;
+  height: 9px;
   border-radius: var(--radius-full);
+  flex-shrink: 0;
 }

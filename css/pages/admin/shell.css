@@ -1,9 +1,6 @@
 /* admin/shell.css
-   The app shell (D-043): the night topbar with the owner's mark, a calm panel
-   sidebar that becomes a drawer under 900px, tab panels, page headers,
-   section dividers and the loading / empty states. Colours come from the
-   brand layer (tokens.css); in the admin --color-dark/--color-white are the
-   reversing ink/panel pair. */
+   Senior-grade app shell: topbar, tab bar, panels, dividers, empty states.
+   Layered with the brand tokens (--color-dark + amber accent + neutral grays). */
 
 /* ── Reset (admin-scoped) ────────────────────────────── */
 #authScreen, #app {
@@ -12,20 +9,9 @@
   }
 }
 
-.adm-symbols {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
-html {
-  scrollbar-color: rgb(127 127 127 / .5) transparent;
-}
-
 body {
-  font-family: var(--font-sans);
-  background-color: var(--color-bg-light);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  background: var(--color-bg-light);
   color: var(--color-dark);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -33,228 +19,195 @@ body {
 }
 
 #app {
-  --adm-sb-w: 15.5rem;
-  --adm-top-h: 3.5rem;
   display: none;
   min-height: 100vh;
-  background-color: var(--color-bg-light);
-}
-
-/* admin-base.css paints every mailto:/tel: link white (a public-footer rule).
-   Plain content links take the link colour instead. */
-:where(#app, .modal-backdrop) a[href^="mailto"]:not([class]),
-:where(#app, .modal-backdrop) a[href^="tel"]:not([class]) {
-  color: var(--color-link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  background: #f6f7f9;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   TOPBAR — night band: the lockup left, the bell right
+   TOPBAR — brand mark left, user pill + logout right
    ═══════════════════════════════════════════════════════════════ */
 .topbar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)) ,
+    var(--color-dark);
+  color: var(--color-white);
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   position: sticky;
   top: 0;
   z-index: var(--z-menu);
-  display: flex;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+              0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.topbar__title {
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  height: var(--adm-top-h);
-  padding: 0 1.25rem 0 1.5rem;
-  background-color: var(--color-night);
-  color: var(--night-ink);
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.topbar__title span {
+  font-weight: 500;
+  opacity: 0.65;
+  margin-left: 0.4rem;
+  font-size: 0.82rem;
+  letter-spacing: 0;
 }
 
 .topbar__right {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
+  gap: 0.55rem;
 }
 
-/* The lockup: the mark + «Iglesia / Restauración Divina», as in the public
-   header. Used in the topbar (night ink) and the drawer head (panel ink). */
-.adm-brand {
+.topbar__user {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.topbar__user:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.topbar__logout {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-  color: inherit;
+  justify-content: center;
+  font-size: 0.88rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.adm-brand__mark {
-  flex: none;
-  width: auto;
-  height: 1.75rem;
-  aspect-ratio: 2142 / 858;
-  fill: currentColor;
+.topbar__logout:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--color-white);
 }
 
-.adm-brand__name {
-  min-width: 0;
-  overflow: hidden;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.topbar__user:focus-visible,
+.topbar__logout:focus-visible {
+  outline: 2px solid var(--color-secondary, #c89858);
+  outline-offset: 2px;
 }
 
-.adm-brand__pre {
-  display: block;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
-  opacity: .8;
-}
-
-.adm-brand__area {
-  flex: none;
-  align-self: center;
-  margin-left: 0.15rem;
-  padding: 0.15rem 0 0.15rem 0.85rem;
-  border-left: 1px solid rgb(244 232 210 / .24);
-  font-size: var(--fs-xs);
-  line-height: 1.2;
-  color: var(--night-muted);
-  white-space: nowrap;
-}
-
-/* Burger (≤ 900px) + drawer backdrop */
+/* Burger (mobile only) + drawer backdrop */
 .adm-burger {
   display: none;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-left: -0.6rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--night-ink);
-  font-size: var(--fs-md);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  width: 38px; height: 38px;
+  margin-right: 0.5rem;
+  align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+  cursor: pointer; font-size: 1rem;
+  transition: background-color 0.18s ease;
 }
-
-.adm-burger:hover { background-color: rgb(244 232 210 / .1); }
-
-.adm-burger:focus-visible {
-  outline: 2px solid var(--night-ink);
-  outline-offset: -2px;
-}
+.adm-burger:hover { background: rgba(255, 255, 255, 0.12); }
 
 .adm-nav-backdrop {
   display: none;
-  position: fixed;
-  inset: 0;
-  z-index: calc(var(--z-overlay) + 15);
-  background-color: rgb(var(--shadow-ink) / .5);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
+  position: fixed; inset: 0; z-index: 65;
+  background: rgba(8, 16, 20, 0.5);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   SIDEBAR — grouped navigation on the panel surface
+   SIDEBAR NAV — grouped vertical navigation (professional admin shell)
    ═══════════════════════════════════════════════════════════════ */
+#app { --adm-sb-w: 238px; }
+
 .adm-nav {
   position: fixed;
-  top: var(--adm-top-h);
+  top: 60px;
   left: 0;
   bottom: 0;
-  z-index: calc(var(--z-overlay) - 10);
   width: var(--adm-sb-w);
+  background: var(--color-white);
+  border-right: 1px solid var(--gray-50);
+  padding: 1.1rem 0.8rem 2rem;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 1.1rem 0.75rem 0;
+  gap: 0.12rem;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
-  background-color: var(--color-surface);
-  border-right: 1px solid var(--color-hairline);
-}
-
-/* Drawer head: shown only when the sidebar is the drawer (≤ 900px). */
-.adm-nav__brand {
-  display: none;
-  padding: 0.25rem 0.5rem 1rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-hairline);
-  color: var(--color-text);
+  z-index: 40;
 }
 
 .adm-nav__group {
-  margin-top: 1.1rem;
-  padding: 0.25rem 0.75rem 0.35rem;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.01em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
   color: var(--color-muted);
+  padding: 0.5rem 0.7rem 0.3rem;
+  margin-top: 0.7rem;
 }
-
-.adm-nav__brand + .adm-nav__group      { margin-top: 0; }
+.adm-nav__group:first-child            { margin-top: 0; }
 .adm-nav__group[data-admin-only]       { display: none; }
 body.is-admin .adm-nav__group[data-admin-only] { display: block; }
 
 .tab-btn {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-md);
+  padding: 0.6rem 0.75rem;
   background: none;
+  border: none;
+  border-radius: 9px;
   font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
   color: var(--color-muted);
+  cursor: pointer;
   text-align: left;
   white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
 .tab-btn i {
+  width: 18px;
   flex-shrink: 0;
-  width: 1.125rem;
-  font-size: 0.95em;
   text-align: center;
+  font-size: 0.92rem;
+  opacity: 0.7;
+  transition: opacity 0.16s ease, color 0.16s ease;
 }
 
-.tab-btn:hover:not(.active) {
-  background-color: var(--adm-hover);
-  color: var(--color-text);
-}
+.tab-btn:hover:not(.active)   { background: rgba(57, 69, 72, 0.055); color: var(--color-dark); }
+.tab-btn:hover:not(.active) i { opacity: 1; }
 
-/* The current page: a lifted fill, full ink, and la veta at its edge. */
-.tab-btn.active {
-  background-color: var(--adm-active);
-  color: var(--color-text);
-  font-weight: var(--fw-semibold);
-}
-
-.tab-btn.active::before {
-  content: "";
-  position: absolute;
-  top: 0.65rem;
-  bottom: 0.65rem;
-  left: 0;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background-color: var(--seam);
-}
+.tab-btn.active   { background: var(--color-dark); color: var(--color-white); }
+/* On the dark active pill the icon reads best in white (matches the label). */
+.tab-btn.active i { opacity: 1; color: var(--color-white); }
 
 .tab-btn:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: -2px;
+  outline: 2px solid var(--color-secondary, #c89858);
+  outline-offset: 2px;
 }
 
 .tab-btn[data-admin-only]               { display: none; }
@@ -266,312 +219,207 @@ body.is-admin .tab-btn[data-admin-only] { display: flex; }
 body.is-finance .adm-nav__group[data-finance-only] { display: block; }
 body.is-finance .tab-btn[data-finance-only]         { display: flex; }
 
-/* ── Account area — pinned to the bottom of the sidebar ─────────── */
+/* ── Account area — pinned to the bottom of the sidebar (desktop + mobile).
+      Replaces the old header user chip; shows the signed-in user's photo. ──── */
 .adm-nav__footer {
-  position: sticky;
-  bottom: 0;
+  margin-top: auto;                    /* push to the bottom of the flex column */
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  margin-top: auto;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--color-hairline);
-  background-color: var(--color-surface);
+  gap: 0.35rem;
+  padding-top: 0.7rem;
+  margin-bottom: -1rem;                /* absorb the sidebar's bottom padding */
+  border-top: 1px solid var(--gray-40);
 }
-
 .adm-account {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.5rem;
-  border: 0;
-  border-radius: var(--radius-md);
+  gap: 0.6rem;
+  padding: 0.45rem 0.5rem;
   background: none;
-  font-family: inherit;
-  text-align: left;
+  border: none;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  text-align: left;
+  transition: background 0.15s;
 }
-
-.adm-account:hover { background-color: var(--adm-hover); }
-
+.adm-account:hover { background: rgba(57, 69, 72, 0.06); }
 .adm-avatar {
+  width: 36px;
+  height: 36px;
   flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  overflow: hidden;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-full, 999px);
   background-color: var(--color-dark);
   background-size: cover;
   background-position: center;
   color: var(--color-white);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-}
-
-.adm-account__meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.25;
-}
-
-.adm-account__name {
-  overflow: hidden;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.adm-account__role {
-  overflow: hidden;
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.adm-account__logout {
-  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: none;
-  color: var(--color-muted);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  font-weight: 700;
+  font-size: 0.82rem;
+  overflow: hidden;
 }
-
-.adm-account__logout:hover {
-  background-color: var(--adm-danger-tint);
-  color: var(--color-danger);
+.adm-account__meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.adm-account__name {
+  font-weight: 600; font-size: 0.85rem; color: var(--color-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-
-.adm-account:focus-visible,
-.adm-account__logout:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: -2px;
+.adm-account__role {
+  font-size: 0.72rem; color: var(--color-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.adm-account__logout {
+  flex: none;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; border-radius: 9px;
+  color: var(--color-muted); cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.adm-account__logout:hover { background: rgba(176, 32, 48, 0.08); color: var(--color-danger, #b02030); }
 
-/* ═══════════════════════════════════════════════════════════════
-   PANELS
-   ═══════════════════════════════════════════════════════════════ */
 .tab-panel {
   display: none;
-  max-width: 75rem;
+  padding: 1.9rem 2rem;
   margin-left: var(--adm-sb-w);
-  padding: 2rem clamp(1.25rem, 2.6vw, 2.5rem) 3rem;
+  max-width: 1200px;
 }
-
 .tab-panel.active { display: block; }
 
 /* ── View switcher (list / form / bulk) ──────────────── */
 .view-panel        { display: none; }
 .view-panel.active { display: block; }
 
-/* ── Eventos: one page, three views behind a segmented control ── */
+/* ── Eventos: one page, pill views (Calendario · Próximos · Registraciones).
+      Pills match the public eventos page (.evhub__view). ─────────────────── */
 .ev-view        { display: none; }
 .ev-view.active { display: block; }
-
 .ev-pills {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  max-width: 100%;
-  margin-bottom: 1.5rem;
-  padding: 0.25rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface);
+  margin-bottom: 1.4rem;
 }
-
 .ev-pill {
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full, 999px);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  padding: 0.4rem 1.05rem;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--color-muted);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  gap: 0.45rem;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
-
-.ev-pill:hover:not(.active) {
-  background-color: var(--adm-hover);
-  color: var(--color-text);
-}
-
+.ev-pill:hover        { color: var(--color-dark); }
 .ev-pill.active {
-  background-color: var(--color-dark);
+  background: var(--color-dark);
   color: var(--color-white);
-}
-
-.ev-pill:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
+  border-color: var(--color-dark);
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   SECTION HEADERS
+   SECTION DIVIDERS — small uppercase label + thin amber accent line
    ═══════════════════════════════════════════════════════════════ */
-/* admin-base.css centres a public .section-divider; the admin's sits left. */
 .section-divider {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-dark);
+  padding: 0.6rem 0 0.6rem;
+  margin: 1.75rem 0 0.85rem;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.6rem;
-  margin: 2rem 0 0.75rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--color-hairline);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--gray-50);
+  position: relative;
+}
+
+.section-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 40px;
+  height: 2px;
+  background: var(--color-secondary, #c89858);
+  border-radius: 999px;
 }
 
 .section-divider i {
-  font-size: 0.9em;
-  color: var(--color-muted);
+  font-size: 0.78rem;
+  color: var(--color-secondary, #c89858);
 }
 
 .month-group-label {
-  margin: 1.25rem 0 0.5rem;
-  padding: 0 0.25rem 0.5rem;
-  border-bottom: 1px solid var(--color-hairline);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  padding: 0.6rem 0.25rem 0.3rem;
+  margin-top: 0.75rem;
+  border-bottom: 2px solid var(--gray-50);
+  margin-bottom: 0.3rem;
 }
 
-/* Page header: title + its actions */
+/* ═══════════════════════════════════════════════════════════════
+   ACTION BAR — page headers with title + primary button
+   ═══════════════════════════════════════════════════════════════ */
 .action-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  align-items: center;
   margin-bottom: 1.5rem;
-  color: var(--color-text);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: var(--color-dark);
 }
 
 .action-bar h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--tracking-tight);
-  text-wrap: balance;
 }
+
+/* Empty / loading states moved to css/components/states.css so the public
+   site gets them too — see the note in that file. */
 
 /* ═══════════════════════════════════════════════════════════════
-   LOADING / EMPTY — the markup is shared with the public site
-   (admin-base.css, components/states); the admin look is set here.
+   MOBILE
    ═══════════════════════════════════════════════════════════════ */
-.loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 2.5rem 1rem;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-}
-
-.empty-state {
-  padding: 3rem 1.5rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  color: var(--color-muted);
-  text-align: center;
-}
-
-.empty-state i {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-size: var(--fs-xl);
-  color: var(--color-muted);
-  opacity: .7;
-}
-
-.empty-state p {
-  max-width: 42ch;
-  margin: 0 auto;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   NARROW SCREENS — the sidebar becomes a drawer opened by the burger
-   ═══════════════════════════════════════════════════════════════ */
+/* On narrow screens the sidebar becomes a slide-in drawer opened by the burger. */
 @media (max-width: 900px) {
   .adm-burger { display: inline-flex; }
 
   .adm-nav {
     top: 0;
-    z-index: calc(var(--z-overlay) + 20);
-    width: min(18rem, 84vw);
-    padding-top: 1rem;
-    border-right: 0;
-    box-shadow: var(--shadow-lg);
+    width: 264px;
+    max-width: 82vw;
+    padding-top: 1.1rem;
     transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 2px 0 24px rgba(0, 0, 0, 0.2);
+    z-index: 70;
   }
-
-  body.adm-nav-open .adm-nav {
-    transform: translateX(0);
-    visibility: visible;
-    transition: transform var(--dur-base) var(--ease-standard);
-  }
-
-  .adm-nav__brand { display: flex; }
+  body.adm-nav-open .adm-nav { transform: translateX(0); }
 
   .adm-nav-backdrop { display: block; }
-
-  body.adm-nav-open .adm-nav-backdrop {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity var(--dur-base) var(--ease-standard);
-  }
+  body.adm-nav-open .adm-nav-backdrop { opacity: 1; visibility: visible; }
 
   .tab-panel { margin-left: 0; max-width: none; }
 }
 
 @media (max-width: 640px) {
-  .adm-brand__area { display: none; }
-  .tab-panel { padding: 1.25rem 1rem 2.5rem; }
-}
-
-@media (max-width: 480px) {
-  .topbar { gap: 0.5rem; padding: 0 0.75rem; }
-  .adm-burger { margin-left: -0.25rem; }
-  .adm-brand { gap: 0.55rem; }
-  .adm-brand__mark { height: 1.5rem; }
-
-  /* The three views share one row: labels only, equal shares. */
-  .ev-pills { display: flex; }
-  .ev-pill { flex: 1 1 auto; padding-inline: 0.6rem; }
-  .ev-pill i { display: none; }
+  .topbar        { padding: 0 1rem; height: 56px; }
+  .topbar__title { font-size: 0.88rem; }
+  .topbar__user  { font-size: 0.78rem; padding: 0.35rem 0.7rem; }
+  .tab-btn       { font-size: 0.82rem; }
+  .tab-panel     { padding: 1.25rem 1rem; }
 }

@@ -1,0 +1,246 @@
+.hero {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: 0;
+  overflow: hidden;
+  inset: 0;
+  border: 0;
+  outline: 0;
+}
+
+/* While the <img> has no real src yet (JS sets it in include.js), browsers
+   render a placeholder box with a faint outline over the black backdrop.
+   Hide it until it actually has a src to load. */
+.hero:not([src]),
+.hero[src=""] { visibility: hidden; }
+
+/* ── Hero video — optional, injected by include.js when the <header> has
+   `data-hero-video="<mp4 url>"`. Sits over the poster .hero image; the
+   poster shows through until the video starts playing, then we cross-fade
+   the video in. Falls back to just the poster image if the video can't
+   play (reduced motion, slow network, codec missing). */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;                  /* same plane as .hero img; later in DOM wins */
+  pointer-events: none;        /* clicks pass through to UI on top */
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.hero-video.is-playing { opacity: 1; }
+
+/* On very small mobile devices, the autoplay can be expensive — but we
+   still want the cinematic moment. Modern phones handle it fine. If we
+   ever want to disable on mobile, swap this to `display: none`. */
+@media (prefers-reduced-motion: reduce) {
+  /* include.js doesn't insert the video when reduced-motion is set, but
+     leave this rule as a defense-in-depth for any markup that ships it
+     directly. */
+  .hero-video { display: none !important; }
+}
+
+/* Hero Content */
+.hero-content {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content .hero-kicker {
+  font-size: var(--fs-md);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  color: var(--color-white);
+}
+
+.hero-content .hero-title {
+  font-size: var(--size-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.hero__page-title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  
+}
+
+.hero__page-subtitle {
+  font-size: var(--size-xs);
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90vw;
+}
+
+@media (min-width: 768px) {
+  .hero-content .hero-title {
+    font-size: var(--size-4xl);
+  }
+}
+
+/* =============================================================================
+   HERO v2 — service info + primary CTA + EN VIVO indicator
+   ============================================================================= */
+.hero-content--v2 {
+  /* GCC-style minimal hero — kicker + title + one CTA. No clutter. */
+  top: 70%;
+  width: min(92vw, 760px);
+  gap: 0;
+}
+
+/* Premium kicker — primary (slate) color, sits on a frosted pill so it
+   stays readable on any hero photo. */
+.hero-content--v2 .hero-kicker {
+  display: inline-block;
+  font-family: var(--font-Signika);
+  font-size: 0.74rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-dark, #394548);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+  text-shadow: none;
+}
+
+.hero-content--v2 .hero-title {
+  white-space: normal;          /* let it wrap on small screens */
+  overflow: visible;
+  text-overflow: clip;
+  max-width: 100%;
+  text-transform: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  font-size: clamp(2rem, 4vw + 1rem, 4rem);
+  margin-bottom: 1.4rem;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+/* ── CTA wrap (single primary pill — GCC-style minimal hero) ──────── */
+.hero-cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.hero-cta__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2.25rem;
+  min-width: 240px;
+  width: auto;             /* override any inherited width */
+  max-width: 92vw;
+  white-space: nowrap;     /* keep "PLANEA TU VISITA" on a single line */
+  border-radius: 999px;
+  background: var(--color-secondary, #c89858);
+  color: var(--color-white);
+  font-family: var(--font-Signika);
+  font-weight: var(--fw-bold);
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  box-shadow:
+    0 14px 36px rgba(200, 152, 88, 0.42),
+    0 4px 12px rgba(200, 152, 88, 0.30);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              gap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta__primary > span {
+  /* The label span — kept on one line, no shrinking */
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-cta__primary svg {
+  width: 24px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta__primary:hover,
+.hero-cta__primary:focus-visible {
+  transform: translateY(-2px);
+  color: var(--color-white);
+  text-decoration: none;
+  gap: 0.95rem;
+  box-shadow:
+    0 18px 44px rgba(200, 152, 88, 0.52),
+    0 6px 16px rgba(200, 152, 88, 0.38);
+}
+
+.hero-cta__primary:hover svg,
+.hero-cta__primary:focus-visible svg { transform: translateX(3px); }
+
+/* ───────────────────────────────────────────────────────────────
+   INTERIOR PAGE HERO SIZE
+   The home hero is full-height (base.css `#header { min-height:100svh }`).
+   Interior pages opt into a short hero with `data-hero-size="page"`.
+   Scoping these to `#header` (id) gives them higher specificity than the
+   base `#header` / `.header-grid` / `.hero-content` rules, so CSS owns the
+   sizing outright — no inline styles, no `!important` war.
+   ─────────────────────────────────────────────────────────────── */
+#header[data-hero-size="page"] {
+  height: 30vh;
+  min-height: 30vh;
+  max-height: 30vh;
+  overflow: hidden;
+}
+
+/* The injected .header-grid is the containing block for the absolutely
+   positioned .hero-content, so it must be clamped too. */
+#header[data-hero-size="page"] .header-grid {
+  height: 30vh;
+  min-height: 30vh;
+}
+
+#header[data-hero-size="page"] + .hero-content {
+  top: 20%;
+}

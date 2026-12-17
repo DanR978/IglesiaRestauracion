@@ -20,13 +20,6 @@ const params = new URLSearchParams(location.search);
 const SLUG = params.get('slug') || '';
 const ID   = params.get('id')   || '';
 
-// The shared formatters join with « · » and « → »; on this page they read as words.
-const scheduleText = (g) => formatSchedule(g).replace(' · ', ', ');
-const rangeText = (g) => {
-  const r = formatDateRange(g);
-  return r.includes(' → ') ? `Del ${r.replace(' → ', ' al ')}` : r;
-};
-
 
 
 /* ── Render the detail card (location, schedule, leader, capacity) ──────── */
@@ -35,8 +28,8 @@ let _currentGroup = null;
 function renderDetail(g) {
   _currentGroup = g;
   const meta = levelMeta(g.level);
-  $('dgHeroTitle').textContent    = g.name || 'Grupo de discipulado';
-  $('dgHeroSubtitle').textContent = meta.label ? `Nivel ${g.level}: ${meta.label}` : `Nivel ${g.level}`;
+  $('dgHeroTitle').textContent    = (g.name || 'GRUPO DE DISCIPULADO').toUpperCase();
+  $('dgHeroSubtitle').textContent = `NIVEL ${g.level} · ${(meta.label || '').toUpperCase()}`;
   document.title = `${g.name} | Discipulado · Iglesia Restauración Divina`;
 
   const display = displayStatus(g);
@@ -71,7 +64,9 @@ function renderDetail(g) {
   detailEl.innerHTML = `
     <div class="dg-card glass-card animate-fade-in" data-threshold="0.3">
       <div class="dg-card__head">
-        <span class="dscp-group__level">Nivel ${escapeHtml(g.level)}: ${escapeHtml(meta.label)}</span>
+        <span class="dscp-group__level">
+          <i class="fas fa-layer-group"></i> Nivel ${g.level} · ${escapeHtml(meta.label)}
+        </span>
         <span class="dscp-group__status dscp-group__status--${display}">${escapeHtml(DISPLAY_STATUS_LABEL[display] || '')}</span>
       </div>
 
@@ -85,14 +80,14 @@ function renderDetail(g) {
         <div class="dg-card__meta-item">
           <span class="dg-card__meta-label">Día y hora</span>
           <span class="dg-card__meta-value">
-            <i class="fas fa-calendar-week" aria-hidden="true"></i> ${escapeHtml(scheduleText(g)) || 'Por definir'}
+            <i class="fas fa-calendar-week"></i> ${escapeHtml(formatSchedule(g)) || 'Por definir'}
           </span>
         </div>
         ${g.location_name ? `
           <div class="dg-card__meta-item">
             <span class="dg-card__meta-label">Dónde nos reunimos</span>
             <span class="dg-card__meta-value">
-              <i class="fas fa-house" aria-hidden="true"></i> ${escapeHtml(g.location_name)}
+              <i class="fas fa-house"></i> ${escapeHtml(g.location_name)}
             </span>
             ${g.location_address ? `<span class="dg-card__meta-sub">${escapeHtml(g.location_address)}</span>` : ''}
           </div>` : ''}
@@ -100,14 +95,14 @@ function renderDetail(g) {
           <div class="dg-card__meta-item">
             <span class="dg-card__meta-label">Fechas</span>
             <span class="dg-card__meta-value">
-              <i class="fas fa-flag" aria-hidden="true"></i> ${escapeHtml(rangeText(g))}
+              <i class="fas fa-flag"></i> ${escapeHtml(formatDateRange(g))}
             </span>
           </div>` : ''}
         ${g.leader_name ? `
           <div class="dg-card__meta-item">
             <span class="dg-card__meta-label">Liderazgo</span>
             <span class="dg-card__meta-value">
-              <i class="fas fa-user" aria-hidden="true"></i> ${escapeHtml(g.leader_name)}
+              <i class="fas fa-user"></i> ${escapeHtml(g.leader_name)}
             </span>
           </div>` : ''}
       </div>
@@ -123,11 +118,11 @@ function renderDetail(g) {
   if (submitBtn) {
     let labelHtml;
     if (display === 'full') {
-      labelHtml = '<i class="fas fa-bell" aria-hidden="true"></i> <span>Avísenme cuando haya cupo</span>';
+      labelHtml = '<i class="fas fa-bell"></i> <span>Avísenme cuando haya cupo</span>';
     } else if (display === 'in_progress') {
-      labelHtml = '<i class="fas fa-hand-holding-heart" aria-hidden="true"></i> <span>Contactar al pastor</span>';
+      labelHtml = '<i class="fas fa-hand-holding-heart"></i> <span>Contactar al pastor</span>';
     } else {
-      labelHtml = '<i class="fas fa-hand-holding-heart" aria-hidden="true"></i> <span>Quiero unirme a este grupo</span>';
+      labelHtml = '<i class="fas fa-hand-holding-heart"></i> <span>Quiero unirme a este grupo</span>';
     }
     submitBtn.innerHTML = labelHtml;
     submitBtn.dataset.displayState = display;
@@ -135,13 +130,13 @@ function renderDetail(g) {
 }
 
 function renderNotFound(reason = 'No encontramos este grupo.') {
-  $('dgHeroTitle').textContent    = 'Grupo no disponible';
+  $('dgHeroTitle').textContent    = 'GRUPO NO DISPONIBLE';
   $('dgHeroSubtitle').textContent = '';
   $('dgDetail').innerHTML = `
     <div class="dscp-empty">
       <p class="dscp-empty__title">${escapeHtml(reason)}</p>
       <p>Es posible que el grupo ya esté cerrado o haya sido removido.</p>
-      <p class="dg-notfound__action">
+      <p style="margin-top:1rem">
         <a href="/discipulado" class="ird-btn ird-btn--teal">Ver todos los grupos</a>
       </p>
     </div>

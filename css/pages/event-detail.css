@@ -1,320 +1,256 @@
-/* ============================================================================
- * pages/event-detail.css — /eventos/evento.html and /eventos/evento-especial.html
- * (D-042). A focused tool: the title across the page, then the content column
- * and an action sidebar (flyer, the one action, the place). No seam, no
- * Sunday band. Phones: one column, the action and the place before the flyer,
- * so a QR landing has its button on the first screen.
- * Ids are filled by js/components/event-detail.js and
- * js/pages/eventos/special-event.js; the markup only changes how they sit.
- * ========================================================================== */
+/* =========================================================
+   EVENT DETAIL PAGE
+   Self-contained styles — does not modify existing CSS
+   ========================================================= */
 
-.ev2 {
-  padding-top: calc(var(--header-h) + clamp(1.25rem, 0.75rem + 2vw, 2.5rem));
-  padding-bottom: var(--space-section);
-}
-
-/* ── Loading / not found ─────────────────────────────── */
-.ev2__status {
-  padding-block: clamp(3rem, 2rem + 5vw, 6rem);
-  color: var(--color-muted);
-  font-size: var(--fs-md);
-}
-
-.ev2__status-title {
-  margin: 0 0 0.75rem;
-  color: var(--color-text);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-display);
-  line-height: var(--lh-snug);
-  text-wrap: balance;
-}
-
-.ev2__status p {
-  max-width: 46ch;
-  margin: 0 0 1.75rem;
-}
-
-/* ── Breadcrumb + title ──────────────────────────────── */
-.ev2__crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.5rem;
-  margin-bottom: clamp(0.25rem, 0.5vw, 1rem);
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-}
-
-.ev2__crumbs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--color-text);
-  font-weight: var(--fw-medium);
-  text-decoration: underline;
-  text-decoration-color: var(--color-hairline);
-  text-underline-offset: 0.25em;
-}
-
-.ev2__crumbs a:hover {
-  text-decoration-color: currentColor;
-}
-
-/* The current page's name, one line: the title below says it in full. */
-#event-crumb {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.ev2__head {
-  margin-bottom: clamp(1.75rem, 1rem + 3vw, 3.5rem);
-}
-
-.ev2__title {
-  max-width: 18ch;
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--fs-5xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-display);
-  line-height: 1;
-  text-wrap: balance;
-}
-
-.ev2__when {
-  margin: 1rem 0 0;
-  color: var(--color-muted);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-}
-
-/* ── Two columns: content | sidebar (sidebar is first in source) ─────────── */
-.ev2__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-  align-items: start;
-  gap: clamp(2.5rem, 1rem + 5vw, 7rem);
-}
-
-.ev2__side {
-  position: sticky;
-  top: calc(var(--header-h) + 1.5rem);
-  display: flex;
-  flex-direction: column;
-  grid-row: 1;
-  grid-column: 2;
-  gap: 1.5rem;
-}
-
-.ev2__main {
-  grid-row: 1;
-  grid-column: 1;
-  max-width: var(--measure);
-}
-
-/* ── Sidebar ─────────────────────────────────────────── */
-.ev2__media {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background-color: rgb(127 127 127 / .12);
-  box-shadow: var(--shadow-soft);
-}
-
-/* Room for a 6:5 flyer (the church's shape) is kept before it loads; any
-   other shape takes its own once it arrives. */
-.ev2__media img {
-  display: block;
-  width: 100%;
+/* ── Hide default hero elements on this page ── */
+.page-event-detail #header {
+  min-height: 0 !important;
   height: auto;
-  aspect-ratio: auto 6 / 5;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
 }
 
-.ev2__action {
+.page-event-detail #header .header-grid {
+  height: auto;
+}
+
+.page-event-detail #header .hero,
+.page-event-detail #header .overlay,
+.page-event-detail .hero-content {
+  display: none !important;
+}
+
+/* ── Hero banner ── */
+.ed-hero {
+  position: relative;
+  width: 100%;
+  height: 35vh;
+  min-height: 220px;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.ed-hero__img-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ed-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ed-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.05) 40%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* ── Status (loading / error) ── */
+.ed-status {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--color-text);
+}
+
+.ed-status h2 {
+  font-size: var(--fs-2xl);
+  margin-bottom: 0.75rem;
+}
+
+.ed-status p {
+  font-size: var(--fs-md);
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Content wrapper ── */
+#event-content {
+  max-width: 720px;
+  margin: 0 30px;
+  padding: 0 1.5rem 3rem;
+}
+
+/* ── Title block ── */
+.ed-title-block {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.ed-tag:not(:empty) {
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  background: var(--color-secondary);
+  color: #fff;
+  border-radius: var(--radius-full, 999px);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.ed-title {
+  font-family: var(--font-base);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+/* ── Info section ── */
+.ed-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+}
+
+.ed-info__meta {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  flex: 1;
+  min-width: 200px;
 }
 
-.ev2__action-note {
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-}
-
-.ev2__register {
-  width: 100%;
-  min-height: 3.25rem;
-  font-size: var(--fs-base);
-}
-
-.ev2__closed {
+.ed-info__row {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-body);
-}
-
-.ev2__closed i {
-  color: var(--color-muted);
-}
-
-.ev2__sidesec {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-hairline);
-}
-
-.ev2__field-label {
-  margin-bottom: 0.3rem;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-}
-
-/* The address and the way there share a row while they fit. */
-.ev2__place {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-}
-
-.ev2__field-value {
-  min-width: 0;
+  gap: 0.6rem;
+  font-size: var(--fs-base, 1rem);
   color: var(--color-text);
-  font-size: var(--fs-md);
-  line-height: var(--lh-snug);
+  font-family: var(--font-base);
 }
 
-.ev2__pill {
-  display: inline-flex;
-  flex: none;
+.ed-info__row svg {
+  flex: 0 0 18px;
+  color: var(--color-text);
+}
+
+.ed-info__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 1.5rem 0 2rem;
+}
+
+/* ── Divider ── */
+.ed-divider {
+  border: none;
+  height: 1px;
+  background: var(--color-black);
+  opacity: 0.08;
+  margin: 0 0 2rem;
+}
+
+/* ── Content sections ── */
+.ed-section {
+  padding-bottom: 2rem;
+}
+
+.ed-section__heading {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.ed-section__body {
+  font-size: var(--fs-base, 1rem);
+  font-family: var(--font-base);
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.75;
+}
+
+.ed-section__body p {
+  margin-bottom: 0.75rem;
+}
+
+.ed-section__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Organizer card ── */
+.ed-organizer-card {
+  background: var(--color-dark);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.ed-organizer-card .ed-section__heading {
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.4rem;
+}
+
+.ed-organizer__name {
+  font-size: var(--fs-lg, 1.125rem);
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.ed-organizer__email-row {
+  display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-full);
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 
-.ev2__pill:hover {
-  background-color: rgb(127 127 127 / .12);
-  color: var(--color-text);
+.ed-organizer__email-row svg {
+  flex: 0 0 16px;
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.ev2__pill:focus-visible,
-.ev2__crumbs a:focus-visible,
-.ev2__orglink:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
-/* ── Content column ──────────────────────────────────── */
-.ev2__section + .ev2__section {
-  margin-top: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
-}
-
-.ev2__h {
-  margin: 0 0 0.9rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-hairline);
-  color: var(--color-text);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--lh-snug);
-}
-
-.ev2__body {
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--fs-md);
-  line-height: var(--lh-prose);
-}
-
-.ev2__orglink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--color-link);
-  font-size: var(--fs-base);
+.ed-organizer__email:hover {
+  color: #fff;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
-  overflow-wrap: anywhere;
 }
 
-/* An event with no details or organizer: no empty left column, the sidebar
-   sits under the title instead. */
-.ev2__grid:not(:has(.ev2__section:not([style*="none"]))) {
-  grid-template-columns: minmax(0, 26rem);
+.ed-organizer__email {
+  font-size: var(--fs-xs);
 }
 
-.ev2__grid:not(:has(.ev2__section:not([style*="none"]))) .ev2__side {
-  grid-column: 1;
-}
-
-/* ── One column ──────────────────────────────────────── */
-@media (max-width: 768px) {
-  .ev2__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
+/* ── Mobile tweaks ── */
+@media (max-width: 600px) {
+  .ed-hero {
+    height: 28vh;
+    min-height: 180px;
   }
 
-  .ev2__grid:not(:has(.ev2__section:not([style*="none"]))) {
-    grid-template-columns: minmax(0, 1fr);
+  #event-content {
+    padding: 0 1rem 2rem;
   }
 
-  .ev2__side,
-  .ev2__main {
-    grid-row: auto;
-    grid-column: 1;
+  .ed-title-block {
+    padding: 1.5rem 0 1rem;
   }
 
-  /* One column of its own width, so a tablet doesn't stretch the button. */
-  .ev2__side {
-    position: static;
-    width: min(100%, 28rem);
+  .ed-info {
+    flex-direction: column;
     gap: 1.25rem;
   }
 
-  .ev2__head {
-    margin-bottom: 1.5rem;
+  .ed-info__actions {
+    width: 100%;
   }
 
-  .ev2__title {
-    font-size: var(--fs-3xl);
-  }
-
-  .ev2__when {
-    margin-top: 0.6rem;
-    font-size: var(--fs-base);
-  }
-
-  /* The flyer follows the action and the place. */
-  .ev2__media {
-    order: 1;
-    box-shadow: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ev2__pill {
-    transition: none;
+  .ed-info__actions .ird-btn {
+    flex: 1;
   }
 }
