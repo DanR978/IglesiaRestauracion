@@ -1,45 +1,36 @@
 {
   "name": "Iglesia Restauración Divina",
   "short_name": "IRDLex",
-  "description": "Iglesia cristiana en español en Lexington, KY. Amar hasta restaurar. Domingos 2:00 PM en 2601 Clays Mill Rd.",
+  "description": "Iglesia hispana en Lexington, KY. Servicio dominical 2:00 PM en 2601 Clays Mill Rd.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "/?source=pwa",
   "scope": "/",
   "id": "/",
   "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "theme_color": "#10262C",
-  "background_color": "#EEF0EA",
-  "categories": [
-    "lifestyle",
-    "education",
-    "social",
-    "religion"
-  ],
+  "theme_color": "#2d4e57",
+  "background_color": "#ffffff",
+  "categories": ["lifestyle", "education", "social", "religion"],
   "icons": [
     {
-      "src": "/resources/brand/icon-192.png",
+      "src": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/apple-touch-icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/resources/brand/icon-512.png",
+      "src": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/apple-touch-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/resources/brand/icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
@@ -49,10 +40,7 @@
       "description": "Direcciones, horarios y FAQ",
       "url": "/visitanos/",
       "icons": [
-        {
-          "src": "/resources/brand/icon-192.png",
-          "sizes": "192x192"
-        }
+        { "src": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/apple-touch-icon.png", "sizes": "192x192" }
       ]
     },
     {
@@ -61,22 +49,16 @@
       "description": "Últimos mensajes",
       "url": "/sermones/",
       "icons": [
-        {
-          "src": "/resources/brand/icon-192.png",
-          "sizes": "192x192"
-        }
+        { "src": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/apple-touch-icon.png", "sizes": "192x192" }
       ]
     },
     {
-      "name": "Dar",
-      "short_name": "Dar",
-      "description": "Apoya la misión",
+      "name": "Donar",
+      "short_name": "Donar",
+      "description": "Apoya la obra del Evangelio",
       "url": "/donacion/",
       "icons": [
-        {
-          "src": "/resources/brand/icon-192.png",
-          "sizes": "192x192"
-        }
+        { "src": "https://snqwxgyhfiinouewxgiy.supabase.co/storage/v1/object/public/web-images/apple-touch-icon.png", "sizes": "192x192" }
       ]
     }
   ]

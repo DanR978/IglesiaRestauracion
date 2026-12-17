@@ -16,8 +16,3 @@
     --z-splash:            9999;   /* first-load splash / auth animation */
     --z-lightbox:          10000;  /* gallery lightbox (topmost) */
 }
-/* Chrome tier (D-042): the header (bar, curtain menu, loader) sits above the
-   page; wizards and the lightbox stay above it. */
-:root {
-    --z-header:   990;
-}

@@ -1,55 +1,38 @@
 /* css/pages/admin/account.css
-   "Perfil y Configuración" — the account page (D-043). Panels are the admin's
-   reversing --color-white with hairlines; it shares .role-badge / .acc-badge /
-   .settings-switch / .section-divider with the rest of the panel, so it
-   follows light and dark with no rules of its own. */
+   "Perfil y Configuración" — the account page that replaces the old Mi cuenta
+   modal. Reuses shared tokens (colors, radius, shadows) and shares the
+   .role-badge / .acc-badge / .settings-switch / .section-divider components so
+   it inherits light + dark mode automatically. */
 
 /* ── Page shell ─────────────────────────────────────────────────────────────── */
-.acct { max-width: 60rem; }
+.acct { max-width: 960px; }
 
-/* ── Profile header ─────────────────────────────────────────────────────────── */
+/* ── Profile header (hero) ──────────────────────────────────────────────────── */
 .acct-hero {
+  background: var(--color-white);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
   margin-bottom: 1.5rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
 }
-
 .acct-hero__bar {
   display: flex;
   align-items: center;
   gap: 1.15rem;
-  padding: clamp(1.1rem, 2.4vw, 1.5rem);
+  padding: 1.35rem 1.5rem;
 }
-
 /* Compound with .adm-avatar so these win over shell.css's base .adm-avatar
    sizing (equal specificity there, but shell.css loads after this file). */
 .acct-hero__avatar.adm-avatar {
+  width: 84px;
+  height: 84px;
+  font-size: 1.8rem;
+  box-shadow: 0 0 0 1px var(--gray-40), 0 2px 10px rgba(0, 0, 0, 0.08);
   flex: none;
-  width: 5.25rem;
-  height: 5.25rem;
-  font-size: var(--fs-xl);
-  box-shadow: 0 0 0 1px var(--color-hairline);
 }
-
 .acct-hero__meta { flex: 1; min-width: 0; }
-
-.acct-hero__name {
-  margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-}
-
-.acct-hero__sub {
-  margin-top: 0.15rem;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-  overflow-wrap: anywhere;
-}
-
+.acct-hero__name { font-size: 1.4rem; font-weight: 700; line-height: 1.15; color: var(--color-text); margin: 0; }
+.acct-hero__sub  { font-size: 0.9rem; color: var(--color-muted); margin-top: 2px; word-break: break-word; }
 .acct-hero__badges {
   display: flex;
   flex-wrap: wrap;
@@ -57,108 +40,84 @@
   gap: 0.5rem;
   margin-top: 0.6rem;
 }
-
 .acct-hero__dept {
+  font-size: 0.78rem;
+  color: var(--color-muted);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
 }
 
-/* ── Body layout: settings menu + content ───────────────────────────────────── */
+/* ── Body layout: settings sidebar + content ────────────────────────────────── */
 .acct-body {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: 224px 1fr;
   gap: 1.5rem;
+  align-items: start;
 }
-
 .acct-nav {
-  position: sticky;
-  top: calc(var(--adm-top-h, 3.5rem) + 1rem);
   display: flex;
   flex-direction: column;
   gap: 2px;
+  position: sticky;
+  top: 1rem;
 }
-
 .acct-nav__item {
   display: flex;
   align-items: center;
   gap: 0.65rem;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.8rem;
-  border: 0;
-  border-radius: var(--radius-md);
+  padding: 0.6rem 0.8rem;
+  border: none;
   background: none;
+  border-radius: var(--radius-md, 10px);
   font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--color-muted);
-  text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
 }
-
-.acct-nav__item i { width: 1.125rem; font-size: 0.95em; text-align: center; }
-.acct-nav__item:hover:not(.active) { background-color: var(--adm-hover); color: var(--color-text); }
-
-.acct-nav__item.active {
-  background-color: var(--adm-active);
-  color: var(--color-text);
-  font-weight: var(--fw-semibold);
-}
-
-.acct-nav__item:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: -2px;
-}
+.acct-nav__item i { width: 18px; text-align: center; font-size: 0.9rem; }
+.acct-nav__item:hover { background: rgba(57, 69, 72, 0.06); color: var(--color-text); }
+.acct-nav__item.active { background: var(--color-dark); color: var(--color-white); }
+.acct-nav__item:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
 
 /* ── Cards ──────────────────────────────────────────────────────────────────── */
 .acct-card {
-  padding: clamp(1.1rem, 2.4vw, 1.5rem);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
+  background: var(--color-white);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 1.5rem;
 }
-
 .acct-card__head { margin-bottom: 1.25rem; }
-
 .acct-card__head h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  margin: 0;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
 }
-
-.acct-card__head h3 i { font-size: 0.85em; color: var(--color-muted); }
-
-.acct-card__head p {
-  margin: 0.35rem 0 0;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--color-muted);
-}
+.acct-card__head h3 i { color: var(--color-secondary); font-size: 0.95rem; }
+.acct-card__head p { font-size: 0.85rem; color: var(--color-muted); margin: 0.35rem 0 0; line-height: 1.5; }
 
 /* ── Photo row ──────────────────────────────────────────────────────────────── */
 .acct-photo-row {
   display: flex;
   align-items: center;
   gap: 1.1rem;
-  margin-bottom: 1.25rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--color-hairline);
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--gray-30);
 }
-
-.acct-photo.adm-avatar { flex: none; width: 4.75rem; height: 4.75rem; font-size: var(--fs-lg); }
+.acct-photo.adm-avatar { width: 76px; height: 76px; font-size: 1.55rem; flex: none; }
 .acct-photo__side { min-width: 0; }
 .acct-photo__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.acct-hint { margin: 0.5rem 0 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--color-muted); }
+.acct-hint { font-size: 0.76rem; color: var(--color-muted); margin: 0.5rem 0 0; line-height: 1.45; }
 
 /* ── Field grid ─────────────────────────────────────────────────────────────── */
 .acct-grid {
@@ -166,122 +125,96 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.35rem 1.1rem;
 }
-
 .acct-grid .form-group { margin-bottom: 0.6rem; }
 .acct-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
-
 .acct-error {
+  color: var(--color-danger, #dc2626);
+  font-size: 0.85rem;
   margin: 0.85rem 0 0;
-  padding: 0.65rem 0.9rem;
-  border-left: 3px solid var(--color-danger);
-  border-radius: var(--radius-sm);
-  background-color: var(--adm-danger-tint);
-  color: var(--color-danger);
-  font-size: var(--fs-sm);
+  padding: 0.6rem 0.8rem;
+  background: rgba(220, 38, 38, 0.08);
+  border-radius: var(--radius-sm, 6px);
 }
-
-.acct-danger { color: var(--color-danger); }
+.acct-danger { color: var(--color-danger, #dc2626); }
 
 /* ── Key/value rows ─────────────────────────────────────────────────────────── */
 .acct-kv-list { display: flex; flex-direction: column; }
-
 .acct-kv {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-hairline);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--gray-30);
 }
-
-.acct-kv:last-child { border-bottom: 0; }
-
+.acct-kv:last-child { border-bottom: none; }
 .acct-kv__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-muted);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--color-muted);
 }
-
-.acct-kv__label i { width: 1rem; text-align: center; color: var(--color-muted); }
-
-.acct-kv__value {
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
+.acct-kv__label i { width: 16px; text-align: center; color: var(--color-secondary); }
+.acct-kv__value { font-size: 0.88rem; color: var(--color-text); text-align: right; word-break: break-word; }
 .acct-code {
-  padding: 0.1rem 0.4rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-paper);
-  color: var(--color-text);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: var(--fs-xs);
+  font-size: 0.76rem;
+  background: var(--gray-20);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-sm, 6px);
+  padding: 2px 6px;
+  color: var(--color-muted);
 }
 
 /* ── Two-factor row ─────────────────────────────────────────────────────────── */
 .acct-2fa {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
 }
-
-.acct-2fa__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-}
+.acct-2fa__status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--color-muted); }
 
 /* ── Activity timeline ──────────────────────────────────────────────────────── */
-.acct-timeline { margin: 0; padding: 0; list-style: none; }
-
+.acct-timeline { list-style: none; margin: 0; padding: 0; }
 .acct-timeline__item {
-  position: relative;
   display: flex;
   gap: 0.85rem;
   padding-bottom: 1.15rem;
+  position: relative;
 }
-
 .acct-timeline__item:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 2rem;
+  left: 15px;
+  top: 32px;
   bottom: 0;
-  left: calc(1rem - 0.5px);
-  width: 1px;
-  background-color: var(--color-hairline);
+  width: 2px;
+  background: var(--gray-40);
 }
-
 .acct-timeline__dot {
-  z-index: var(--z-base);
+  width: 32px;
+  height: 32px;
   flex: none;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--gray-20);
+  border: 1px solid var(--gray-40);
+  color: var(--color-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-full);
-  background-color: var(--color-white);
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
+  font-size: 0.8rem;
+  z-index: 1;
 }
+.acct-timeline__body { display: flex; flex-direction: column; padding-top: 0.35rem; }
+.acct-timeline__title { font-size: 0.88rem; font-weight: 600; color: var(--color-text); }
+.acct-timeline__when  { font-size: 0.78rem; color: var(--color-muted); margin-top: 1px; }
 
-.acct-timeline__body  { display: flex; flex-direction: column; padding-top: 0.35rem; }
-.acct-timeline__title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text); }
-.acct-timeline__when  { margin-top: 1px; font-size: var(--fs-xs); color: var(--color-muted); }
-
-/* ── Sidebar footer while the account page is open ──────────────────────────── */
-.adm-account.is-active { background-color: var(--adm-active); }
+/* ── Sidebar footer active state (account page open) ────────────────────────── */
+.adm-account.is-active { background: rgba(57, 69, 72, 0.1); }
 
 /* ── Density (compact) — tightens the settings page only ────────────────────── */
 body.adm-density-compact .acct-card { padding: 1.1rem 1.15rem; }
@@ -299,42 +232,42 @@ body.adm-reduce-motion * {
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .acct-body { grid-template-columns: minmax(0, 1fr); }
-
-  /* The menu becomes a segmented control that wraps (2 × 2 on phones) —
-     never a sideways-scrolling strip. */
+@media (max-width: 860px) {
+  .acct-body { grid-template-columns: 1fr; }
+  /* Sidebar collapses into a clean segmented pill bar (no vertical list, no
+     awkward horizontal scroll of full-width rows). */
   .acct-nav {
     position: static;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    flex-direction: row;
     gap: 0.25rem;
+    padding: 4px;
     margin-bottom: 0.9rem;
-    padding: 0.25rem;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-white);
+    background: var(--gray-20);
+    border: 1px solid var(--gray-40);
+    border-radius: var(--radius-full, 9999px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-
+  .acct-nav::-webkit-scrollbar { display: none; }
   .acct-nav__item {
+    flex: 1 1 0;
     justify-content: center;
     white-space: nowrap;
     padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-full, 9999px);
   }
-
-  .acct-nav__item i { display: none; }
+  .acct-nav__item i { display: none; }   /* labels alone keep the pill bar tidy */
 }
-
-@media (max-width: 640px) {
+@media (max-width: 620px) {
   .acct-hero__bar {
     flex-direction: column;
     align-items: center;
-    gap: 0.85rem;
     text-align: center;
+    gap: 0.85rem;
   }
-
   .acct-hero__badges { justify-content: center; }
-  .acct-grid { grid-template-columns: minmax(0, 1fr); }
+  .acct-grid { grid-template-columns: 1fr; }
   .acct-kv { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
   .acct-kv__value { text-align: left; }
 }

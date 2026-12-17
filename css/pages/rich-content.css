@@ -1,65 +1,20 @@
-/* ============================================================================
- * pages/rich-content.css — admin-authored rich text on public pages (D-042)
- * Sanitized allowlist markup (emphasis, lists, links, headings) rendered into
- * .rich-content: event pages, the events hub popup, group and album details.
- * Inherits the container's size and ink; only rhythm and links are set here.
- * ========================================================================== */
+/* css/pages/rich-content.css
+   Public rendering of admin-authored rich text (sanitized allowlist markup:
+   emphasis, lists, links, colors). Applied via the .rich-content class on the
+   calendar modal, gallery detail and discipleship group description containers.
+   The special-event landing keeps its own .ed-section__body rules. */
+
 .rich-content > :first-child { margin-top: 0; }
-.rich-content > :last-child { margin-bottom: 0; }
-
-.rich-content p {
-  margin: 0 0 1em;
-}
-
+.rich-content > :last-child  { margin-bottom: 0; }
+.rich-content p { margin: 0 0 .75rem; }
 .rich-content ul,
-.rich-content ol {
-  margin: 0 0 1em;
-  padding-left: 1.4em;
-}
-
-.rich-content li {
-  margin: 0.3em 0;
-}
-
-.rich-content li::marker {
-  color: var(--color-muted);
-}
-
+.rich-content ol { margin: 0 0 .75rem; padding-left: 1.5rem; }
+.rich-content li { margin: .2rem 0; }
 .rich-content a {
-  color: var(--color-link);
+  color: var(--color-secondary);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
   overflow-wrap: anywhere;
 }
-
-.rich-content a:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
 .rich-content h3,
-.rich-content h4 {
-  margin: 1.5em 0 0.5em;
-  color: var(--color-text);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--lh-snug);
-}
-
-.rich-content strong,
-.rich-content b {
-  font-weight: var(--fw-semibold);
-}
-
-/* The editor lets authors pick text colours, stored inline. A colour chosen on
-   a light admin panel vanishes on the dark theme (dark teal on night), so the
-   public site keeps the theme's ink. !important is the only way past an
-   inline style. */
-.rich-content [style*="color"] {
-  color: inherit !important;
-}
-
-.rich-content [style*="background"] {
-  background-color: transparent !important;
-}
+.rich-content h4 { font-family: var(--font-Signika); margin: 1rem 0 .4rem; line-height: 1.2; }
+.rich-content strong, .rich-content b { font-weight: var(--fw-bold, 700); }

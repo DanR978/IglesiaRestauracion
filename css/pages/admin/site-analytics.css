@@ -1,184 +1,141 @@
-/* admin/site-analytics.css — Analíticas (js/pages/admin/site-analytics-tab.js), D-043
-   Namespace: anl-.
+/* admin/site-analytics.css — "Analíticas" tab (js/pages/admin/site-analytics-tab.js)
+   Namespace: anl-  (the dead .an-* block in platform.css belongs to the old,
+   unwired analytics-tab.js — don't reuse it).
 
-   Panels are --color-white with hairlines, text wears the text tokens. The
-   data has one hue: --color-link, the quiet brand teal (dark teal on light,
-   light teal on dark — chosen for each theme, never a flip of a literal). It
-   draws the line and its dot at full strength, the area and the ranked bars
-   as a ~12% wash, and the heatmap as a one-hue ramp from the empty cell to
-   the full mark. One series, so no legend: each card's title names it; the
-   chart has a crosshair readout and a table twin («Ver tabla»). */
+   Like the other admin cards these sit on a permanently light fill, so ink is
+   --color-dark (CLAUDE.md §4: light surface → --color-dark). Every data mark
+   is that same ink at reduced strength via color-mix: one hue, nothing to
+   validate for colour-blindness, and no theme logic outside tokens. */
 
 .anl {
-  --anl-mark: var(--color-link);
-  --anl-wash: color-mix(in srgb, var(--anl-mark) 12%, transparent);
-  --anl-empty: var(--adm-hover);
+  --anl-ink:  var(--color-dark, #394548);
+  --anl-dim:  color-mix(in srgb, var(--anl-ink) 72%, transparent);
+  --anl-card: var(--color-white, #fff);
+  --anl-rule: rgba(127, 127, 127, 0.18);
 }
 
-/* ── Header controls ─────────────────────────────────── */
+/* ── Controls ────────────────────────────────────────── */
 .anl-controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .anl-select {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--adm-edge);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--anl-ink);
+  background: var(--anl-card);
+  border: 1px solid var(--gray-50);
   border-radius: var(--radius-md);
-  background-color: var(--adm-field);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  padding: 0.55rem 0.75rem;
   cursor: pointer;
 }
+.anl-select:focus-visible { outline: 2px solid var(--color-secondary, #9a6a2c); outline-offset: 2px; }
 
-.anl-select:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 1px;
-  border-color: var(--adm-focus);
-}
+.anl-iconbtn { padding: 0.65rem 0.8rem; }
 
-/* The refresh button: a 44px circle around its icon. */
-.anl-iconbtn {
-  width: 2.75rem;
-  padding: 0;
-}
-
-/* Opciones while its panel is open (the .filter-btn open state). */
-.anl .btn.is-active {
-  border-color: var(--color-dark);
-  background-color: var(--adm-active);
-}
+.anl .btn.is-active { border-color: var(--anl-ink); color: var(--anl-ink); }
 
 .anl-live {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--anl-dim);
   margin-right: 0.25rem;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  color: var(--color-muted);
 }
-
 .anl-live:empty { display: none; }
 
 .anl-live__dot {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-full);
-  background-color: var(--adm-edge);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--anl-dim);
+  opacity: 0.4;
 }
-
 .anl-live__dot.is-on {
-  background-color: var(--color-success);
-  animation: anl-pulse 2s var(--ease-standard) infinite;
+  background: var(--color-success, #16a34a);
+  opacity: 1;
+  animation: anl-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes anl-pulse {
-  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 45%, transparent); }
-  100% { box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--color-success) 0%, transparent); }
+  0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  100% { box-shadow: 0 0 0 0.5rem rgba(22, 163, 74, 0); }
 }
 
 /* ── Options (collapsed by default — docs/admin-ux.md §1) ── */
 .anl-options {
+  background: var(--anl-card);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-lg, 1rem);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  color: var(--anl-ink);
   display: grid;
   gap: 1rem;
-  margin-bottom: 1.25rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  color: var(--color-text);
 }
-
 .anl-options[hidden] { display: none; }
-
 .anl-options__row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
-
-.anl-options strong {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-}
-
 .anl-options p {
-  max-width: var(--measure);
   margin: 0.2rem 0 0;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-body);
-  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--anl-dim);
+  max-width: 62ch;
 }
-
-.anl-options__note {
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--color-hairline);
-}
+.anl-options strong { color: var(--anl-ink); }
+.anl-options__note { border-top: 1px solid var(--anl-rule); padding-top: 0.9rem; }
 
 /* ── Body ────────────────────────────────────────────── */
-/* A refetch keeps the previous figures, dimmed, instead of a skeleton flash. */
-#anlBody { transition: opacity var(--dur-base) var(--ease-standard); }
-#anlBody.is-busy { opacity: .55; pointer-events: none; }
+#anlBody { transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+#anlBody.is-busy { opacity: 0.55; pointer-events: none; }
 
-/* KPIs: one strip of figures, as on Inicio — the three headline counts over
-   the four rates; on phones the first spans the row and the rest pair up.
-   Each figure draws its own right and bottom hairline; the panel clips the
-   outer ones. */
 .anl-kpis {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
   margin-bottom: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
 }
 
 .anl-kpi {
-  grid-column: span 3;
-  display: grid;
-  grid-template-rows: 1fr auto auto;
-  row-gap: 0.3rem;
+  background: var(--anl-card);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-lg, 1rem);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
   min-width: 0;
-  padding: 0.95rem 1.1rem 1rem;
-  box-shadow: 1px 0 0 var(--color-hairline), 0 1px 0 var(--color-hairline);
 }
-
-.anl-kpi:nth-child(-n + 3) { grid-column: span 4; }
-
 .anl-kpi__label {
-  align-self: start;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--anl-dim);
 }
-
-/* Proportional figures: a lone number reads loose in tabular digits. */
 .anl-kpi__num {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  line-height: 1.15;
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--anl-ink);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-
-.anl-kpi:nth-child(-n + 3) .anl-kpi__num { font-size: var(--fs-xl); }
-
 .anl-kpi__delta {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--anl-dim);
   font-variant-numeric: tabular-nums;
-  color: var(--color-muted);
 }
 
 /* ── Cards ───────────────────────────────────────────── */
@@ -190,141 +147,111 @@
 
 .anl-card {
   position: relative;
+  background: var(--anl-card);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-lg, 1rem);
+  padding: 1rem 1.1rem 1.1rem;
+  color: var(--anl-ink);
   min-width: 0;
-  padding: clamp(1rem, 2vw, 1.35rem);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  color: var(--color-text);
 }
-
 .anl-card--wide { grid-column: 1 / -1; }
 #anlBody > .anl-card--wide { margin-bottom: 1rem; }
 
 .anl-card__head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem 1rem;
-  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
 }
-
 .anl-card__head h3 {
   margin: 0;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--tracking-tight);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .anl-subhead {
-  margin: 1.25rem 0 0.5rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  margin: 1.1rem 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--anl-dim);
 }
 
 .anl-none {
   margin: 0;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-body);
-  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--anl-dim);
 }
 
-/* Sub-view switch (Visitantes/Vistas, Entrada/Salida, …): the segmented
-   control of .adm-tabs at card scale. */
+/* Segmented sub-view switch (Visitantes/Vistas, Entrada/Salida, …) */
 .anl-seg {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.2rem;
-  max-width: 100%;
   padding: 0.2rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface);
+  border-radius: var(--radius-full, 999px);
+  background: rgba(127, 127, 127, 0.12);
 }
-
 .anl-seg button {
-  min-height: 2.25rem;
-  padding: 0.3rem 0.85rem;
   border: 0;
-  border-radius: var(--radius-full);
   background: transparent;
-  color: var(--color-muted);
-  font-family: inherit;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--anl-dim);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full, 999px);
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-
-.anl-seg button:hover:not(.active) {
-  background-color: var(--adm-hover);
-  color: var(--color-text);
-}
-
-.anl-seg button.active {
-  background-color: var(--color-dark);
-  color: var(--color-white);
-}
-
-.anl-seg button:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
+.anl-seg button:hover { color: var(--anl-ink); }
+.anl-seg button.active { background: var(--anl-ink); color: var(--color-white, #fff); }
+.anl-seg button:focus-visible { outline: 2px solid var(--color-secondary, #9a6a2c); outline-offset: 1px; }
 
 .anl-linkbtn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: 0.25rem;
-  padding: 0 0.1rem;
   border: 0;
   background: none;
-  color: var(--color-link);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  padding: 0.25rem 0;
+  margin-top: 0.5rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--anl-ink);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-.anl-linkbtn:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
-
-/* ── Ranked lists with an in-row bar ─────────────────── */
+/* ── Ranked list with in-row bar ─────────────────────── */
 .anl-list {
-  display: grid;
-  gap: 0.2rem;
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
+  display: grid;
+  gap: 0.25rem;
 }
 
 .anl-row {
   position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm, 6px);
+  isolation: isolate;
 }
-
-/* The bar: square at the baseline, rounded at the data end. */
 .anl-row::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
-  z-index: -1;
   width: var(--w, 0%);
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
-  background-color: var(--anl-wash);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--anl-ink) 9%, transparent);
+  z-index: -1;
 }
 
 .anl-row__main {
@@ -332,169 +259,117 @@
   flex-direction: column;
   min-width: 0;
 }
-
 .anl-row__label {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
-
 .anl-row__meta {
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
+  font-size: 0.76rem;
+  color: var(--anl-dim);
   overflow-wrap: anywhere;
 }
-
 .anl-row a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: var(--anl-rule);
   text-underline-offset: 0.18em;
 }
-
 .anl-row a:hover { text-decoration-color: currentColor; }
-
 .anl-row__value {
   flex: none;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  font-size: 0.88rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
 }
 
-.anl-conv {
-  font-size: 0.8em;
-  color: var(--color-link);
-}
+.anl-conv { color: var(--color-secondary, #9a6a2c); font-size: 0.8em; }
 
-/* ── Time series ─────────────────────────────────────── */
+/* ── Time-series chart ───────────────────────────────── */
 .anl-chart {
   position: relative;
   width: 100%;
-  min-height: 12.5rem;
+  min-height: 200px;
 }
+.anl-svg { display: block; overflow: visible; touch-action: pan-y; }
+.anl-svg:focus-visible { outline: 2px solid var(--color-secondary, #9a6a2c); outline-offset: 4px; border-radius: 4px; }
 
-.anl-svg {
-  display: block;
-  overflow: visible;
-  touch-action: pan-y;
-}
-
-.anl-svg:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 4px;
-  border-radius: var(--radius-xs);
-}
-
-.anl-grid-line { stroke: var(--color-hairline); stroke-width: 1; }
-
+.anl-grid-line { stroke: var(--anl-rule); stroke-width: 1; }
 .anl-axis {
-  fill: var(--color-muted);
-  font-size: var(--fs-xxs);
+  fill: var(--anl-dim);
+  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
-
 .anl-line {
   fill: none;
-  stroke: var(--anl-mark);
+  stroke: var(--anl-ink);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-
-.anl-area  { fill: var(--anl-wash); }
-.anl-cross { stroke: var(--color-muted); stroke-width: 1; }
-.anl-dot   { fill: var(--anl-mark); stroke: var(--color-white); stroke-width: 2; }
+.anl-area { fill: color-mix(in srgb, var(--anl-ink) 8%, transparent); }
+.anl-cross { stroke: var(--anl-dim); stroke-width: 1; stroke-dasharray: 3 3; }
+.anl-dot { fill: var(--anl-ink); stroke: var(--anl-card); stroke-width: 2; }
 
 .anl-tip {
   position: absolute;
-  z-index: var(--z-menu);
+  z-index: var(--z-menu, 10);
   display: grid;
-  gap: 0.15rem;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--color-hairline);
+  gap: 0.1rem;
+  padding: 0.5rem 0.65rem;
   border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--fs-xs);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.4;
+  background: var(--anl-ink);
+  color: var(--color-white, #fff);
+  font-size: 0.78rem;
+  line-height: 1.35;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 6px 18px rgba(20, 30, 35, 0.18);
 }
-
 .anl-tip[hidden] { display: none; }
-.anl-tip strong  { font-weight: var(--fw-semibold); }
+.anl-tip strong { color: inherit; }
 
 .anl-table {
   width: 100%;
   margin-top: 0.75rem;
   border-collapse: collapse;
-  font-size: var(--fs-sm);
+  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
-
 .anl-table th,
 .anl-table td {
-  padding: 0.45rem 0.6rem;
-  border-bottom: 1px solid var(--color-hairline);
   text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--anl-rule);
   overflow-wrap: anywhere;
 }
+.anl-table th { font-size: 0.78rem; color: var(--anl-dim); }
 
-.anl-table th {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  color: var(--color-muted);
-}
-
-.anl-table th + th,
-.anl-table td + td { text-align: right; }
-
-/* ── Heatmap: weekday × hour ─────────────────────────── */
-.anl-heat__peak {
-  margin: 0 0 0.85rem;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-}
-
-.anl-heat__peak strong {
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-}
+/* ── Heatmap ─────────────────────────────────────────── */
+.anl-heat__peak { margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--anl-dim); }
+.anl-heat__peak strong { color: var(--anl-ink); }
 
 .anl-heat { display: grid; gap: 3px; }
-
 .anl-heat__row {
   display: grid;
   grid-template-columns: 2.25rem repeat(24, minmax(0, 1fr));
-  align-items: center;
   gap: 3px;
+  align-items: center;
 }
-
 .anl-heat__day,
 .anl-heat__hour {
-  font-size: var(--fs-xxs);
+  font-size: 0.7rem;
+  color: var(--anl-dim);
   font-variant-numeric: tabular-nums;
-  color: var(--color-muted);
 }
-
-/* An hour label may be wider than its column: centre it on the column. */
-.anl-heat__hour { justify-self: center; white-space: nowrap; }
+.anl-heat__hour { text-align: center; }
 
 .anl-heat__cell {
   display: block;
   aspect-ratio: 1;
   min-height: 0.6rem;
-  border-radius: var(--radius-xs);
-  background-color: color-mix(in oklab, var(--anl-mark) var(--a, 0%), var(--anl-empty));
-}
-
-.anl-heat__row .anl-heat__cell:hover {
-  outline: 2px solid var(--color-text);
-  outline-offset: 1px;
+  border-radius: var(--radius-xs, 4px);
+  background: color-mix(in srgb, var(--anl-ink) var(--a, 0%), rgba(127, 127, 127, 0.08));
 }
 
 .anl-heat__legend {
@@ -502,87 +377,34 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  margin-top: 0.75rem;
-  font-size: var(--fs-xxs);
-  color: var(--color-muted);
+  margin-top: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--anl-dim);
 }
-
 .anl-heat__legend .anl-heat__cell { width: 0.8rem; }
 
 /* ── Responsive ──────────────────────────────────────── */
-@media (pointer: coarse) {
-  .anl-seg button { min-height: 2.75rem; }
-}
-
 @media (max-width: 768px) {
   .anl-grid { grid-template-columns: minmax(0, 1fr); }
-
-  /* Selects escape admin-base's 16px phone rule (it only out-ranks bare
-     elements), so focus never zooms iOS. */
-  .anl-select { font-size: 1rem; }
-}
-
-@media (max-width: 640px) {
-  .anl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .anl-kpi,
-  .anl-kpi:nth-child(-n + 3) { grid-column: auto; }
-
-  .anl-kpi:first-child { grid-column: 1 / -1; }
-}
-
-@media (max-width: 600px) {
-  /* The live count above, then range · refresh · Opciones on one row: the
-     range takes the slack. users.css stretches every .action-bar .btn here,
-     hence the id. */
-  .anl-controls { width: 100%; }
-  .anl-live { flex-basis: 100%; }
-  .anl-select { flex: 1 1 0; min-width: 0; }
-  #tab-analytics .anl-controls .btn { flex: none; }
 }
 
 @media (max-width: 480px) {
-  .anl-kpi { padding: 0.8rem 0.9rem 0.85rem; }
+  .anl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .anl-kpi { padding: 0.75rem 0.8rem; }
+  .anl-kpi__num { font-size: 1.25rem; }
   .anl-card { padding: 0.9rem 0.8rem; }
-
+  .anl-heat__row { grid-template-columns: 1.9rem repeat(24, minmax(0, 1fr)); gap: 2px; }
   .anl-heat { gap: 2px; }
+  .anl-heat__cell { min-height: 0.45rem; }
 
-  .anl-heat__row {
-    grid-template-columns: 1.9rem repeat(24, minmax(0, 1fr));
-    gap: 2px;
-  }
-
-  .anl-heat__cell {
-    min-height: 0.45rem;
-    border-radius: calc(var(--radius-xs) / 2);
-  }
-
-  /* Series table → labelled cards (docs/admin-ux.md §2). */
+  /* Series table → labeled cards (docs/admin-ux.md §2) */
   .anl-table thead { display: none; }
-
-  .anl-table tr {
-    display: block;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid var(--color-hairline);
-  }
-
-  .anl-table td,
-  .anl-table td + td {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.15rem 0;
-    border: 0;
-    text-align: right;
-  }
-
-  .anl-table td::before {
-    content: attr(data-label);
-    color: var(--color-muted);
-    text-align: left;
-  }
+  .anl-table tr { display: block; padding: 0.4rem 0; border-bottom: 1px solid var(--anl-rule); }
+  .anl-table td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: 0.15rem 0; }
+  .anl-table td::before { content: attr(data-label); color: var(--anl-dim); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .anl-live__dot.is-on { animation: none; }
+  #anlBody, .anl-seg button { transition: none; }
 }

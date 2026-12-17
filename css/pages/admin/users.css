@@ -1,422 +1,437 @@
 /* admin/users.css
-   Usuarios → Cuentas (rows, invitations, badges), the shared row icon
-   button (.adm-icon-btn — also Líderes, Roles y accesos, Tesorería), the
-   Ministerios cards, and the invite modal's page checklist and ministry
-   multi-select (D-043). .role-badge's shape lives in buttons.css. */
+   Users tab list and ministry cards. */
 
-.user-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
+.user-list { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .user-row {
+  background: var(--color-white);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
   display: flex;
-  flex-wrap: nowrap;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.85rem;
-  padding: 0.85rem 0.75rem 0.85rem 1rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .user-row__avatar {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-top: 0.1rem;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-full);
-  background-color: var(--color-dark);
+  background: var(--color-dark);
   color: var(--color-white);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-}
-
-.user-row__avatar--img {
-  background-size: cover;
-  background-position: center;
-  color: transparent;
-  font-size: 0;
-}
-
-.user-row__info { flex: 1; min-width: 0; }
-
-.user-row__name {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.user-row__meta {
-  margin-top: 0.1rem;
-  font-size: var(--fs-xs);
-  line-height: 1.45;
-  color: var(--color-muted);
-  overflow-wrap: anywhere;
-}
-
-.user-row__badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-}
-
-.user-row__actions {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.3rem;
-  margin-left: 0.5rem;
-}
-
-.acc-you {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
-  color: var(--color-muted);
-}
-
-/* ── Pending invitation rows ──────────────────────────────────────────────── */
-.user-row--pending {
-  border-style: dashed;
-  border-color: var(--gray-80);
-}
-
-.user-row__avatar--pending {
-  background-color: var(--adm-active);
-  color: var(--color-muted);
-}
-
-/* ── Role badge colours (the badge itself is buttons.css; .role--admin too) ─ */
-.role--ministry_leader { background-color: var(--cat-estudio);  color: var(--cat-estudio-t); }
-.role--treasurer       { background-color: var(--cat-servicio); color: var(--cat-servicio-t); }
-.role--none            { background-color: var(--cat-otro);     color: var(--cat-otro-t); }
-
-/* ── Account status badge (2FA) ───────────────────────────────────────────── */
-.acc-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.acc-badge--ok   { background-color: var(--adm-success-tint); color: var(--color-success); }
-.acc-badge--warn { background-color: var(--adm-warn-tint);    color: var(--color-warn); }
-
-/* ── Row icon button (⋮) — the .icon-btn__admin look ─────────────────────── */
-.adm-icon-btn {
-  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
 }
 
-.adm-icon-btn:hover {
-  border-color: var(--adm-edge);
-  background-color: var(--adm-hover);
-  color: var(--color-text);
-}
+.user-row__info { flex: 1; }
+.user-row__name { font-weight: 600; font-size: 0.92rem; }
+.user-row__meta { font-size: 0.78rem; color: var(--color-muted); }
 
-.adm-icon-btn:active { background-color: var(--adm-active); }
-
-.adm-icon-btn--danger:hover {
-  border-color: var(--color-danger);
-  background-color: var(--adm-danger-tint);
-  color: var(--color-danger);
-}
-
-.adm-icon-btn:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
-
-@media (pointer: coarse) {
-  .adm-icon-btn { width: 2.75rem; height: 2.75rem; }
-}
-
-/* ── Ministry cards (Ministerios) ─────────────────────────────────────────── */
+/* ── Ministry cards ──────────────────────────────────── */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
 }
 
 .ministry-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-40);
+  padding: 1.1rem 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  min-width: 0;
-  padding: 0.85rem 0.75rem 0.85rem 1.1rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  transition: border-color var(--dur-fast) var(--ease-standard);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ministry-card:hover { border-color: var(--gray-60); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); }
+
+.ministry-card__dot  { width: 14px; height: 14px; border-radius: var(--radius-full); flex-shrink: 0; }
+.ministry-card__name { font-weight: 700; font-size: 0.95rem; }
+.ministry-card__id   { font-size: 0.7rem; color: var(--color-muted); margin-top: 2px; font-family: monospace; }
+
+/* ── Accounts & Access tab ─────────────────────────────────────────────────── */
+.users-hint {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  max-width: 60ch;
 }
 
-.ministry-card:hover { border-color: var(--adm-edge); }
-
-.ministry-card__dot {
-  flex-shrink: 0;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: var(--radius-full);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
-}
-
-/* The name flexes so the edit button sits at the right. */
-.ministry-card__name {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-/* ── Color picker input (ministry modal) ──────────────────────────────────── */
-.color-input {
-  width: 100%;
-  height: 2.75rem;
-  padding: 0.25rem;
-  border: 1px solid var(--adm-edge);
-  border-radius: var(--radius-md);
-  background-color: var(--adm-field);
-  cursor: pointer;
-}
-
-.color-input:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 1px;
-}
-
-/* ── Page-permission checklist (preset modal) ─────────────────────────────── */
-.perm-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-  margin-top: 0.5rem;
-}
-
-/* Items are <label>s inside a .form-group: forms.css's `.form-group label`
-   (0,1,1, display:block) is beaten here for layout only — border and fill
-   stay at (0,1,0) so role-presets.css's locked variant still applies. */
-.perm-grid .perm-item {
+/* Row layout extensions (base .user-row lives above). The ⋮ pins to the
+   top-right; name / meta / badges stack down the middle. */
+.user-row { flex-wrap: nowrap; align-items: flex-start; }
+.user-row__avatar { margin-top: 0.1rem; }
+.user-row__avatar--img { background-size: cover; background-position: center; color: transparent; font-size: 0; }
+.user-row__info { min-width: 0; }
+.user-row__badges {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.user-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
 }
 
-.perm-item {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  cursor: pointer;
-  user-select: none;
-  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
-}
+.acc-you { font-weight: 400; font-size: 0.78rem; color: var(--color-muted); }
 
-.perm-item:hover { border-color: var(--adm-edge); background-color: var(--adm-hover); }
-
-.perm-item input { flex-shrink: 0; margin: 0; }
-
-.perm-item i {
-  width: 1.1em;
+/* ── Pending invitation rows ──────────────────────────────────────────────── */
+.user-row--pending { border-style: dashed; background: var(--color-bg-light, #f7f9fa); }
+.user-row__avatar--pending {
+  background: var(--gray-50, #e3e8ea);
   color: var(--color-muted);
+}
+
+/* ── Role badge ───────────────────────────────────────────────────────────── */
+.role-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.role--admin {
+  background: rgba(51, 65, 85, 0.12);
+  color: var(--color-dark);
+}
+.role--ministry_leader {
+  background: rgba(71, 85, 105, 0.12);
+  color: #475569;
+}
+.role--treasurer {
+  background: rgba(71, 85, 105, 0.12);
+  color: #475569;
+}
+.role--none {
+  background: var(--gray-30);
+  color: var(--color-muted);
+}
+
+/* ── Account status badge (2FA) ───────────────────────────────────────────── */
+.acc-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.acc-badge--ok   { background: rgba(40, 160, 110, 0.14); color: #1c7a52; }
+.acc-badge--warn { background: rgba(200, 130, 10, 0.16); color: #9a6206; }
+
+/* ── Icon action buttons ──────────────────────────────────────────────────── */
+.adm-icon-btn {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--gray-50);
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.adm-icon-btn:hover {
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-white);
+}
+.adm-icon-btn--danger:hover {
+  background: #b02030;
+  border-color: #b02030;
+}
+.adm-icon-btn:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 2px;
+}
+
+/* ── Modal note line ──────────────────────────────────────────────────────── */
+.modal-note {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  background: var(--gray-20);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.modal-note i { margin-right: 4px; }
+
+@media (max-width: 560px) {
+  .user-row__actions { margin-left: 0; }
+  .user-row__info    { min-width: 60%; }
+}
+
+/* ── Ministry card: name flexes so the edit button sits at the right ──────── */
+.ministry-card__name { flex: 1; }
+
+/* ── "Mi cuenta" summary block ────────────────────────────────────────────── */
+.acc-summary {
+  background: var(--gray-20);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1rem;
+  margin-bottom: 0.5rem;
   text-align: center;
 }
+.acc-summary__name  { font-weight: 700; font-size: 1.05rem; }
+.acc-summary__email { font-size: 0.85rem; color: var(--color-muted); margin-top: 2px; }
+.acc-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  flex-wrap: wrap;
+}
+.acc-summary__ministry { font-size: 0.8rem; color: var(--color-muted); }
 
-.perm-item:not(.perm-item--locked):has(input:checked) {
-  border-color: var(--color-dark);
-  background-color: var(--adm-active);
+/* Profile photo (circle) + change/remove actions. */
+.acc-avatar {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 0.6rem;
+  border-radius: var(--radius-full, 999px);
+  background-color: var(--color-dark);
+  background-size: cover;
+  background-position: center;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.6rem;
+  overflow: hidden;
+}
+.acc-avatar-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+.acc-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--color-white);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-full, 999px);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.acc-avatar-btn:hover { background: var(--gray-10, #f1f5f9); border-color: var(--color-dark); }
+.acc-avatar-btn--danger { color: var(--color-danger, #b02030); }
+.acc-avatar-btn--danger:hover { border-color: var(--color-danger, #b02030); background: rgba(176, 32, 48, 0.06); }
+
+/* ── Color picker input ───────────────────────────────────────────────────── */
+.color-input {
+  width: 100%;
+  height: 44px;
+  padding: 4px;
+  cursor: pointer;
+  border: 1.5px solid var(--gray-50);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
 }
 
-.perm-item:not(.perm-item--locked):has(input:checked) i { color: var(--color-text); }
-
-/* The ring goes round the whole card instead of the small checkbox. */
-.perm-item:has(input:focus-visible) {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 1px;
+/* ── Topbar user rendered as a button (opens "Mi cuenta") ─────────────────── */
+.topbar__user {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
 }
+.topbar__user:hover { background: rgba(255, 255, 255, 0.3); }
 
-.perm-item input:focus-visible { outline: none; }
-
-.perm-hint {
-  margin: 0.6rem 0 0;
-  font-size: var(--fs-xs);
-  line-height: 1.45;
-  color: var(--color-muted);
-}
-
-.perm-hint i { margin-right: 0.3rem; }
-
-/* ── Multi-select dropdown (assign several ministries to one leader) ───────── */
-.ms-select { position: relative; }
-
-.ms-select__btn {
+/* ── Page-permission checklist (invite / edit user modal) ─────────────────── */
+.perm-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--adm-edge);
-  border-radius: var(--radius-md);
-  background-color: var(--adm-field);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  text-align: left;
+}
+.perm-preset {
+  border: 1px solid var(--gray-40);
+  background: var(--color-white);
+  color: var(--color-dark);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-standard);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.15s, border-color 0.15s;
 }
+.perm-preset:hover { background: var(--gray-10, #f3f4f6); border-color: var(--color-dark); }
 
+.perm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+.perm-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.9rem;
+  user-select: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.perm-item:hover { background: var(--gray-10, #f3f4f6); }
+.perm-item input { margin: 0; flex-shrink: 0; }
+.perm-item i { color: var(--color-dark); width: 1.1em; text-align: center; }
+.perm-item:not(.perm-item--locked):has(input:checked) {
+  border-color: var(--color-dark);
+  background: rgba(51, 65, 85, 0.07);
+}
+.perm-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--gray-70, #6b7280);
+  line-height: 1.4;
+}
+.perm-hint i { margin-right: 0.3rem; }
+
+/* ── Multi-select dropdown (assign several ministries to one leader) ───────── */
+.ms-select { position: relative; }
+.ms-select__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--color-white);
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--color-dark);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
 .ms-select__btn:hover { border-color: var(--color-dark); }
-
-.ms-select__btn[aria-expanded="true"],
-.ms-select__btn:focus-visible {
-  border-color: var(--adm-focus);
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 1px;
+.ms-select__btn[aria-expanded="true"] {
+  border-color: var(--color-dark);
+  box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.12);
 }
-
-.ms-select__label {
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
+.ms-select__label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ms-select__label.is-empty { color: var(--color-muted); }
-
-.ms-select__caret {
-  font-size: var(--fs-xxs);
-  color: var(--color-muted);
-  transition: transform var(--dur-fast) var(--ease-standard);
-}
-
+.ms-select__caret { font-size: 0.72rem; color: var(--color-muted); transition: transform 0.18s; }
 .ms-select__btn[aria-expanded="true"] .ms-select__caret { transform: rotate(180deg); }
-
 .ms-select__menu {
   position: absolute;
+  z-index: 40;
   top: calc(100% + 6px);
-  right: 0;
   left: 0;
-  z-index: var(--z-overlay);
-  max-height: 11.75rem;
+  right: 0;
+  max-height: 188px;
   overflow-y: auto;
   padding: 0.3rem;
-  border: 1px solid var(--color-hairline);
+  background: var(--color-white);
+  border: 1px solid var(--gray-40);
   border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
 }
-
 /* Flip above the field when there isn't room below inside the modal. */
 .ms-select__menu.ms-select__menu--up { top: auto; bottom: calc(100% + 6px); }
-
 /* Options are <label>s inside a .form-group, so beat `.form-group label`
-   (0,1,1) with a two-class selector and undo its block styling. */
+   (0,0,1,1) with a two-class selector and undo its uppercase/block styling. */
 .ms-select__menu .ms-select__opt {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.75rem;
   margin: 0;
-  padding: 0.5rem 0.6rem;
-  border-radius: var(--radius-sm);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  padding: 0.55rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
-  color: var(--color-text);
+  color: var(--color-dark);
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  transition: background 0.12s;
 }
-
-.ms-select__menu .ms-select__opt:hover { background-color: var(--adm-hover); }
-
+.ms-select__menu .ms-select__opt:hover { background: var(--gray-10, #f1f5f9); }
 .ms-select__menu .ms-select__opt input {
-  flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 17px;
+  height: 17px;
   margin: 0;
+  flex: none;
+  accent-color: var(--color-dark);
   cursor: pointer;
 }
-
 .ms-select__menu .ms-select__opt:has(input:checked) {
-  background-color: var(--adm-active);
-  font-weight: var(--fw-semibold);
+  background: rgba(51, 65, 85, 0.08);
+  font-weight: 600;
 }
+.ms-select__empty { margin: 0; padding: 0.6rem; font-size: 0.82rem; color: var(--color-muted); }
 
-.ms-select__empty {
-  margin: 0;
-  padding: 0.6rem;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-}
-
-/* ── Thin, theme-neutral scrollbars (menu + any modal) ────────────────────── */
+/* ── iOS-style thin, translucent scrollbars (menu + any modal) ────────────── */
 .ms-select__menu,
 .modal {
   scrollbar-width: thin;                              /* Firefox */
-  scrollbar-color: rgb(127 127 127 / .45) transparent;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
 }
-
 .ms-select__menu::-webkit-scrollbar,
 .modal::-webkit-scrollbar { width: 8px; height: 8px; }
-
 .ms-select__menu::-webkit-scrollbar-track,
 .modal::-webkit-scrollbar-track { background: transparent; }
-
 .ms-select__menu::-webkit-scrollbar-thumb,
 .modal::-webkit-scrollbar-thumb {
-  border: 2px solid transparent;                      /* insets the thumb */
-  border-radius: var(--radius-full);
-  background-color: rgb(127 127 127 / .35);
+  background-color: rgba(100, 116, 139, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;                      /* insets the thumb → thinner, iOS-like */
   background-clip: padding-box;
 }
-
 .ms-select__menu:hover::-webkit-scrollbar-thumb,
 .modal:hover::-webkit-scrollbar-thumb {
-  background-color: rgb(127 127 127 / .55);
+  background-color: rgba(100, 116, 139, 0.5);
   background-clip: padding-box;
 }
 
-/* ── Phones ───────────────────────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .action-bar .btn { flex: 1 1 auto; }
-  .user-row__actions { margin-left: 0; }
-}
-
-@media (max-width: 480px) {
-  .perm-grid { grid-template-columns: minmax(0, 1fr); }
+/* ── Small-screen polish ──────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .modal { padding: 1.25rem; }
+  .modal__footer { flex-wrap: wrap; }
+  .modal__footer .btn { flex: 1 1 auto; justify-content: center; }
+  .action-bar .btn { flex: 1 1 auto; justify-content: center; }
+  .topbar__title { font-size: 0.9rem; }
+  .perm-grid { grid-template-columns: 1fr; }
 }

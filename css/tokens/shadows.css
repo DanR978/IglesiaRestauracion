@@ -1,17 +1,17 @@
-/* ============================================================================
- * tokens/shadows.css — the one shadow definition (D-020, D-042)
- * Built on --shadow-ink (colors.css), so dark mode darkens instead of glowing.
- * ========================================================================== */
 :root {
-    --shadow-sm:    0 1px 2px rgb(var(--shadow-ink) / .12);
-    --shadow-md:    0 4px 12px -2px rgb(var(--shadow-ink) / .16);
-    --shadow-lg:    0 12px 32px -8px rgb(var(--shadow-ink) / .24);
-    --shadow-soft:  0 30px 60px -40px rgb(var(--shadow-ink) / .45);
-    --shadow-float: 0 40px 80px -30px rgb(var(--shadow-ink) / .55);
+    --btn-shadow:               0 2px 6px rgba(0, 0, 0, 0.2);
+    --dark-theme-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
+    --image-shadow:             0 0px 10px rgba(0, 0, 0, 0.25);
 
-    /* Legacy names */
-    --btn-shadow:        var(--shadow-sm);
-    --image-shadow:      var(--shadow-md);
-    --container-shadow:  var(--shadow-lg);
-    --dark-theme-shadow: var(--shadow-lg);
+    --container-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --btn-shadow:               0 2px 6px rgba(255, 255, 255, 0.2);
+    --dark-theme-shadow:         0 10px 30px rgba(157, 153, 153, 0.15);
+    --image-shadow:             0 0px 10px rgba(255, 255, 255, 0.25);
+
+    --container-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
+  }
 }
