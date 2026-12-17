@@ -22,7 +22,3 @@ html.is-locked body {
   left: 0;
   overflow-y: scroll;
 }
-
-html.site-menu-open :is(.mobile-bar, .whatsapp-fab, .floating-ui__peek) {
-  visibility: hidden;
-}

@@ -47,7 +47,6 @@ import {
   initAnimations,
   setupDirectionsButton,
 } from "./app/ui.js";
-import { initFloatingUI } from "./app/floating-ui.js";
 import { initNewsletter } from "./lib/newsletter.js";
 
 // Expose namespace for legacy/partials
@@ -90,7 +89,6 @@ document.addEventListener("header:ready", () => {
 
 // Floating UI cluster (WhatsApp FAB + mobile bar) — lives in the footer
 // include, observes #header for hero-exit. Auto-boots on includes:ready.
-document.addEventListener("includes:ready", () => initFloatingUI?.());
 
 
 // ---------------------------------------------------------------------------

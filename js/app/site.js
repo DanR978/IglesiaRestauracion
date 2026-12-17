@@ -7,10 +7,13 @@
  *
  * Usage: <script type="module" src="/js/app/site.js"></script> — no exports.
  * ========================================================================== */
+import './loader.js';
 import './site-nav.js';
 import './season-ui.js';
+import './season-sky.js';
 import './motion.js';
 import './rhythm.js';
+import '/js/components/countdown.js';
 
 function setYear() {
   for (const el of document.querySelectorAll('#currentYear, [data-current-year]')) {

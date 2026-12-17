@@ -4,7 +4,7 @@
  * Drives the attributes styled in css/utilities/motion.css and seam.css:
  *   [data-reveal]  fade + rise once in view (data-reveal-delay="ms")
  *   [data-rise]    a heading rises as one phrase; data-rise="hero" waits for
- *                  the intro to lift (ird:intro-reveal) when one is playing
+ *                  the loader to lift (ird:loaded) when one is showing
  *   [data-lit]     sentences move from muted to ink as they reach the reader
  *   [data-seam]    the gold line, drawn once when it enters view
  * With reduced motion (no html.motion) everything is shown immediately.
@@ -73,12 +73,12 @@ function onScrollLit() {
   if (!_litTicking) { _litTicking = true; requestAnimationFrame(updateLit); }
 }
 
-function waitForIntro(fn) {
-  if (!root.classList.contains('intro') && !document.getElementById('ird-intro')) return fn();
+function waitForLoader(fn) {
+  if (!root.classList.contains('is-loading')) return fn();
   let done = false;
   const go = () => { if (!done) { done = true; fn(); } };
-  document.addEventListener('ird:intro-reveal', go, { once: true });
-  setTimeout(go, 3500);
+  document.addEventListener('ird:loaded', go, { once: true });
+  setTimeout(go, 4000);
 }
 
 export function refreshMotion(scope = document) {
@@ -96,7 +96,7 @@ export function refreshMotion(scope = document) {
     const delay = Number(el.dataset.revealDelay);
     if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`);
     if (!on) { show(el); continue; }
-    if (el.dataset.rise === 'hero') waitForIntro(() => requestAnimationFrame(() => show(el)));
+    if (el.dataset.rise === 'hero') waitForLoader(() => requestAnimationFrame(() => show(el)));
     else observer().observe(el);
   }
 

@@ -5,7 +5,7 @@
 //
 // The generated region (<!-- BUILD-HEAD --> … <!-- /BUILD-HEAD -->) is built from:
 //   1. the shared template below (fonts, icons, PWA, boot script, chrome JS),
-//   2. the PAGES map (title + flags: intro, noGa, notFound, crumb), and
+//   2. the PAGES map (title + flags: noGa, notFound, crumb), and
 //   3. the page's sidecar seo/heads/<slug>.json — description, robots,
 //      canonical, ogImage and JSON-LD. Edit the sidecar, never the region.
 // FAQPage JSON-LD is generated from the page's visible FAQ (.accordion-faq__*),
@@ -31,7 +31,6 @@ const PAGES = {
   'index.html': {
     title: 'Iglesia Cristiana Hispana en Lexington, KY · Restauración Divina',
     ogTitle: `${BRAND} · Amar hasta restaurar`,
-    intro: true,
   },
   'quienes-somos/index.html':        { title: `Quiénes Somos · ${BRAND}` },
   'lideres/index.html':              { title: `Nuestros Líderes · ${BRAND}` },
@@ -41,6 +40,7 @@ const PAGES = {
   'visitanos/index.html':            { title: `Visítanos · ${BRAND}` },
   'proximos-pasos/index.html':       { title: `Próximos Pasos · ${BRAND}` },
   'discipulado/index.html':          { title: `Discipulado · ${BRAND}` },
+  'oracion/index.html':              { title: `Pide oración · ${BRAND}` },
   'discipulado/grupo/index.html':    { title: `Unirme a Discipulado · ${BRAND}` },
   'eventos/index.html':              { title: `Eventos · ${BRAND}` },
   'calendario/index.html':           { title: `Calendario · ${BRAND}` },
@@ -69,6 +69,7 @@ const CRUMB = {
   'visitanos': 'Visítanos',
   'proximos-pasos': 'Próximos Pasos',
   'discipulado': 'Discipulado',
+  'oracion': 'Pide oración',
   'discipulado/grupo': 'Unirme',
   'eventos': 'Eventos',
   'calendario': 'Calendario',
@@ -120,13 +121,14 @@ function faqPage(body) {
   return items.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items } : null;
 }
 
-function bootScript(intro) {
-  // Pre-paint: html.js, html.motion (unless reduced motion) and, on the home
-  // page, the once-per-session intro gate. Kept tiny: it blocks first paint.
-  const gate = intro
-    ? `try{var q=new URLSearchParams(location.search).get('intro');if(!rm&&q!=='0'&&!location.hash&&(q==='1'||sessionStorage.getItem('ird.intro')!=='1'))h.classList.add('intro')}catch(e){}`
-    : '';
-  return `<script>(function(h){h.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)h.classList.add('motion');${gate}})(document.documentElement)</script>`;
+function bootScript() {
+  // Pre-paint: html.js, html.motion (unless reduced motion) and the loader
+  // gate: «el hilo» covers a session's first page, a page reached from an
+  // internal link (js/app/loader.js leaves the click time in ird.nav, so the
+  // drawing continues where the link started it) and back/forward.
+  // ?loader=0|1 skips or forces it.
+  // Kept tiny: it blocks first paint.
+  return `<script>(function(h){h.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)h.classList.add('motion');try{var s=sessionStorage,n=performance.getEntriesByType('navigation')[0],q=new URLSearchParams(location.search).get('loader'),k=Number(s.getItem('ird.nav'))||0,w=k?'nav':n&&n.type==='back_forward'?'back':s.getItem('ird.seen')?'':'first';s.removeItem('ird.nav');s.setItem('ird.seen','1');if(q==='0')w='';else if(q==='1'&&!w)w='first';if(!rm&&w){h.classList.add('is-loading');h.dataset.loader=w;h.style.setProperty('--loader-elapsed',(w==='nav'?Math.min(Math.max(Date.now()-k,0),4500):0)+'ms')}}catch(e){}})(document.documentElement)</script>`;
 }
 
 function buildHead(page, data, body) {
@@ -155,7 +157,7 @@ function buildHead(page, data, body) {
     <meta name="author" content="${BRAND}">${canonical ? `\n    <link rel="canonical" href="${attr(canonical)}">` : ''}
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="${THEME}">
-    ${bootScript(data.intro)}
+    ${bootScript()}
 
     <link rel="preconnect" href="${SUPABASE}" crossorigin>
     <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -198,7 +200,7 @@ function buildHead(page, data, body) {
       .image-swipe-reveal{opacity:1!important;transform:none!important;filter:none!important}
     </style></noscript>
 
-    <script type="module" src="/js/app/site.js"></script>${data.intro ? '\n    <script type="module" src="/js/app/intro.js"></script>' : ''}
+    <script type="module" src="/js/app/site.js"></script>
     ${analytics}
 ${ld.map((o) => `    ${ldScript(o)}`).join('\n')}
     ${END}`;

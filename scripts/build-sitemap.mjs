@@ -24,6 +24,7 @@ const PAGES = [
   { path: '/galeria/',               file: 'galeria/index.html',               priority: '0.8', freq: 'weekly'  },
   { path: '/sermones/',              file: 'sermones/index.html',              priority: '0.8', freq: 'weekly'  },
   { path: '/contacto/',              file: 'contacto/index.html',              priority: '0.7', freq: 'monthly' },
+  { path: '/oracion/',               file: 'oracion/index.html',               priority: '0.8', freq: 'monthly' },
   { path: '/vision-valores/',        file: 'vision-valores/index.html',        priority: '0.7', freq: 'monthly' },
   { path: '/doctrina/',              file: 'doctrina/index.html',              priority: '0.7', freq: 'monthly' },
   { path: '/donacion/',              file: 'donacion/index.html',              priority: '0.7', freq: 'monthly' },

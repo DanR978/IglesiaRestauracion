@@ -5,7 +5,6 @@
  * #header is a fixed, transparent host. Only .site-bar moves (hide on scroll)
  * and its glass lives on ::before — #siteMenu must never sit inside a
  * transformed/filtered ancestor, or its position:fixed would be trapped.
- * Tone: <header id="header" data-tone="over-hero|solid">.
  * ========================================================================== */
 #header {
   position: fixed;
@@ -34,12 +33,15 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-bottom: 1px solid var(--color-hairline);
+  /* Always behind the bar: the ink must read over whatever is under it (a
+     photo, a night band). Only the hairline waits for the page to scroll. */
+  border-bottom: 1px solid transparent;
   background-color: color-mix(in srgb, var(--color-paper) 86%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-standard);
+  transition:
+    border-color var(--dur-base) var(--ease-standard),
+    opacity var(--dur-base) var(--ease-standard);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -48,13 +50,18 @@
   }
 }
 
-.site-bar.is-scrolled::before,
-#header[data-tone="solid"] .site-bar::before {
-  opacity: 1;
+.site-bar.is-scrolled::before {
+  border-bottom-color: var(--color-hairline);
 }
 
+/* Over the homepage video (the only full-bleed hero): no backing and cream
+   ink until the page scrolls. <header id="header" data-tone="over-hero"> */
 #header[data-tone="over-hero"] .site-bar:not(.is-scrolled) {
   color: var(--night-ink);
+}
+
+#header[data-tone="over-hero"] .site-bar:not(.is-scrolled)::before {
+  opacity: 0;
 }
 
 .site-bar.is-hidden {
@@ -488,11 +495,6 @@ html.motion .site-menu.is-open .site-menu__group {
   padding-top: 2.5rem;
 }
 
-.site-menu__foot .season-pill {
-  justify-self: start;
-  border: 1px solid rgb(244 232 210 / .2);
-}
-
 .site-menu__cta {
   justify-self: start;
 }
@@ -543,12 +545,6 @@ html.motion .site-menu.is-open .site-menu__group {
   }
 }
 
-@media (max-width: 1359px) {
-  .site-bar__season {
-    display: none !important;
-  }
-}
-
 @media (max-width: 1180px) {
   .site-mega,
   .site-bar__give {
@@ -571,6 +567,26 @@ html.motion .site-menu.is-open .site-menu__group {
 
   .site-brand__mark {
     height: 1.7rem;
+  }
+}
+
+/* Small phones: the menu toggle keeps its name for screen readers but shows
+   only its icon, so the full lockup and the toggle fit inside 320px. */
+@media (max-width: 380px) {
+  .site-menu-toggle {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+    gap: 0;
+  }
+
+  .site-menu-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 

@@ -1,74 +1,84 @@
 /* ============================================================================
- * components/page-hero.css — how every inner page opens (D-042)
- * Wide screens: the photo fills the band and the title sits on a scrim.
- * Phones (≤768): the photo is a band under the header and the title sits on
- * the page below it — no text-on-photo contrast gamble on small screens.
+ * components/page-hero.css — how every inner page opens: el umbral (D-042)
+ * The mark as a page: the photo stands in an arch-topped window (the door of
+ * the mark) on «la veta», the gold horizon that runs edge to edge. The title,
+ * lead and actions sit on the page beside it, never on the photo.
+ * Phones: the text first, then the window.
  * <section class="page-hero" data-hero>
  *   <div class="page-hero__media"><img class="page-hero__img" …></div>
  *   <div class="page-hero__body container"> label? h1.page-hero__title
  *     p.page-hero__lead .actions? </div></section>
- * --plain: no photo (hubs, tools, legal).
+ * --plain: no photo (hubs, tools, legal) — the text over the horizon only.
+ * Per page: style="--hero-focus: 50% 30%" moves the photo inside the window.
  * ========================================================================== */
 .page-hero {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(30rem, 70svh, 50rem);
-  padding-top: var(--header-h);
-  /* Night under the photo: if the image fails, the light title still reads. */
-  background-color: var(--color-night);
-  color: var(--on-photo);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-areas: "body media";
+  align-items: end;
+  column-gap: clamp(2rem, 1rem + 4vw, 6rem);
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 0.5rem + 3vw, 3.5rem));
+  padding-inline: max(var(--gutter), (100% - var(--container)) / 2);
+  /* The window's foot meets the middle of the horizon line below it. */
+  padding-bottom: 0.75rem;
+  color: var(--color-text);
   isolation: isolate;
 }
 
-.page-hero__media {
+/* «La veta»: the horizon the window stands on, from edge to edge. */
+.page-hero::after {
+  content: "";
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
   z-index: -1;
+  height: 1.5rem;
+  background-color: var(--seam);
+  -webkit-mask: var(--horizon-mask) center / 100% 100% no-repeat;
+  mask: var(--horizon-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+  --horizon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 13.5C110 7 220 6.5 330 11.5S560 18.5 690 13S930 6 1050 9.5S1170 14.5 1200 12.5' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.page-hero__media {
+  grid-area: media;
+  justify-self: end;
+  position: relative;
+  width: min(100%, 26rem);
+  aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: var(--radius-arch);
+  background-color: var(--color-surface);
 }
 
 .page-hero__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--hero-focus, 50% 40%);
 }
 
-/* Scrim: ≥ .62 behind the text zone (white text ≥ 4.5:1 over any pixel). */
-.page-hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg,
-      rgb(var(--scrim-rgb) / .55) 0%,
-      rgb(var(--scrim-rgb) / .2) 26%,
-      rgb(var(--scrim-rgb) / .45) 55%,
-      rgb(var(--scrim-rgb) / .82) 100%),
-    linear-gradient(90deg, rgb(var(--scrim-rgb) / .55), transparent 62%);
-}
-
-.page-hero__body {
-  position: relative;
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+.page-hero .page-hero__body {
+  grid-area: body;
+  width: auto;
+  margin: 0;
+  padding-block: 0 clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
 }
 
 .page-hero__label,
 .page-hero .label {
-  color: inherit;
-  opacity: .9;
+  color: var(--color-muted);
 }
 
 .page-hero__title,
 .page-hero .hero__page-title {
-  max-width: 16ch;
+  max-width: 15ch;
   margin: 0;
   color: inherit;
   font-size: var(--fs-5xl);
   font-weight: var(--fw-semibold);
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: var(--tracking-display);
   text-transform: none;
   text-wrap: balance;
@@ -76,9 +86,9 @@
 
 .page-hero__lead,
 .page-hero .hero__page-subtitle {
-  max-width: 46ch;
+  max-width: 44ch;
   margin: 1.25rem 0 0;
-  color: inherit;
+  color: var(--color-muted);
   font-size: var(--fs-md);
   font-weight: var(--fw-regular);
   line-height: var(--lh-body);
@@ -86,58 +96,34 @@
   letter-spacing: 0;
 }
 
-.page-hero .ird-btn--ghost {
-  --btn-ink: var(--on-photo);
-  --btn-edge: rgb(255 255 255 / .6);
-  --btn-bg-hover: rgb(255 255 255 / .12);
+.page-hero .actions {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
 }
 
+/* No photo: one column, the horizon under the text. */
 .page-hero--plain {
-  min-height: 0;
-  padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem));
-  background-color: var(--color-paper);
-  color: var(--color-text);
-}
-
-.page-hero--plain .page-hero__body {
-  padding-block: 0 clamp(2rem, 1rem + 3vw, 3.5rem);
-}
-
-.page-hero--plain .ird-btn--ghost {
-  --btn-ink: var(--color-text);
-  --btn-edge: currentColor;
-  --btn-bg-hover: rgb(127 127 127 / .12);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "body";
 }
 
 @media (max-width: 768px) {
   .page-hero:not(.page-hero--plain) {
-    min-height: 0;
-    padding-top: 0;
-    background-color: var(--color-paper);
-    color: var(--color-text);
-  }
-
-  .page-hero:not(.page-hero--plain) .page-hero__media {
-    position: relative;
-    inset: auto;
-    z-index: 0;
-    height: 46svh;
-    min-height: 16rem;
-    background-color: var(--color-night);
-  }
-
-  /* Only a top scrim remains, for the header's light ink. */
-  .page-hero:not(.page-hero--plain) .page-hero__media::after {
-    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / .6) 0%, transparent 38%);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "body" "media";
   }
 
   .page-hero:not(.page-hero--plain) .page-hero__body {
-    padding-block: 1.75rem 2.5rem;
+    padding-bottom: 2rem;
   }
 
-  .page-hero:not(.page-hero--plain) .ird-btn--ghost {
-    --btn-ink: var(--color-text);
-    --btn-edge: currentColor;
-    --btn-bg-hover: rgb(127 127 127 / .12);
+  .page-hero__media {
+    width: min(84%, 22rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero__title,
+  .page-hero .hero__page-title {
+    max-width: none;
   }
 }

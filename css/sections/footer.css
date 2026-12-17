@@ -83,13 +83,21 @@
 .site-footer__col li a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
 }
 
 .site-footer address {
   display: grid;
-  gap: 0.6rem;
+  justify-items: start;
+  gap: 0;
   font-style: normal;
+}
+
+.site-footer address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .site-footer__col .site-footer__social {
@@ -100,16 +108,17 @@
   list-style: none;
 }
 
-.site-footer__social a {
+.site-footer__col .site-footer__social a {
   display: grid;
   place-items: center;
+  min-height: 0;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid rgb(244 232 210 / .25);
   border-radius: 50%;
 }
 
-.site-footer__social a:hover {
+.site-footer__col .site-footer__social a:hover {
   background-color: rgb(244 232 210 / .1);
   text-decoration: none;
 }
@@ -130,10 +139,12 @@
 .site-footer__wordmark {
   margin: clamp(3rem, 2rem + 4vw, 6rem) 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 0.4rem + 10.6vw, 12rem);
+  /* The whole word always fits the line: ~8.6em wide in Newsreader. */
+  font-size: min(12rem, (100vw - 2 * var(--gutter)) / 8.9);
   font-weight: var(--fw-regular);
   line-height: 0.8;
   letter-spacing: -0.03em;
+  padding-inline: var(--gutter);
   text-align: center;
   white-space: nowrap;
   color: var(--night-ink);
@@ -147,9 +158,10 @@
   background-color: var(--color-night);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
   border-top: 1px solid rgb(244 232 210 / .14);
   color: var(--night-muted);
   font-size: var(--fs-sm);
@@ -161,10 +173,19 @@
 
 .site-footer__bottom ul {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Same 44px box as the pause button beside them, so all three share a line. */
+.site-footer__bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 @media (max-width: 1024px) {
@@ -182,10 +203,6 @@
     grid-column: auto;
   }
 
-  /* Room for the mobile action bar. */
-  .site-footer__bottom {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-  }
 }
 
 @media (max-width: 480px) {

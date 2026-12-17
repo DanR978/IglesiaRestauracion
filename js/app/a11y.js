@@ -1,5 +1,5 @@
 /* ============================================================================
- * /js/app/a11y.js — modal plumbing shared by the menu and the intro (D-042)
+ * /js/app/a11y.js — modal plumbing for the menu and page dialogs (D-042)
  * ----------------------------------------------------------------------------
  * lockScroll/unlockScroll: reference-counted and iOS-safe (the body is fixed
  *   at its scroll offset, then restored). It only toggles html.is-locked and a

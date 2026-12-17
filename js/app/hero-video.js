@@ -1,22 +1,21 @@
 /* ============================================================================
- * /js/app/hero-video.js — the homepage hero's background loop (D-042)
+ * /js/app/hero-video.js — the Sunday loop behind the homepage hero (D-042)
  * ----------------------------------------------------------------------------
- * The poster <img> is always in the HTML and is the LCP. The short silent loop
- * is layered on top only when it is welcome: motion allowed, no Save-Data, and
- * either no Network Information API (Safari/Firefox) or a 4g connection. The
- * 720p file goes to screens wider than 768px, the 540p file to the rest.
- * A visible pause/play button (aria-pressed = paused) controls it; it also
- * pauses whenever the hero is off screen. A visitor's pause lasts the session.
+ * The video fills the whole first screen. The poster <img> is always in the
+ * HTML and is the LCP. The short silent loop is layered on top only when it is
+ * welcome: motion allowed, no Save-Data, and either no Network Information API
+ * (Safari/Firefox) or a 4g connection. The 720p file goes to screens wider
+ * than 768px, the 540p file to the rest. It loops muted, and rests (paused)
+ * while the hero is off screen or the tab is hidden. Reduced motion keeps the
+ * poster only, and removes the loop if the preference changes mid-visit.
  *
  * Usage:
  *   <section class="home-hero" data-hero
  *     data-video-desktop="/…-720.mp4" data-video-mobile="/…-540.mp4">
- *     <div class="home-hero__media"><img class="home-hero__img" …></div>
- *     <button data-hero-toggle hidden>…</button></section>
+ *     <div class="home-hero__media"><img class="home-hero__img" …></div> …</section>
  *   <script type="module" src="/js/app/hero-video.js"></script>  — no exports.
  * ========================================================================== */
 
-const PAUSE_KEY = 'ird.heroVideo';
 const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
 function welcome() {
@@ -27,24 +26,12 @@ function welcome() {
   return !conn.effectiveType || conn.effectiveType === '4g';
 }
 
-function rememberedPause() {
-  try { return sessionStorage.getItem(PAUSE_KEY) === 'paused'; } catch { return false; }
-}
-
-function rememberPause(paused) {
-  try {
-    if (paused) sessionStorage.setItem(PAUSE_KEY, 'paused');
-    else sessionStorage.removeItem(PAUSE_KEY);
-  } catch { /* storage unavailable: the choice lasts this page only */ }
-}
-
 function mount(hero) {
   const media = hero.querySelector('.home-hero__media');
   const poster = hero.querySelector('.home-hero__img');
-  const toggle = hero.querySelector('[data-hero-toggle]');
   const wide = window.matchMedia('(min-width: 769px)').matches;
   const src = wide ? hero.dataset.videoDesktop : hero.dataset.videoMobile;
-  if (!media || !toggle || !src) return;
+  if (!media || !src) return;
 
   const video = document.createElement('video');
   video.className = 'home-hero__video';
@@ -59,15 +46,10 @@ function mount(hero) {
   if (poster?.currentSrc) video.poster = poster.currentSrc;
   video.src = src;
 
-  let userPaused = rememberedPause();
   let onScreen = true;
 
-  const setPressed = (paused) => {
-    toggle.setAttribute('aria-pressed', String(paused));
-  };
-
   const sync = () => {
-    if (userPaused || !onScreen || reduce?.matches || document.hidden) {
+    if (!onScreen || reduce?.matches || document.hidden) {
       video.pause();
       return;
     }
@@ -75,17 +57,7 @@ function mount(hero) {
   };
 
   video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
-  video.addEventListener('error', () => {
-    video.remove();
-    toggle.hidden = true;
-  }, { once: true });
-
-  toggle.addEventListener('click', () => {
-    userPaused = !userPaused;
-    rememberPause(userPaused);
-    setPressed(userPaused);
-    sync();
-  });
+  video.addEventListener('error', () => video.remove(), { once: true });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -95,14 +67,9 @@ function mount(hero) {
   }
   document.addEventListener('visibilitychange', sync);
   reduce?.addEventListener?.('change', () => {
-    if (reduce.matches) {
-      video.remove();
-      toggle.hidden = true;
-    }
+    if (reduce.matches) video.remove();
   });
 
-  setPressed(userPaused);
-  toggle.hidden = false;
   media.append(video);
   sync();
 }

@@ -87,8 +87,9 @@ textarea {
 }
 
 .contact-info__line a {
-  display: inline-block;
-  padding-block: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--color-text);
   text-decoration: none;
 }

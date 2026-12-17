@@ -16,10 +16,8 @@
     --z-splash:            9999;   /* first-load splash / auth animation */
     --z-lightbox:          10000;  /* gallery lightbox (topmost) */
 }
-/* Chrome tiers (D-042): the header sits above the floating UI so the open
-   menu always covers it; wizards and the lightbox stay above both. */
+/* Chrome tier (D-042): the header (bar, curtain menu, loader) sits above the
+   page; wizards and the lightbox stay above it. */
 :root {
-    --z-floating: 980;
     --z-header:   990;
-    --z-intro:    var(--z-splash);
 }

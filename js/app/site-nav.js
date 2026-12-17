@@ -17,7 +17,7 @@ import { lockScroll, unlockScroll, setInert, trapFocus } from './a11y.js';
 
 const DESKTOP = window.matchMedia('(min-width: 1181px)');
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
-const OUTSIDE_MENU = 'main, footer, .mobile-bar, .whatsapp-fab, .floating-ui__peek, .skip-link, .site-bar';
+const OUTSIDE_MENU = 'main, footer, .skip-link, .site-bar';
 
 function wireBar(header, bar) {
   let lastY = window.scrollY;

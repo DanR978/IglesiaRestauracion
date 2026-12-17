@@ -30,6 +30,7 @@ function discoverPages(root) {
     'navidad',
     'semana-santa',
     'accion-de-gracias',
+    'oracion',
   ];
 
   // Nested page directories: <parent>/<child>/index.html

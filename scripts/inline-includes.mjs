@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Inlines src/header.html, src/footer.html, src/contact-form.html into the
-// matching <header id="header">, <footer id="footer">, <section id="contact-form">
-// hosts in every page's index.html. Runs in CI before the Pages upload so
+// Inlines src/header.html, src/footer.html, src/contact-form.html,
+// src/domingo.html (the Sunday invitation + countdown) and src/naciones.html
+// (the nations section) into the matching <header id="header">,
+// <footer id="footer">, <section id="contact-form">, <section id="domingo"> and
+// <section id="naciones"> hosts in every page's index.html. Runs in CI before
+// the Pages upload so
 // non-JS crawlers (ClaudeBot, GPTBot, PerplexityBot, Bytespider) see the
 // navigation, address, and contact form in the initial HTML.
 //
@@ -44,6 +47,16 @@ const INCLUDES = [
     name: 'contact-form',
     fragment: 'src/contact-form.html',
     hostRegex: /(<section\s+id="contact-form"\s*>)\s*(<\/section>)/,
+  },
+  {
+    name: 'domingo',
+    fragment: 'src/domingo.html',
+    hostRegex: /(<section\s+id="domingo"[^>]*>)\s*(<\/section>)/,
+  },
+  {
+    name: 'naciones',
+    fragment: 'src/naciones.html',
+    hostRegex: /(<section\s+id="naciones"[^>]*>)\s*(<\/section>)/,
   },
 ];
 

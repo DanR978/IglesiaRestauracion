@@ -2,9 +2,8 @@
  * /js/app/season-ui.js — applies today's season to the page (D-042)
  * ----------------------------------------------------------------------------
  * Resolves the season/holiday in church time (honouring ?temporada= / ?fecha=
- * previews), sets <html data-season-key data-holiday>, fills every
- * [data-season-pill] with the in-season holiday page link, and announces
- * `ird:season` for the spotlight and the intro.
+ * previews), sets <html data-season-key data-holiday> and announces
+ * `ird:season` for the spotlight.
  *
  * Usage:
  *   import { getSeason, seasonGlyph } from '/js/app/season-ui.js';
@@ -53,12 +52,6 @@ function apply() {
   if (s.holiday) root.dataset.holiday = s.holiday;
   else delete root.dataset.holiday;
 
-  for (const pill of document.querySelectorAll('[data-season-pill]')) {
-    if (!s.promotion) { pill.hidden = true; continue; }
-    pill.href = s.promotion.href;
-    pill.textContent = s.promotion.label;
-    pill.hidden = false;
-  }
   document.dispatchEvent(new CustomEvent('ird:season', { detail: s }));
 }
 
