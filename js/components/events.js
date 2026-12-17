@@ -39,13 +39,16 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
   const monthKey = (dateStr = '') => { const [y, m] = dateStr.split('-'); return (y && m) ? `${y}-${m}` : ''; };
   const monthLabel = (ym) => {
     const [y, m] = ym.split('-').map(Number);
-    return new Date(y, (m || 1) - 1, 1).toLocaleDateString('es', { month: 'long' }).toUpperCase();
+    const label = new Date(y, (m || 1) - 1, 1).toLocaleDateString('es', { month: 'long' });
+    return label.charAt(0).toUpperCase() + label.slice(1);
   };
 
-  // MM/DD/YYYY
+  // «Viernes, 18 de diciembre» — the date as people say it.
   const fmtDate = (dateStr) => {
     const [y, m, d] = (dateStr || '').split('-').map(Number);
-    return (y && m && d) ? `${pad(m)}/${pad(d)}/${y}` : (dateStr || '');
+    if (!(y && m && d)) return dateStr || '';
+    const label = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    return label.charAt(0).toUpperCase() + label.slice(1);
   };
 
   /* ========== time parsing & calendar link (Google) ========== */

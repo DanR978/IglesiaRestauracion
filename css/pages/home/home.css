@@ -1,0 +1,521 @@
+/* ============================================================================
+ * pages/home/home.css — the homepage sections (D-044)
+ * Each section says one thing in its own form: today's season, this week
+ * (a live countdown and the latest message), the mission (five steps in
+ * serif), the verse of the day, discipleship (groups and the study
+ * notebooks), the leaders (real faces), giving (how, plainly), where we
+ * meet, questions. Bands alternate page and stone to separate them; no
+ * eyebrow labels over headings, no arrows on links, no fade-ins.
+ * ========================================================================== */
+
+/* ── Shared ───────────────────────────────────────────────────────────── */
+.home-season,
+.home-week,
+.home-mission,
+.home-verse,
+.home-dscp,
+.home-leaders,
+.home-gallery-section,
+.home-give,
+.home-location,
+.home-faq {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.home-season__inner,
+.home-week__inner,
+.home-mission__inner,
+.home-verse__inner,
+.home-dscp__inner,
+.home-leaders__inner,
+.home-give__inner,
+.home-location__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.home-title {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.home-subtitle {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.home-lead {
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.home-link:hover {
+  color: var(--color-text);
+  text-decoration-thickness: 2px;
+}
+
+/* Stone bands: the mission, the leaders, where we meet. */
+.home-mission,
+.home-leaders,
+.home-location {
+  background: var(--color-95);
+}
+
+/* ── Today's season (night band) ──────────────────────────────────────── */
+.home-season {
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+
+.home-season__inner {
+  max-width: 48rem;
+  text-align: center;
+}
+
+.home-season__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--color-night-gold);
+  font-weight: var(--fw-semibold);
+}
+
+.home-season__glyph {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.home-season__glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.home-season__title {
+  margin: 0 0 1.5rem;
+  color: var(--color-night-ink);
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.home-season__verse {
+  margin: 0 0 1.5rem;
+}
+
+.home-season__verse blockquote {
+  margin: 0;
+}
+
+.home-season__verse p {
+  margin: 0;
+  color: var(--color-night-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1vw + 1rem, 1.6rem);
+  line-height: 1.45;
+}
+
+.home-season__verse figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-season__message {
+  max-width: 36rem;
+  margin: 0 auto 1.75rem;
+  color: var(--color-night-muted);
+  line-height: 1.6;
+}
+
+.home-season :focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 3px;
+}
+
+/* ── This week ────────────────────────────────────────────────────────── */
+.home-week__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-week__when {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.home-week__when .home-title {
+  margin-bottom: 0;
+}
+
+.home-week__note {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.latest-sermon {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+
+.latest-sermon__info .latest-sermon__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+}
+
+.latest-sermon__info .latest-sermon__date {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.latest-sermon__info .latest-sermon__desc {
+  margin: 0.5rem 0 0;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* ── Mission ──────────────────────────────────────────────────────────── */
+.home-mission__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "steps aside";
+  align-items: start;
+  column-gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-mission__inner .home-title {
+  grid-area: title;
+  margin-bottom: 1.5rem;
+}
+
+.home-mission__steps {
+  grid-area: steps;
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* The mission is five steps in order, so they are numbered. */
+.home-mission__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw + 1rem, 2.75rem);
+  line-height: 1.2;
+  counter-increment: step;
+}
+
+.home-mission__steps li::before {
+  content: counter(step);
+  min-width: 1.25rem;
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-mission__aside {
+  grid-area: aside;
+  padding-top: 0.6rem;
+}
+
+.home-mission__text {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* ── Verse of the day ─────────────────────────────────────────────────── */
+.home-verse__inner {
+  max-width: 46rem;
+  text-align: center;
+}
+
+.home-verse__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-verse__date {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.home-verse__figure {
+  margin: 1.5rem 0 0;
+}
+
+.home-verse__text {
+  margin: 0;
+}
+
+.home-verse__text p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.5vw + 1.1rem, 2.25rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.home-verse__ref {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Discipleship ─────────────────────────────────────────────────────── */
+.home-dscp__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-dscp__study {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: var(--radius-lg);
+}
+
+.home-dscp__subtitle {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-dscp__note {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+}
+
+.home-dscp__weeks {
+  display: grid;
+  gap: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-dscp__weeks li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.home-dscp__week {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Leaders ──────────────────────────────────────────────────────────── */
+.home-leaders__head {
+  margin-bottom: 2rem;
+}
+
+.home-leaders__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-leaders__person {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.home-leaders__photo {
+  width: min(100%, 8rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(127, 127, 127, 0.15);
+}
+
+.home-leaders__name {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.home-leaders__role {
+  margin: 0.15rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.home-leaders__people > .loading,
+.home-leaders__people > .empty-state {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Gallery heading (the showcase itself: sections/latest-gallery.css) ─ */
+.home-gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-gallery__head .home-title {
+  margin-bottom: 0;
+}
+
+/* ── Giving ───────────────────────────────────────────────────────────── */
+.home-give__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-give__verse {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--gold-bright);
+}
+
+.home-give__verse blockquote {
+  margin: 0;
+}
+
+.home-give__verse p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 0.8vw + 1rem, 1.5rem);
+  line-height: 1.45;
+}
+
+.home-give__verse figcaption {
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-give__subtitle {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-give__ways {
+  display: grid;
+  margin: 0 0 0.75rem;
+}
+
+.home-give__way {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.home-give__way dt {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+}
+
+.home-give__way dd {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* ── Questions ────────────────────────────────────────────────────────── */
+.home-faq .accordion-faq__wrapper > .home-title {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Narrow screens ───────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .home-week__inner,
+  .home-dscp__inner,
+  .home-give__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-mission__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "steps"
+      "aside";
+    row-gap: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-dscp__weeks li,
+  .home-give__way {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}

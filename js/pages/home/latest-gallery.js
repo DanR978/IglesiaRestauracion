@@ -89,13 +89,6 @@ function render(album, photos) {
             `).join('')}
           </div>` : ''}
 
-        <a class="hg-cta" href="/galeria">
-          <span>Ver galería completa</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="13 6 19 12 13 18"/>
-          </svg>
-        </a>
       </aside>
 
     </div>`;

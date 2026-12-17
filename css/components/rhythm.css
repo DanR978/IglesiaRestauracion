@@ -13,15 +13,19 @@
   list-style: none;
 }
 
+/* Day, time and status share the first line when they fit; in a narrow
+   column the status drops below the time instead of spilling out. The name
+   always takes its own line. */
 .rhythm__item {
-  display: grid;
-  grid-template-columns: 5.25rem auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.5rem;
+  gap: 0.1rem 0.5rem;
   color: var(--color-text);
 }
 
 .rhythm__day {
+  min-width: 4.75rem;
   font-weight: var(--fw-semibold);
 }
 
@@ -31,15 +35,14 @@
 }
 
 .rhythm__name {
-  grid-column: 1 / -1;
+  order: 1;
+  flex-basis: 100%;
   color: var(--color-muted);
   font-size: 0.875rem;
 }
 
 .rhythm__status {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
+  margin-left: auto;
   padding: 0.05rem 0.55rem;
   border-radius: var(--radius-full);
   background: rgba(127, 127, 127, 0.16);

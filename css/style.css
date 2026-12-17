@@ -41,12 +41,6 @@
   --color-night-ink: #eef3f3;
   --color-night-muted: #a9c3c9;
   --color-night-gold: #d9b072;
-
-  /* The business card in the footer is paper in both themes. Ink 13:1,
-     muted 5:1 on --color-paper. */
-  --color-paper: #f6f1e8;
-  --color-paper-ink: #17292e;
-  --color-paper-muted: #56666a;
   --mobile-menu-bg: #ffffff;
   --color-add: #72BB72;
 
@@ -166,6 +160,7 @@
     --color-accent: #be660e;
     --color-info: #2d4e57;
     --color-muted: #aa9b8c;     /* warmer light brown that reads on dark */
+    --color-danger: #f87171;    /* error text: 5.6:1 on the dark surface */
     --color-dark: #313537;
     /* Foreground text auto-reverses to light here. */
     --color-text: #f0f5f7;
@@ -283,6 +278,7 @@
   --color-accent: #be660e;
   --color-info: #2d4e57;
   --color-muted: #aa9b8c;
+  --color-danger: #f87171;
   --color-dark: #313537;
   --color-text: #f0f5f7;
   --color-surface: #1a262a;
@@ -448,7 +444,9 @@
     --mg-2xl:                calc(96px + 2.5vw);
     --mg-auto:               auto;
 
-    --min-div-size: 320px;
+    /* Was 320px: with the containers' side margins that made a 320px phone
+       scroll sideways. Containers shrink with the screen instead. */
+    --min-div-size: 0px;
 }
 /* -- tokens typography -- */
 :root {
@@ -730,13 +728,31 @@ main:focus {
 
 /* -- base forms -- */
 /* css/base/forms.css
-   Global form-control baseline.
+   Global form-control baseline: controls use the page font and text colour,
+   and nothing else — each form styles its own fields (contact form:
+   sections/contact-form.css; the footer newsletter: sections/footer.css).
 
    iOS Safari auto-zooms the page when you focus a text field whose font-size is
-   under 16px. The site's inputs use ~0.95rem by design, which trips this on
-   phones. Best practice (keeps pinch-zoom enabled for accessibility, unlike the
-   maximum-scale=1 hack): bump form controls to 16px on small screens so focus
-   never triggers an automatic zoom. Desktop sizing is untouched. */
+   under 16px. Best practice (keeps pinch-zoom enabled for accessibility, unlike
+   the maximum-scale=1 hack): form controls are at least 16px on small screens,
+   so focus never triggers an automatic zoom. */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  color: var(--color-text);
+}
+
+textarea {
+  resize: vertical;
+}
+
 @media (max-width: 768px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
   select,
@@ -1144,206 +1160,144 @@ main:focus {
 .kebab-btn i { font-size: 0.95rem; line-height: 1; }
 
 /* -- components buttons -- */
-/* === Base Button === */
+/* ============================================================================
+ * components/buttons.css — the site's one button family (D-044)
+ * Pill-shaped like the header and footer actions, sized to the label (never
+ * a fixed width), 44px tall, 16px text at every size. No glow, no lift: hover
+ * changes colour. Class names and variants are unchanged from before.
+ * ========================================================================== */
 .ird-btn {
   display: inline-flex;
-  padding: 0.7em 1em;
-  font-weight: var(--fw-medium);
-  font-size: var(--size-base);
-  text-decoration: none;
-  text-align: center;
-  justify-content: center;
   align-items: center;
-  color: var(--color-white);
-  border-radius: var(--radius-md);
-  transition: color 0.3s, transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
-  width: clamp(8rem, 25vw, 12rem);
-  transform: translateY(0);
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
   border: 2px solid transparent;
-  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* === Button Color Variants === */
+.ird-btn:hover {
+  text-decoration: none;
+}
+
+/* === Filled variants === */
 .ird-btn--teal {
   background-color: var(--color-dark);
-  box-shadow: 0 10px 20px rgba(45, 78, 87, 0.5),
-              0 6px 6px rgba(45, 78, 87, 0.5),
-              0 0 100px -10px var(--color-dark);
 }
+
 .ird-btn--teal:hover {
-  text-decoration: none;
+  background-color: #2a3436;
   color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(45, 78, 87, 0.25),
-              0 10px 10px rgba(45, 78, 87, 0.22),
-              0 0 120px -10px var(--color-dark);
 }
 
 .ird-btn--orange {
-  text-decoration: none;
-  color: var(--color-white);
   background-color: var(--color-secondary);
-  box-shadow: 0 5px 20px rgba(200, 152, 88, 0.5),
-              0 4px 10px rgba(200, 152, 88, 0.5),
-              0 0 100px -10px var(--color-secondary);
+  color: var(--color-white);
 }
+
 .ird-btn--orange:hover {
-  text-decoration: none;
+  background-color: #855a23;
   color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(200, 152, 88, 0.25),
-              0 10px 10px rgba(200, 152, 88, 0.22),
-              0 0 120px -10px var(--color-secondary);
 }
 
-.ird-btn--donate {
-  width:6rem;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-  background-color: var(--color-secondary);
-  font-weight: var(--fw-bold);
-  box-shadow: 0 5px 20px rgba(200, 152, 88, 0.5),
-              0 4px 10px rgba(200, 152, 88, 0.5),
-              0 0 100px -10px var(--color-secondary);
-}
-.ird-btn--donate:hover {
-  text-decoration: none;
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(200, 152, 88, 0.25),
-              0 10px 10px rgba(200, 152, 88, 0.22),
-              0 0 120px -10px var(--color-secondary);
+/* Gold, for dark photos and night bands (the hero, the season band). */
+.ird-btn--gold {
+  background-color: var(--color-night-gold);
+  color: var(--color-night);
 }
 
-.ird-btn--add {
-  text-decoration: none;
-  color: var(--color-white);
-  background-color: var(--color-add);
-  box-shadow: 0 5px 20px rgba(114, 187, 114, 0.5),
-              0 4px 10px rgba(114, 187, 114, 0.5),
-              0 0 100px -10px var(--color-add);
-}
-.ird-btn--add:hover {
-  text-decoration: none;
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(114, 187, 114, 0.25),
-              0 10px 10px rgba(114, 187, 114, 0.22),
-              0 0 120px -10px var(--color-add);
+.ird-btn--gold:hover {
+  background-color: #e7c48e;
+  color: var(--color-night);
 }
 
-/* === Outline Modifier (Base) === */
+/* === Outline variants === */
 .ird-btn--outline {
+  border-color: currentColor;
   background-color: transparent;
-  border: 2px solid currentColor;
-  box-shadow: none;
-  text-decoration: none;
-  transition: transform 0.3s, box-shadow 0.3s, background-color 0.4s, color 0.4s;
-  width: clamp(9rem, 25vw, 15rem);
 }
 
-/* === Color Variants for Outline === */
 .ird-btn--outline.ird-btn--orange {
-  color: var(--color-secondary);
   border-color: var(--color-secondary);
+  color: var(--color-secondary);
 }
 
 .ird-btn--outline.ird-btn--teal {
+  border-color: var(--color-text);
   color: var(--color-text);
-  border-color: var(--color-dark);
 }
 
 .ird-btn--outline.ird-btn--white-fill {
-  color: var(--color-white);
   border-color: var(--color-white);
+  color: var(--color-white);
 }
 
+/* Filled with --color-white, which stays light in both themes: fixed dark ink. */
 .ird-btn--outline.ird-btn--white-empty {
-  /* Filled with --color-white, which stays light in both themes, so the label
-     needs fixed dark ink. (This previously said `var(--transparent)` — no such
-     token, so the declaration was invalid and the label silently inherited
-     body's colour, which only looked right while body was dark.) */
-  color: var(--color-dark);
-  background-color: var(--color-white);
   border-color: transparent;
+  background-color: var(--color-white);
+  color: var(--color-dark);
 }
 
-/* === Hover Effects (Shared Base) === */
-.ird-btn--outline:hover {
-  transform: translateY(-3px);
-  text-decoration: none;
-}
-
-/* === Specific Hover Variants === */
 .ird-btn--outline.ird-btn--orange:hover {
   background-color: var(--color-secondary);
   color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(243, 166, 89, 0.3);
 }
 
 .ird-btn--outline.ird-btn--teal:hover {
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(45, 78, 87, 0.3);
+  background-color: var(--color-text);
+  color: var(--color-surface);
 }
 
 .ird-btn--outline.ird-btn--white-fill:hover {
   background-color: var(--color-white);
+  border-color: var(--color-white);
   color: var(--color-dark);
-  border-color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(45, 78, 87, 0.3);
 }
 
-.ird-btn--outline.ird-btn--white-empty:hover,
-.ird-btn--outline.ird-btn--white-empty:active,
-.ird-btn--outline.ird-btn--white-empty:focus {
-  background-color: var(--transparent);
+.ird-btn--outline.ird-btn--white-empty:hover {
   border-color: var(--color-white);
+  background-color: transparent;
   color: var(--color-white);
-  box-shadow: 0 8px 20px rgba(45, 78, 87, 0.3);
 }
 
-
-/* === Buttons Container === */
+/* === Buttons container === */
 .buttons {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
   justify-content: center;
-  flex-wrap: nowrap;
-  gap: var(--pd-sm);
-  width: 100%;
+  gap: 0.75rem;
   max-width: 100%;
-  margin: var(--mg-md);
-  padding: 0 1rem;
+  margin: var(--mg-md) 0;
 }
 
-.buttons a {
-  text-align: center;
-}
-
-@media (max-width: 768px) {
-  .ird-btn--donate  {
-    font-size: var(--size-md);
-    width: 50%;
-  }
-
-  .ird-btn {
-    font-size: var(--size-xs);
-    padding: 1em 0.5em;
-  }
-}
-
-
-/* Mouse focus: no ring (avoids a lingering outline after click). */
+/* Mouse focus: no ring (avoids a lingering outline after a click). */
 .ird-btn:focus:not(:focus-visible) {
   outline: none;
 }
 
-/* Keyboard focus: a clearly visible ring on every button variant. */
+/* Keyboard focus: a clearly visible ring on every variant. */
 .ird-btn:focus-visible {
-  outline: 3px solid var(--color-dark);
+  outline: 3px solid var(--color-text);
   outline-offset: 3px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .ird-btn {
+    transition: none;
+  }
+}
+
 /* -- components captcha -- */
 /* Verification-code dialog shown before the contact form sends (js/lib/captcha.js).
    The rem floors under the fluid --fs-* tokens matter at phone width, where
@@ -1900,6 +1854,127 @@ main:focus {
   }
 }
 
+/* -- components countdown -- */
+/* ============================================================================
+ * components/countdown.css — the live countdown to the next service (D-044)
+ * Behaviour: js/components/countdown.js. Without JS the host keeps its static
+ * line («Domingos a las 2:00 PM»). The thin line under the clock fills from
+ * the end of the last service to the start of the next.
+ * ========================================================================== */
+.countdown {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.countdown__when {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-weight: var(--fw-medium);
+}
+
+.countdown__clock {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+}
+
+.countdown__clock[hidden] {
+  display: none;
+}
+
+.countdown__unit {
+  display: grid;
+  justify-items: center;
+  min-width: 2.4ch;
+}
+
+.countdown__num {
+  color: var(--color-text);
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.countdown__label {
+  margin-top: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-medium);
+}
+
+.countdown__week {
+  display: block;
+  width: min(100%, 20rem);
+  height: 0.75rem;
+  overflow: visible;
+}
+
+.countdown__track,
+.countdown__fill {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.countdown__track {
+  stroke: rgba(127, 127, 127, 0.3);
+}
+
+.countdown__fill {
+  stroke: var(--gold-bright);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.countdown:not(.is-ready) .countdown__week {
+  display: none;
+}
+
+.countdown__now {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+}
+
+.countdown__now a {
+  color: inherit;
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* While the service is on: the line reads in ink with a quiet dot. */
+.countdown.is-live .countdown__when {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.countdown.is-live .countdown__when::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--gold-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown__fill {
+    transition: none;
+  }
+}
+
 /* -- components glasscard -- */
 .glass-card {
   background: rgba(255, 255, 255, 0.2);
@@ -2180,15 +2255,19 @@ main:focus {
   list-style: none;
 }
 
+/* Day, time and status share the first line when they fit; in a narrow
+   column the status drops below the time instead of spilling out. The name
+   always takes its own line. */
 .rhythm__item {
-  display: grid;
-  grid-template-columns: 5.25rem auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.5rem;
+  gap: 0.1rem 0.5rem;
   color: var(--color-text);
 }
 
 .rhythm__day {
+  min-width: 4.75rem;
   font-weight: var(--fw-semibold);
 }
 
@@ -2198,15 +2277,14 @@ main:focus {
 }
 
 .rhythm__name {
-  grid-column: 1 / -1;
+  order: 1;
+  flex-basis: 100%;
   color: var(--color-muted);
   font-size: 0.875rem;
 }
 
 .rhythm__status {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
+  margin-left: auto;
   padding: 0.05rem 0.55rem;
   border-radius: var(--radius-full);
   background: rgba(127, 127, 127, 0.16);
@@ -2523,303 +2601,328 @@ main:focus {
     }
   }
 }
-/* -- sections contact-form -- */
-.contact-wrapper {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  margin: var(--mg-md);
-  padding: 2rem 1rem;
-  min-width: var(--min-div-size);
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: var(--transparent);
-  padding: 2rem;
-  box-shadow: none;
-  width: minmax(300px, 400px);
-}
-
-.contact-info__title {
-  font-size: var(--fs-2xl);
-  margin-bottom: 0.5rem;
-  color: var(--color-text);
-}
-
-.contact-info__subtitle {
-  font-size: var(--fs-md);
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.form-submit {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-width: 300px;
-  max-width: 400px;   /* match the field column so the CTA lines up with it */
-  margin-top: 2rem;   /* clear separation from the Mensaje field above */
-}
-
-.form-submit .ird-btn {
-  width: 100%;        /* full-width CTA aligned to the field column */
-  padding-block: 0.9rem;
-}
-
-.form-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: minmax(300px, 400px);
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group.full-width {
-  grid-column: span 1;
-}
-
-label {
-  font-size: var(--fs-md);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--color-text);
-}
-
-input,
-textarea {
-  opacity: 0.6;
-  padding: 0.75rem;
-  border: 1px solid var(--color-black);
-  border-radius: 8px;
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  background-color: var(--transparent);
-}
-
-textarea {
-  resize: vertical;
-}
-
-.disclaimer {
-  width: 350px;
-  font-size: var(--fs-xs);
-}
-
-.disclaimer p {
-  color: var(--color-text);
-}
-
-@media (max-width: 960px) {
-  .contact-wrapper {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .contact-logo {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .contact-info {
-    flex: 2;
-    padding: 0;
-  }
-
-  /* .form-grid {
-    grid-template-columns: 320px;
-  } */
-
-  .form-group.full-width {
-    grid-column: span 2;
-  }
-  .contact-logo svg {
-    width: 100%;
-    height: 150px;
-  }
-
-  .disclaimer {
-    width: 200px;
-    font-size: var(--fs-xs);
-  }
-
-  label {
-    font-size: var(--fs-lg);
-  }
-
-  .contact-info__title {
-    font-size: var(--fs-3xl);
-  }
-
-  .contact-info__subtitle {
-    font-size: var(--fs-md);
-  }
-}
-
-@media (max-width: 768px) {
-  .form-group.full-width {
-    grid-column: span 1;
-  }
-  .disclaimer {
-    width: 280px;
-    font-size: var(--fs-xs);
-  }
-}
-
-.contact-svg {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  padding: var(--pd-sm);
-}
-
-#envelope {
-  animation: float 2s ease-in-out infinite;
-}
-
-.contact-svg svg {
-  height: 15rem;
-}
-
-#star1,
-#star2,
-#star3,
-#star4,
-#star5,
-#star6 {
-  animation: blink 1s ease-in-out infinite;
-}
-#star2 {
-  animation-delay: 100ms;
-}
-#star3 {
-  animation-delay: 500ms;
-}
-#star4 {
-  animation-delay: 700ms;
-}
-#star5 {
-  animation-delay: 300ms;
-}
-#star6 {
-  animation-delay: 200ms;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes blink {
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-
-.u-float-group {
+/* -- components video-facade -- */
+/* ============================================================================
+ * components/video-facade.css — a YouTube video before it is played (D-044)
+ * Built by js/components/video-facade.js: the thumbnail, a play button, and
+ * (without consent for videos) a short notice that asks before loading.
+ * ========================================================================== */
+.video-facade {
   position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-night);
 }
 
-/* hide native placeholder text so label acts as the placeholder */
-.u-float-group input::placeholder,
-.u-float-group textarea::placeholder {
-  color: transparent;
+.video-facade__thumb,
+.video-facade__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
 }
 
-/* the label sits centered vertically inside the field by default */
-.u-float-label {
+.video-facade__play {
   position: absolute;
-  left: 0.9rem;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: rgba(9, 22, 26, 0.25);
+  cursor: pointer;
+}
+
+.video-facade__play:hover {
+  background: rgba(9, 22, 26, 0.4);
+}
+
+.video-facade__play:focus-visible {
+  outline: 3px solid var(--color-night-gold);
+  outline-offset: -3px;
+}
+
+/* A round button with a triangle, drawn in CSS. */
+.video-facade__icon {
+  position: relative;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: rgba(20, 38, 43, 0.88);
+}
+
+.video-facade__icon::before {
+  content: "";
+  position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  padding: 0 0.35rem;
-  /* Darkened from #adadad (2.24:1, fails AA) to clear 4.5:1 on white. */
-  color: rgb(107, 107, 107);
-  font-size: var(--size-sm);
-  line-height: 1;
-  pointer-events: none;
-  transition: top 0.18s ease, left 0.18s ease, transform 0.18s ease,
-    color 0.18s ease, font-weight 0.18s ease, padding 0.18s ease;
-  z-index: var(--z-base);
+  left: 54%;
+  border-style: solid;
+  border-width: 0.8rem 0 0.8rem 1.3rem;
+  border-color: transparent transparent transparent #ffffff;
+  transform: translate(-50%, -50%);
 }
 
-/* center the floated label on the top border when focused or filled */
-.u-float-group :is(input, textarea):focus + .u-float-label,
-.u-float-group :is(input, textarea):not(:placeholder-shown) + .u-float-label,
-.u-float-group :is(input, textarea):-webkit-autofill + .u-float-label {
-  top: 0;
-  left: 10%;
-  transform: translate(-50%, -50%) scale(0.72);
+.video-facade__ask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(20, 38, 43, 0.94);
+  color: var(--color-night-ink);
+  text-align: center;
+}
+
+.video-facade__ask[hidden] {
+  display: none;
+}
+
+.video-facade__ask-text {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.video-facade__ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.video-facade__ok {
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-night-gold);
+  color: var(--color-night);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.video-facade__out {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-night-ink);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.video-facade__out:hover {
+  color: var(--color-night-ink);
+}
+
+.video-facade__ask :focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 2px;
+}
+
+/* -- sections contact-form -- */
+/* ============================================================================
+ * sections/contact-form.css — «Escríbenos», the contact form (D-044)
+ * Markup: src/contact-form.html, inlined into <section id="contact-form"> on
+ * the pages that end with it. Behaviour and validation: js/lib/forms.js
+ * (inline errors .form-error, the character count .form-count).
+ * Labels sit above their fields; every field is 48px tall and 16px text; the
+ * consent box is required. All rules are scoped: no global element styles.
+ * ========================================================================== */
+.contact-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.contact-block__title {
+  margin: 0 0 0.75rem;
   color: var(--color-text);
-  font-weight: 600;
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-/* textarea tweak: keep the default label centered vertically within taller field */
-.u-float-group textarea + .u-float-label {
-  top: 1.9rem; /* approx center of 4-row textarea; adjust if you change rows/padding */
-  transform: translateY(-50%);
+.contact-block__lead,
+.contact-block__alt {
+  max-width: 30rem;
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  line-height: 1.6;
 }
 
-/* keep your existing borders/opacity; just ensure label sits over the border cleanly */
-.u-float-group .u-float-label {
-  background: var(--color-bg-light);
+.contact-block__alt {
+  color: var(--color-muted);
 }
 
-/* ── Accessible validation errors (wired by js/lib/forms.js) ─────────────── */
+.contact-block__alt a {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+/* ── The form ─────────────────────────────────────────────────────────── */
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.contact-form .form-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.contact-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.contact-form .form-group {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.contact-form .form-group--full {
+  grid-column: 1 / -1;
+}
+
+.contact-form .form-label {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+.contact-form .form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(127, 127, 127, 0.55);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.contact-form textarea.form-input {
+  min-height: 9rem;
+}
+
+.contact-form .form-input:hover {
+  border-color: var(--color-text);
+}
+
+.contact-form .form-input:focus-visible {
+  border-color: var(--color-text);
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+.contact-form .form-hint,
+.contact-form .form-count {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.contact-form .form-count {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consent: a real checkbox with its sentence beside it. */
+.contact-form .form-check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 0.75rem;
+}
+
+.contact-form .form-check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--color-text);
+}
+
+.contact-form .form-check label {
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.contact-form .form-check a {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: 0.2em;
+}
+
+.contact-form .form-check .form-error {
+  grid-column: 1 / -1;
+}
+
+.contact-form .form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
 .contact-form .form-error {
-  margin: 0.35rem 0 0;
-  color: var(--color-danger, #dc2626);
-  font-size: var(--size-sm);
-  line-height: 1.3;
-  font-weight: 600;
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  font-weight: var(--fw-semibold);
 }
 
-.contact-form :is(input, textarea)[aria-invalid="true"] {
-  border-color: var(--color-danger, #dc2626);
+.contact-form .form-input[aria-invalid="true"],
+.contact-form input[type="checkbox"][aria-invalid="true"] {
+  border-color: var(--color-danger);
+  outline: 1px solid var(--color-danger);
 }
 
-.contact-form :is(input, textarea)[aria-invalid="true"]:focus-visible {
-  outline-color: var(--color-danger, #dc2626);
+.contact-form .form-noscript {
+  margin: 0;
+  color: var(--color-text);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  .u-float-group .u-float-label {
-    background: var(--color-bg-light);
+.contact-form > .ird-btn {
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .contact-block {
+    grid-template-columns: minmax(0, 1fr);
   }
-} */
+}
+
+@media (max-width: 600px) {
+  .contact-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form > .ird-btn {
+    justify-self: stretch;
+  }
+}
+
 /* -- sections events -- */
 /* ===== Events Block (Upcoming) ===== */
 :root {
@@ -2847,24 +2950,31 @@ textarea {
   margin: var(--mg-md);
 }
 
-/* Header */
+/* Header: the title on the left, its two links on the right. */
 .event__header {
-  text-align: center;
-  margin: 2.2rem 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto 1.75rem;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem) 0;
 }
 
 .event__header h2 {
+  margin: 0;
   color: var(--color-text);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-extrabold);
-  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .event__header__actions {
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
 }
 
@@ -3255,9 +3365,10 @@ textarea {
 /* ============================================================================
  * sections/footer.css — the site footer (D-044)
  * Markup: src/footer.html, inlined into every page's <footer id="footer">.
- * A night band: the invitation, the church's business card (paper in both
- * themes, 7:4 like the real thing), the link columns with the weekly
- * schedule, the newsletter, and the legal row.
+ * A night band: the invitation, the church's business card (the owner's
+ * printed card, rebuilt in HTML so its phone, email and address are links),
+ * the link columns with the weekly schedule, the newsletter, the legal row.
+ * Desktop: the card stands in its own column beside the rest.
  * ========================================================================== */
 .site-foot {
   background: var(--color-night);
@@ -3266,7 +3377,14 @@ textarea {
 
 .site-foot__inner {
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 23vw, 19rem);
+  grid-template-areas:
+    "invite  card"
+    "nav     card"
+    "connect card"
+    "legal   legal";
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 6vw, 5rem);
   max-width: 76rem;
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2.5rem) 2rem;
@@ -3277,12 +3395,9 @@ textarea {
   outline-offset: 2px;
 }
 
-/* ── Invitation + card ────────────────────────────────────────────────── */
-.site-foot__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+/* ── Invitation ───────────────────────────────────────────────────────── */
+.site-foot__invite {
+  grid-area: invite;
 }
 
 .site-foot__statement {
@@ -3321,103 +3436,130 @@ textarea {
   text-decoration: none;
 }
 
+/* ── The business card ────────────────────────────────────────────────────
+   Proportions follow the owner's artboard (153 × 261): every size inside is
+   in cqi, a share of the card's own width, so it scales like the print.
+   Background: resources/brand/card-pattern.svg (the gradient, the fish, the
+   waves). Century Gothic when the device has it, as printed; Geist if not.
+   «— IGLESIA —» is lightened from the print's #b3babd to pass AA (4.5:1). */
 .biz-card {
+  grid-area: card;
   container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-  aspect-ratio: 7 / 4;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  border-radius: 6px;
-  background: var(--color-paper);
-  color: var(--color-paper-ink);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 153 / 261;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #345964 url("/resources/brand/card-pattern.svg") center / cover no-repeat;
   box-shadow: var(--card-shadow);
-  transform: rotate(-1deg);
 }
 
-.biz-card__mark {
-  display: block;
-  width: 4.5rem;
-  height: auto;
-  aspect-ratio: 2142 / 858;
-  margin-bottom: 0.75rem;
-  fill: currentColor;
-  color: var(--color-paper-ink);
+.biz-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15.15cqi;
+  color: #ffffff;
+  font-family: "Century Gothic", "CenturyGothic", Futura, "Avenir Next", var(--font-sans);
+  font-weight: var(--fw-bold);
+}
+
+.biz-card__logo {
+  width: 12.3cqi;
+  height: 19.02cqi;
+  color: #ffffff;
 }
 
 .biz-card__name {
-  margin: 0;
-  color: var(--color-paper-ink);
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  font-weight: var(--fw-semibold);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqi;
+  margin: 5.6cqi 0 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.biz-card__tag {
-  margin: 0.2rem 0 0;
-  color: var(--color-paper-muted);
-  font-size: 0.875rem;
+.biz-card__pre {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.9cqi;
+  color: #c5cbce;
+  font-size: 5.23cqi;
+  letter-spacing: 0.04em;
+}
+
+/* The print's em dashes, drawn as rules so screen readers skip them. */
+.biz-card__pre::before,
+.biz-card__pre::after {
+  content: "";
+  width: 5.9cqi;
+  border-top: 0.75cqi solid currentColor;
+}
+
+.biz-card__main {
+  font-size: 5.88cqi;
+  letter-spacing: 0.03em;
 }
 
 .biz-card__details {
   display: grid;
-  gap: 0.35rem 1.25rem;
-  font-size: 0.9375rem;
+  align-self: stretch;
+  gap: 6.8cqi;
+  margin-top: 11.55cqi;
+  padding: 0 6cqi 0 10.97cqi;
+  font-size: 5.23cqi;
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.625;
 }
 
 .biz-card__row {
   display: grid;
-  grid-template-columns: 1.1rem 1fr;
-  align-items: baseline;
-  gap: 0.5rem;
-  color: var(--color-paper-ink);
-}
-
-.biz-card__row i {
-  color: var(--color-paper-muted);
-  font-size: 0.8125rem;
-  text-align: center;
-}
-
-.biz-card a {
-  color: var(--color-paper-ink);
+  grid-template-columns: 7.84cqi 1fr;
+  align-items: center;
+  column-gap: 3.45cqi;
+  margin: 0;
+  color: #ffffff;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
-.biz-card a:hover {
-  color: var(--color-paper-ink);
+/* On the print the address sits a touch closer to the email. */
+.biz-card__row:nth-child(3) {
+  margin-top: -0.65cqi;
+}
+
+.biz-card__icon {
+  width: 7.84cqi;
+  height: 7.84cqi;
+}
+
+a.biz-card__row:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a.biz-card__row:hover > span {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .biz-card a:focus-visible {
-  outline: 2px solid var(--color-paper-ink);
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
-}
-
-/* Wide enough: phone and email on the left, the address on the right. */
-@container (min-width: 380px) {
-  .biz-card__details {
-    grid-template-columns: auto auto;
-    justify-content: start;
-  }
-
-  .biz-card__row:nth-child(3) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
 }
 
 /* ── Link columns ─────────────────────────────────────────────────────── */
 .site-foot__nav {
+  grid-area: nav;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 2rem 1.5rem;
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--color-night-line);
@@ -3455,6 +3597,7 @@ textarea {
 
 /* ── Newsletter + social ──────────────────────────────────────────────── */
 .site-foot__connect {
+  grid-area: connect;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -3567,6 +3710,7 @@ textarea {
 
 /* ── Legal row ────────────────────────────────────────────────────────── */
 .site-foot__legal {
+  grid-area: legal;
   display: grid;
   gap: 0.5rem;
   padding-top: 1.5rem;
@@ -3615,13 +3759,18 @@ textarea {
 }
 
 @media (max-width: 900px) {
-  .site-foot__top {
+  .site-foot__inner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "invite"
+      "card"
+      "nav"
+      "connect"
+      "legal";
   }
 
   .biz-card {
-    width: 100%;
-    max-width: 27rem;
+    width: min(100%, 19rem);
   }
 
   .site-foot__nav {
@@ -3635,11 +3784,6 @@ textarea {
 }
 
 @media (max-width: 480px) {
-  .biz-card {
-    aspect-ratio: auto;
-    transform: none;
-  }
-
   .site-foot__field {
     flex-direction: column;
   }
@@ -3651,9 +3795,9 @@ textarea {
 
 /* -- sections header -- */
 /* -- sections header --
-   The hero frame every page shares: the image (and optional video) the
-   header partial paints behind the bar, and the hero title block. The bar
-   and both menus live in sections/site-head.css. */
+   The frame the header partial paints behind the bar on every page: the
+   hero photo or video lives in .header-grid (sections/hero.css styles the
+   image, video and hero text). The bar and menus: sections/site-head.css. */
 .header-grid {
   position: relative;
   inset: 0;
@@ -3662,88 +3806,6 @@ textarea {
   height: 100vh;
 }
 
-.hero {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  z-index: 0;
-  overflow: hidden;
-  inset: 0;
-}
-
-/* Hero Content */
-.hero-content {
-  position: absolute;
-  top: 75%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: var(--z-base);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.hero-content .hero-kicker {
-  font-size: var(--fs-md);
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-  color: var(--color-white);
-}
-
-.hero-content .hero-title {
-  font-size: var(--size-xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  max-width: 100%;
-  margin-bottom: 2rem;
-}
-
-.hero__page-title {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  max-width: 100%;
-  
-}
-
-.hero__page-subtitle {
-  font-size: var(--size-xs);
-  color: var(--color-white);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  max-width: 90vw;
-}
-
-@media (min-width: 768px) {
-  .hero-content .hero-title {
-    font-size: var(--size-4xl);
-  }
-}
-
-
-/* ═══════════════════════════════════════════════════════════════
-   HERO SIZE VARIANTS
-   ───────────────────────────────────────────────────────────────
-   Home page  →  <header id="header" data-hero="..."></header>
-   Interior   →  <header id="header" data-hero-size="page" data-hero="...">
-                   <div class="hero-content ...">...</div>
-                 </header>
-
-   The actual sizing for `data-hero-size="page"` lives in hero.css (scoped to
-   `#header`, no `!important`). This block used to duplicate it here at 40vh,
-   but hero.css concatenates after header.css so this was dead/overridden —
-   removed to keep a single source of truth.
-═══════════════════════════════════════════════════════════════ */
 /* -- sections hero -- */
 .hero {
   position: absolute;
@@ -3796,175 +3858,84 @@ textarea {
   .hero-video { display: none !important; }
 }
 
-/* Hero Content */
+/* ── Hero text ──────────────────────────────────────────────────────────
+   Sits over the photo (or video) in the lower part of the hero. Titles wrap
+   and keep the case they are written in; a soft shadow keeps white type
+   readable on any photo. Home: title, one line, two buttons. Inner pages:
+   .hero__page-title (+ optional .hero__page-subtitle). */
 .hero-content {
   position: absolute;
   top: 75%;
   left: 50%;
-  transform: translate(-50%, -50%);
   z-index: var(--z-base);
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: min(92vw, 48rem);
+  color: var(--color-white);
   text-align: center;
+  transform: translate(-50%, -50%);
 }
 
-.hero-content .hero-kicker {
-  font-size: var(--fs-md);
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-  color: var(--color-white);
+.hero-content .hero-title,
+.hero__page-title {
+  margin: 0;
+  color: #ffffff;
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
 .hero-content .hero-title {
-  font-size: var(--size-xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
+  font-size: clamp(2.25rem, 4vw + 1rem, 4.25rem);
 }
 
 .hero__page-title {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  
+  font-size: clamp(1.75rem, 3vw + 1rem, 3rem);
 }
 
 .hero__page-subtitle {
-  font-size: var(--size-xs);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 90vw;
+  margin: 0.5rem 0 0;
+  color: #ffffff;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
-@media (min-width: 768px) {
-  .hero-content .hero-title {
-    font-size: var(--size-4xl);
-  }
-}
-
-/* =============================================================================
-   HERO v2 — service info + primary CTA + EN VIVO indicator
-   ============================================================================= */
-.hero-content--v2 {
-  /* GCC-style minimal hero — kicker + title + one CTA. No clutter. */
+.hero-content--home {
   top: 70%;
-  width: min(92vw, 760px);
-  gap: 0;
 }
 
-/* Premium kicker — primary (slate) color, sits on a frosted pill so it
-   stays readable on any hero photo. */
-.hero-content--v2 .hero-kicker {
-  display: inline-block;
-  font-family: var(--font-Signika);
-  font-size: 0.74rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-dark, #394548);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 0.42rem 1rem;
-  border-radius: 999px;
-  margin-bottom: 1.1rem;
-  text-shadow: none;
+.hero-lead {
+  max-width: 34rem;
+  margin: 1rem 0 1.75rem;
+  color: #ffffff;
+  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
 }
 
-.hero-content--v2 .hero-title {
-  white-space: normal;          /* let it wrap on small screens */
-  overflow: visible;
-  text-overflow: clip;
-  max-width: 100%;
-  text-transform: none;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
-  font-size: clamp(2rem, 4vw + 1rem, 4rem);
-  margin-bottom: 1.4rem;
-  letter-spacing: -0.015em;
-  line-height: 1.05;
-}
-
-/* ── CTA wrap (single primary pill — GCC-style minimal hero) ──────── */
-.hero-cta {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 0.5rem;
-}
-
-.hero-cta__primary {
-  display: inline-flex;
-  align-items: center;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  padding: 1.05rem 2.25rem;
-  min-width: 240px;
-  width: auto;             /* override any inherited width */
-  max-width: 92vw;
-  white-space: nowrap;     /* keep "PLANEA TU VISITA" on a single line */
-  border-radius: 999px;
-  background: var(--color-secondary, #c89858);
-  color: var(--color-white);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.92rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 0;
-  box-shadow:
-    0 14px 36px rgba(200, 152, 88, 0.42),
-    0 4px 12px rgba(200, 152, 88, 0.30);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.22s ease,
-              gap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-cta__primary > span {
-  /* The label span — kept on one line, no shrinking */
-  display: inline-block;
-  white-space: nowrap;
-}
+@media (max-width: 480px) {
+  .hero-content--home {
+    top: 66%;
+  }
 
-.hero-cta__primary svg {
-  width: 24px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
 }
-
-.hero-cta__primary:hover,
-.hero-cta__primary:focus-visible {
-  transform: translateY(-2px);
-  color: var(--color-white);
-  text-decoration: none;
-  gap: 0.95rem;
-  box-shadow:
-    0 18px 44px rgba(200, 152, 88, 0.52),
-    0 6px 16px rgba(200, 152, 88, 0.38);
-}
-
-.hero-cta__primary:hover svg,
-.hero-cta__primary:focus-visible svg { transform: translateX(3px); }
 
 /* ───────────────────────────────────────────────────────────────
    INTERIOR PAGE HERO SIZE
@@ -3991,544 +3962,52 @@ textarea {
 #header[data-hero-size="page"] + .hero-content {
   top: 20%;
 }
-/* -- sections home-discipulado -- */
-/* =============================================================================
-   HOMEPAGE — Discipulado statement
-   Pure typography. No image, no checklist, no two-column "agency" layout —
-   just a quiet, confident chapter break that echoes the discipulado page's
-   own voice ("CRECEMOS EN CRISTO. CRECEMOS JUNTOS.").
-   ============================================================================= */
-
-.home-dscp-statement {
-  width: 100%;
-  background: var(--color-bg-light, #fff);
-  padding: clamp(6rem, 9vw + 1rem, 10rem) 0;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  text-align: center;
-}
-
-/* A single hairline separator at the top — frames the moment without
-   adding visual noise. */
-.home-dscp-statement::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: clamp(60px, 12vw, 120px);
-  height: 1px;
-  background: var(--color-secondary, #c89858);
-  transform: translateX(-50%);
-}
-
-.home-dscp-statement__inner {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 0 var(--pd-md, 1.25rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.home-dscp-statement__kicker {
-  margin: 0 0 1.6rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-secondary, #c89858);
-}
-
-.home-dscp-statement__title {
-  margin: 0 0 1.6rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: clamp(2rem, 5vw + 0.5rem, 4.2rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  color: var(--color-text, #394548);
-  text-transform: uppercase;
-}
-
-/* Title + CTA use --color-text which auto-reverses for dark mode. */
-
-.home-dscp-statement__meta {
-  margin: 0 0 3rem;
-  font-family: var(--font-Geist);
-  font-size: clamp(0.92rem, 0.4vw + 0.85rem, 1.05rem);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.06em;
-  color: var(--color-muted, #736960);
-}
-
-/* ── CTA: minimal text + arrow that draws as you hover ──────────────── */
-.home-dscp-statement__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.5rem 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--color-text, #394548);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 1rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text, #394548);
-  text-decoration: none;
-  cursor: pointer;
-  transition: gap 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.22s ease,
-              border-color 0.22s ease;
-}
-
-.home-dscp-statement__cta svg {
-  width: 28px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-dscp-statement__cta:hover,
-.home-dscp-statement__cta:focus-visible {
-  color: var(--color-secondary, #c89858);
-  border-bottom-color: var(--color-secondary, #c89858);
-  gap: 1.4rem;
-  text-decoration: none;
-}
-
-.home-dscp-statement__cta:hover svg,
-.home-dscp-statement__cta:focus-visible svg {
-  transform: translateX(4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-dscp-statement__cta,
-  .home-dscp-statement__cta svg { transition: none; }
-}
-
-/* -- sections home-give -- */
-/* =============================================================================
-   HOMEPAGE — Tu aporte (donation)
-   Single primary CTA — no amount suggestions. We don't tell people what to
-   give; we tell them the impact and let them decide.
-
-   NOTE on dark mode: this section is INTENTIONALLY always-dark in both
-   color schemes. The slate-on-amber-glow band IS the visual moment — a
-   cinematic interlude in the page rhythm. White text on slate reads
-   identically whether the surrounding page is light or dark, so no
-   prefers-color-scheme override is needed (or wanted) here.
-   ============================================================================= */
-
-.home-give {
-  background: var(--color-dark, #394548);
-  color: var(--color-white);
-  padding: clamp(4.5rem, 8vw + 1rem, 7.5rem) 0;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* Subtle warm ambient glow at the top — depth without noise */
-.home-give::before {
-  content: "";
-  position: absolute;
-  top: -30%;
-  left: 50%;
-  width: 90%;
-  max-width: 1200px;
-  aspect-ratio: 3 / 1;
-  background: radial-gradient(ellipse at center, rgba(200, 152, 88, 0.20), transparent 60%);
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: -1;
-  filter: blur(50px);
-}
-
-.home-give__inner {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 var(--pd-md, 1.25rem);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.home-give__kicker {
-  display: inline-block;
-  margin: 0 0 1rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-secondary, #c89858);
-}
-
-.home-give__title {
-  margin: 0 auto 1.4rem;
-  max-width: 18ch;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: clamp(2rem, 4vw + 0.5rem, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--color-white);
-}
-
-.home-give__lead {
-  margin: 0 auto 2.75rem;
-  max-width: 58ch;
-  font-family: var(--font-Geist);
-  font-size: clamp(0.96rem, 0.4vw + 0.88rem, 1.08rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* ── Primary CTA — amber pill, matches the hero CTA's family ──────── */
-.home-give__primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 1.05rem 2.25rem;
-  min-width: 240px;
-  margin: 0 0 1.5rem;
-  border-radius: 999px;
-  background: var(--color-secondary, #c89858);
-  color: var(--color-white);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.92rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow:
-    0 14px 36px rgba(200, 152, 88, 0.42),
-    0 4px 12px rgba(200, 152, 88, 0.28);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.22s ease,
-              gap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-give__primary svg {
-  width: 24px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-give__primary:hover,
-.home-give__primary:focus-visible {
-  transform: translateY(-2px);
-  color: var(--color-white);
-  text-decoration: none;
-  gap: 1rem;
-  box-shadow:
-    0 18px 44px rgba(200, 152, 88, 0.52),
-    0 6px 16px rgba(200, 152, 88, 0.36);
-}
-
-.home-give__primary:hover svg,
-.home-give__primary:focus-visible svg { transform: translateX(3px); }
-
-/* Trust line at the bottom */
-.home-give__trust {
-  margin: 0;
-  font-family: var(--font-Geist);
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.52);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.home-give__trust i {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* -- sections home-leaders -- */
-/* =============================================================================
-   HOMEPAGE — Leadership teaser
-   A compact, typographic prompt that points to the full /lideres/ page.
-   Replaces the old single-pastor photo block (leadership now lives on its
-   own page, organized by ministry).
-   ============================================================================= */
-
-.home-leaders {
-  position: relative;
-  padding: clamp(4rem, 8vw, 7rem) 1.25rem;
-  background:
-    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(200, 152, 88, 0.06), transparent 60%),
-    var(--color-bg-light, #fff);
-  text-align: center;
-}
-
-@media (prefers-color-scheme: dark) {
-  .home-leaders {
-    background:
-      radial-gradient(ellipse 70% 80% at 50% 0%, rgba(200, 152, 88, 0.09), transparent 60%),
-      var(--color-bg-light, #121c1f);
-  }
-}
-
-.home-leaders__inner {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.home-leaders__kicker {
-  margin: 0 0 1rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.home-leaders__title {
-  margin: 0 0 1.1rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: clamp(1.7rem, 1rem + 2.6vw, 2.7rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-}
-
-.home-leaders__lead {
-  margin: 0 auto 2rem;
-  max-width: 52ch;
-  font-family: var(--font-Geist);
-  font-size: 1.02rem;
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-/* CTA — underlined-link family used across the homepage */
-.home-leaders__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--color-text, #394548);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.9rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text, #394548);
-  text-decoration: none;
-  transition: gap 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.22s ease, border-color 0.22s ease;
-}
-
-.home-leaders__cta svg {
-  width: 26px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-leaders__cta:hover,
-.home-leaders__cta:focus-visible {
-  color: var(--color-secondary, #9a6a2c);
-  border-bottom-color: var(--color-secondary, #9a6a2c);
-  gap: 1.3rem;
-  text-decoration: none;
-}
-
-.home-leaders__cta:hover svg,
-.home-leaders__cta:focus-visible svg { transform: translateX(4px); }
-
-@media (prefers-color-scheme: dark) {
-  .home-leaders__cta { border-bottom-color: rgba(240, 245, 247, 0.5); }
-  .home-leaders__cta:hover,
-  .home-leaders__cta:focus-visible {
-    color: var(--gold-bright, #c89858);
-    border-bottom-color: var(--gold-bright, #c89858);
-  }
-}
-
 /* -- sections home-location -- */
-/* =========================================================
-   HOME — LOCATION / MAP
-   A single rounded card: dark-teal info panel beside an
-   embedded map. Fixed dark panel reads premium on both the
-   light and dark page themes.
-   --------------------------------------------------------- */
-.home-location {
-  padding: clamp(3rem, 7vw, 6rem) 1.25rem;
-}
-
+/* ============================================================================
+ * sections/home-location.css — where we meet (D-044)
+ * The address and the way there beside the map (MapLibre with OpenFreeMap
+ * tiles, mounted by js/pages/home/map.js into #homeMap). Spacing and the
+ * stone band come from pages/home/home.css.
+ * ========================================================================== */
 .home-location__inner {
-  max-width: 1120px;
-  margin-inline: auto;
-}
-
-.home-location__head {
-  text-align: center;
-  margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
-}
-
-.home-location__kicker {
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  font-size: 0.74rem;
-  color: var(--color-secondary, #c89858);
-  margin: 0 0 0.7rem;
-}
-
-.home-location__title {
-  font-family: var(--font-lexend);
-  font-weight: var(--fw-bold);
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
-  line-height: 1.1;
-  margin: 0;
-  color: var(--color-text);
-}
-
-.home-location__card {
   display: grid;
-  grid-template-columns: 1fr;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--color-dark, #394548);
-  box-shadow: var(--container-shadow, 0 10px 30px rgba(0, 0, 0, 0.25));
-}
-
-@media (min-width: 860px) {
-  .home-location__card { grid-template-columns: 0.92fr 1.08fr; }
-}
-
-.home-location__panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.05rem;
-  padding: clamp(1.9rem, 4vw, 3rem);
-  color: var(--color-white);
-}
-
-.home-location__panel-eyebrow {
-  display: inline-flex;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--color-secondary, #c89858);
-  margin: 0;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
 .home-location__address {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
   font-style: normal;
-  font-family: var(--font-lexend);
-  font-weight: var(--fw-semibold);
-  font-size: clamp(1.2rem, 1vw + 1rem, 1.55rem);
-  line-height: 1.4;
-  color: var(--color-white);
-  margin: 0;
-}
-
-.home-location__note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.74);
-  margin: 0;
-}
-
-.home-location__note i {
-  color: var(--color-secondary, #c89858);
-  margin-top: 0.15rem;
-}
-
-.home-location__actions {
-  margin-top: 0.5rem;
-}
-
-.home-location__map {
-  border: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 360px;
-  background: var(--color-90, #ddeaee); /* calm fill while tiles load */
-  z-index: 0; /* keep MapLibre's controls under the page chrome */
-}
-
-@media (max-width: 859px) {
-  .home-location__map { min-height: 300px; }
-}
-
-/* Branded map marker — a clean gold dot with a white ring. */
-.ird-pin__dot {
-  display: block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--color-secondary, #c89858);
-  border: 3px solid #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-/* Map popup — match the site's rounded, soft-shadow surfaces. MapLibre paints
-   the bubble #fff in both themes and sets no ink, so it would inherit the
-   dark-mode light text; pin it to the dark ink a light fill needs. */
-.home-location__map .maplibregl-popup-content {
-  border-radius: 12px;
-  padding: 12px 34px 12px 14px;
-  color: var(--color-dark, #394548);
-  font-family: var(--font-Signika);
-  font-size: 0.9rem;
   line-height: 1.45;
 }
 
-/* The global button reset zeroes MapLibre's sizing, leaving an 8px-wide target. */
-.home-location__map .maplibregl-popup-close-button {
-  top: 4px;
-  right: 4px;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-full, 9999px);
-  color: inherit;
-  font-size: 1.25rem;
-  line-height: 1;
+.home-location__note {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
+  line-height: 1.5;
 }
 
-.home-location__map .maplibregl-popup-close-button:hover {
-  background: rgba(127, 127, 127, .12);
+.home-location__map {
+  position: relative;
+  width: 100%;
+  min-height: 20rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: rgba(127, 127, 127, 0.15);
 }
 
-.home-location__map .maplibregl-popup-close-button:focus-visible {
-  outline: 2px solid var(--color-secondary, #9a6a2c);
-  outline-offset: 0;
+@media (max-width: 900px) {
+  .home-location__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-location__map {
+    min-height: 16rem;
+  }
 }
 
 /* -- sections home-pastor -- */
@@ -4728,192 +4207,6 @@ textarea {
 
 .home-pastor__cta:hover svg,
 .home-pastor__cta:focus-visible svg { transform: translateX(4px); }
-
-/* -- sections home-welcome -- */
-/* =============================================================================
-   HOMEPAGE — "Primera vez aquí" (Qué esperar)
-   Three-block "what to expect" section. Sits right after the hero so a
-   first-time visitor's #1 question ("what is it like?") is answered before
-   anything else. Light, editorial, consistent with discipulado/gallery.
-   ============================================================================= */
-
-.home-welcome {
-  background: var(--color-bg-light, #fff);
-  padding: clamp(4rem, 7vw + 1rem, 7rem) 0;
-  position: relative;
-}
-
-.home-welcome__inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 var(--pd-md, 1.25rem);
-  text-align: center;
-}
-
-.home-welcome__kicker {
-  display: inline-block;
-  margin: 0 0 1rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-secondary, #c89858);
-}
-
-.home-welcome__title {
-  margin: 0 auto clamp(2.5rem, 4vw + 0.5rem, 4rem);
-  max-width: 22ch;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: clamp(1.8rem, 3.8vw + 0.5rem, 3.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--color-text, #394548);
-}
-
-/* 3-column grid on desktop, stacks on mobile */
-.home-welcome__grid {
-  list-style: none;
-  margin: 0 0 3rem;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  text-align: left;
-}
-
-@media (min-width: 760px) {
-  .home-welcome__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-}
-
-.home-welcome__card {
-  position: relative;
-  padding: 2.25rem 1.75rem 2rem;
-  background: var(--color-surface);
-  border: 1px solid var(--gray-30);
-  border-radius: var(--radius-lg, 1rem);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s ease,
-    border-color 0.32s ease,
-    background-color 0.32s ease;
-  overflow: hidden;
-}
-
-/* Dark mode: --color-white flips to a very light gray which reads OK as a
-   card surface against the dark page, but the border becomes invisible.
-   Use a translucent-white glass surface + a slightly more visible border. */
-@media (prefers-color-scheme: dark) {
-  .home-welcome__card {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.10);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  }
-}
-
-/* Subtle amber top accent — appears on hover */
-.home-welcome__card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--color-secondary, #c89858);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) {
-  .home-welcome__card:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 18px 40px rgba(20, 30, 35, 0.08),
-      0 6px 14px rgba(20, 30, 35, 0.05);
-    border-color: var(--gray-40);
-  }
-  .home-welcome__card:hover::before { transform: scaleX(1); }
-}
-
-/* Icon "chip" */
-.home-welcome__icon {
-  width: 52px;
-  height: 52px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: rgba(200, 152, 88, 0.12);
-  color: var(--color-secondary, #c89858);
-  font-size: 1.25rem;
-  margin-bottom: 1.4rem;
-}
-
-.home-welcome__card-title {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 1.25rem;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
-  color: var(--color-text, #394548);
-}
-
-.home-welcome__card-body {
-  margin: 0;
-  font-family: var(--font-Geist);
-  font-size: 0.96rem;
-  line-height: 1.6;
-  color: var(--color-muted, #736960);
-}
-
-/* CTA echoes the discipulado/gallery underline-arrow style */
-.home-welcome__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.5rem 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--color-text, #394548);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.92rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text, #394548);
-  text-decoration: none;
-  transition: gap 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.22s ease,
-              border-color 0.22s ease;
-}
-
-.home-welcome__cta svg {
-  width: 26px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-welcome__cta:hover,
-.home-welcome__cta:focus-visible {
-  color: var(--color-secondary, #c89858);
-  border-bottom-color: var(--color-secondary, #c89858);
-  gap: 1.3rem;
-  text-decoration: none;
-}
-
-.home-welcome__cta:hover svg,
-.home-welcome__cta:focus-visible svg { transform: translateX(4px); }
 
 /* -- sections latest-gallery -- */
 /* =============================================================================
@@ -5466,122 +4759,95 @@ textarea {
 }
 
 /* -- sections section--accordion-faq -- */
-/* section--accordion-faq.css */
+/* ============================================================================
+ * sections/section--accordion-faq.css — questions and answers (D-044)
+ * Used on most pages. Rows divided by hairlines, the question in the text
+ * colour, a chevron that turns into an × when open (js/app/ui.js
+ * setupFAQAccordion toggles aria-expanded and .open). The old flanking rules
+ * of .section-divider are hidden: the heading stands on its own.
+ * ========================================================================== */
 .section--accordion-faq {
-  padding: var(--pd-xl);
-  font-family: var(--font-Geist);
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+  font-family: var(--font-sans);
 }
 
 .accordion-faq__wrapper {
-  max-width: 960px;
+  max-width: 48rem;
   margin: 0 auto;
 }
 
-.accordion-faq__title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  text-align: center;
-  margin-bottom: var(--mg-lg);
+.accordion-faq__title,
+.section-divider__text {
+  margin: 0 0 1.5rem;
   color: var(--color-text);
-}
-
-.accordion-faq__item {
-  margin-bottom: var(--mg-sm);
-  border-radius: 6px;
-  overflow: hidden;
-  border: none;
-  outline: none;
-}
-
-.accordion-faq__question {
-  width: 100%;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  padding: var(--btn-pd-y) var(--btn-pd-x);
-  font-size: var(--fs-md);
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
   font-weight: var(--fw-semibold);
-  border: none;
-  outline: none;
-  box-shadow: none;
-  text-align: left;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  font-family: var(--font-Signika);
-}
-
-.accordion-faq__question:hover {
-  background-color: var(--color-dark);
-}
-
-.accordion-faq__icon {
-  font-size: var(--fs-base);
-  transform: scale(1.2);
-}
-
-.accordion-faq__answer {
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 var(--btn-pd-x);
-  opacity: 0;
-  color: var(--color-text);
-  transition:
-    max-height 0.5s ease,
-    opacity 0.5s ease,
-    padding 0.5s ease;
-}
-
-.accordion-faq__answer.open {
-  max-height: 800px; /* enough for your longest answer */
-  opacity: 1;
-  padding: var(--pd-sm) var(--btn-pd-x);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .section-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mg-sm);
-  margin-bottom: var(--mg-lg);
+  display: block;
 }
 
 .section-divider__line {
-  flex: 1;
-  height: 1px;
-  background-color: var(--color-muted);
-  border: none;
+  display: none;
 }
 
-.section-divider__text {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+.accordion-faq__item {
+  border-top: 1px solid rgba(127, 127, 127, 0.28);
+}
+
+.accordion-faq__item:last-child {
+  border-bottom: 1px solid rgba(127, 127, 127, 0.28);
+}
+
+.accordion-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
   color: var(--color-text);
-  font-family: var(--font-Geist);
-  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-faq__question:hover {
+  color: var(--color-text);
+}
+
+.accordion-faq__question:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 .accordion-faq__icon {
+  position: relative;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  position: relative;
 }
 
 .accordion-faq__chevron,
 .accordion-faq__x {
   position: absolute;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   stroke: currentColor;
   transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.accordion-faq__chevron {
-  opacity: 1;
-  transform: rotate(0deg);
 }
 
 .accordion-faq__x {
@@ -5596,7 +4862,30 @@ textarea {
 
 .accordion-faq__question[aria-expanded="true"] .accordion-faq__x {
   opacity: 1;
-  transform: rotate(0deg);
+  transform: none;
+}
+
+.accordion-faq__answer {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  line-height: 1.6;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+}
+
+.accordion-faq__answer.open {
+  max-height: 50rem;
+  padding-bottom: 1.1rem;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-faq__answer,
+  .accordion-faq__chevron,
+  .accordion-faq__x {
+    transition: none;
+  }
 }
 
 /* -- sections service -- */
@@ -6349,68 +5638,6 @@ textarea {
   }
 }
 
-/* -- sections versiculo -- */
-.versiculo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-/* Verse body — restrained typography, serif feel for editorial weight */
-.versiculo p {
-  margin: 0;
-  color: var(--color-text, #394548);
-  font-size: clamp(1.2rem, 1.5vw + 0.8rem, 1.65rem);
-  font-family: var(--font-Signika);
-  font-weight: 500;
-  font-style: italic;
-  line-height: 1.45;
-  letter-spacing: -0.005em;
-  text-align: center;
-}
-
-.versiculo p:last-child {
-  /* Reference line ("– Juan 3:16") sits below the verse */
-  margin-top: 1rem;
-  font-style: normal;
-  font-weight: var(--fw-bold);
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-secondary, #c89858);
-}
-
-.versiculo h5 {
-  color: var(--color-text);
-  font-size: 1rem;
-  font-family: var(--font-Geist);
-  font-weight: var(--fw-semibold);
-  text-align: center;
-}
-
-/* Replaces the old cursive Carattere font. Same class name so the homepage
-   markup doesn't have to change — but now matches the system kicker style
-   (small uppercase + amber + heavy tracking). */
-.cursive-subheading {
-  display: inline-block;
-  margin: 0 0 1.5rem;
-  padding-top: 0.6rem;
-  color: var(--color-secondary, #c89858);
-  font-family: var(--font-Signika);
-  font-size: 0.78rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo-svg {
-    color: var(--color-text);
-  }
-}
 /* -- pages calendar day-sheet -- */
 /* calendar/day-sheet.css
    Centered popup modal — shown when a day cell is tapped.
@@ -7502,6 +6729,529 @@ textarea {
   margin-bottom: 1.25rem;
   text-align: center;
 }
+/* -- pages home home -- */
+/* ============================================================================
+ * pages/home/home.css — the homepage sections (D-044)
+ * Each section says one thing in its own form: today's season, this week
+ * (a live countdown and the latest message), the mission (five steps in
+ * serif), the verse of the day, discipleship (groups and the study
+ * notebooks), the leaders (real faces), giving (how, plainly), where we
+ * meet, questions. Bands alternate page and stone to separate them; no
+ * eyebrow labels over headings, no arrows on links, no fade-ins.
+ * ========================================================================== */
+
+/* ── Shared ───────────────────────────────────────────────────────────── */
+.home-season,
+.home-week,
+.home-mission,
+.home-verse,
+.home-dscp,
+.home-leaders,
+.home-gallery-section,
+.home-give,
+.home-location,
+.home-faq {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.home-season__inner,
+.home-week__inner,
+.home-mission__inner,
+.home-verse__inner,
+.home-dscp__inner,
+.home-leaders__inner,
+.home-give__inner,
+.home-location__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.home-title {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.home-subtitle {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.home-lead {
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.home-link:hover {
+  color: var(--color-text);
+  text-decoration-thickness: 2px;
+}
+
+/* Stone bands: the mission, the leaders, where we meet. */
+.home-mission,
+.home-leaders,
+.home-location {
+  background: var(--color-95);
+}
+
+/* ── Today's season (night band) ──────────────────────────────────────── */
+.home-season {
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+
+.home-season__inner {
+  max-width: 48rem;
+  text-align: center;
+}
+
+.home-season__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--color-night-gold);
+  font-weight: var(--fw-semibold);
+}
+
+.home-season__glyph {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.home-season__glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.home-season__title {
+  margin: 0 0 1.5rem;
+  color: var(--color-night-ink);
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.home-season__verse {
+  margin: 0 0 1.5rem;
+}
+
+.home-season__verse blockquote {
+  margin: 0;
+}
+
+.home-season__verse p {
+  margin: 0;
+  color: var(--color-night-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1vw + 1rem, 1.6rem);
+  line-height: 1.45;
+}
+
+.home-season__verse figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-season__message {
+  max-width: 36rem;
+  margin: 0 auto 1.75rem;
+  color: var(--color-night-muted);
+  line-height: 1.6;
+}
+
+.home-season :focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 3px;
+}
+
+/* ── This week ────────────────────────────────────────────────────────── */
+.home-week__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-week__when {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.home-week__when .home-title {
+  margin-bottom: 0;
+}
+
+.home-week__note {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.latest-sermon {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+
+.latest-sermon__info .latest-sermon__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+}
+
+.latest-sermon__info .latest-sermon__date {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.latest-sermon__info .latest-sermon__desc {
+  margin: 0.5rem 0 0;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* ── Mission ──────────────────────────────────────────────────────────── */
+.home-mission__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "steps aside";
+  align-items: start;
+  column-gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-mission__inner .home-title {
+  grid-area: title;
+  margin-bottom: 1.5rem;
+}
+
+.home-mission__steps {
+  grid-area: steps;
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* The mission is five steps in order, so they are numbered. */
+.home-mission__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw + 1rem, 2.75rem);
+  line-height: 1.2;
+  counter-increment: step;
+}
+
+.home-mission__steps li::before {
+  content: counter(step);
+  min-width: 1.25rem;
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-mission__aside {
+  grid-area: aside;
+  padding-top: 0.6rem;
+}
+
+.home-mission__text {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* ── Verse of the day ─────────────────────────────────────────────────── */
+.home-verse__inner {
+  max-width: 46rem;
+  text-align: center;
+}
+
+.home-verse__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-verse__date {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.home-verse__figure {
+  margin: 1.5rem 0 0;
+}
+
+.home-verse__text {
+  margin: 0;
+}
+
+.home-verse__text p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.5vw + 1.1rem, 2.25rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.home-verse__ref {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Discipleship ─────────────────────────────────────────────────────── */
+.home-dscp__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-dscp__study {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: var(--radius-lg);
+}
+
+.home-dscp__subtitle {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-dscp__note {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+}
+
+.home-dscp__weeks {
+  display: grid;
+  gap: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-dscp__weeks li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.home-dscp__week {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Leaders ──────────────────────────────────────────────────────────── */
+.home-leaders__head {
+  margin-bottom: 2rem;
+}
+
+.home-leaders__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-leaders__person {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.home-leaders__photo {
+  width: min(100%, 8rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(127, 127, 127, 0.15);
+}
+
+.home-leaders__name {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.home-leaders__role {
+  margin: 0.15rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.home-leaders__people > .loading,
+.home-leaders__people > .empty-state {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Gallery heading (the showcase itself: sections/latest-gallery.css) ─ */
+.home-gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-gallery__head .home-title {
+  margin-bottom: 0;
+}
+
+/* ── Giving ───────────────────────────────────────────────────────────── */
+.home-give__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-give__verse {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--gold-bright);
+}
+
+.home-give__verse blockquote {
+  margin: 0;
+}
+
+.home-give__verse p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 0.8vw + 1rem, 1.5rem);
+  line-height: 1.45;
+}
+
+.home-give__verse figcaption {
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-give__subtitle {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-give__ways {
+  display: grid;
+  margin: 0 0 0.75rem;
+}
+
+.home-give__way {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.home-give__way dt {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+}
+
+.home-give__way dd {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* ── Questions ────────────────────────────────────────────────────────── */
+.home-faq .accordion-faq__wrapper > .home-title {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Narrow screens ───────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .home-week__inner,
+  .home-dscp__inner,
+  .home-give__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-mission__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "steps"
+      "aside";
+    row-gap: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-dscp__weeks li,
+  .home-give__way {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
 /* -- pages home signup-cta -- */
 /* css/pages/home/signup-cta.css
    Homepage "¡Regístrate ahora!" banner — surfaces the soonest open special
@@ -7787,65 +7537,35 @@ textarea {
 }
 
 /* -- pages sermons latest-sermon -- */
-/* Latest sermon embed on homepage */
-.latest-sermon {
-  width: 100%;
-  max-width: 900px;
-  margin: 2rem auto 0;
-}
-
+/* ============================================================================
+ * pages/sermons/latest-sermon.css — the latest message on the homepage (D-044)
+ * Built by js/pages/home/latest-sermon.js inside «Esta semana». The video is a
+ * consent-aware facade (components/video-facade.css) that keeps its own 16:9;
+ * the title, date and text are styled in pages/home/home.css.
+ * ========================================================================== */
 .latest-sermon__frame {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
   overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--panel-shadow);
 }
 
-.latest-sermon__frame iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.latest-sermon__info {
-  text-align: center;
-  padding: 1.25rem 0.5rem;
-}
-
-.latest-sermon__title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  margin: 0 0 0.35rem;
-}
-
-.latest-sermon__date {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.65);
-  margin: 0 0 0.5rem;
-}
-
-.latest-sermon__desc {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 700px;
-  margin: 0 auto;
-  line-height: 1.5;
-}
-
-/* Loading & empty states inherit from sermon styles */
 .latest-sermon .sermon-loading,
 .latest-sermon .sermon-empty {
-  padding: 3rem 1rem;
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(127, 127, 127, 0.1);
+  color: var(--color-muted);
   text-align: center;
-  color: rgba(255, 255, 255, 0.6);
 }
+
+.latest-sermon .sermon-empty p {
+  margin: 0;
+}
+
 /* -- pages sermons sermon -- */
 /* ═══════════════════════════════════════════════
    Sermons — modern, clean, scalable UI
@@ -12462,6 +12182,15 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
  * utilities/a11y.css — accessibility helpers every page uses (D-044)
  * ========================================================================== */
 
+/* The inline SVG sprites (header and footer partials): defined, never drawn.
+   Not display:none — gradients inside a hidden <svg> stop painting. */
+.ird-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* Text for screen readers only. */
 .sr-only {
   position: absolute;
@@ -12473,27 +12202,6 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* «Saltar al contenido»: the first stop for keyboard users, visible on focus. */
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: var(--z-splash);
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-night);
-  color: var(--color-night-ink);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-  outline: 2px solid var(--color-night-gold);
-  outline-offset: 2px;
 }
 
 /* The mobile menu locks the page behind it (iOS-safe: the body is pinned at

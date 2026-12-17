@@ -1,9 +1,10 @@
 /* ============================================================================
  * sections/footer.css — the site footer (D-044)
  * Markup: src/footer.html, inlined into every page's <footer id="footer">.
- * A night band: the invitation, the church's business card (paper in both
- * themes, 7:4 like the real thing), the link columns with the weekly
- * schedule, the newsletter, and the legal row.
+ * A night band: the invitation, the church's business card (the owner's
+ * printed card, rebuilt in HTML so its phone, email and address are links),
+ * the link columns with the weekly schedule, the newsletter, the legal row.
+ * Desktop: the card stands in its own column beside the rest.
  * ========================================================================== */
 .site-foot {
   background: var(--color-night);
@@ -12,7 +13,14 @@
 
 .site-foot__inner {
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 23vw, 19rem);
+  grid-template-areas:
+    "invite  card"
+    "nav     card"
+    "connect card"
+    "legal   legal";
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 6vw, 5rem);
   max-width: 76rem;
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2.5rem) 2rem;
@@ -23,12 +31,9 @@
   outline-offset: 2px;
 }
 
-/* ── Invitation + card ────────────────────────────────────────────────── */
-.site-foot__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+/* ── Invitation ───────────────────────────────────────────────────────── */
+.site-foot__invite {
+  grid-area: invite;
 }
 
 .site-foot__statement {
@@ -67,103 +72,130 @@
   text-decoration: none;
 }
 
+/* ── The business card ────────────────────────────────────────────────────
+   Proportions follow the owner's artboard (153 × 261): every size inside is
+   in cqi, a share of the card's own width, so it scales like the print.
+   Background: resources/brand/card-pattern.svg (the gradient, the fish, the
+   waves). Century Gothic when the device has it, as printed; Geist if not.
+   «— IGLESIA —» is lightened from the print's #b3babd to pass AA (4.5:1). */
 .biz-card {
+  grid-area: card;
   container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-  aspect-ratio: 7 / 4;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  border-radius: 6px;
-  background: var(--color-paper);
-  color: var(--color-paper-ink);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 153 / 261;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #345964 url("/resources/brand/card-pattern.svg") center / cover no-repeat;
   box-shadow: var(--card-shadow);
-  transform: rotate(-1deg);
 }
 
-.biz-card__mark {
-  display: block;
-  width: 4.5rem;
-  height: auto;
-  aspect-ratio: 2142 / 858;
-  margin-bottom: 0.75rem;
-  fill: currentColor;
-  color: var(--color-paper-ink);
+.biz-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15.15cqi;
+  color: #ffffff;
+  font-family: "Century Gothic", "CenturyGothic", Futura, "Avenir Next", var(--font-sans);
+  font-weight: var(--fw-bold);
+}
+
+.biz-card__logo {
+  width: 12.3cqi;
+  height: 19.02cqi;
+  color: #ffffff;
 }
 
 .biz-card__name {
-  margin: 0;
-  color: var(--color-paper-ink);
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  font-weight: var(--fw-semibold);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqi;
+  margin: 5.6cqi 0 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.biz-card__tag {
-  margin: 0.2rem 0 0;
-  color: var(--color-paper-muted);
-  font-size: 0.875rem;
+.biz-card__pre {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.9cqi;
+  color: #c5cbce;
+  font-size: 5.23cqi;
+  letter-spacing: 0.04em;
+}
+
+/* The print's em dashes, drawn as rules so screen readers skip them. */
+.biz-card__pre::before,
+.biz-card__pre::after {
+  content: "";
+  width: 5.9cqi;
+  border-top: 0.75cqi solid currentColor;
+}
+
+.biz-card__main {
+  font-size: 5.88cqi;
+  letter-spacing: 0.03em;
 }
 
 .biz-card__details {
   display: grid;
-  gap: 0.35rem 1.25rem;
-  font-size: 0.9375rem;
+  align-self: stretch;
+  gap: 6.8cqi;
+  margin-top: 11.55cqi;
+  padding: 0 6cqi 0 10.97cqi;
+  font-size: 5.23cqi;
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.625;
 }
 
 .biz-card__row {
   display: grid;
-  grid-template-columns: 1.1rem 1fr;
-  align-items: baseline;
-  gap: 0.5rem;
-  color: var(--color-paper-ink);
-}
-
-.biz-card__row i {
-  color: var(--color-paper-muted);
-  font-size: 0.8125rem;
-  text-align: center;
-}
-
-.biz-card a {
-  color: var(--color-paper-ink);
+  grid-template-columns: 7.84cqi 1fr;
+  align-items: center;
+  column-gap: 3.45cqi;
+  margin: 0;
+  color: #ffffff;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
-.biz-card a:hover {
-  color: var(--color-paper-ink);
+/* On the print the address sits a touch closer to the email. */
+.biz-card__row:nth-child(3) {
+  margin-top: -0.65cqi;
+}
+
+.biz-card__icon {
+  width: 7.84cqi;
+  height: 7.84cqi;
+}
+
+a.biz-card__row:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a.biz-card__row:hover > span {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .biz-card a:focus-visible {
-  outline: 2px solid var(--color-paper-ink);
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
-}
-
-/* Wide enough: phone and email on the left, the address on the right. */
-@container (min-width: 380px) {
-  .biz-card__details {
-    grid-template-columns: auto auto;
-    justify-content: start;
-  }
-
-  .biz-card__row:nth-child(3) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
 }
 
 /* ── Link columns ─────────────────────────────────────────────────────── */
 .site-foot__nav {
+  grid-area: nav;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 2rem 1.5rem;
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--color-night-line);
@@ -201,6 +233,7 @@
 
 /* ── Newsletter + social ──────────────────────────────────────────────── */
 .site-foot__connect {
+  grid-area: connect;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -313,6 +346,7 @@
 
 /* ── Legal row ────────────────────────────────────────────────────────── */
 .site-foot__legal {
+  grid-area: legal;
   display: grid;
   gap: 0.5rem;
   padding-top: 1.5rem;
@@ -361,13 +395,18 @@
 }
 
 @media (max-width: 900px) {
-  .site-foot__top {
+  .site-foot__inner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "invite"
+      "card"
+      "nav"
+      "connect"
+      "legal";
   }
 
   .biz-card {
-    width: 100%;
-    max-width: 27rem;
+    width: min(100%, 19rem);
   }
 
   .site-foot__nav {
@@ -381,11 +420,6 @@
 }
 
 @media (max-width: 480px) {
-  .biz-card {
-    aspect-ratio: auto;
-    transform: none;
-  }
-
   .site-foot__field {
     flex-direction: column;
   }

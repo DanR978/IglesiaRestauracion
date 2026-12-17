@@ -1,7 +1,7 @@
 /* -- sections header --
-   The hero frame every page shares: the image (and optional video) the
-   header partial paints behind the bar, and the hero title block. The bar
-   and both menus live in sections/site-head.css. */
+   The frame the header partial paints behind the bar on every page: the
+   hero photo or video lives in .header-grid (sections/hero.css styles the
+   image, video and hero text). The bar and menus: sections/site-head.css. */
 .header-grid {
   position: relative;
   inset: 0;
@@ -9,86 +9,3 @@
   place-items: center;
   height: 100vh;
 }
-
-.hero {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  z-index: 0;
-  overflow: hidden;
-  inset: 0;
-}
-
-/* Hero Content */
-.hero-content {
-  position: absolute;
-  top: 75%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: var(--z-base);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.hero-content .hero-kicker {
-  font-size: var(--fs-md);
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-  color: var(--color-white);
-}
-
-.hero-content .hero-title {
-  font-size: var(--size-xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  max-width: 100%;
-  margin-bottom: 2rem;
-}
-
-.hero__page-title {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  max-width: 100%;
-  
-}
-
-.hero__page-subtitle {
-  font-size: var(--size-xs);
-  color: var(--color-white);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  max-width: 90vw;
-}
-
-@media (min-width: 768px) {
-  .hero-content .hero-title {
-    font-size: var(--size-4xl);
-  }
-}
-
-
-/* ═══════════════════════════════════════════════════════════════
-   HERO SIZE VARIANTS
-   ───────────────────────────────────────────────────────────────
-   Home page  →  <header id="header" data-hero="..."></header>
-   Interior   →  <header id="header" data-hero-size="page" data-hero="...">
-                   <div class="hero-content ...">...</div>
-                 </header>
-
-   The actual sizing for `data-hero-size="page"` lives in hero.css (scoped to
-   `#header`, no `!important`). This block used to duplicate it here at 40vh,
-   but hero.css concatenates after header.css so this was dead/overridden —
-   removed to keep a single source of truth.
-═══════════════════════════════════════════════════════════════ */

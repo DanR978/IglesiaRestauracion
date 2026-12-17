@@ -49,175 +49,84 @@
   .hero-video { display: none !important; }
 }
 
-/* Hero Content */
+/* ── Hero text ──────────────────────────────────────────────────────────
+   Sits over the photo (or video) in the lower part of the hero. Titles wrap
+   and keep the case they are written in; a soft shadow keeps white type
+   readable on any photo. Home: title, one line, two buttons. Inner pages:
+   .hero__page-title (+ optional .hero__page-subtitle). */
 .hero-content {
   position: absolute;
   top: 75%;
   left: 50%;
-  transform: translate(-50%, -50%);
   z-index: var(--z-base);
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: min(92vw, 48rem);
+  color: var(--color-white);
   text-align: center;
+  transform: translate(-50%, -50%);
 }
 
-.hero-content .hero-kicker {
-  font-size: var(--fs-md);
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-  color: var(--color-white);
+.hero-content .hero-title,
+.hero__page-title {
+  margin: 0;
+  color: #ffffff;
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
 .hero-content .hero-title {
-  font-size: var(--size-xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
+  font-size: clamp(2.25rem, 4vw + 1rem, 4.25rem);
 }
 
 .hero__page-title {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  
+  font-size: clamp(1.75rem, 3vw + 1rem, 3rem);
 }
 
 .hero__page-subtitle {
-  font-size: var(--size-xs);
-  color: var(--color-white);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 90vw;
+  margin: 0.5rem 0 0;
+  color: #ffffff;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
-@media (min-width: 768px) {
-  .hero-content .hero-title {
-    font-size: var(--size-4xl);
-  }
-}
-
-/* =============================================================================
-   HERO v2 — service info + primary CTA + EN VIVO indicator
-   ============================================================================= */
-.hero-content--v2 {
-  /* GCC-style minimal hero — kicker + title + one CTA. No clutter. */
+.hero-content--home {
   top: 70%;
-  width: min(92vw, 760px);
-  gap: 0;
 }
 
-/* Premium kicker — primary (slate) color, sits on a frosted pill so it
-   stays readable on any hero photo. */
-.hero-content--v2 .hero-kicker {
-  display: inline-block;
-  font-family: var(--font-Signika);
-  font-size: 0.74rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-dark, #394548);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 0.42rem 1rem;
-  border-radius: 999px;
-  margin-bottom: 1.1rem;
-  text-shadow: none;
+.hero-lead {
+  max-width: 34rem;
+  margin: 1rem 0 1.75rem;
+  color: #ffffff;
+  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
 }
 
-.hero-content--v2 .hero-title {
-  white-space: normal;          /* let it wrap on small screens */
-  overflow: visible;
-  text-overflow: clip;
-  max-width: 100%;
-  text-transform: none;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
-  font-size: clamp(2rem, 4vw + 1rem, 4rem);
-  margin-bottom: 1.4rem;
-  letter-spacing: -0.015em;
-  line-height: 1.05;
-}
-
-/* ── CTA wrap (single primary pill — GCC-style minimal hero) ──────── */
-.hero-cta {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 0.5rem;
-}
-
-.hero-cta__primary {
-  display: inline-flex;
-  align-items: center;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  padding: 1.05rem 2.25rem;
-  min-width: 240px;
-  width: auto;             /* override any inherited width */
-  max-width: 92vw;
-  white-space: nowrap;     /* keep "PLANEA TU VISITA" on a single line */
-  border-radius: 999px;
-  background: var(--color-secondary, #c89858);
-  color: var(--color-white);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-bold);
-  font-size: 0.92rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 0;
-  box-shadow:
-    0 14px 36px rgba(200, 152, 88, 0.42),
-    0 4px 12px rgba(200, 152, 88, 0.30);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.22s ease,
-              gap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-cta__primary > span {
-  /* The label span — kept on one line, no shrinking */
-  display: inline-block;
-  white-space: nowrap;
-}
+@media (max-width: 480px) {
+  .hero-content--home {
+    top: 66%;
+  }
 
-.hero-cta__primary svg {
-  width: 24px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
 }
-
-.hero-cta__primary:hover,
-.hero-cta__primary:focus-visible {
-  transform: translateY(-2px);
-  color: var(--color-white);
-  text-decoration: none;
-  gap: 0.95rem;
-  box-shadow:
-    0 18px 44px rgba(200, 152, 88, 0.52),
-    0 6px 16px rgba(200, 152, 88, 0.38);
-}
-
-.hero-cta__primary:hover svg,
-.hero-cta__primary:focus-visible svg { transform: translateX(3px); }
 
 /* ───────────────────────────────────────────────────────────────
    INTERIOR PAGE HERO SIZE

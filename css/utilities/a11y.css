@@ -2,6 +2,15 @@
  * utilities/a11y.css — accessibility helpers every page uses (D-044)
  * ========================================================================== */
 
+/* The inline SVG sprites (header and footer partials): defined, never drawn.
+   Not display:none — gradients inside a hidden <svg> stop painting. */
+.ird-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* Text for screen readers only. */
 .sr-only {
   position: absolute;
@@ -13,27 +22,6 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* «Saltar al contenido»: the first stop for keyboard users, visible on focus. */
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: var(--z-splash);
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-night);
-  color: var(--color-night-ink);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-  outline: 2px solid var(--color-night-gold);
-  outline-offset: 2px;
 }
 
 /* The mobile menu locks the page behind it (iOS-safe: the body is pinned at

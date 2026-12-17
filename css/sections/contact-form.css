@@ -1,296 +1,194 @@
-.contact-wrapper {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  margin: var(--mg-md);
-  padding: 2rem 1rem;
-  min-width: var(--min-div-size);
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: var(--transparent);
-  padding: 2rem;
-  box-shadow: none;
-  width: minmax(300px, 400px);
-}
-
-.contact-info__title {
-  font-size: var(--fs-2xl);
-  margin-bottom: 0.5rem;
-  color: var(--color-text);
-}
-
-.contact-info__subtitle {
-  font-size: var(--fs-md);
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.form-submit {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-width: 300px;
-  max-width: 400px;   /* match the field column so the CTA lines up with it */
-  margin-top: 2rem;   /* clear separation from the Mensaje field above */
-}
-
-.form-submit .ird-btn {
-  width: 100%;        /* full-width CTA aligned to the field column */
-  padding-block: 0.9rem;
-}
-
-.form-grid {
+/* ============================================================================
+ * sections/contact-form.css — «Escríbenos», the contact form (D-044)
+ * Markup: src/contact-form.html, inlined into <section id="contact-form"> on
+ * the pages that end with it. Behaviour and validation: js/lib/forms.js
+ * (inline errors .form-error, the character count .form-count).
+ * Labels sit above their fields; every field is 48px tall and 16px text; the
+ * consent box is required. All rules are scoped: no global element styles.
+ * ========================================================================== */
+.contact-block {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: minmax(300px, 400px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem);
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group.full-width {
-  grid-column: span 1;
-}
-
-label {
-  font-size: var(--fs-md);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+.contact-block__title {
+  margin: 0 0 0.75rem;
   color: var(--color-text);
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-input,
-textarea {
-  opacity: 0.6;
-  padding: 0.75rem;
-  border: 1px solid var(--color-black);
-  border-radius: 8px;
-  font-size: var(--fs-sm);
+.contact-block__lead,
+.contact-block__alt {
+  max-width: 30rem;
+  margin: 0 0 1rem;
   color: var(--color-text);
-  background-color: var(--transparent);
+  line-height: 1.6;
 }
 
-textarea {
-  resize: vertical;
+.contact-block__alt {
+  color: var(--color-muted);
 }
 
-.disclaimer {
-  width: 350px;
-  font-size: var(--fs-xs);
-}
-
-.disclaimer p {
+.contact-block__alt a {
   color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 960px) {
-  .contact-wrapper {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .contact-logo {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .contact-info {
-    flex: 2;
-    padding: 0;
-  }
-
-  /* .form-grid {
-    grid-template-columns: 320px;
-  } */
-
-  .form-group.full-width {
-    grid-column: span 2;
-  }
-  .contact-logo svg {
-    width: 100%;
-    height: 150px;
-  }
-
-  .disclaimer {
-    width: 200px;
-    font-size: var(--fs-xs);
-  }
-
-  label {
-    font-size: var(--fs-lg);
-  }
-
-  .contact-info__title {
-    font-size: var(--fs-3xl);
-  }
-
-  .contact-info__subtitle {
-    font-size: var(--fs-md);
-  }
+/* ── The form ─────────────────────────────────────────────────────────── */
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
 }
 
-@media (max-width: 768px) {
-  .form-group.full-width {
-    grid-column: span 1;
-  }
-  .disclaimer {
-    width: 280px;
-    font-size: var(--fs-xs);
-  }
+.contact-form .form-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
 }
 
-.contact-svg {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  padding: var(--pd-sm);
+.contact-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
 }
 
-#envelope {
-  animation: float 2s ease-in-out infinite;
+.contact-form .form-group {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
-.contact-svg svg {
-  height: 15rem;
+.contact-form .form-group--full {
+  grid-column: 1 / -1;
 }
 
-#star1,
-#star2,
-#star3,
-#star4,
-#star5,
-#star6 {
-  animation: blink 1s ease-in-out infinite;
-}
-#star2 {
-  animation-delay: 100ms;
-}
-#star3 {
-  animation-delay: 500ms;
-}
-#star4 {
-  animation-delay: 700ms;
-}
-#star5 {
-  animation-delay: 300ms;
-}
-#star6 {
-  animation-delay: 200ms;
+.contact-form .form-label {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
+.contact-form .form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(127, 127, 127, 0.55);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
-@keyframes blink {
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 1;
-  }
+.contact-form textarea.form-input {
+  min-height: 9rem;
 }
 
-
-.u-float-group {
-  position: relative;
+.contact-form .form-input:hover {
+  border-color: var(--color-text);
 }
 
-/* hide native placeholder text so label acts as the placeholder */
-.u-float-group input::placeholder,
-.u-float-group textarea::placeholder {
-  color: transparent;
+.contact-form .form-input:focus-visible {
+  border-color: var(--color-text);
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
 }
 
-/* the label sits centered vertically inside the field by default */
-.u-float-label {
+.contact-form .form-hint,
+.contact-form .form-count {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.contact-form .form-count {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consent: a real checkbox with its sentence beside it. */
+.contact-form .form-check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 0.75rem;
+}
+
+.contact-form .form-check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--color-text);
+}
+
+.contact-form .form-check label {
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.contact-form .form-check a {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: 0.2em;
+}
+
+.contact-form .form-check .form-error {
+  grid-column: 1 / -1;
+}
+
+.contact-form .form-hp {
   position: absolute;
-  left: 0.9rem;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 0 0.35rem;
-  /* Darkened from #adadad (2.24:1, fails AA) to clear 4.5:1 on white. */
-  color: rgb(107, 107, 107);
-  font-size: var(--size-sm);
-  line-height: 1;
-  pointer-events: none;
-  transition: top 0.18s ease, left 0.18s ease, transform 0.18s ease,
-    color 0.18s ease, font-weight 0.18s ease, padding 0.18s ease;
-  z-index: var(--z-base);
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-/* center the floated label on the top border when focused or filled */
-.u-float-group :is(input, textarea):focus + .u-float-label,
-.u-float-group :is(input, textarea):not(:placeholder-shown) + .u-float-label,
-.u-float-group :is(input, textarea):-webkit-autofill + .u-float-label {
-  top: 0;
-  left: 10%;
-  transform: translate(-50%, -50%) scale(0.72);
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-/* textarea tweak: keep the default label centered vertically within taller field */
-.u-float-group textarea + .u-float-label {
-  top: 1.9rem; /* approx center of 4-row textarea; adjust if you change rows/padding */
-  transform: translateY(-50%);
-}
-
-/* keep your existing borders/opacity; just ensure label sits over the border cleanly */
-.u-float-group .u-float-label {
-  background: var(--color-bg-light);
-}
-
-/* ── Accessible validation errors (wired by js/lib/forms.js) ─────────────── */
 .contact-form .form-error {
-  margin: 0.35rem 0 0;
-  color: var(--color-danger, #dc2626);
-  font-size: var(--size-sm);
-  line-height: 1.3;
-  font-weight: 600;
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  font-weight: var(--fw-semibold);
 }
 
-.contact-form :is(input, textarea)[aria-invalid="true"] {
-  border-color: var(--color-danger, #dc2626);
+.contact-form .form-input[aria-invalid="true"],
+.contact-form input[type="checkbox"][aria-invalid="true"] {
+  border-color: var(--color-danger);
+  outline: 1px solid var(--color-danger);
 }
 
-.contact-form :is(input, textarea)[aria-invalid="true"]:focus-visible {
-  outline-color: var(--color-danger, #dc2626);
+.contact-form .form-noscript {
+  margin: 0;
+  color: var(--color-text);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  .u-float-group .u-float-label {
-    background: var(--color-bg-light);
+.contact-form > .ird-btn {
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .contact-block {
+    grid-template-columns: minmax(0, 1fr);
   }
-} */
+}
+
+@media (max-width: 600px) {
+  .contact-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form > .ird-btn {
+    justify-self: stretch;
+  }
+}

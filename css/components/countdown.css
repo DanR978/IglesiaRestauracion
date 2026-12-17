@@ -1,0 +1,119 @@
+/* ============================================================================
+ * components/countdown.css — the live countdown to the next service (D-044)
+ * Behaviour: js/components/countdown.js. Without JS the host keeps its static
+ * line («Domingos a las 2:00 PM»). The thin line under the clock fills from
+ * the end of the last service to the start of the next.
+ * ========================================================================== */
+.countdown {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.countdown__when {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-weight: var(--fw-medium);
+}
+
+.countdown__clock {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+}
+
+.countdown__clock[hidden] {
+  display: none;
+}
+
+.countdown__unit {
+  display: grid;
+  justify-items: center;
+  min-width: 2.4ch;
+}
+
+.countdown__num {
+  color: var(--color-text);
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.countdown__label {
+  margin-top: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-medium);
+}
+
+.countdown__week {
+  display: block;
+  width: min(100%, 20rem);
+  height: 0.75rem;
+  overflow: visible;
+}
+
+.countdown__track,
+.countdown__fill {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.countdown__track {
+  stroke: rgba(127, 127, 127, 0.3);
+}
+
+.countdown__fill {
+  stroke: var(--gold-bright);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.countdown:not(.is-ready) .countdown__week {
+  display: none;
+}
+
+.countdown__now {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.125rem;
+}
+
+.countdown__now a {
+  color: inherit;
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* While the service is on: the line reads in ink with a quiet dot. */
+.countdown.is-live .countdown__when {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.countdown.is-live .countdown__when::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--gold-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown__fill {
+    transition: none;
+  }
+}

@@ -1,119 +1,92 @@
-/* section--accordion-faq.css */
+/* ============================================================================
+ * sections/section--accordion-faq.css — questions and answers (D-044)
+ * Used on most pages. Rows divided by hairlines, the question in the text
+ * colour, a chevron that turns into an × when open (js/app/ui.js
+ * setupFAQAccordion toggles aria-expanded and .open). The old flanking rules
+ * of .section-divider are hidden: the heading stands on its own.
+ * ========================================================================== */
 .section--accordion-faq {
-  padding: var(--pd-xl);
-  font-family: var(--font-Geist);
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+  font-family: var(--font-sans);
 }
 
 .accordion-faq__wrapper {
-  max-width: 960px;
+  max-width: 48rem;
   margin: 0 auto;
 }
 
-.accordion-faq__title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  text-align: center;
-  margin-bottom: var(--mg-lg);
+.accordion-faq__title,
+.section-divider__text {
+  margin: 0 0 1.5rem;
   color: var(--color-text);
-}
-
-.accordion-faq__item {
-  margin-bottom: var(--mg-sm);
-  border-radius: 6px;
-  overflow: hidden;
-  border: none;
-  outline: none;
-}
-
-.accordion-faq__question {
-  width: 100%;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  padding: var(--btn-pd-y) var(--btn-pd-x);
-  font-size: var(--fs-md);
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
   font-weight: var(--fw-semibold);
-  border: none;
-  outline: none;
-  box-shadow: none;
-  text-align: left;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  font-family: var(--font-Signika);
-}
-
-.accordion-faq__question:hover {
-  background-color: var(--color-dark);
-}
-
-.accordion-faq__icon {
-  font-size: var(--fs-base);
-  transform: scale(1.2);
-}
-
-.accordion-faq__answer {
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 var(--btn-pd-x);
-  opacity: 0;
-  color: var(--color-text);
-  transition:
-    max-height 0.5s ease,
-    opacity 0.5s ease,
-    padding 0.5s ease;
-}
-
-.accordion-faq__answer.open {
-  max-height: 800px; /* enough for your longest answer */
-  opacity: 1;
-  padding: var(--pd-sm) var(--btn-pd-x);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .section-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mg-sm);
-  margin-bottom: var(--mg-lg);
+  display: block;
 }
 
 .section-divider__line {
-  flex: 1;
-  height: 1px;
-  background-color: var(--color-muted);
-  border: none;
+  display: none;
 }
 
-.section-divider__text {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+.accordion-faq__item {
+  border-top: 1px solid rgba(127, 127, 127, 0.28);
+}
+
+.accordion-faq__item:last-child {
+  border-bottom: 1px solid rgba(127, 127, 127, 0.28);
+}
+
+.accordion-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
   color: var(--color-text);
-  font-family: var(--font-Geist);
-  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-faq__question:hover {
+  color: var(--color-text);
+}
+
+.accordion-faq__question:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 .accordion-faq__icon {
+  position: relative;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  position: relative;
 }
 
 .accordion-faq__chevron,
 .accordion-faq__x {
   position: absolute;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   stroke: currentColor;
   transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.accordion-faq__chevron {
-  opacity: 1;
-  transform: rotate(0deg);
 }
 
 .accordion-faq__x {
@@ -128,5 +101,28 @@
 
 .accordion-faq__question[aria-expanded="true"] .accordion-faq__x {
   opacity: 1;
-  transform: rotate(0deg);
+  transform: none;
+}
+
+.accordion-faq__answer {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  line-height: 1.6;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+}
+
+.accordion-faq__answer.open {
+  max-height: 50rem;
+  padding-bottom: 1.1rem;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-faq__answer,
+  .accordion-faq__chevron,
+  .accordion-faq__x {
+    transition: none;
+  }
 }
