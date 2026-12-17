@@ -88,6 +88,15 @@
   background: rgba(127, 127, 127, 0.12);
 }
 
+/* The youth ministry's logo stands in the icon's place, big enough for its
+   lettering to read (js/lib/youth-logo.js). Level with the name, not centred
+   on a verse that runs to several lines on a phone. */
+.ministry__logo {
+  flex: none;
+  align-self: flex-start;
+  width: clamp(4.75rem, 3.5rem + 4vw, 7rem);
+}
+
 /* Names, verses and citations are typed in the admin — never let one widen the page. */
 .ministry__heading { min-width: 0; }
 

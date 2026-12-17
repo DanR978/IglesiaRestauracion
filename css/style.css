@@ -46,6 +46,12 @@
   --color-night-ink: #eef3f3;
   --color-night-muted: #a9c3c9;
   --color-night-gold: #d9b072;
+
+  /* The hands of the youth logo («I Am Legacy», js/lib/youth-logo.js): the
+     logo's own charcoal here, light in dark mode so they don't vanish into
+     the page. Its gold rings and teal lettering stay as designed. */
+  --youth-logo-ink: #2b2b2b;
+
   --mobile-menu-bg: #ffffff;
   --color-add: #72BB72;
 
@@ -168,6 +174,7 @@
     --color-danger: #f87171;    /* error text: 5.6:1 on the dark surface */
     --color-gold-text: #d9b072;
     --color-dark: #313537;
+    --youth-logo-ink: #f0f5f7;
     /* Foreground text auto-reverses to light here. */
     --color-text: #f0f5f7;
     /* Panels lift just off --color-bg-light (#121c1f) rather than going white:
@@ -287,6 +294,7 @@
   --color-danger: #f87171;
   --color-gold-text: #d9b072;
   --color-dark: #313537;
+  --youth-logo-ink: #f0f5f7;
   --color-text: #f0f5f7;
   --color-surface: #1a262a;
   --color-white: #dfdedc;
@@ -1184,11 +1192,19 @@ textarea {
  * Markup: scripts/discipulado/build-pdfs.mjs (BUILD-CUADERNOS, index.html);
  * behaviour: js/components/bookshelf.js. A shelf per level: the level is
  * lettered on the shelf's front edge; the books stand on it (the one in front
- * shows its cover, the others stand behind it, a step to the right, so each
- * shows a little); a level still to come has a note taped on: «Pronto».
+ * shows its cover, the others fan out behind it, each a step to the right and
+ * leaning a little further, so each shows); a level still to come has a note
+ * taped on: «Pronto».
  * Wood, paper and the books keep their colours in both themes.
  * ========================================================================== */
 .shelves {
+  /* A book's size, shared by the piles and, on a phone, by the empty shelves
+     that keep a pile's height. */
+  --book-w: 10.125rem;
+  --book-h: 13.125rem;
+  --book-step: 2.625rem;
+  --book-fan: 1.5deg;
+  container-type: inline-size;
   display: grid;
   gap: 1.25rem;
   margin: 0;
@@ -1197,12 +1213,21 @@ textarea {
 }
 
 /* The label comes first in the markup (it is read first) and is drawn below
-   the books, as the shelf's front edge. */
+   the books, as the shelf's front edge. Download and preview come under it on
+   a narrow case, beside the pile on a wide one (the container query at the
+   end). */
 .shelf {
   display: grid;
   grid-template-areas:
     "space"
     "label";
+}
+
+.shelf:not(.shelf--soon) {
+  grid-template-areas:
+    "space"
+    "label"
+    "panel";
 }
 
 .shelf__space {
@@ -1245,17 +1270,27 @@ textarea {
 }
 
 /* ── The books ───────────────────────────────────────────────────────── */
-.books {
-  --book-w: 6.75rem;
-  --book-h: 8.75rem;
-  --book-step: 1.35rem;
+/* The pile, with an arrow on each of its edges (below). */
+.books__stage {
   position: relative;
+  isolation: isolate;
   flex: none;
-  width: calc(var(--book-w) + (var(--n, 1) - 1) * var(--book-step) + 0.35rem);
-  height: calc(var(--book-h) + 0.5rem);
+}
+
+/* Everything on a cover is sized in em from the book's own font size, which
+   follows its width, so changing --book-w scales the whole book. A pile shows
+   its first three books: any more wait behind the third and come forward as
+   it turns (the min() below), so a pile is never wider than three and the
+   room it leaves beside it stays the same. */
+.books {
+  position: relative;
+  width: calc(var(--book-w) + (min(var(--n, 1), 3) - 1) * (var(--book-step) + 0.35rem) + 0.55rem);
+  height: calc(var(--book-h) + 0.6rem);
   touch-action: pan-y;
 }
 
+/* A book behind stands a step further right and leans a little further
+   (--book-fan), turning on its bottom-right corner so it stays on the shelf. */
 .book {
   position: absolute;
   bottom: 0;
@@ -1264,10 +1299,14 @@ textarea {
   width: var(--book-w);
   height: var(--book-h);
   color: #f4e8d2;
+  font-size: calc(var(--book-w) / 6.75);
   text-decoration: none;
-  filter: brightness(calc(1 - var(--d, 0) * 0.14));
-  transform: translateX(calc(var(--d, 0) * var(--book-step))) scale(calc(1 - var(--d, 0) * 0.035));
-  transform-origin: 0 100%;
+  filter: brightness(calc(1 - min(var(--d, 0), 2) * 0.14));
+  transform:
+    translateX(calc(min(var(--d, 0), 2) * var(--book-step)))
+    rotate(calc(min(var(--d, 0), 2) * var(--book-fan)))
+    scale(calc(1 - min(var(--d, 0), 2) * 0.035));
+  transform-origin: 100% 100%;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
 }
 
@@ -1279,7 +1318,7 @@ textarea {
 /* The front book rises a little under the pointer or the keyboard. */
 .book[data-depth="0"]:hover,
 .book[data-depth="0"]:focus-visible {
-  transform: translateY(-0.4rem);
+  transform: translateY(-0.5rem);
 }
 
 .book:not([data-depth="0"]):hover {
@@ -1295,13 +1334,29 @@ textarea {
 .book::after {
   content: "";
   position: absolute;
-  top: 0.2rem;
-  right: -0.25rem;
-  bottom: 0.2rem;
+  top: 0.2em;
+  right: -0.25em;
+  bottom: 0.2em;
   z-index: -1;
-  width: 0.35rem;
+  width: 0.35em;
   border-radius: 0 3px 3px 0;
   background: repeating-linear-gradient(#f3ead8 0 1px, #d6c9ae 1px 2px);
+}
+
+/* A download mark on the cover in front: the book itself is the download.
+   The books behind hide theirs (opacity follows --d). */
+.book::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  right: 0.5em;
+  z-index: 1;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: #c89858 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14' fill='none' stroke='%2310262c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 62% no-repeat;
+  opacity: calc(1 - var(--d, 0));
+  transition: opacity 0.3s ease;
 }
 
 .book__cover {
@@ -1310,12 +1365,12 @@ textarea {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 0.7rem 0.55rem 0.65rem 0.85rem;
+  padding: 0.7em 0.55em 0.65em 0.85em;
   border-radius: 2px 5px 5px 2px;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.1) 0.3rem, rgba(0, 0, 0, 0.14) 0.45rem, transparent 0.75rem),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.1) 0.3em, rgba(0, 0, 0, 0.14) 0.45em, transparent 0.75em),
     #10262c;
-  box-shadow: 0.25rem 0.45rem 0.8rem -0.3rem rgba(0, 0, 0, 0.6);
+  box-shadow: 0.25em 0.45em 0.8em -0.3em rgba(0, 0, 0, 0.6);
 }
 
 /* The gold line across the cover, as on the printed workbooks. */
@@ -1325,7 +1380,7 @@ textarea {
   top: 38%;
   right: 0;
   left: 0;
-  height: 0.5rem;
+  height: 0.5em;
   background-color: #c89858;
   -webkit-mask: var(--book-line) center / 100% 100% no-repeat;
   mask: var(--book-line) center / 100% 100% no-repeat;
@@ -1333,7 +1388,7 @@ textarea {
 }
 
 .book__mark {
-  width: 2.5rem;
+  width: 2.5em;
   height: auto;
   color: #f4e8d2;
 }
@@ -1341,81 +1396,54 @@ textarea {
 .book__level {
   margin-top: auto;
   color: #a9c3c9;
-  font-size: 0.5625rem;
+  font-size: 0.5625em;
   font-weight: var(--fw-semibold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .book__week {
-  margin-top: 0.15rem;
+  margin-top: 0.15em;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.05em;
   line-height: 1.1;
 }
 
 .book__title {
-  margin-top: 0.3rem;
+  margin-top: 0.3em;
   color: #dad1c1;
-  font-size: 0.625rem;
+  font-size: 0.625em;
   line-height: 1.25;
 }
 
-/* ── Beside the pile: the book in front, and the way through ─────────── */
-.books__panel {
-  flex: 1 1 9rem;
-  min-width: 0;
-  padding-bottom: 0.35rem;
-}
-
-.books__now {
-  display: grid;
-  gap: 0.2rem;
-  margin: 0;
-}
-
-.books__week {
-  color: var(--color-gold-text);
-  font-size: 0.75rem;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.books__title {
-  color: var(--color-text);
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-}
-
-.books__meta {
-  color: var(--color-muted);
-  font-size: 0.875rem;
-}
-
-/* The arrows need JavaScript (bookshelf.js marks the shelf .is-live). */
-.books__nav {
-  display: none;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.shelf.is-live .books__nav {
-  display: flex;
-}
-
+/* ── The arrows, on the pile's edges ─────────────────────────────────── */
+/* Half over the books, level with the middle of the one in front. They need
+   JavaScript (bookshelf.js marks the shelf .is-live), and only a mouse or
+   keyboard screen gets them: a phone swipes the pile. */
 .books__arrow {
-  display: grid;
+  position: absolute;
+  top: calc(100% - var(--book-h) / 2);
+  z-index: 11;
+  display: none;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 1px solid rgba(127, 127, 127, 0.45);
   border-radius: 50%;
-  background: transparent;
+  background-color: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.2s ease;
+}
+
+.books__arrow--prev {
+  left: 0;
+}
+
+.books__arrow--next {
+  left: 100%;
 }
 
 .books__arrow svg {
@@ -1425,12 +1453,94 @@ textarea {
 
 .books__arrow:hover {
   border-color: var(--color-text);
-  background-color: rgba(127, 127, 127, 0.12);
 }
 
 .books__arrow:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
+}
+
+/* The half of each arrow past the pile takes the place of the shelf's own
+   margin. */
+.shelf.is-live .shelf__space {
+  padding-inline: 0;
+}
+
+.shelf.is-live .books__stage {
+  margin-inline: 22px;
+}
+
+.shelf.is-live .books__arrow {
+  display: grid;
+}
+
+/* ── Download and preview for the book in front ─────────────────────── */
+/* Side by side, under the shelf (beside the pile on a wide case: the
+   container query at the end). */
+.books__panel {
+  grid-area: panel;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.85rem 0.75rem 0;
+}
+
+.books__action {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 0.3rem;
+  min-width: 4.25rem;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.books__action:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.books__action:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.books__action-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.books__action-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Downloading is the main thing: its circle is filled. */
+.books__action--download .books__action-icon {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+.books__action:hover .books__action-icon {
+  transform: translateY(-2px);
+}
+
+.books__action:not(.books__action--download):hover .books__action-icon {
+  border-color: var(--color-text);
+  background-color: rgba(127, 127, 127, 0.12);
 }
 
 /* ── A level still to come: a note taped on ──────────────────────────── */
@@ -1465,37 +1575,163 @@ textarea {
   transform: translateX(-50%) rotate(-5deg);
 }
 
-/* Phones: the four shelves still to come stand two by two, shorter, so the
-   case doesn't fill the screen; the first level keeps the full width. */
+/* ── Phones: the levels take turns ───────────────────────────────────── */
+/* The level numbers exist only with JavaScript, and show only on a phone. */
+.shelves__nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .shelf.is-live .shelf__space {
+    padding-inline: 0.75rem;
+  }
+
+  .shelf.is-live .books__stage {
+    margin-inline: 0;
+  }
+
+  .shelf.is-live .books__arrow {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
-  .shelves {
+  /* Without JavaScript: the four shelves still to come stand two by two,
+     shorter, so the case doesn't fill the screen; the first level keeps the
+     full width. */
+  .shelves:not(.is-carousel) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem 0.75rem;
   }
 
-  .shelf:not(.shelf--soon) {
+  .shelves:not(.is-carousel) .shelf:not(.shelf--soon) {
     grid-column: 1 / -1;
   }
 
-  .shelf--soon .shelf__space {
+  .shelves:not(.is-carousel) .shelf--soon .shelf__space {
     min-height: 3.5rem;
     padding: 0 0.5rem;
   }
 
-  .shelf--soon .shelf__note {
+  .shelves:not(.is-carousel) .shelf--soon .shelf__note {
     padding: 0.5rem 0.8rem 0.4rem;
     font-size: 1.05rem;
   }
 
-  .shelf--soon .shelf__label {
+  .shelves:not(.is-carousel) .shelf--soon .shelf__label {
     font-size: 0.75rem;
+  }
+
+  /* With it (bookshelf.js): one shelf at a time, all in the same place so the
+     case keeps the height of the fullest one; the others wait to either side
+     (--ld) and slide in. The case clips them, so nothing scrolls. */
+  .shelves.is-carousel {
+    overflow-x: clip;
+    touch-action: pan-y;
+  }
+
+  .shelves.is-carousel > .shelf {
+    grid-area: 1 / 1;
+    align-self: start;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(calc(var(--ld, 1) * 100%));
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.5s;
+  }
+
+  .shelves.is-carousel > .shelf.is-current {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* Every shelf as tall as a pile, so the plank stays put as the levels turn.
+     A pile and its buttons stand in the middle, and so does the note on a
+     level still to come. */
+  .shelves.is-carousel .shelf--soon .shelf__space {
+    min-height: calc(var(--book-h) + 0.6rem);
+  }
+
+  .shelves.is-carousel .shelf__space,
+  .shelves.is-carousel .books__panel {
+    justify-content: center;
+  }
+
+  .shelves__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .shelves__nav-label {
+    margin-right: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .shelves__level {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(127, 127, 127, 0.45);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .shelves__level[aria-current="true"] {
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-surface);
+  }
+
+  .shelves__level:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+}
+
+/* ── A wide case: download and preview beside the pile ───────────────── */
+/* 30rem holds a pile of three, its arrows and the two buttons. */
+@container (min-width: 30rem) {
+  .shelf:not(.shelf--soon) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "space panel"
+      "label label";
+    column-gap: 0.75rem;
+  }
+
+  .books__panel {
+    align-self: center;
+    padding: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .book,
-  .books__arrow {
+  .book::before,
+  .books__arrow,
+  .books__action-icon,
+  .shelves.is-carousel > .shelf,
+  .shelves__level {
     transition: none;
+  }
+
+  .books__action:hover .books__action-icon {
+    transform: none;
   }
 }
 
@@ -2620,14 +2856,6 @@ textarea {
   outline-offset: 2px;
 }
 
-.evc__count {
-  min-width: 4.5rem;
-  margin: 0;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
 @media (max-width: 900px) {
   .evc {
     grid-template-columns: minmax(0, 1fr);
@@ -2646,13 +2874,8 @@ textarea {
 
 /* Touch screens swipe the posters; the arrows are for a mouse or keyboard. */
 @media (max-width: 768px) {
-  .evc__arrow {
+  .evc__nav {
     display: none;
-  }
-
-  .evc__count {
-    min-width: 0;
-    text-align: left;
   }
 }
 
@@ -3597,6 +3820,33 @@ textarea {
   outline-offset: 2px;
 }
 
+/* -- components youth-logo -- */
+/* =============================================================================
+   COMPONENT — Youth logo («I Am Legacy»)
+   Markup from js/lib/youth-logo.js: an <svg class="youth-logo"> drawing
+   resources/brand/youth-i-am-legacy.svg with <use>. Its hands take
+   --youth-logo-ink (css/tokens/colors.css), which reverses with the theme.
+   The page that places it sets its width.
+   ============================================================================= */
+
+.youth-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The logo on a white disc, for over a photo. The disc stays white in both
+   themes, so the hands keep the logo's own charcoal instead of reversing. */
+.youth-seal {
+  --youth-logo-ink: #2b2b2b;
+  display: block;
+  width: 4.5rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--panel-shadow);
+}
+
 /* -- sections contact-form -- */
 /* ============================================================================
  * sections/contact-form.css — «Contáctanos», the contact form (D-044)
@@ -3910,7 +4160,8 @@ textarea {
   margin: var(--mg-md);
 }
 
-/* Header: the title on the left, its two links on the right. */
+/* Header: the title on the left; on the homepage, the way to every event on
+   the right. */
 .event__header {
   display: flex;
   flex-wrap: wrap;
@@ -3929,13 +4180,6 @@ textarea {
   font-weight: var(--fw-semibold);
   line-height: 1.15;
   letter-spacing: -0.015em;
-}
-
-.event__header__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 /* =========================================================
@@ -5063,9 +5307,9 @@ a.biz-card__row:hover > span {
 /* -- sections home-location -- */
 /* ============================================================================
  * sections/home-location.css — where we meet (D-044)
- * The address and the way there beside the map (MapLibre with OpenFreeMap
- * tiles, mounted by js/pages/home/map.js into #homeMap). Spacing and the
- * stone band come from pages/home/home.css.
+ * The address and the way there beside the map, on /visitanos/ (MapLibre
+ * with OpenFreeMap tiles, mounted by js/pages/home/map.js into #homeMap).
+ * Spacing and the stone band come from pages/home/home.css.
  * ========================================================================== */
 .home-location__inner {
   display: grid;
@@ -5459,6 +5703,14 @@ a.biz-card__row:hover > span {
     background: rgba(20, 30, 35, 0.72);
     color: #f0f5f7;
   }
+}
+
+/* A youth album wears the youth logo's seal in the corner (js/lib/youth-logo.js). */
+.hg-feature__seal {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: clamp(4.5rem, 3.5rem + 3vw, 6rem);
 }
 
 /* Kill the on-click halo on iOS/Android but keep keyboard focus visible */
@@ -7767,7 +8019,7 @@ a.biz-card__row:hover > span {
  * the church's one-line drawing (components/line-animation.css), the events
  * (components/event-carousel.css), discipleship (the statement and the study
  * workbooks on their shelves, components/bookshelf.css), the leaders (their
- * faces fanning out), giving (the verse and how to give, on the gold
+ * faces fanning out into a carousel in depth), giving (the verse and how to give, on the gold
  * horizon), where we meet, questions. The church's small gold label names the sections that carry
  * one; bands alternate page and stone to separate them.
  * ========================================================================== */
@@ -7883,11 +8135,12 @@ a.biz-card__row:hover > span {
   content: "– ";
 }
 
-/* Stone bands, between page bands: this week, the events, the leaders,
-   where we meet. */
+/* Stone bands, between page bands: this week, the events, the leaders, the
+   questions; and where we meet, on /visitanos/. */
 .home-week,
 #events-home,
 .home-leaders,
+.home-faq,
 .home-location {
   background: var(--color-95);
 }
@@ -8092,72 +8345,223 @@ a.biz-card__row:hover > span {
 }
 
 /* ── Leaders ──────────────────────────────────────────────────────────── */
+/* «Conoce a todos» on the right of the title, as the gallery's heading has
+   «Ver todas las fotos»; the line under both. A phone puts it below. */
 .home-leaders__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-/* One row that scrolls sideways (swipe on a phone) instead of a wall of
-   faces; on a wide screen it simply fits. */
-.home-leaders__list {
-  display: grid;
-  grid-auto-columns: 9rem;
-  grid-auto-flow: column;
-  gap: 1.5rem;
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 0.25rem 1rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  list-style: none;
+.home-leaders__head .home-title {
+  grid-row: 1;
 }
 
-/* The faces fan out from a gathered hand (leaders-teaser.js sets --fx, --fy,
-   --fr and --i, and removes .is-gathered once the list is in view). The ring
-   is the band's own colour, so overlapping faces read as separate. */
-.home-leaders__person {
-  display: grid;
-  align-content: start;
-  scroll-snap-align: start;
-  justify-items: center;
-  text-align: center;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 60ms);
+.home-leaders__head .home-lead {
+  grid-column: 1 / -1;
 }
 
-.home-leaders__list.is-gathered .home-leaders__person {
-  transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg));
-  transition: none;
+.home-leaders__head .home-link {
+  grid-row: 1;
+  grid-column: 2;
 }
 
-.home-leaders__photo {
-  width: min(100%, 8rem);
-  height: auto;
+/* One face in front, the others beside it in depth, like the event flyers:
+   js/components/depth-carousel.js gives each face --d and data-depth. The
+   stage clips whatever folds away, so the row never scrolls. */
+
+.home-leaders__stage {
+  overflow-x: clip;
+  padding-block: 0.75rem 1.5rem;
+  touch-action: pan-y;
+}
+
+.home-leaders__track {
+  position: relative;
+  width: clamp(8.5rem, 6rem + 9vw, 12rem);
   aspect-ratio: 1;
-  margin-bottom: 0.75rem;
+  margin-inline: auto;
+}
+
+.home-leaders__face {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--d, 0) * 60%)) scale(0.45);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+}
+
+.home-leaders__face[data-depth="0"] {
+  z-index: 4;
+  cursor: default;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.home-leaders__face--more[data-depth="0"] {
+  cursor: pointer;
+}
+
+/* Beside it: smaller and shaded; one step further, smaller still. */
+.home-leaders__face[data-depth="-1"],
+.home-leaders__face[data-depth="1"] {
+  z-index: 3;
+  filter: brightness(0.75) saturate(0.8);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(calc(var(--d) * 82%)) scale(0.76);
+}
+
+.home-leaders__face[data-depth="-2"],
+.home-leaders__face[data-depth="2"] {
+  z-index: 2;
+  filter: brightness(0.6) saturate(0.7);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(calc(var(--d) * 74%)) scale(0.58);
+}
+
+.home-leaders__face:not([data-depth="0"]):hover {
+  filter: brightness(0.9) saturate(0.95);
+}
+
+.home-leaders__face:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* The ring is the band's own colour, so overlapping faces read as separate. */
+.home-leaders__photo,
+.home-leaders__more {
+  width: 100%;
+  height: 100%;
   border: 4px solid var(--color-95);
   border-radius: 50%;
-  object-fit: cover;
-  background: rgba(127, 127, 127, 0.15);
   box-shadow: 0 12px 22px -14px rgba(9, 22, 26, 0.55);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
 }
 
+.home-leaders__photo {
+  display: block;
+  object-fit: cover;
+  background: rgba(127, 127, 127, 0.15);
+}
+
+/* The way to the full list, on the church's dark fill. */
+.home-leaders__more {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  background: var(--color-dark, #394548);
+  color: var(--color-white);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+}
+
+.home-leaders__more svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 /* Under the pointer a face rises and tilts a little, its ring turns gold. */
-.home-leaders__person:hover .home-leaders__photo {
+.home-leaders__face:hover .home-leaders__photo,
+.home-leaders__face:hover .home-leaders__more {
   border-color: var(--gold-bright);
   box-shadow: 0 22px 30px -16px rgba(9, 22, 26, 0.6);
-  transform: translateY(-6px) rotate(-3deg) scale(1.06);
+  transform: translateY(-6px) rotate(-3deg) scale(1.04);
 }
 
-.home-leaders__name,
-.home-leaders__role {
-  transition: opacity 0.45s ease calc(0.35s + var(--i, 0) * 60ms);
+/* The faces arrive as a hand of cards, stacked and fanned just behind the
+   first; leaders-teaser.js removes .is-gathered once the row is in view, and
+   .is-opening deals them out one after another. */
+.home-leaders__carousel.is-gathered .home-leaders__face {
+  filter: none;
+  opacity: 1;
+  transform: translateX(calc(var(--d, 0) * 9%)) rotate(calc(var(--d, 0) * 5deg)) scale(0.88);
+  transition: none;
 }
 
-.home-leaders__list.is-gathered .home-leaders__name,
-.home-leaders__list.is-gathered .home-leaders__role {
+.home-leaders__carousel.is-opening .home-leaders__face {
+  transition-duration: 0.8s, 0.45s, 0.45s;
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+
+/* Under the row: the name of the face in front, between the arrows. */
+.home-leaders__bar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 1rem;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.home-leaders__now {
+  min-height: 4.75rem;
+  text-align: center;
+  transition: opacity 0.45s ease 0.5s;
+}
+
+.home-leaders__ministry {
+  margin: 0 0 0.4rem;
+  color: var(--color-gold-text);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.home-leaders__carousel.is-gathered .home-leaders__now {
   opacity: 0;
   transition: none;
+}
+
+.home-leaders__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-leaders__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.home-leaders__arrow:hover:not(:disabled) {
+  border-color: var(--color-text);
+  background-color: rgba(127, 127, 127, 0.12);
+}
+
+.home-leaders__arrow:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.home-leaders__arrow:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 .home-leaders__name {
@@ -8171,11 +8575,6 @@ a.biz-card__row:hover > span {
   margin: 0.15rem 0 0;
   color: var(--color-muted);
   font-size: 0.875rem;
-}
-
-.home-leaders__people > .loading,
-.home-leaders__people > .empty-state {
-  margin-bottom: 1.5rem;
 }
 
 /* ── Gallery heading (the showcase itself: sections/latest-gallery.css) ─ */
@@ -8329,21 +8728,49 @@ a.biz-card__row:hover > span {
     width: min(70%, 16rem);
   }
 
-  .home-leaders__list {
-    grid-auto-columns: 7.5rem;
-    gap: 1rem;
+}
+
+/* Touch screens swipe the faces; the arrows are for a mouse or keyboard. */
+@media (max-width: 768px) {
+  .home-leaders__bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-leaders__arrow {
+    display: none;
+  }
+}
+
+/* A phone has room for the face in front and one on each side, and puts
+   «Conoce a todos» under the line instead of beside the title. */
+@media (max-width: 480px) {
+  .home-leaders__face[data-depth="-2"],
+  .home-leaders__face[data-depth="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .home-leaders__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-leaders__head .home-link {
+    grid-row: auto;
+    grid-column: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-leaders__person,
+  .home-leaders__face,
   .home-leaders__photo,
-  .home-leaders__name,
-  .home-leaders__role {
+  .home-leaders__more,
+  .home-leaders__now,
+  .home-leaders__arrow {
     transition: none;
   }
 
-  .home-leaders__person:hover .home-leaders__photo {
+  .home-leaders__face:hover .home-leaders__photo,
+  .home-leaders__face:hover .home-leaders__more {
     transform: none;
   }
 }
@@ -11964,6 +12391,26 @@ body.gal-modal-open { overflow: hidden; }
   padding: 1rem 1.1rem 1.2rem;
 }
 
+/* A youth album wears the youth logo on a seal, half over its cover
+   (js/lib/youth-logo.js); the title keeps clear of it. */
+.gal-album--youth .gal-album__body { position: relative; }
+.gal-album--youth .gal-album__title { padding-right: 4.75rem; }
+
+.gal-album__seal {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  transform: translateY(-58%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gal-album:hover .gal-album__seal { transform: translateY(-58%) rotate(-10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-album__seal { transition: none; }
+  .gal-album:hover .gal-album__seal { transform: translateY(-58%); }
+}
+
 .gal-album__title {
   margin: 0 0 0.4rem;
   font-family: var(--font-Signika);
@@ -12036,7 +12483,16 @@ body.gal-modal-open { overflow: hidden; }
 }
 
 .gal-detail-card {
+  display: flow-root;
   padding: 1.75rem 1.5rem;
+}
+
+/* A youth album's page carries the youth logo; the text wraps round it. */
+.gal-detail-card__logo {
+  float: right;
+  width: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  margin: -0.25rem 0 0.75rem 1rem;
+  shape-outside: circle(50%);
 }
 
 @media (min-width: 720px) {
@@ -12573,6 +13029,15 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
   background: rgba(127, 127, 127, 0.12);
 }
 
+/* The youth ministry's logo stands in the icon's place, big enough for its
+   lettering to read (js/lib/youth-logo.js). Level with the name, not centred
+   on a verse that runs to several lines on a phone. */
+.ministry__logo {
+  flex: none;
+  align-self: flex-start;
+  width: clamp(4.75rem, 3.5rem + 4vw, 7rem);
+}
+
 /* Names, verses and citations are typed in the admin — never let one widen the page. */
 .ministry__heading { min-width: 0; }
 
@@ -12771,195 +13236,118 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
 }
 
 /* -- pages linktree -- */
-/* Local custom props scoped to this page only */
-.lt {
-  --stagger-step: 340ms;
-  --fade-ease: cubic-bezier(.22, .61, .36, 1);
-}
-
-/* Page background + layout wrapper */
+/* ============================================================================
+ * pages/linktree.css — /linktree/, where the social profiles point (D-044)
+ * The church's photo under a dark veil; the mark, the name and the Sunday
+ * time; the website first, in the homepage hero's gold, then the profiles,
+ * outlined. They arrive one after another; with reduced motion they are
+ * simply there. The veil keeps the page dark in both themes, so the ink is
+ * the fixed night ink.
+ * ========================================================================== */
 .lt {
   position: relative;
+  display: grid;
+  place-items: center;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 30px clamp(1rem, 5vw, 1.5rem);
-  /* The church's own photo (the old GitHub-hosted image is gone). */
-  background: url("/resources/media/img/alabanza-1280.webp") no-repeat center center fixed;
-  background-size: cover;
+  min-height: 100svh;
+  padding: clamp(2rem, 6vh, 4rem) clamp(1rem, 5vw, 1.5rem);
+  background: url("/resources/media/img/alabanza-1280.webp") center / cover no-repeat;
+  color: var(--color-night-ink);
 }
 
-/* Dark overlay for readability */
 .lt::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 0;
+  background: rgba(6, 14, 17, 0.64);
 }
 
-/* Container */
-.lt .linktree-container {
-  max-width: 420px;
-  width: 100%;
-  text-align: center;
+.lt__inner {
   position: relative;
-  z-index: 1;
-  /* above overlay */
-}
-
-/* Optional logo (kept here if you add it later) */
-.lt .logo {
-  width: 100px;
-  border-radius: 50%;
-  margin-bottom: 15px;
-  border: 3px solid var(--color-white);
-}
-
-/* Titles */
-.lt .lt-title {
-  margin: 2rem 0 0.5rem;
-  font-size: var(--fs-2xl);
-  font-family: var(--font-Signika);
-  color: var(--color-white);
-}
-
-.lt .lt-connect {
-  font-size: var(--fs-2xl);
-  font-family: var(--font-Signika);
-  color: var(--color-white);
-  margin: 0;
-}
-
-/* Links layout */
-.lt .links {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  justify-content: center;
-  height: 80vh;
-  max-height: 100%;
-}
-
-/* Buttons */
-.lt .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  text-decoration: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-weight: bold;
-  transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s;
   width: 100%;
-  max-width: 350px;
-  /* fixed; replaced invalid minmax() usage */
-  margin: 0 auto;
-  /* center within column */
-  font-family: var(--font-Signika);
+  max-width: 22rem;
+  text-align: center;
 }
 
-/* Icon size */
-.lt .btn i {
-  font-size: 1.2rem;
+.lt__mark {
+  display: block;
+  width: 6.5rem;
+  aspect-ratio: 2142 / 858;
+  margin: 0 auto 1.25rem;
+  background-color: var(--color-night-gold);
+  -webkit-mask: url("/resources/brand/ird-mark.svg") center / contain no-repeat;
+  mask: url("/resources/brand/ird-mark.svg") center / contain no-repeat;
 }
 
-/* Mobile title sizing */
-@media (max-width: 480px) {
-  .lt .lt-connect {
-    font-size: var(--fs-3xl);
+.lt__title {
+  margin: 0;
+  color: var(--color-night-ink);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lt__lead {
+  margin: 0.6rem 0 2rem;
+  color: var(--color-night-ink);
+}
+
+.lt__link {
+  width: 100%;
+}
+
+.lt__link i {
+  font-size: 1.1em;
+}
+
+/* The site's small gold label, over the profiles. */
+.lt__kicker {
+  margin: 2.25rem 0 1rem;
+  color: var(--color-night-gold);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.lt__links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One after another: the heading, the website, then each profile. */
+.lt__inner > :not(.lt__links),
+.lt__links > li {
+  animation: lt-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lt__inner > :nth-child(2) { animation-delay: 60ms; }
+.lt__inner > :nth-child(3) { animation-delay: 120ms; }
+.lt__inner > :nth-child(4) { animation-delay: 220ms; }
+.lt__inner > :nth-child(5) { animation-delay: 320ms; }
+.lt__links > li:nth-child(1) { animation-delay: 380ms; }
+.lt__links > li:nth-child(2) { animation-delay: 440ms; }
+.lt__links > li:nth-child(3) { animation-delay: 500ms; }
+.lt__links > li:nth-child(4) { animation-delay: 560ms; }
+
+@keyframes lt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
-/* Platform hover styles */
-.lt .btn[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="TikTok"]:hover {
-  background: linear-gradient(to right, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="Instagram"]:hover {
-  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="Website"]:hover {
-  background: linear-gradient(to right, #2a6e4d, #34a853);
-  box-shadow: 0 4px 10px rgba(15, 157, 88, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-/* Animations */
-.lt .fade-in {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: fadeInUp .55s var(--fade-ease) forwards;
-}
-
-/* Cascading order */
-.lt .links>.btn:nth-of-type(1) {
-  animation-delay: calc(var(--stagger-step) * 1);
-}
-
-.lt .links>.btn:nth-of-type(2) {
-  animation-delay: calc(var(--stagger-step) * 2);
-}
-
-.lt .links>.btn:nth-of-type(3) {
-  animation-delay: calc(var(--stagger-step) * 3);
-}
-
-.lt .links>.btn:nth-of-type(4) {
-  animation-delay: calc(var(--stagger-step) * 4);
-}
-
-.lt .links>.btn:nth-of-type(5) {
-  animation-delay: calc(var(--stagger-step) * 5);
-}
-
-/* CONNECTATE comes after buttons */
-.lt .lt-connect.fade-in {
-  animation-delay: calc(var(--stagger-step) * 6);
-}
-
-/* Keyframes (global by spec, but harmless) */
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .lt .fade-in {
+  .lt__inner > :not(.lt__links),
+  .lt__links > li {
     animation: none;
-    opacity: 1;
-    transform: none;
   }
 }
+
 /* -- pages pastor -- */
 /* =========================================================
    PAGE: PASTOR  (/pastor/)

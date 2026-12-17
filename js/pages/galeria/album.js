@@ -16,6 +16,7 @@ import {
 } from '/js/lib/gallery.js';
 import { openLightbox } from '/js/components/lightbox.js';
 import { $ } from '/js/utils/dom.js';
+import { youthLogo, isYouthAlbum } from '/js/lib/youth-logo.js';
 
 const params = new URLSearchParams(location.search);
 const SLUG = params.get('slug') || '';
@@ -57,6 +58,7 @@ function renderDetail(album, photos) {
   const typeLabel = album.event_type ? EVENT_TYPE_LABEL[album.event_type] : '';
   root.innerHTML = `
     <div class="gal-detail-card glass-card animate-fade-in" data-threshold="0.3">
+      ${isYouthAlbum(album) ? youthLogo('gal-detail-card__logo') : ''}
       <div class="gal-detail-card__head">
         ${typeLabel ? `<span class="gal-detail-card__tag">${esc(typeLabel)}</span>` : ''}
         ${album.is_featured ? `<span class="gal-detail-card__featured"><i class="fas fa-star"></i> Destacado</span>` : ''}

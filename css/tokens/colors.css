@@ -44,6 +44,12 @@
   --color-night-ink: #eef3f3;
   --color-night-muted: #a9c3c9;
   --color-night-gold: #d9b072;
+
+  /* The hands of the youth logo («I Am Legacy», js/lib/youth-logo.js): the
+     logo's own charcoal here, light in dark mode so they don't vanish into
+     the page. Its gold rings and teal lettering stay as designed. */
+  --youth-logo-ink: #2b2b2b;
+
   --mobile-menu-bg: #ffffff;
   --color-add: #72BB72;
 
@@ -166,6 +172,7 @@
     --color-danger: #f87171;    /* error text: 5.6:1 on the dark surface */
     --color-gold-text: #d9b072;
     --color-dark: #313537;
+    --youth-logo-ink: #f0f5f7;
     /* Foreground text auto-reverses to light here. */
     --color-text: #f0f5f7;
     /* Panels lift just off --color-bg-light (#121c1f) rather than going white:
@@ -285,6 +292,7 @@
   --color-danger: #f87171;
   --color-gold-text: #d9b072;
   --color-dark: #313537;
+  --youth-logo-ink: #f0f5f7;
   --color-text: #f0f5f7;
   --color-surface: #1a262a;
   --color-white: #dfdedc;

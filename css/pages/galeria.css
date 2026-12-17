@@ -457,6 +457,26 @@ body.gal-modal-open { overflow: hidden; }
   padding: 1rem 1.1rem 1.2rem;
 }
 
+/* A youth album wears the youth logo on a seal, half over its cover
+   (js/lib/youth-logo.js); the title keeps clear of it. */
+.gal-album--youth .gal-album__body { position: relative; }
+.gal-album--youth .gal-album__title { padding-right: 4.75rem; }
+
+.gal-album__seal {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  transform: translateY(-58%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gal-album:hover .gal-album__seal { transform: translateY(-58%) rotate(-10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-album__seal { transition: none; }
+  .gal-album:hover .gal-album__seal { transform: translateY(-58%); }
+}
+
 .gal-album__title {
   margin: 0 0 0.4rem;
   font-family: var(--font-Signika);
@@ -529,7 +549,16 @@ body.gal-modal-open { overflow: hidden; }
 }
 
 .gal-detail-card {
+  display: flow-root;
   padding: 1.75rem 1.5rem;
+}
+
+/* A youth album's page carries the youth logo; the text wraps round it. */
+.gal-detail-card__logo {
+  float: right;
+  width: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  margin: -0.25rem 0 0.75rem 1rem;
+  shape-outside: circle(50%);
 }
 
 @media (min-width: 720px) {

@@ -21,6 +21,7 @@ import { esc } from '/js/utils/escape.js';
 import {
   fetchAlbums, fetchPhotos, formatEventDate, EVENT_TYPE_LABEL,
 } from '/js/lib/gallery.js';
+import { youthSeal, isYouthAlbum } from '/js/lib/youth-logo.js';
 
 const THUMB_COUNT = 4;     // supporting thumbnails shown beside the feature
 
@@ -61,6 +62,7 @@ function render(album, photos) {
                decoding="async">
           <div class="hg-feature__shade"></div>
           ${typeLabel ? `<span class="hg-feature__tag">${esc(typeLabel)}</span>` : ''}
+          ${isYouthAlbum(album) ? youthSeal('hg-feature__seal') : ''}
         </div>
       </a>
 
