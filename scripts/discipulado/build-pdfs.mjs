@@ -182,9 +182,15 @@ ${docs.filter((d) => d.level === level).map((d) => html`    <li class="dscp-mate
 /* ── The bookcase on the homepage: a shelf per level ─────────────────────── */
 // The pile is a depth carousel (js/components/bookshelf.js): --d is a book's
 // place in it, 0 in front; the static values are the pile without JavaScript.
-const ARROW = (d) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+// Beside the pile: download and preview for the book in front (bookshelf.js
+// repoints them); the cover already names it, so its name is said only to a
+// screen reader.
+const ICON = (d) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+const DOWNLOAD = 'M12 4v11M7 10l5 5 5-5M5 20h14';
+const PREVIEW = 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z';
 const meta = (d) => `PDF de ${d.pages} páginas`;
-const book = (d, i) => html`        <a class="book" href="/resources/discipulado/${d.name}.pdf?v=${d.hash}" download="discipulado-${d.name}.pdf" style="--d: ${i}"
+const pdf = (d) => `/resources/discipulado/${d.name}.pdf?v=${d.hash}`;
+const book = (d, i) => html`        <a class="book" href="${pdf(d)}" download="discipulado-${d.name}.pdf" style="--d: ${i}"
            data-week="Semana ${d.week}" data-title="${d.title}" data-meta="${meta(d)}">
           <span class="book__cover" aria-hidden="true">
             <svg class="book__mark" viewBox="0 0 2142 858" focusable="false"><use href="#ird-mark"></use></svg>
@@ -214,10 +220,12 @@ ${[...levelNames.keys()].sort((a, b) => a - b).map((level) => {
       <div class="books" data-books style="--n: ${mine.length}">
 ${mine.map(book)}      </div>
       <div class="books__panel">
-        <p class="books__now" aria-live="polite"><span class="books__week">Semana ${front.week}</span> <span class="books__title">${front.title}</span> <span class="books__meta">${meta(front)}</span></p>
+        <p class="books__now sr-only" aria-live="polite">Semana ${front.week}: ${front.title} (${meta(front)})</p>
+        <a class="books__action books__action--download" href="${pdf(front)}" download="discipulado-${front.name}.pdf" data-download><span class="books__action-icon">${ICON(DOWNLOAD)}</span><span class="books__action-label">Descargar</span></a>
+        <a class="books__action" href="${pdf(front)}" target="_blank" rel="noopener" data-preview><span class="books__action-icon">${ICON(PREVIEW)}</span><span class="books__action-label">Vista previa<span class="sr-only"> (se abre en una pestaña nueva)</span></span></a>
         <div class="books__nav">
-          <button type="button" class="books__arrow" data-prev aria-label="Cuaderno anterior">${ARROW('M15 6l-6 6 6 6')}</button>
-          <button type="button" class="books__arrow" data-next aria-label="Cuaderno siguiente">${ARROW('M9 6l6 6-6 6')}</button>
+          <button type="button" class="books__arrow" data-prev aria-label="Cuaderno anterior">${ICON('M15 6l-6 6 6 6')}</button>
+          <button type="button" class="books__arrow" data-next aria-label="Cuaderno siguiente">${ICON('M9 6l6 6-6 6')}</button>
         </div>
       </div>
     </div>
