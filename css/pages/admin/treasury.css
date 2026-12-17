@@ -1,231 +1,850 @@
-/* admin/treasury.css — "Tesorería" finance module
-   Shares the dashboard token palette. Green = money in, red = money out. */
+/* admin/treasury.css — Tesorería (D-043)
+   The church books (treasury-tab.js) and the per-ministry budgets
+   (project-treasury.js). Panels are --color-white with hairlines; money in
+   is --color-success, money out --color-danger (the AA status inks of both
+   themes). The month summary is one strip of figures, as on Inicio. Tables
+   are ledgers on wide screens and labelled cards on phones — never a
+   sideways scroll (docs/admin-ux.md §2). */
 
-.trez-period { display: flex; align-items: center; gap: 0.5rem; }
-.trez-period label { font-size: 0.8rem; font-weight: 600; color: var(--color-muted); }
-.trez-period select {
-  height: 2.3rem; padding: 0 0.6rem; border: 1px solid var(--gray-40);
-  border-radius: 8px; font-family: inherit; font-size: 0.88rem; background: var(--color-white); color: var(--color-dark);
+/* ── Month picker (page header) ──────────────────────── */
+.trez-period {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.trez-addbar { margin-bottom: 1.1rem; }
-.trez-addbar .btn { width: auto; }
+.trez-period label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-muted);
+}
 
-/* ── Per-project treasury (ministry users) ─────────────────────────────────── */
-.trez-projhead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
-.trez-projhead__title { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--color-dark); }
-.trez-addbar { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-/* Church budget income (read-only, from the treasurer). */
-.trez-budget { text-align: center; }
-.trez-budget__big { font-size: 2rem; font-weight: 800; color: #1c7a52; margin: 0.2rem 0; }
-.trez-budget__sub { font-size: 0.8rem; color: var(--color-muted); margin: 0; }
+/* admin-base dims every bare input to .6 and leaves the UA font. */
+.trez-period input {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--adm-edge);
+  border-radius: var(--radius-md);
+  background-color: var(--adm-field);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  opacity: 1;
+}
 
-/* Folder cards — each folder is its own separate budget (never summed). */
+.trez-period input:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 1px;
+  border-color: var(--adm-focus);
+}
+
+/* ── Sub-views: the segmented control (as .adm-tabs) ─── */
+/* Eight views (or a ministry's projects) wrap onto a second row long before
+   a phone, so the bar spans the panel and every row stays filled. */
+.trez-subnav {
+  container: trez-nav / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.trez-subnav__btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+.trez-subnav__btn i { font-size: 0.9em; }
+
+.trez-subnav__btn:hover:not(.active) {
+  background-color: var(--adm-hover);
+  color: var(--color-text);
+}
+
+.trez-subnav__btn.active {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.trez-subnav__btn:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .trez-subnav__btn { min-height: 2.75rem; }
+}
+
+/* Tighter: labels only, so the eight still share one row… */
+@container trez-nav (max-width: 62.5rem) {
+  .trez-subnav__btn { padding-inline: 0.75rem; }
+  .trez-subnav__btn i { display: none; }
+}
+
+/* …then four and four (never seven and a stray); phones wrap naturally. */
+@container trez-nav (min-width: 30rem) and (max-width: 52rem) {
+  .trez-subnav:has(> .trez-subnav__btn:nth-child(8):last-child) > .trez-subnav__btn {
+    flex-basis: calc(25% - 0.25rem);
+  }
+}
+
+/* ── Month summary: one strip of figures (as Inicio) ─── */
+/* Each figure draws its own right and bottom hairline; the panel clips the
+   outer ones, so the lines meet without doubling. The strip sizes itself
+   from its own width (sidebar or not): all figures in one row while there is
+   room, two per row when narrow (a third or fifth spans the row). */
+.trez-tiles {
+  container: trez-strip / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.trez-tile {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon label"
+    "num  num";
+  align-items: center;
+  align-content: space-between;
+  column-gap: 0.5rem;
+  row-gap: 0.45rem;
+  padding: 1rem 1.15rem 1.1rem;
+  box-shadow: 1px 0 0 var(--color-hairline), 0 1px 0 var(--color-hairline);
+}
+
+.trez-tile__icon {
+  grid-area: icon;
+  width: 1.25rem;
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.trez-tile__label {
+  grid-area: label;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-muted);
+}
+
+.trez-tile__num {
+  grid-area: num;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+/* Direction rides on the small glyph; the figure stays in ink. */
+.trez-tile--in  .trez-tile__icon { color: var(--color-success); }
+.trez-tile--out .trez-tile__icon { color: var(--color-danger); }
+.trez-tile--owe .trez-tile__icon { color: var(--color-warn); }
+
+@container trez-strip (max-width: 40rem) {
+  .trez-tile { flex-basis: 50%; }
+}
+
+/* Tight figures step down as one (never «-$1,952.9 / 0»): four across in
+   under ~54rem, or two across in under ~27rem. */
+@container trez-strip (max-width: 53.5rem) {
+  .trez-tile__num { font-size: var(--fs-lg); }
+}
+
+@container trez-strip (min-width: 26.5rem) and (max-width: 40rem) {
+  .trez-tile__num { font-size: var(--fs-xl); }
+}
+
+/* ── Panels ──────────────────────────────────────────── */
+.trez-card {
+  margin-bottom: 1.25rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.trez-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.trez-card__title i {
+  font-size: 0.8em;
+  color: var(--color-muted);
+}
+
+.trez-lead {
+  max-width: var(--measure);
+  margin: 0 0 1.25rem;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+}
+
+.trez-hint {
+  margin: 0 0 1rem;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.trez-hint i { margin-right: 0.3rem; }
+
+/* Money in / out and quiet asides. Only the treasury renders these
+   one-word classes, so they stay scoped to it. */
+#tab-treasury .pos   { color: var(--color-success); }
+#tab-treasury .neg   { color: var(--color-danger); }
+#tab-treasury .muted { color: var(--color-muted); font-weight: var(--fw-regular); }
+
+/* ── Actions ─────────────────────────────────────────── */
+.trez-addbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Configurar has an «Agregar» per list: outlines, so no view carries three
+   gold invitations. */
+.trez-card[data-list] .btn--primary {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-text);
+  --btn-edge: var(--adm-edge);
+  --btn-bg-hover: var(--adm-tint);
+}
+
+/* Row and header kebabs (the .adm-icon-btn base lives in users.css): the
+   quiet square of the events table's kebab. */
+#tab-treasury .adm-icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+#tab-treasury .adm-icon-btn:hover {
+  border-color: var(--adm-edge);
+  background-color: var(--adm-hover);
+  color: var(--color-text);
+}
+
+#tab-treasury .adm-icon-btn:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  #tab-treasury .adm-icon-btn { width: 2.75rem; height: 2.75rem; }
+}
+
+/* ── Spending by line (Resumen) ──────────────────────── */
+.trez-budtable { display: flex; flex-direction: column; }
+
+.trez-budrow {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.trez-budrow:first-child { padding-top: 0; border-top: 0; }
+.trez-budrow:last-child  { padding-bottom: 0; }
+
+.trez-budrow__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.trez-budrow__name {
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.trez-budrow__nums {
+  flex: none;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+/* ── Configurar: funds and categories ────────────────── */
+.trez-conf__items { display: flex; flex-direction: column; }
+
+.trez-conf__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+}
+
+.trez-conf__item:last-child { border-bottom: 0; }
+.trez-conf__item > span     { min-width: 0; overflow-wrap: anywhere; }
+
+/* «Restringido» describes the fund; it is not a warning. */
+.trez-conf__item .trez-pill {
+  background-color: var(--adm-active);
+  color: var(--color-text);
+}
+
+/* ── Totals ──────────────────────────────────────────── */
+.trez-total {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.trez-total strong {
+  margin-left: 0.2rem;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Ledger tables ───────────────────────────────────── */
+.trez-tablewrap {
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.trez-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.trez-table th {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--adm-hover);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.trez-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--color-hairline);
+  color: var(--color-text);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.trez-table tbody tr:last-child td { border-bottom: 0; }
+.trez-table tbody tr:hover td       { background-color: var(--adm-hover); }
+
+.trez-table .num {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.trez-table .row-act {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Paid payables and paused recurring payments step back. */
+.trez-table tr.is-paid td,
+#tab-treasury .trez-table tr.is-paid .num,
+.trez-table tr.is-muted td { color: var(--color-muted); }
+
+.trez-sub {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  color: var(--color-muted);
+}
+
+/* ── Status pills ────────────────────────────────────── */
+.trez-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xxs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.trez-pill--paid    { background-color: var(--adm-success-tint); color: var(--color-success); }
+.trez-pill--pending { background-color: var(--adm-warn-tint);    color: var(--color-warn); }
+.trez-pill--owe     { background-color: var(--adm-danger-tint);  color: var(--color-danger); }
+
+/* ── Notes ───────────────────────────────────────────── */
+.trez-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem;
+}
+
+.trez-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0.9rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+/* Pinned: a firmer edge and the pin. */
+.trez-note.pinned { border-color: var(--adm-edge); }
+
+.trez-note__pin {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: var(--fs-xs);
+  color: var(--color-text);
+}
+
+.trez-note__body {
+  padding-right: 1.5rem;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.trez-note__meta {
+  margin-top: auto;
+  padding-right: 3rem;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.trez-note__del {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+}
+
+/* Revealed on hover or focus where a pointer can hover; always there on touch. */
+@media (hover: hover) {
+  .trez-note__del {
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+
+  .trez-note:hover .trez-note__del,
+  .trez-note:focus-within .trez-note__del { opacity: 1; }
+}
+
+/* ── A ministry's budgets (project-treasury.js) ──────── */
+.trez-projhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* The PDF / menu buttons stay at the right edge when the title wraps. */
+.trez-projhead > :last-child { margin-left: auto; }
+
+.trez-projhead__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.trez-projhead__tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  background-color: var(--adm-active);
+  color: var(--color-text);
+  font-size: var(--fs-xxs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 .trez-projgrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: 0.85rem;
 }
+
+/* The folder's own colour (--preset-color, set inline) marks only its icon. */
 .trez-projcard {
-  display: flex; flex-direction: column; gap: 0.3rem;
-  width: 100%; text-align: left; font-family: inherit; cursor: pointer;
-  background: var(--color-white); border: 1px solid var(--gray-40);
-  border-left: 3px solid var(--preset-color, #475569);
-  border-radius: var(--radius-md, 0.625rem); padding: 1rem 1.1rem;
-  transition: box-shadow 0.15s, transform 0.1s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
 }
-.trez-projcard:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); transform: translateY(-1px); }
-.trez-projcard__head { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: var(--color-dark); }
+
+.trez-projcard:hover {
+  border-color: var(--adm-edge);
+  background-color: var(--adm-hover);
+}
+
+.trez-projcard:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
+}
+
+.trez-projcard__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
 .trez-projcard__icon {
-  width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px;
-  display: grid; place-items: center; font-size: 0.85rem;
-  color: var(--preset-color, #475569);
-  background: color-mix(in srgb, var(--preset-color, #475569) 14%, transparent);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--preset-color, var(--color-link)) 14%, var(--color-white));
+  color: var(--preset-color, var(--color-link));
+  font-size: var(--fs-xs);
 }
-.trez-projcard__bal { font-size: 1.4rem; font-weight: 800; margin: 0.25rem 0; }
-.trez-projcard__bal.pos { color: #1c7a52; }
-.trez-projcard__bal.neg { color: #b02030; }
-.trez-projcard__row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--color-muted); }
-.trez-projcard__row .pos { color: #1c7a52; font-weight: 600; }
-.trez-projcard__row .neg { color: #b02030; font-weight: 600; }
-/* Assigned ministry with no budget yet — informational, not clickable. */
-.trez-projcard--muted { cursor: default; opacity: 0.72; }
-.trez-projcard--muted:hover { box-shadow: none; transform: none; }
+
+.trez-projcard__bal {
+  margin: 0.35rem 0 0.15rem;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.trez-projcard__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.trez-projcard__row .pos,
+.trez-projcard__row .neg {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* An assigned ministry with no budget yet: information, not a link. */
+.trez-projcard--muted { cursor: default; }
+
+.trez-projcard--muted:hover {
+  border-color: var(--color-hairline);
+  background-color: var(--color-white);
+}
+
 .trez-projcard--muted .trez-projcard__bal { color: var(--color-muted); }
-/* "Presupuesto de ministerio" tag next to a ministry tab's title. */
-.trez-projhead__tag {
-  font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-  color: var(--color-muted); background: var(--gray-20, #f1f5f9);
-  border: 1px solid var(--gray-40, #e2e8f0); border-radius: 999px;
-  padding: 0.1rem 0.5rem; white-space: nowrap;
+
+/* ── Yearly report (treasury-tab.js renderReports; Reportes now mounts the
+      report builder, report-builder.css) ───────────────── */
+.trez-rtoolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-/* Configurar — editable lists of funds / categories */
-.trez-conf__items { display: flex; flex-direction: column; }
-.trez-conf__item {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-  padding: 0.6rem 0.1rem; border-bottom: 1px solid var(--gray-50);
-  font-size: 0.92rem; color: var(--color-dark);
+.trez-rchart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  height: 9.5rem;
 }
-.trez-conf__item:last-child { border-bottom: none; }
 
-.trez-lead { font-size: 0.9rem; color: var(--color-muted); margin: 0 0 1.1rem; line-height: 1.5; max-width: 70ch; }
-.trez-hint { font-size: 0.82rem; color: var(--color-muted); margin: 0 0 1rem; }
-
-/* Sub-nav (pills) */
-.trez-subnav {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-  margin-bottom: 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-50);
+.trez-rchart__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  height: 100%;
 }
-.trez-subnav__btn {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.5rem 0.9rem; border: 1px solid var(--gray-40); border-radius: 999px;
-  background: var(--color-white); color: var(--color-muted);
-  font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
-  transition: background-color .15s, color .15s, border-color .15s;
+
+.trez-rchart__bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
 }
-.trez-subnav__btn i { font-size: 0.8rem; opacity: 0.8; }
-.trez-subnav__btn:hover { color: var(--color-dark); border-color: var(--color-dark); }
-.trez-subnav__btn.active { background: var(--color-dark); color: var(--color-white); border-color: var(--color-dark); }
 
-/* Tiles */
-.trez-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; margin-bottom: 1.3rem; }
-.trez-tile {
-  background: var(--color-white); border: 1px solid var(--gray-40);
-  border-radius: var(--radius-lg, 1rem); padding: 1.15rem 1.15rem; display: flex; flex-direction: column;
+.trez-rchart__bar {
+  width: 42%;
+  max-width: 0.875rem;
+  min-height: 2px;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
 }
-.trez-tile__icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; margin-bottom: 0.5rem; }
-.trez-tile__num { font-size: 1.55rem; font-weight: 800; color: var(--color-dark); line-height: 1; letter-spacing: -0.02em; }
-.trez-tile__label { font-size: 0.76rem; font-weight: 600; color: var(--color-muted); margin-top: 0.3rem; }
-.trez-tile--in  .trez-tile__icon { background: rgba(30,107,97,.12);  color: #1e6b61; }
-.trez-tile--out .trez-tile__icon { background: rgba(176,32,48,.10);  color: #b02030; }
-.trez-tile--owe .trez-tile__icon { background: rgba(200,152,88,.16); color: #a05a10; }
 
-/* Cards */
-.trez-card {
-  background: var(--color-white); border: 1px solid var(--gray-40);
-  border-radius: var(--radius-lg, 1rem); padding: 1.3rem 1.3rem; margin-bottom: 1.25rem;
+.trez-rchart__bar.in,
+.trez-rchart__legend .dot.in  { background-color: var(--color-success); }
+.trez-rchart__bar.out,
+.trez-rchart__legend .dot.out { background-color: var(--color-danger); }
+
+.trez-rchart__lbl {
+  font-size: var(--fs-xxs);
+  color: var(--color-muted);
 }
-.trez-card__title { display: flex; align-items: center; gap: 0.5rem; font-size: 0.98rem; font-weight: 800; color: var(--color-dark); margin: 0 0 1rem; }
-.trez-card__title i { color: var(--color-secondary, #c89858); }
 
-/* Spending-by-line rows (resumen) */
-.trez-budtable { display: flex; flex-direction: column; gap: 0.6rem; }
-.trez-budrow__head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-.trez-budrow__name { font-weight: 600; font-size: 0.9rem; color: var(--color-dark); }
-.trez-budrow__nums { font-size: 0.88rem; font-weight: 700; color: var(--color-dark); }
-.trez-budrow__nums .muted, .muted { color: var(--color-muted); font-weight: 500; }
-
-/* Add/edit form */
-.trez-add {
-  background: var(--color-white); border: 1px solid var(--gray-40); border-radius: var(--radius-lg, 1rem);
-  padding: 1.1rem 1.2rem; margin-bottom: 1.2rem;
+.trez-rchart__legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 0.8rem;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
 }
-.trez-add.editing { border-color: var(--color-secondary, #c89858); box-shadow: 0 0 0 3px rgba(200,152,88,.12); }
-.trez-add__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem 0.9rem; margin-bottom: 0.9rem; }
-.trez-field { display: flex; flex-direction: column; }
-.trez-field--full { grid-column: 1 / -1; }
-.trez-field label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); margin-bottom: 0.3rem; }
-.trez-field input, .trez-field select {
-  height: 2.5rem; padding: 0 0.7rem; border: 1px solid var(--gray-40); border-radius: 8px;
-  font-family: inherit; font-size: 0.88rem; color: var(--color-dark); background: var(--color-white); box-sizing: border-box;
+
+.trez-rchart__legend .dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.3rem;
+  border-radius: 2px;
 }
-.trez-field input:focus, .trez-field select:focus { outline: none; border-color: var(--color-secondary, #c89858); box-shadow: 0 0 0 3px rgba(200,152,88,.12); }
-.trez-add__err { color: #b02030; font-size: 0.82rem; font-weight: 600; min-height: 1em; margin-bottom: 0.5rem; }
-.trez-add__actions { display: flex; gap: 0.5rem; }
-.trez-check { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--color-dark); height: 2.5rem; }
-.trez-check input { width: auto; }
 
-.btn--sm { padding: 0.5rem 0.95rem; font-size: 0.82rem; }
-
-/* Totals */
-.trez-total { font-size: 0.9rem; color: var(--color-muted); margin: 0 0.25rem 0.7rem; }
-.trez-total strong { color: var(--color-dark); font-size: 1.05rem; }
-.pos { color: #1e6b61 !important; }
-.neg { color: #b02030 !important; }
-
-/* Tables */
-.trez-tablewrap { overflow-x: auto; background: var(--color-white); border: 1px solid var(--gray-40); border-radius: var(--radius-lg, 1rem); }
-.trez-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-.trez-table th {
-  text-align: left; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--color-muted); padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--gray-50); white-space: nowrap;
+.trez-report tfoot th {
+  padding: 0.75rem 0.85rem;
+  border-top: 1px solid var(--adm-edge);
+  background-color: transparent;
+  font-size: var(--fs-xs);
+  color: var(--color-text);
 }
-.trez-table td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--gray-50); color: var(--color-dark); vertical-align: top; }
-.trez-table tbody tr:last-child td { border-bottom: none; }
-.trez-table tbody tr:hover { background: rgba(57,69,72,.02); }
-.trez-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-.trez-table th.num { text-align: right; }
-.trez-sub { display: block; font-size: 0.74rem; color: var(--color-muted); margin-top: 0.15rem; }
-.trez-table tr.is-paid { opacity: 0.55; }
-.trez-table tr.is-muted td { color: var(--color-muted); }
-.row-act { white-space: nowrap; text-align: right; }
 
-/* Report table footer */
-.trez-report tfoot th { padding: 0.8rem 0.85rem; border-top: 2px solid var(--gray-50); color: var(--color-dark); font-size: 0.82rem; text-transform: none; letter-spacing: 0; }
-
-/* Report toolbar + monthly bar chart */
-.trez-rtoolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
-.trez-rchart { display: flex; align-items: flex-end; gap: 0.4rem; height: 150px; }
-.trez-rchart__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; height: 100%; min-width: 0; }
-.trez-rchart__bars { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
-.trez-rchart__bar { width: 42%; max-width: 14px; min-height: 2px; border-radius: 3px 3px 0 0; }
-.trez-rchart__bar.in  { background: #1e6b61; }
-.trez-rchart__bar.out { background: #b02030; }
-.trez-rchart__lbl { font-size: 0.66rem; color: var(--color-muted); }
-.trez-rchart__legend { display: flex; gap: 1.1rem; justify-content: center; margin-top: 0.8rem; font-size: 0.76rem; color: var(--color-muted); }
-.trez-rchart__legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 0.3rem; }
-.trez-rchart__legend .dot.in { background: #1e6b61; }
-.trez-rchart__legend .dot.out { background: #b02030; }
-
-/* Report month drill-down */
 .trez-report__row[data-rep] { cursor: pointer; }
-.trez-report__chev { font-size: 0.7rem; color: var(--color-muted); transition: transform .2s ease; margin-right: 0.2rem; }
-.trez-report__row.open .trez-report__chev { transform: rotate(90deg); }
-.trez-report__detail > td { background: rgba(57,69,72,.025); padding: 0.6rem 1rem 0.9rem; }
-.trez-report__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.trez-report__cols h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
-.trez-report__cols h4 i { font-size: 0.7rem; }
-.trez-report__cols .muted { font-size: 0.82rem; }
-.trez-report__line { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.82rem; padding: 0.25rem 0; border-bottom: 1px dashed var(--gray-40); }
-.trez-report__line:last-child { border-bottom: none; }
-.trez-report__line span:first-child { color: var(--color-dark); }
-@media (max-width: 600px) { .trez-report__cols { grid-template-columns: 1fr; gap: 0.9rem; } }
 
-/* Pills */
-.trez-pill { display: inline-block; padding: 0.18rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
-.trez-pill--paid    { background: rgba(30,107,97,.12);  color: #1e6b61; }
-.trez-pill--pending { background: rgba(200,152,88,.16); color: #a05a10; }
-.trez-pill--owe     { background: rgba(176,32,48,.10);  color: #b02030; }
-
-/* Notes */
-.trez-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; }
-.trez-note {
-  position: relative; background: var(--color-white); border: 1px solid var(--gray-40);
-  border-radius: 12px; padding: 1rem 1rem 0.8rem;
+.trez-report__chev {
+  margin-right: 0.25rem;
+  font-size: var(--fs-xxs);
+  color: var(--color-muted);
+  transition: transform var(--dur-fast) var(--ease-standard);
 }
-.trez-note.pinned { border-color: var(--color-secondary, #c89858); background: rgba(200,152,88,.05); }
-.trez-note__pin { position: absolute; top: 0.7rem; right: 0.7rem; color: var(--color-secondary, #c89858); font-size: 0.75rem; }
-.trez-note__body { font-size: 0.9rem; color: var(--color-dark); line-height: 1.45; padding-right: 1.2rem; }
-.trez-note__meta { font-size: 0.72rem; color: var(--color-muted); margin-top: 0.6rem; }
-.trez-note__del { position: absolute; bottom: 0.5rem; right: 0.5rem; opacity: 0; transition: opacity .15s; }
-.trez-note:hover .trez-note__del { opacity: 1; }
+
+.trez-report__row.open .trez-report__chev { transform: rotate(90deg); }
+.trez-report__detail > td { padding: 0.6rem 1rem 0.9rem; background-color: var(--adm-hover); }
+
+.trez-report__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.trez-report__cols h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.trez-report__cols .muted { font-size: var(--fs-xs); }
+
+.trez-report__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: var(--fs-xs);
+}
+
+.trez-report__line:last-child { border-bottom: 0; }
+.trez-report__line span:first-child { color: var(--color-text); }
 
 @media (max-width: 600px) {
-  /* Tidy, even 2-column grid of pills — every section visible, no swiping. */
-  .trez-subnav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-  .trez-subnav__btn {
-    justify-content: flex-start;
-    padding: 0.7rem 0.85rem;
-    font-size: 0.9rem;
-    border-radius: 12px;
-  }
-  .trez-subnav__btn i { width: 18px; text-align: center; font-size: 0.95rem; }
+  .trez-report__cols { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+}
 
-  .trez-notes { grid-template-columns: 1fr; }
-  .trez-addbar .btn { width: 100%; }
+/* ── Phones ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Ledgers become cards: the first column is the title, the amount and the
+     kebab share its line, every other column is a «label  value» row. */
+  .trez-tablewrap:has(> .trez-table:not(.trez-report)) {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .trez-table:not(.trez-report),
+  .trez-table:not(.trez-report) tbody { display: block; }
+
+  .trez-table:not(.trez-report) thead { display: none; }
+
+  .trez-table:not(.trez-report) tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 0.6rem 0.7rem 0.95rem;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+  }
+
+  .trez-table:not(.trez-report) td {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 0.25rem 0.35rem 0.25rem 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .trez-table:not(.trez-report) tbody tr:hover td { background: none; }
+
+  .trez-table:not(.trez-report) td::before {
+    grid-row: span 2;
+    font-size: var(--fs-xs);
+    color: var(--color-muted);
+    text-align: left;
+  }
+
+  .trez-table:not(.trez-report) td > .trez-sub  { grid-column: 2; }
+  .trez-table:not(.trez-report) td > .trez-pill { justify-self: end; }
+
+  .trez-table:not(.trez-report) td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    padding: 0;
+    font-weight: var(--fw-semibold);
+    text-align: left;
+  }
+
+  .trez-table:not(.trez-report) td.num {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    padding: 0;
+  }
+
+  .trez-table:not(.trez-report) td.row-act {
+    grid-column: 3;
+    grid-row: 1;
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  /* Each ledger's row labels, keyed on its column set (the renderers emit no
+     data-label): the amount's column and the number of columns. */
+  /* Ingresos — Fecha · Fuente · Fondo · Monto */
+  .trez-table:has(td.num:nth-child(4)):not(:has(td:nth-child(6))) td:nth-child(2)::before { content: "Fuente"; }
+  .trez-table:has(td.num:nth-child(4)):not(:has(td:nth-child(6))) td:nth-child(3)::before { content: "Fondo"; }
+  /* Gastos — Fecha · Asignado a · Pagado a · Monto · Estado */
+  .trez-table:has(td.num:nth-child(4)):has(td:nth-child(6)) td:nth-child(2)::before { content: "Asignado a"; }
+  .trez-table:has(td.num:nth-child(4)):has(td:nth-child(6)) td:nth-child(3)::before { content: "Pagado a"; }
+  .trez-table:has(td.num:nth-child(4)):has(td:nth-child(6)) td:nth-child(5)::before { content: "Estado"; }
+  /* Recurrentes — Pagado a · Asignado a · Monto · Frecuencia · Activo */
+  .trez-table:has(td.num:nth-child(3)):has(td:nth-child(6)) td:nth-child(2)::before { content: "Asignado a"; }
+  .trez-table:has(td.num:nth-child(3)):has(td:nth-child(6)) td:nth-child(4)::before { content: "Frecuencia"; }
+  .trez-table:has(td.num:nth-child(3)):has(td:nth-child(6)) td:nth-child(5)::before { content: "Activo"; }
+  /* Por pagar — Se le debe a · Monto · Vence · Ministerio · Estado */
+  .trez-table:has(td.num:nth-child(2)) td:nth-child(3)::before { content: "Vence"; }
+  .trez-table:has(td.num:nth-child(2)) td:nth-child(4)::before { content: "Ministerio"; }
+  .trez-table:has(td.num:nth-child(2)) td:nth-child(5)::before { content: "Estado"; }
+  /* A ministry's project — Fecha · Detalle · Monto */
+  .trez-table:has(td.num:nth-child(3)):not(:has(td:nth-child(5))) td:nth-child(2)::before { content: "Detalle"; }
+}
+
+@media (max-width: 600px) {
+  .trez-addbar > .btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 480px) {
+  .trez-tile { padding: 0.9rem 0.95rem 1rem; }
+  .trez-notes { grid-template-columns: minmax(0, 1fr); }
 }

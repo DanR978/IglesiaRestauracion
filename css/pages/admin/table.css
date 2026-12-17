@@ -1,89 +1,125 @@
 /* admin/table.css
-   Events table used in Próximos and Pasados tabs. */
+   The events table (Eventos → Próximos), D-043. A panel with hairline rows on
+   wide screens; under 768px every row becomes a card (image left, title,
+   when, category and ministry stacked, actions right) — never a sideways
+   scroll. The card layout follows this table's own column order
+   (image · title · when · category · ministry · actions); other tables need
+   their own class (docs/admin-ux.md §2). */
 
 .events-table {
   width: 100%;
-  border-collapse: collapse;
+  border: 1px solid var(--color-hairline);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-white);
 }
 
 .events-table th {
-  text-align: left;
-  font-size: 0.75rem;
-  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--adm-hover);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
   color: var(--color-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--gray-50);
-  background: var(--gray-20);
+  text-align: left;
 }
 
 .events-table td {
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--gray-50);
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
   vertical-align: middle;
-  font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
-.events-table tr:hover td { background: var(--color-bg-light); }
+.events-table tbody tr:last-child td { border-bottom: 0; }
 
-.events-table tr.row--past td            { opacity: 0.6; }
+.events-table tbody tr:hover td { background-color: var(--adm-hover); }
+
+.events-table tr.row--past td            { opacity: .6; }
 .events-table tr.row--past .event-title  { text-decoration: line-through; }
 .events-table tr.row--cancelled .event-title {
+  color: var(--color-muted);
   text-decoration: line-through;
+}
+
+.event-title { font-weight: var(--fw-semibold); }
+
+/* The kebab that opens a row's action sheet (base rule in admin-base.css). */
+.kebab-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: transparent;
   color: var(--color-muted);
 }
 
-.event-title { font-weight: 600; }
+.kebab-btn:hover {
+  border-color: var(--adm-edge);
+  background-color: var(--adm-hover);
+  color: var(--color-text);
+}
 
-/* ── Mobile card view ────────────────────────────────── */
-@media (max-width: 640px) {
+.kebab-btn:active { background-color: var(--adm-active); }
+
+.kebab-btn:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .kebab-btn { width: 2.75rem; height: 2.75rem; }
+}
+
+/* ── Card rows ───────────────────────────────────────── */
+@media (max-width: 768px) {
   .events-table,
-  .events-table thead,
-  .events-table tbody,
-  .events-table th,
-  .events-table td,
-  .events-table tr { display: block !important; }
+  .events-table tbody {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+  }
 
-  .events-table thead { display: none !important; }
+  .events-table thead { display: none; }
 
   .events-table tr {
-    background: var(--color-white);
-    border: 1.5px solid var(--gray-50);
-    border-radius: var(--radius-md);
-    margin-bottom: 0.65rem;
-    padding: 0.75rem;
-    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.85rem;
+    row-gap: 0.2rem;
+    margin-bottom: 0.6rem;
+    padding: 0.8rem;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
   }
 
-  .events-table tr:hover td    { background: transparent; }
-  .events-table tr.row--past   { opacity: 0.65; }
-
-  .events-table td { padding: 0 0 0.2rem; border: none; font-size: 0.88rem; }
-
-  .events-table td:first-child {
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--gray-50);
-    margin-bottom: 0.35rem;
-  }
-
-  .events-table td:nth-child(2),
-  .events-table td:nth-child(3) {
-    display: inline !important;
-    color: var(--color-muted);
-    font-size: 0.78rem;
-  }
-
-  .events-table td:nth-child(2)::after { content: ' · '; }
-  .events-table td:nth-child(4)        { margin-top: 0.25rem; }
-
-  .events-table td:last-child {
-    position: absolute;
-    top: 0.65rem;
-    right: 0.65rem;
+  .events-table td,
+  .events-table tbody tr:last-child td {
+    display: block;
     padding: 0;
+    border: 0;
+    background: none;
   }
 
-  .row-actions { gap: 0.3rem; }
-  .icon-btn    { width: 28px; height: 28px; font-size: 0.78rem; }
+  .events-table tbody tr:hover td { background: none; }
+  .events-table tr.row--past       { opacity: .65; }
+  .events-table tr.row--past td    { opacity: 1; }
+
+  .events-table td:nth-child(1) { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  .events-table td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .events-table td:nth-child(3) { grid-column: 2; grid-row: 2; font-size: var(--fs-xs); color: var(--color-muted); }
+  .events-table td:nth-child(4) { grid-column: 2; grid-row: 3; }
+  .events-table td:nth-child(5) { grid-column: 2; grid-row: 4; font-size: var(--fs-xs); color: var(--color-muted); }
+  .events-table td:nth-child(6) { grid-column: 3; grid-row: 1 / span 2; align-self: start; }
+
+  .events-table td:nth-child(4):empty,
+  .events-table td:nth-child(5):empty { display: none; }
 }

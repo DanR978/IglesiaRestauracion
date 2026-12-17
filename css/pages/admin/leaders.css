@@ -1,16 +1,8 @@
 /* admin/leaders.css — "Líderes" tab (js/pages/admin/leaders-tab.js)
-   Namespace: ldr-
-   Like the other admin cards these sit on a permanently light fill, so ink is
-   --color-dark (CLAUDE.md §4: light surface → --color-dark), and dimmed text
-   is that ink thinned with color-mix — --color-muted reverses to a light tone
-   in dark mode and drops to ~2:1 on this fill. Linked from admin/index.html
-   after gallery.css, before modal.css. */
-
-.ldr-section,
-.ldr-modal {
-  --ldr-ink: var(--color-dark, #394548);
-  --ldr-dim: color-mix(in srgb, var(--ldr-ink) 78%, transparent);
-}
+   Namespace: ldr-. D-043: each section is a panel; its verse is set the way
+   the public /lideres/ page sets it (Newsreader, citation in sans gold), so
+   the admin previews what visitors read. Panels, ink and dimmed text all
+   reverse with the theme. */
 
 .ldr-actions {
   display: flex;
@@ -21,27 +13,27 @@
 /* ── Sections ────────────────────────────────────────── */
 .ldr-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21.25rem), 1fr));
   align-items: start;
+  gap: 1rem;
 }
 
 .ldr-section {
   min-width: 0;
   padding: 1rem 1.1rem 1.1rem;
-  background: var(--color-white, #fff);
-  border: 1px solid var(--gray-40);
-  border-radius: var(--radius-lg, 1rem);
-  color: var(--ldr-ink);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  color: var(--color-text);
 }
 
 .ldr-section__head {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding-bottom: 0.85rem;
   margin-bottom: 0.6rem;
-  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-hairline);
 }
 
 .ldr-section__icon {
@@ -50,44 +42,57 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 50%;
-  background: rgba(127, 127, 127, 0.12);
+  border-radius: var(--radius-full);
+  background-color: var(--adm-hover);
+  color: var(--color-muted);
 }
 
 .ldr-section__text { flex: 1; min-width: 0; }
 
 .ldr-section__name {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  margin: 0.15rem 0 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
   overflow-wrap: anywhere;
 }
 
+/* Scripture in serif, set whole; the reference on its own line. */
 .ldr-section__verse {
-  margin: 0.2rem 0 0;
-  font-size: 0.82rem;
-  font-style: italic;
-  line-height: 1.4;
-  color: var(--ldr-dim);
+  margin: 0.35rem 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--color-muted);
   overflow-wrap: anywhere;
 }
-.ldr-section__verse cite { font-style: normal; font-weight: 600; }
+
+.ldr-section__verse cite {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-style: normal;
+  font-weight: var(--fw-semibold);
+  color: var(--gold-ink);
+}
 
 .ldr-section__empty {
   margin: 0.5rem 0;
-  font-size: 0.85rem;
-  color: var(--ldr-dim);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
 }
 
-.ldr-add { margin-top: 0.6rem; }
+.ldr-add { margin-top: 0.75rem; }
 
 /* ── People ──────────────────────────────────────────── */
 .ldr-people {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: grid;
   gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .ldr-person {
@@ -98,34 +103,41 @@
 
 .ldr-person__main {
   flex: 1;
-  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.45rem 0.5rem;
-  border: none;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
-.ldr-person__main:hover { background: rgba(127, 127, 127, 0.1); }
-.ldr-person__main:focus-visible { outline: 2px solid var(--color-secondary, #9a6a2c); outline-offset: 1px; }
+
+.ldr-person__main:hover { background-color: var(--adm-hover); }
+
+.ldr-person__main:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: -2px;
+}
 
 .ldr-person__text {
   flex: 1;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
+  min-width: 0;
 }
 
 .ldr-person__name {
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
@@ -134,26 +146,27 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.78rem;
-  color: var(--ldr-dim);
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
 }
 
 .ldr-tag {
-  padding: 0.05rem 0.45rem;
-  border: 1px solid rgba(127, 127, 127, 0.4);
-  border-radius: var(--radius-full, 999px);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ldr-ink);
+  padding: 0.05rem 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--adm-active);
+  color: var(--color-text);
+  font-size: var(--fs-xxs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .ldr-person__contact {
   flex: none;
   display: inline-flex;
-  gap: 0.45rem;
-  font-size: 0.8rem;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
 }
 
 /* ── Avatar — photo over a fallback icon ─────────────── */
@@ -164,11 +177,11 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 50%;
   overflow: hidden;
-  background: rgba(127, 127, 127, 0.12);
-  color: var(--ldr-dim);
-  font-size: 1rem;
+  border-radius: var(--radius-full);
+  background-color: var(--adm-hover);
+  color: var(--color-muted);
+  font-size: var(--fs-base);
 }
 
 .ldr-avatar img {
@@ -182,11 +195,16 @@
 
 /* The modal preview uses the public card's frame — a rounded square with the
    same object-position — so the admin sees the crop visitors will see. */
-.ldr-avatar--lg { width: 6rem; height: 6rem; font-size: 1.8rem; border-radius: var(--radius-md, 10px); }
+.ldr-avatar--lg {
+  width: 6rem;
+  height: 6rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-2xl);
+}
 
 /* ── Modals ──────────────────────────────────────────── */
 /* .modal (modal.css) loads later at equal specificity — hence the compound. */
-.modal.ldr-modal { max-width: 520px; }
+.modal.ldr-modal { max-width: 32.5rem; }
 
 /* .btn / .form-row set their own display, which beats the UA [hidden] rule. */
 .ldr-modal [hidden] { display: none; }
@@ -208,35 +226,22 @@
 .ldr-hint {
   flex-basis: 100%;
   margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--ldr-dim);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--color-muted);
 }
 
 .ldr-hint--warn {
   margin: 0.25rem 0 0.75rem;
-  font-weight: 600;
-  color: var(--cat-especial-t, #b02030);
+  font-weight: var(--fw-semibold);
+  color: var(--color-danger);
 }
 
-.ldr-flag { padding-left: 0; padding-right: 0; }
-
-.ldr-modal .form-group label,
-.ldr-modal .settings-flag__desc { color: var(--ldr-dim); }
-
-/* forms.css inks fields with --color-15, which turns light in dark mode while
-   this fill stays light — the typed text would vanish. */
-.ldr-modal .form-group input,
-.ldr-modal .form-group select,
-.ldr-modal .form-group textarea { color: var(--ldr-ink); }
+.ldr-flag { padding-right: 0; padding-left: 0; }
 
 #ldrContactFields { margin-top: 0.75rem; }
 
 @media (max-width: 480px) {
   .ldr-section { padding: 0.9rem; }
   .ldr-photo { align-items: flex-start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ldr-person__main { transition: none; }
 }
