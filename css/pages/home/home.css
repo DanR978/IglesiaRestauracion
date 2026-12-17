@@ -332,16 +332,32 @@
 }
 
 /* ── Leaders ──────────────────────────────────────────────────────────── */
+/* «Conoce a todos» on the right of the title, as the gallery's heading has
+   «Ver todas las fotos»; the line under both. A phone puts it below. */
 .home-leaders__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
   margin-bottom: 2rem;
+}
+
+.home-leaders__head .home-title {
+  grid-row: 1;
+}
+
+.home-leaders__head .home-lead {
+  grid-column: 1 / -1;
+}
+
+.home-leaders__head .home-link {
+  grid-row: 1;
+  grid-column: 2;
 }
 
 /* One face in front, the others beside it in depth, like the event flyers:
    js/components/depth-carousel.js gives each face --d and data-depth. The
    stage clips whatever folds away, so the row never scrolls. */
-.home-leaders__carousel {
-  margin-bottom: 1.5rem;
-}
 
 .home-leaders__stage {
   overflow-x: clip;
@@ -548,11 +564,6 @@
   font-size: 0.875rem;
 }
 
-.home-leaders__people > .loading,
-.home-leaders__people > .empty-state {
-  margin-bottom: 1.5rem;
-}
-
 /* ── Gallery heading (the showcase itself: sections/latest-gallery.css) ─ */
 .home-gallery__head {
   display: flex;
@@ -717,12 +728,22 @@
   }
 }
 
-/* A phone has room for the face in front and one on each side. */
+/* A phone has room for the face in front and one on each side, and puts
+   «Conoce a todos» under the line instead of beside the title. */
 @media (max-width: 480px) {
   .home-leaders__face[data-depth="-2"],
   .home-leaders__face[data-depth="2"] {
     opacity: 0;
     pointer-events: none;
+  }
+
+  .home-leaders__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-leaders__head .home-link {
+    grid-row: auto;
+    grid-column: 1;
   }
 }
 
