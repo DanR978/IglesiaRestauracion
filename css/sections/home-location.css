@@ -1,19 +1,14 @@
 /* ============================================================================
  * sections/home-location.css — where we meet (D-044)
- * The address and the way there, beside the map on /visitanos/ (MapLibre
- * with OpenFreeMap tiles, mounted by js/pages/home/map.js into #homeMap);
- * the homepage shows them without one. Spacing and the stone band come from
- * pages/home/home.css.
+ * The address and the way there beside the map, on /visitanos/ (MapLibre
+ * with OpenFreeMap tiles, mounted by js/pages/home/map.js into #homeMap).
+ * Spacing and the stone band come from pages/home/home.css.
  * ========================================================================== */
 .home-location__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
-}
-
-.home-location__inner:not(:has(.home-location__map)) {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .home-location__address {

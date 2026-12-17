@@ -554,33 +554,6 @@
         </div>
       </section>
 
-      <section class="home-location" id="ubicacion" aria-labelledby="homeLocationTitle">
-        <div class="home-location__inner">
-          <div class="home-location__panel">
-            <h2 class="home-title" id="homeLocationTitle">Dónde nos reunimos</h2>
-            <address class="home-location__address">2601 Clays Mill Rd<br>Lexington, KY 40503</address>
-            <p class="home-location__note">Hay estacionamiento gratuito en el lugar.</p>
-            <!-- Google Maps by default; Apple Maps on iPhone/iPad (the maps app supplies the start). -->
-            <a id="comoLlegar" class="ird-btn ird-btn--teal"
-               href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503"
-               target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-            <script>
-              (function () {
-                var a = document.getElementById('comoLlegar');
-                if (!a) return;
-                var isAppleMobile =
-                  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); /* iPadOS */
-                if (isAppleMobile) {
-                  a.href = 'https://maps.apple.com/?daddr=' +
-                    encodeURIComponent('2601 Clays Mill Rd, Lexington, KY 40503') + '&dirflg=d';
-                }
-              })();
-            </script>
-          </div>
-        </div>
-      </section>
-
       <section class="section--accordion-faq home-faq" aria-labelledby="homeFaqTitle">
         <div class="accordion-faq__wrapper">
           <h2 class="home-title" id="homeFaqTitle">Preguntas frecuentes</h2>

@@ -122,11 +122,12 @@
   content: "– ";
 }
 
-/* Stone bands, between page bands: this week, the events, the leaders,
-   where we meet. */
+/* Stone bands, between page bands: this week, the events, the leaders, the
+   questions; and where we meet, on /visitanos/. */
 .home-week,
 #events-home,
 .home-leaders,
+.home-faq,
 .home-location {
   background: var(--color-95);
 }
