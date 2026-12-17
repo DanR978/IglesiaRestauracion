@@ -1,0 +1,272 @@
+/* ============================================================================
+ * pages/home/hero.css — «la entrada», the site's one full-bleed hero (D-042)
+ * The Sunday video fills the whole first screen. Our words stand in one left
+ * column on the header's left edge: the mark, «Amar hasta restaurar» in
+ * Newsreader, one line, the invitation, the Sunday countdown and, in its
+ * season, one quiet link. The scrim darkens only that side, so the rest of the
+ * video stays bright. Along the bottom edge runs «la veta»: the gold horizon
+ * where the video meets the page. Phones: the column sits low, above the line.
+ * The header floats over it, transparent with cream ink, until the page
+ * scrolls (<header id="header" data-tone="over-hero">, sections/header.css).
+ * The poster <img> is the LCP; js/app/hero-video.js layers the muted loop
+ * into .home-hero__media when it is welcome. The one orchestrated moment: the
+ * statement rises once the loader lifts (motion.js, data-rise="hero"), the
+ * rest settles and the horizon draws. No JS or reduced motion shows it all.
+ * ========================================================================== */
+.home-hero {
+  --veta-h: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  /* The header's left edge (sections/header.css: .site-bar__inner). */
+  --edge: max(var(--gutter), (100% - var(--container-wide)) / 2);
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* A little more room above than below: the column sits just under the
+     middle of the screen, and the horizon stays on the first screen. */
+  padding: calc(var(--header-h) + clamp(2rem, 1rem + 4vh, 4rem)) var(--edge) calc(var(--veta-h) + clamp(1.5rem, 0.5rem + 3vh, 3rem));
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-night);
+  color: var(--night-ink);
+}
+
+/* The scrim sits under the words only: the left side, a light band under the
+   header and a soft fade into the horizon. */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgb(var(--scrim-rgb) / .72), rgb(var(--scrim-rgb) / .48) 32%, rgb(var(--scrim-rgb) / 0) 60%),
+    linear-gradient(to bottom, rgb(var(--scrim-rgb) / .42), rgb(var(--scrim-rgb) / 0) calc(var(--header-h) + 4rem)),
+    linear-gradient(to top, rgb(var(--scrim-rgb) / .35), rgb(var(--scrim-rgb) / 0) 9rem);
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.home-hero__img,
+.home-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-focus, 50% 42%);
+}
+
+.home-hero__video {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-standard);
+}
+
+.home-hero__video.is-playing {
+  opacity: 1;
+}
+
+/* ── The words: one column on the left ───────────────────────────────────── */
+.home-hero__body {
+  display: grid;
+  justify-items: start;
+  width: min(100%, 36rem);
+}
+
+.home-hero__mark {
+  width: clamp(5.5rem, 4.75rem + 2vw, 7rem);
+  height: auto;
+  aspect-ratio: 2142 / 858;
+  margin-bottom: clamp(1rem, 0.25rem + 2.5vh, 2rem);
+  color: var(--mark-cream);
+  fill: currentColor;
+}
+
+.home-hero__title {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-serif);
+  /* Very large, yet short screens keep the whole column above the horizon. */
+  font-size: var(--fs-6xl);
+  font-size: min(var(--fs-6xl), 12.5vh);
+  font-size: min(var(--fs-6xl), 12.5svh);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.home-hero__lead {
+  margin: clamp(0.85rem, 0.25rem + 2vh, 1.5rem) 0 0;
+  color: inherit;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+}
+
+.home-hero__actions {
+  margin-top: clamp(1.25rem, 0.5rem + 2.5vh, 2.25rem);
+}
+
+.home-hero__countdown {
+  margin-top: clamp(1.5rem, 0.5rem + 3vh, 2.5rem);
+}
+
+/* The season, when a holiday page is promoted (js/pages/home/home.js). */
+.home-hero__season {
+  margin: 0.75rem 0 0;
+}
+
+.home-hero__season a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--night-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 232 210 / .5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard);
+}
+
+.home-hero__season a:hover {
+  color: var(--night-ink);
+  text-decoration-color: currentColor;
+}
+
+.home-hero__season a:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.home-hero__season .season-glyph {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ── La veta: the page meets the video along the gold horizon ────────────── */
+.home-hero__veta {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: var(--veta-h);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.home-hero__ground {
+  fill: var(--color-bg-light);
+}
+
+/* When this year's invitation follows (js/components/annual-invite.js), the
+   ground under the horizon is its night, not the page. */
+.home-hero:has(+ .invite:not([hidden])) .home-hero__ground {
+  fill: var(--color-night);
+}
+
+.home-hero__line {
+  fill: none;
+  stroke: var(--seam);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ── The entrance (motion only) ──────────────────────────────────────────── */
+html.motion .home-hero :is(.home-hero__mark, .home-hero__lead, .home-hero__actions, .home-hero__countdown, .home-hero__season) {
+  opacity: 0;
+}
+
+html.motion .home-hero:has(.home-hero__title.is-in) :is(.home-hero__mark, .home-hero__lead, .home-hero__actions, .home-hero__countdown, .home-hero__season) {
+  opacity: 1;
+  transition: opacity var(--dur-reveal) var(--ease-standard);
+}
+
+html.motion .home-hero:has(.home-hero__title.is-in) .home-hero__lead {
+  transition-delay: 450ms;
+}
+
+html.motion .home-hero:has(.home-hero__title.is-in) .home-hero__actions {
+  transition-delay: 600ms;
+}
+
+html.motion .home-hero:has(.home-hero__title.is-in) :is(.home-hero__countdown, .home-hero__season) {
+  transition-delay: 800ms;
+}
+
+html.motion .home-hero__line {
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.1;
+}
+
+html.motion .home-hero:has(.home-hero__title.is-in) .home-hero__line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2400ms var(--ease-in-out) 300ms;
+}
+
+/* Failsafe: motion.js never ran — show it all. */
+html.motion:not(.motion-ok) .home-hero :is(.home-hero__mark, .home-hero__lead, .home-hero__actions, .home-hero__countdown, .home-hero__season) {
+  animation: ird-show 0s 3s forwards;
+}
+
+html.motion:not(.motion-ok) .home-hero__line {
+  animation: home-hero-draw 0s 3s forwards;
+}
+
+@keyframes home-hero-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@supports not selector(:has(*)) {
+  html.motion .home-hero :is(.home-hero__mark, .home-hero__lead, .home-hero__actions, .home-hero__countdown, .home-hero__season) {
+    opacity: 1;
+  }
+
+  html.motion .home-hero__line {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__video {
+    display: none;
+  }
+
+  html.motion .home-hero :is(.home-hero__mark, .home-hero__lead, .home-hero__actions, .home-hero__countdown, .home-hero__season) {
+    opacity: 1;
+  }
+
+  html.motion .home-hero__line {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Tablets and phones: the column sits low, above the horizon ──────────── */
+@media (max-width: 768px) {
+  .home-hero {
+    align-items: end;
+    padding-bottom: calc(var(--veta-h) + 1.75rem);
+  }
+
+  .home-hero::before {
+    background:
+      linear-gradient(to top, rgb(var(--scrim-rgb) / .82), rgb(var(--scrim-rgb) / .6) 40%, rgb(var(--scrim-rgb) / 0) 78%),
+      linear-gradient(to bottom, rgb(var(--scrim-rgb) / .42), rgb(var(--scrim-rgb) / 0) calc(var(--header-h) + 4rem));
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero__actions .ird-btn {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,129 @@
+/* ============================================================================
+ * components/page-hero.css — how every inner page opens: el umbral (D-042)
+ * The mark as a page: the photo stands in an arch-topped window (the door of
+ * the mark) on «la veta», the gold horizon that runs edge to edge. The title,
+ * lead and actions sit on the page beside it, never on the photo.
+ * Phones: the text first, then the window.
+ * <section class="page-hero" data-hero>
+ *   <div class="page-hero__media"><img class="page-hero__img" …></div>
+ *   <div class="page-hero__body container"> label? h1.page-hero__title
+ *     p.page-hero__lead .actions? </div></section>
+ * --plain: no photo (hubs, tools, legal) — the text over the horizon only.
+ * Per page: style="--hero-focus: 50% 30%" moves the photo inside the window.
+ * ========================================================================== */
+.page-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-areas: "body media";
+  align-items: end;
+  column-gap: clamp(2rem, 1rem + 4vw, 6rem);
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 0.5rem + 3vw, 3.5rem));
+  padding-inline: max(var(--gutter), (100% - var(--container)) / 2);
+  /* The window's foot meets the middle of the horizon line below it. */
+  padding-bottom: 0.75rem;
+  color: var(--color-text);
+  isolation: isolate;
+}
+
+/* «La veta»: the horizon the window stands on, from edge to edge. */
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 1.5rem;
+  background-color: var(--seam);
+  -webkit-mask: var(--horizon-mask) center / 100% 100% no-repeat;
+  mask: var(--horizon-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+  --horizon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 13.5C110 7 220 6.5 330 11.5S560 18.5 690 13S930 6 1050 9.5S1170 14.5 1200 12.5' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.page-hero__media {
+  grid-area: media;
+  justify-self: end;
+  position: relative;
+  width: min(100%, 26rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-arch);
+  background-color: var(--color-surface);
+}
+
+.page-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-focus, 50% 40%);
+}
+
+.page-hero .page-hero__body {
+  grid-area: body;
+  width: auto;
+  margin: 0;
+  padding-block: 0 clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+}
+
+.page-hero__label,
+.page-hero .label {
+  color: var(--color-muted);
+}
+
+.page-hero__title,
+.page-hero .hero__page-title {
+  max-width: 15ch;
+  margin: 0;
+  color: inherit;
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.page-hero__lead,
+.page-hero .hero__page-subtitle {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.page-hero .actions {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+
+/* No photo: one column, the horizon under the text. */
+.page-hero--plain {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "body";
+}
+
+@media (max-width: 768px) {
+  .page-hero:not(.page-hero--plain) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "body" "media";
+  }
+
+  .page-hero:not(.page-hero--plain) .page-hero__body {
+    padding-bottom: 2rem;
+  }
+
+  .page-hero__media {
+    width: min(84%, 22rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero__title,
+  .page-hero .hero__page-title {
+    max-width: none;
+  }
+}

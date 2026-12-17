@@ -1,0 +1,395 @@
+/* ============================================================================
+ * css/pages/admin/tokens.css — the admin's brand layer (D-043)
+ * ----------------------------------------------------------------------------
+ * Linked by admin/index.html right after css/admin-base.css (the frozen
+ * pre-redesign bundle). It re-points every token the admin consumes to the
+ * «Amar hasta restaurar» palette (D-042), in light and dark, with the same
+ * three blocks as css/tokens/colors.css so the account page's Apariencia
+ * override (<html data-theme>) keeps working:
+ *   :root                                                   light (and forced light)
+ *   @media dark → :root:not([data-theme="light"]):not(...)  system dark
+ *   :root[data-theme="dark"]                                forced dark
+ * Both dark blocks must list the same tokens: admin-base.css has its own
+ * dark blocks at the same specificity, so a token missing here falls back to
+ * the old palette in dark mode.
+ *
+ * ADMIN-ONLY RULE: --color-dark and --color-white are a reversing PAIR here.
+ * Every admin file paints panels with --color-white and ink/fills with
+ * --color-dark, so both flip together: panel light→dark, ink dark→light, and
+ * an ink fill (--color-dark) with --color-white text stays readable in both
+ * themes. Pair them only with each other or with other reversing tokens —
+ * never with a literal (#fff, rgba(255,255,255,…)) or a fixed dark fill.
+ *
+ * Gold is reserved: --cta-fill (the one primary button per view), --seam /
+ * --seam-on-night (la veta). --color-secondary is the quiet teal accent.
+ * ========================================================================== */
+
+/* Same self-hosted faces as css/base/fonts.css (admin-base.css has none). */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  size-adjust: 96%;
+  ascent-override: 95%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ── Brand (same values as css/tokens/colors.css) ── */
+  --color-paper: #EEF0EA;
+  --color-surface: #FAFBF8;
+  --color-vellum: #F4E8D2;
+  --color-text: #1F3A42;
+  --color-muted: #56605F;
+  --color-link: #2D4E57;
+  --color-hairline: rgb(31 58 66 / .14);
+  --color-band: #2D4E57;
+  --band-ink: #F4E8D2;
+  --band-muted: #C9D6DA;
+  --color-night: #10262C;
+  --night-ink: #F4E8D2;
+  --night-muted: #B9C9CC;
+  --night-gold: #E2C08F;
+  --gold-ink: #835A22;
+  --seam: #B07A35;
+  --seam-on-night: #C89858;
+  --cta-fill: #C89858;
+  --cta-ink: #241A10;
+  --cta-fill-hover: #E4BC80;
+  --cta-edge: #835A22;
+  --mark-cream: #F4E8D2;
+  --shadow-ink: 16 38 44;
+  --static-white: #FFFFFF;
+
+  /* ── Legacy names the admin CSS speaks ── */
+  --color-dark: #1F3A42;           /* ink, and the quiet solid fill */
+  --color-white: #FAFBF8;          /* panel, and the ink on a --color-dark fill */
+  --color-bg-light: #EEF0EA;       /* the page */
+  --mobile-menu-bg: #10262C;
+  --color-secondary: #2D4E57;      /* quiet accent (was gold, then slate) */
+  --color-info: #2D4E57;
+  --color-accent: #2D4E57;
+  --gold-bright: #B07A35;          /* decorative only */
+  --color-danger: #B42318;
+  --color-success: #1B6E3E;
+  --color-warn: #9A5B0A;
+
+  /* Gray = ink mixed into the panel, faint → strong. 0–50 are fills and
+     hairlines, 60–100 stronger edges, 110+ clear 3:1. Text is never gray:
+     dimmed text is --color-muted. */
+  --gray-0: #FAFBF8;
+  --gray-10: #F3F5F3;
+  --gray-20: #EEF0EE;
+  --gray-30: #E7EBE9;
+  --gray-40: #E0E4E2;
+  --gray-50: #D7DCDB;
+  --gray-60: #CAD1D0;
+  --gray-65: #C1C9C9;
+  --gray-70: #B8C1C1;
+  --gray-80: #ABB6B6;
+  --gray-90: #9EAAAC;
+  --gray-100: #919EA1;
+  --gray-110: #849396;
+  --gray-120: #77878B;
+  --gray-130: #697C80;
+  --gray-140: #5C7075;
+  --gray-150: #4F646A;
+  --gray-160: #42595F;
+
+  /* Category chips: fill + ink, always used as a pair. */
+  --cat-servicio: #e0f0ef;
+  --cat-servicio-t: #1e6b61;
+  --cat-estudio: #e3eaf8;
+  --cat-estudio-t: #2a4a9e;
+  --cat-oracion: #ede8f5;
+  --cat-oracion-t: #5c3d9c;
+  --cat-evangelizacion: #fef0e0;
+  --cat-evangelizacion-t: #a05a10;
+  --cat-especial: #fde8ea;
+  --cat-especial-t: #b02030;
+  --cat-otro: #f0f0f0;
+  --cat-otro-t: #555555;
+
+  /* ── Admin semantics (adm-) ── */
+  --adm-field: #FFFFFF;            /* inside of inputs, selects, textareas */
+  --adm-edge: #768789;             /* control boundary: ≥ 3:1 on field, panel and page */
+  --adm-focus: #1F3A42;            /* focus ring */
+  --adm-hover: #EFF1EF;            /* ink 5% on the panel */
+  --adm-active: #E8ECE9;           /* ink 8% on the panel: the current item */
+  --adm-tint: rgb(127 127 127 / .12);
+  --adm-danger-tint: #F4E8E4;
+  --adm-success-tint: #E6EEE7;
+  --adm-warn-tint: #F1EDE3;
+
+  /* ── Type (same as css/tokens/typography.css) ── */
+  --font-sans: "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+  --font-base: var(--font-sans);
+  --font-Geist: var(--font-sans);
+  --font-Signika: var(--font-sans);
+  --font-Lexend: var(--font-sans);
+  --font-lexend: var(--font-sans);
+  --font-DM-Sans: var(--font-sans);
+  --font-Helvetica-Neue: var(--font-sans);
+  --font-Carattere: var(--font-serif);
+
+  --fs-xxs: clamp(0.625rem, 0.576rem + 0.217vw, 0.75rem);
+  --fs-xs: clamp(0.75rem, 0.701rem + 0.217vw, 0.875rem);
+  --fs-sm: clamp(0.875rem, 0.826rem + 0.217vw, 1rem);
+  --fs-base: clamp(1rem, 0.951rem + 0.217vw, 1.125rem);
+  --fs-md: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.304rem + 0.87vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.804rem + 0.87vw, 2.5rem);
+  --fs-3xl: clamp(2.5rem, 2.304rem + 0.87vw, 3rem);
+  --fs-4xl: clamp(3rem, 2.609rem + 1.739vw, 4rem);
+  --fs-btn: clamp(0.9375rem, 0.889rem + 0.217vw, 1.0625rem);
+  --lh-display: 1;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+  --tracking-display: -0.03em;
+  --tracking-tight: -0.015em;
+  --tracking-label: 0.02em;
+  --measure: 66ch;
+
+  /* ── Shadows (same as css/tokens/shadows.css; darken in dark mode) ── */
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-ink) / .12);
+  --shadow-md: 0 4px 12px -2px rgb(var(--shadow-ink) / .16);
+  --shadow-lg: 0 12px 32px -8px rgb(var(--shadow-ink) / .24);
+  --shadow-soft: 0 30px 60px -40px rgb(var(--shadow-ink) / .45);
+  --shadow-float: 0 40px 80px -30px rgb(var(--shadow-ink) / .55);
+  --btn-shadow: var(--shadow-sm);
+  --image-shadow: var(--shadow-md);
+  --container-shadow: var(--shadow-lg);
+  --dark-theme-shadow: var(--shadow-lg);
+
+  /* ── Motion and shape (same as css/tokens/motion.css, radius.css) ── */
+  --ease-standard: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 300ms;
+  --radius-2xl: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: .01ms;
+    --dur-base: .01ms;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --color-paper: #0E1D21;
+    --color-surface: #16292E;
+    --color-vellum: #1D3137;
+    --color-text: #F1E9DC;
+    --color-muted: #B3A898;
+    --color-link: #8FC1CF;
+    --color-hairline: rgb(241 233 220 / .12);
+    --color-band: #1D333B;
+    --band-ink: #F4E8D2;
+    --band-muted: #C9D6DA;
+    --color-night: #08171B;
+    --night-ink: #F4E8D2;
+    --night-muted: #B9C9CC;
+    --night-gold: #E2C08F;
+    --gold-ink: #D9AB66;
+    --seam: #C89858;
+    --seam-on-night: #C89858;
+    --cta-fill: #D9AB66;
+    --cta-ink: #241A10;
+    --cta-fill-hover: #E4BC80;
+    --cta-edge: transparent;
+    --mark-cream: #F4E8D2;
+    --shadow-ink: 0 0 0;
+
+    --color-dark: #F1E9DC;
+    --color-white: #16292E;
+    /* admin-base.css marks this one !important in its system-dark block. */
+    --color-bg-light: #0E1D21 !important;
+    --mobile-menu-bg: #08171B;
+    --color-secondary: #8FC1CF;
+    --color-info: #8FC1CF;
+    --color-accent: #8FC1CF;
+    --gold-bright: #C89858;
+    --color-danger: #F97066;
+    --color-success: #4ADE80;
+    --color-warn: #F2B544;
+
+    --gray-0: #16292E;
+    --gray-10: #1D2F33;
+    --gray-20: #223438;
+    --gray-30: #29393D;
+    --gray-40: #304043;
+    --gray-50: #39484A;
+    --gray-60: #465354;
+    --gray-65: #4F5B5B;
+    --gray-70: #586362;
+    --gray-80: #656E6D;
+    --gray-90: #727A77;
+    --gray-100: #7F8582;
+    --gray-110: #8C918C;
+    --gray-120: #999C96;
+    --gray-130: #A7A8A1;
+    --gray-140: #B4B3AB;
+    --gray-150: #C1BFB6;
+    --gray-160: #CECAC0;
+
+    --cat-servicio: #183D3D;
+    --cat-servicio-t: #C9E0DE;
+    --cat-estudio: #1C3350;
+    --cat-estudio-t: #CDD7ED;
+    --cat-oracion: #2B2F4F;
+    --cat-oracion-t: #DCD3EA;
+    --cat-evangelizacion: #3F3825;
+    --cat-evangelizacion-t: #F3DEC7;
+    --cat-especial: #44262F;
+    --cat-especial-t: #F4D0D4;
+    --cat-otro: #29363A;
+    --cat-otro-t: #DDDDDD;
+
+    --adm-field: #102428;
+    --adm-edge: #6F8183;
+    --adm-focus: #F1E9DC;
+    --adm-hover: #233538;
+    --adm-active: #2C3C3F;
+    --adm-danger-tint: #313235;
+    --adm-success-tint: #1D4239;
+    --adm-warn-tint: #353D31;
+
+    --btn-shadow: var(--shadow-sm);
+    --image-shadow: var(--shadow-md);
+    --container-shadow: var(--shadow-lg);
+    --dark-theme-shadow: var(--shadow-lg);
+  }
+}
+
+/* Forced dark (Apariencia → Oscuro). Keep in step with the block above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0E1D21;
+  --color-surface: #16292E;
+  --color-vellum: #1D3137;
+  --color-text: #F1E9DC;
+  --color-muted: #B3A898;
+  --color-link: #8FC1CF;
+  --color-hairline: rgb(241 233 220 / .12);
+  --color-band: #1D333B;
+  --band-ink: #F4E8D2;
+  --band-muted: #C9D6DA;
+  --color-night: #08171B;
+  --night-ink: #F4E8D2;
+  --night-muted: #B9C9CC;
+  --night-gold: #E2C08F;
+  --gold-ink: #D9AB66;
+  --seam: #C89858;
+  --seam-on-night: #C89858;
+  --cta-fill: #D9AB66;
+  --cta-ink: #241A10;
+  --cta-fill-hover: #E4BC80;
+  --cta-edge: transparent;
+  --mark-cream: #F4E8D2;
+  --shadow-ink: 0 0 0;
+
+  --color-dark: #F1E9DC;
+  --color-white: #16292E;
+  --color-bg-light: #0E1D21;
+  --mobile-menu-bg: #08171B;
+  --color-secondary: #8FC1CF;
+  --color-info: #8FC1CF;
+  --color-accent: #8FC1CF;
+  --gold-bright: #C89858;
+  --color-danger: #F97066;
+  --color-success: #4ADE80;
+  --color-warn: #F2B544;
+
+  --gray-0: #16292E;
+  --gray-10: #1D2F33;
+  --gray-20: #223438;
+  --gray-30: #29393D;
+  --gray-40: #304043;
+  --gray-50: #39484A;
+  --gray-60: #465354;
+  --gray-65: #4F5B5B;
+  --gray-70: #586362;
+  --gray-80: #656E6D;
+  --gray-90: #727A77;
+  --gray-100: #7F8582;
+  --gray-110: #8C918C;
+  --gray-120: #999C96;
+  --gray-130: #A7A8A1;
+  --gray-140: #B4B3AB;
+  --gray-150: #C1BFB6;
+  --gray-160: #CECAC0;
+
+  --cat-servicio: #183D3D;
+  --cat-servicio-t: #C9E0DE;
+  --cat-estudio: #1C3350;
+  --cat-estudio-t: #CDD7ED;
+  --cat-oracion: #2B2F4F;
+  --cat-oracion-t: #DCD3EA;
+  --cat-evangelizacion: #3F3825;
+  --cat-evangelizacion-t: #F3DEC7;
+  --cat-especial: #44262F;
+  --cat-especial-t: #F4D0D4;
+  --cat-otro: #29363A;
+  --cat-otro-t: #DDDDDD;
+
+  --adm-field: #102428;
+  --adm-edge: #6F8183;
+  --adm-focus: #F1E9DC;
+  --adm-hover: #233538;
+  --adm-active: #2C3C3F;
+  --adm-danger-tint: #313235;
+  --adm-success-tint: #1D4239;
+  --adm-warn-tint: #353D31;
+
+  --btn-shadow: var(--shadow-sm);
+  --image-shadow: var(--shadow-md);
+  --container-shadow: var(--shadow-lg);
+  --dark-theme-shadow: var(--shadow-lg);
+}

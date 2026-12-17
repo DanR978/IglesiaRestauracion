@@ -1,0 +1,58 @@
+/* ============================================================================
+ * components/closing-cta.css — every page ends with one invitation (D-042)
+ * A heritage-teal band right above the night footer: a whole statement in
+ * Newsreader, one primary action, the seam ending under it.
+ * ========================================================================== */
+.closing-cta {
+  padding-block: var(--space-section);
+  background-color: var(--color-band);
+  color: var(--band-ink);
+  --color-text: var(--band-ink);
+  --color-muted: var(--band-muted);
+  --seam: var(--seam-on-night);
+}
+
+.closing-cta__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 1rem + 4vw, 6rem);
+}
+
+.closing-cta__statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-medium);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.closing-cta__body {
+  margin: 0 0 1.5rem;
+  color: var(--band-muted);
+  font-size: var(--fs-md);
+}
+
+.closing-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.closing-cta__action {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.closing-cta .seam {
+  margin-block: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .closing-cta__inner {
+    grid-template-columns: 1fr;
+  }
+}

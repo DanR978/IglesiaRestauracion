@@ -1,0 +1,775 @@
+/* ============================================================================
+ * scripts/discipulado/cuaderno.css — the printed study workbook (D-042)
+ * The brand on paper: Geist is the church speaking, Newsreader the Word and
+ * whole statements. The church's green (the footer and menu, #10262C)
+ * carries the structure: day tiles, numerals, panels. Gold is kept for la
+ * veta (the horizon under each day) and scripture references. White paper so it prints
+ * cheaply; tints only for the scripture plate (vellum) and the panels
+ * (limestone). Light-theme brand values, inlined: a PDF has no dark mode.
+ * Composed and rendered by build-pdfs.mjs; no site page links it.
+ * ========================================================================== */
+@font-face {
+  font-family: "Geist";
+  font-weight: 400 700;
+  src: url("/fonts/geist/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-weight: 400 700;
+  src: url("/fonts/geist/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400 600;
+  src: url("/fonts/newsreader/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400 600;
+  src: url("/fonts/newsreader/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --ink: #1F3A42;            /* body ink */
+  --green: #10262C;          /* the church's green: the footer and menu colour */
+  --green-line: rgb(16 38 44 / .35);
+  --cream: #F4E8D2;          /* ink on green */
+  --cream-muted: #B9C9CC;
+  --muted: #56605F;
+  --gold-ink: #835A22;
+  --seam: #B07A35;
+  --vellum: #F4E8D2;
+  --limestone: #EEF0EA;
+  --hairline: rgb(31 58 66 / .2);
+  --sans: "Geist", Arial, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --gutter: 26pt;
+  /* La veta: the same horizon path as the site hero, stroked in --seam. */
+  --veta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 13.5C110 7 220 6.5 330 11.5S560 18.5 690 13S930 6 1050 9.5S1170 14.5 1200 12.5' fill='none' stroke='%23B07A35' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Margin boxes can't read custom properties, so their values are literal.
+   The top-right label is set per document by build-pdfs.mjs. */
+@page {
+  size: letter;
+  margin: 0.95in 0.85in 0.8in;
+
+  @top-left {
+    content: "Iglesia Restauración Divina";
+    vertical-align: bottom;
+    padding-bottom: 16pt;
+    color: #1F3A42;
+    font-family: "Geist", Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+
+  @top-right {
+    vertical-align: bottom;
+    padding-bottom: 16pt;
+    color: #56605F;
+    font-family: "Geist", Arial, sans-serif;
+    font-size: 7.5pt;
+  }
+
+  @bottom-left {
+    content: "irdlex.org";
+    vertical-align: top;
+    padding-top: 18pt;
+    color: #56605F;
+    font-family: "Geist", Arial, sans-serif;
+    font-size: 7.5pt;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    vertical-align: top;
+    padding-top: 18pt;
+    color: #56605F;
+    font-family: "Geist", Arial, sans-serif;
+    font-size: 7.5pt;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The first page carries the letterhead instead of the running header. */
+@page :first {
+  margin-top: 0.6in;
+
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+}
+
+p {
+  margin: 0 0 5pt;
+  orphans: 2;
+  widows: 2;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+strong {
+  font-weight: 650;
+}
+
+cite {
+  color: var(--gold-ink);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── Letterhead (page 1) ─────────────────────────────────────────────────── */
+.membrete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24pt;
+}
+
+.membrete__marca {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  color: var(--ink);
+}
+
+.membrete__marca svg {
+  width: auto;
+  height: 22pt;
+  fill: currentColor;
+}
+
+.membrete__nombre {
+  font-size: 9.5pt;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.membrete__pre {
+  display: block;
+  font-size: 7.5pt;
+  font-weight: 400;
+  opacity: .8;
+}
+
+.membrete__serie {
+  margin: 0;
+  color: var(--muted);
+  font-size: 8pt;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.membrete__serie strong {
+  display: block;
+  color: var(--ink);
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+
+.membrete__veta {
+  display: block;
+  width: 100%;
+  height: 12pt;
+  margin: 10pt 0 0;
+  background: var(--veta) center / 100% 100% no-repeat;
+}
+
+/* ── Titles ──────────────────────────────────────────────────────────────── */
+.portada {
+  margin: 30pt 0 26pt;
+}
+
+.titulo,
+.semana {
+  font-size: 34pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.subtitulo {
+  margin: 10pt 0 0;
+  font-family: var(--serif);
+  font-size: 17pt;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.subtitulo--cita {
+  font-family: var(--sans);
+  font-size: 11pt;
+  letter-spacing: 0.06em;
+}
+
+.semana {
+  break-before: page;
+  margin-bottom: 26pt;
+}
+
+/* ── Days: a green numeral tile on the gold horizon, each on its own page ─ */
+.dia {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 18pt;
+  margin: 0 0 18pt;
+  break-before: page;
+}
+
+/* The tile is a grid item behind the label and numeral (no positioning, so
+   the text keeps its reading order in the PDF). */
+.dia::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  border-radius: 8pt;
+  background: var(--green);
+}
+
+.portada + .dia,
+.semana + .dia {
+  break-before: auto;
+}
+
+.dia__palabra {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 50pt;
+  padding: 8pt 10pt 0;
+  color: var(--cream-muted);
+  font-size: 7.5pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.dia__num {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 7pt 10pt 10pt;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 36pt;
+  font-weight: 400;
+  line-height: 0.75;
+  text-align: center;
+  font-variant-numeric: lining-nums;
+}
+
+.dia::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  height: 12pt;
+  background: var(--veta) center / 100% 100% no-repeat;
+}
+
+/* ── Section headings: the lettered principles / marks ───────────────────── */
+.seccion {
+  display: flex;
+  align-items: baseline;
+  gap: 8pt;
+  margin: 18pt 0 8pt;
+  font-size: 14pt;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.dia + .seccion {
+  margin-top: 0;
+}
+
+.letra {
+  flex: none;
+  min-width: 18pt;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 16pt;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.subtema {
+  margin: 16pt 0 8pt;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.enfasis {
+  font-weight: 650;
+}
+
+/* A lead-in never ends a page apart from what it introduces. */
+.lea,
+.citas-linea,
+.memoriza,
+p:has(+ .preguntas) {
+  break-after: avoid;
+}
+
+.preguntas + .ora {
+  break-before: avoid;
+}
+
+/* ── Reading cues and reference lists ────────────────────────────────────── */
+.lea {
+  margin-top: 10pt;
+  font-weight: 500;
+}
+
+.citas-linea {
+  margin: -2pt 0 7pt;
+}
+
+.lea + .citas-linea {
+  margin-top: -3pt;
+}
+
+.citas-linea--clave {
+  font-size: 13pt;
+}
+
+.citas {
+  display: grid;
+  gap: 2pt;
+  margin: 4pt 0 2pt;
+}
+
+.citas--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16pt;
+}
+
+/* ── Questions: gold serif numerals in a hanging column ─────────────────── */
+/* Markers hang by negative margin, never by positioning: a positioned box is
+   painted after the text around it, which scrambles the PDF's reading order
+   (copy-paste, text extraction). */
+.preguntas {
+  margin: 6pt 0 10pt;
+  padding: 0;
+  list-style: none;
+}
+
+.preguntas > li {
+  margin: 0 0 5.5pt;
+  padding-left: var(--gutter);
+  break-inside: avoid;
+}
+
+.preguntas .n {
+  display: inline-block;
+  width: calc(var(--gutter) - 6pt);
+  margin: 0 6pt 0 calc(-1 * var(--gutter));
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 11.5pt;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sigue {
+  margin: 2pt 0 0;
+}
+
+.testimonio {
+  display: grid;
+  gap: 3pt;
+  margin-top: 4pt;
+}
+
+.testimonio p {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ── Dashed lists ────────────────────────────────────────────────────────── */
+.guiones {
+  margin: 3pt 0 8pt;
+  padding: 0;
+  list-style: none;
+}
+
+.guiones > li {
+  margin: 0 0 2pt;
+  padding-left: 13pt;
+}
+
+.guiones > li::before {
+  content: "";
+  display: inline-block;
+  width: 6pt;
+  margin: 0 5pt 0 -11pt;
+  border-top: 1pt solid var(--green);
+  vertical-align: 0.3em;
+}
+
+.guiones--enfasis > li {
+  font-weight: 600;
+}
+
+/* A triad (mind / heart / will) side by side, so the three lists line up. */
+.guiones--3,
+.guiones--4 {
+  display: grid;
+  gap: 6pt;
+  margin: 4pt 0 10pt;
+}
+
+.guiones--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guiones--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.guiones--3 > li,
+.guiones--4 > li {
+  margin: 0;
+  padding: 6pt 8pt 6pt 9pt;
+  border-left: 1pt solid var(--hairline);
+}
+
+.guiones--3 > li::before,
+.guiones--4 > li::before {
+  content: none;
+}
+
+/* ── Choices (tick one) and the four-up rows ─────────────────────────────── */
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4pt 18pt;
+  margin: 5pt 0 2pt;
+  padding: 0;
+  list-style: none;
+}
+
+.opciones > li {
+  padding-left: 15pt;
+}
+
+.opciones > li::before {
+  content: "";
+  display: inline-block;
+  width: 8.5pt;
+  height: 8.5pt;
+  margin: 0 6.5pt 0 -15pt;
+  border: 0.9pt solid var(--ink);
+  border-radius: 2pt;
+  vertical-align: -0.08em;
+}
+
+.opciones__ancha {
+  grid-column: 1 / -1;
+}
+
+.cuatro {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 8pt 0 10pt;
+  padding: 0;
+  border: 1pt solid var(--hairline);
+  border-radius: 8pt;
+  list-style: none;
+  break-inside: avoid;
+}
+
+.cuatro > li {
+  padding: 8pt 6pt;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.cuatro > li + li {
+  border-left: 1pt solid var(--hairline);
+}
+
+/* Room under each word for the pen. */
+.cuatro--subrayar > li {
+  padding-bottom: 14pt;
+  font-weight: 500;
+}
+
+/* ── Fill-ins: matching, ticking, completing ─────────────────────────────── */
+/* A blank keeps the punctuation that follows it on its line. */
+.junto {
+  white-space: nowrap;
+}
+
+.linea {
+  display: inline-block;
+  width: calc(var(--n) * 0.5em);
+  min-width: 1.6em;
+  height: 0.9em;
+  border-bottom: 0.8pt solid var(--ink);
+  vertical-align: baseline;
+}
+
+.relacionar {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4pt 28pt;
+  margin: 6pt 0 2pt;
+  break-inside: avoid;
+}
+
+.relacionar p {
+  margin: 0;
+}
+
+.marcar {
+  margin: 5pt 0 2pt;
+  padding: 0;
+  list-style: none;
+}
+
+.marcar > li {
+  margin: 0 0 3pt;
+}
+
+.completar {
+  margin: 8pt 0 4pt;
+  font-size: 11pt;
+  line-height: 2.1;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.completar p {
+  margin: 0 0 4pt;
+  text-wrap: balance;
+}
+
+.llenar {
+  margin: 4pt 0 0;
+  color: var(--muted);
+}
+
+/* ── The Bible chart (fill in the books) ─────────────────────────────────── */
+.cuadro {
+  margin: 8pt 0 4pt;
+  break-inside: avoid;
+}
+
+.cuadro__titulo {
+  margin: 8pt 0 4pt;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cuadro__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5pt;
+}
+
+.cuadro__celda {
+  /* Writing room grows with the number of books to list. */
+  min-height: calc(16pt + min(var(--libros), 8) * 4.5pt);
+  padding: 5pt 8pt;
+  border: 1pt solid var(--hairline);
+  border-radius: 6pt;
+  font-weight: 500;
+}
+
+/* ── Scripture plate, statements, panels ─────────────────────────────────── */
+.escritura {
+  margin: 12pt 0;
+  padding: 14pt 18pt;
+  border-radius: 10pt;
+  background: var(--vellum);
+  break-inside: avoid;
+}
+
+.escritura p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 13pt;
+  line-height: 1.42;
+}
+
+.escritura p + p {
+  margin-top: 10pt;
+}
+
+.escritura cite {
+  display: block;
+  margin-bottom: 1pt;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+}
+
+.declaracion {
+  max-width: 31em;
+  margin: 14pt auto;
+  font-family: var(--serif);
+  font-size: 13.5pt;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+  break-inside: avoid;
+}
+
+.declaracion::after {
+  content: "";
+  display: block;
+  width: 60pt;
+  height: 8pt;
+  margin: 8pt auto 0;
+  background: var(--veta) center / 100% 100% no-repeat;
+}
+
+.clave {
+  margin: 12pt 0;
+  padding: 16pt 18pt 12pt;
+  border-radius: 10pt;
+  background: var(--green);
+  color: var(--cream);
+  text-align: center;
+  break-inside: avoid;
+}
+
+.clave__titulo {
+  margin-bottom: 6pt;
+  font-family: var(--serif);
+  font-size: 13.5pt;
+  line-height: 1.35;
+}
+
+.clave .guiones {
+  display: inline-block;
+  margin: 0;
+  text-align: left;
+}
+
+.clave .guiones > li::before {
+  border-top-color: var(--cream-muted);
+}
+
+.nota {
+  margin: 10pt 0;
+  padding: 12pt 16pt;
+  border-radius: 10pt;
+  background: var(--limestone);
+  break-inside: avoid;
+}
+
+.nota p {
+  margin: 0;
+}
+
+.ora {
+  margin: 8pt 0 12pt;
+  padding: 2pt 0 2pt 10pt;
+  border-left: 2pt solid var(--green);
+  color: var(--green);
+  font-weight: 500;
+}
+
+.memoriza {
+  margin: 10pt 0;
+  padding: 7pt 12pt;
+  border: 1pt solid var(--green-line);
+  border-radius: 8pt;
+  font-weight: 500;
+}
+
+.memoriza strong {
+  font-weight: 700;
+}
+
+/* «Tiempo con el maestro»: the quiet hour that closes a day. */
+.maestro {
+  margin: 14pt 0 10pt;
+  padding: 12pt 16pt 6pt;
+  border: 1pt solid var(--green-line);
+  border-radius: 10pt;
+  break-inside: avoid;
+}
+
+.maestro__lea {
+  margin-bottom: 4pt;
+}
+
+.maestro__titulo {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.maestro .preguntas {
+  margin-bottom: 6pt;
+}
+
+.maestro .ora {
+  margin-bottom: 8pt;
+}
+
+.guia {
+  margin: 12pt 0;
+  padding: 14pt 18pt 8pt;
+  border-radius: 10pt;
+  background: var(--limestone);
+  box-decoration-break: clone;
+}
+
+.guia__titulo {
+  margin-bottom: 8pt;
+  font-size: 13pt;
+  letter-spacing: -0.01em;
+}
+
+.guia .guiones--4 > li {
+  border-left-color: rgb(31 58 66 / .25);
+}
+
+.cierre {
+  margin-top: 16pt;
+  font-size: 12pt;
+  font-weight: 600;
+  text-align: center;
+}

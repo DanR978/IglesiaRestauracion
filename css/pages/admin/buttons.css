@@ -1,117 +1,216 @@
 /* admin/buttons.css
-   Button variants, icon buttons, row actions, badges. */
+   Buttons, icon buttons, badges and the toast (D-043).
+   .btn speaks the public .ird-btn language (css/components/buttons.css):
+     .btn--primary    the gold invitation — the ONE main action of a view
+     .btn--secondary  the ink solid (quiet emphasis)
+     .btn--ghost      the outline (cancel, back, secondary actions); also the
+                      look of a bare .btn
+     .btn--danger     destructive
+   Colours are reversing pairs, so every variant reads in light and dark. */
 
 /* ── Buttons ─────────────────────────────────────────── */
 .btn {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-text);
+  --btn-edge: var(--adm-edge);
+  --btn-bg-hover: var(--adm-tint);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: var(--radius-md);
-  border: none;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--btn-edge);
+  border-radius: var(--radius-full);
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
   font-family: inherit;
-  transition: filter 0.15s, transform 0.1s, box-shadow 0.15s, border-color 0.15s, color 0.15s;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
 }
 
-.btn:active   { transform: scale(0.97); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn--full    { width: 100%; }
+.btn:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+  color: var(--btn-ink);
+}
 
-.btn--primary    { background: var(--color-dark);   color: var(--color-white); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-.btn--secondary  { background: var(--color-secondary); color: var(--color-white); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-.btn--danger     { background: var(--color-danger);    color: var(--color-white); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+.btn:active:not(:disabled) { transform: scale(.98); }
 
-.btn--primary:hover,
-.btn--secondary:hover,
-.btn--danger:hover  { filter: brightness(1.08); box-shadow: 0 3px 9px rgba(0, 0, 0, 0.16); }
+.btn:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
+}
 
-.btn--ghost        { background: var(--color-white); color: var(--color-muted); border: 1px solid var(--gray-50); }
-.btn--ghost:hover  { border-color: var(--color-dark); color: var(--color-dark); }
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.btn i { flex: none; font-size: 0.95em; }
+
+.btn--full { width: 100%; }
+
+.btn--primary {
+  --btn-bg: var(--cta-fill);
+  --btn-ink: var(--cta-ink);
+  --btn-edge: var(--cta-edge);
+  --btn-bg-hover: var(--cta-fill-hover);
+}
+
+.btn--secondary {
+  --btn-bg: var(--color-dark);
+  --btn-ink: var(--color-white);
+  --btn-edge: transparent;
+  --btn-bg-hover: var(--color-link);
+}
+
+/* Hover deepens the fill toward the ink, which raises contrast in both themes. */
+.btn--danger {
+  --btn-bg: var(--color-danger);
+  --btn-ink: var(--color-white);
+  --btn-edge: transparent;
+  --btn-bg-hover: color-mix(in srgb, var(--color-danger) 85%, var(--color-dark));
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-text);
+  --btn-edge: var(--adm-edge);
+  --btn-bg-hover: var(--adm-tint);
+}
+
+.btn--sm {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  font-size: var(--fs-xs);
+}
+
+@media (pointer: coarse) {
+  .btn--sm { min-height: 2.75rem; }
+}
 
 /* ── Icon buttons ────────────────────────────────────── */
 .row-actions {
   display: flex;
-  gap: 0.4rem;
   align-items: center;
+  gap: 0.4rem;
 }
 
 .icon-btn__admin {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--gray-50);
-  background: none;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: none;
+  font-size: var(--fs-xs);
   color: var(--color-muted);
-  transition: border-color 0.15s, color 0.15s;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 
-.icon-btn__admin:hover         { border-color: var(--color-dark); color: var(--color-dark); }
-.icon-btn__admin.warn:hover    { border-color: var(--color-warn);    color: var(--color-warn);    }
-.icon-btn__admin.success:hover { border-color: var(--color-success); color: var(--color-success); }
-.icon-btn__admin.danger:hover  { border-color: var(--color-danger);  color: var(--color-danger);  }
+.icon-btn__admin:hover         { border-color: var(--adm-edge); background-color: var(--adm-hover); color: var(--color-text); }
+.icon-btn__admin.warn:hover    { border-color: var(--color-warn);    background-color: var(--adm-warn-tint);    color: var(--color-warn); }
+.icon-btn__admin.success:hover { border-color: var(--color-success); background-color: var(--adm-success-tint); color: var(--color-success); }
+.icon-btn__admin.danger:hover  { border-color: var(--color-danger);  background-color: var(--adm-danger-tint);  color: var(--color-danger); }
 
-/* ── Category badge (admin table) ────────────────────── */
-.cat-badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.icon-btn__admin:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
 }
 
-/* ── Role badge (users tab) ──────────────────────────── */
+@media (pointer: coarse) {
+  .icon-btn__admin { width: 2.75rem; height: 2.75rem; }
+}
+
+/* ── Badges ──────────────────────────────────────────── */
+.cat-badge,
 .role-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 9px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-xxs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
-.role--admin    { background: var(--cat-evangelizacion, #fef0e0); color: var(--cat-evangelizacion-t, #a05a10); }
-.role--ministry { background: var(--cat-estudio, #e3eaf8);        color: var(--cat-estudio-t, #2a4a9e);        }
+/* Category fills (admin-base.css has fixed light ones plus an OS-dark block that
+   ignores the Apariencia override); these follow the token pairs instead. */
+.cat-badge.cat--servicio       { background-color: var(--cat-servicio);       color: var(--cat-servicio-t); }
+.cat-badge.cat--estudio        { background-color: var(--cat-estudio);        color: var(--cat-estudio-t); }
+.cat-badge.cat--oracion        { background-color: var(--cat-oracion);        color: var(--cat-oracion-t); }
+.cat-badge.cat--evangelizacion { background-color: var(--cat-evangelizacion); color: var(--cat-evangelizacion-t); }
+.cat-badge.cat--especial       { background-color: var(--cat-especial);       color: var(--cat-especial-t); }
+.cat-badge.cat--otro           { background-color: var(--cat-otro);           color: var(--cat-otro-t); }
+
+.role--admin    { background-color: var(--cat-evangelizacion); color: var(--cat-evangelizacion-t); }
+.role--ministry { background-color: var(--cat-estudio);        color: var(--cat-estudio-t); }
 
 /* ── Toast ───────────────────────────────────────────── */
 #toast {
   position: fixed;
-  bottom: 1.5rem;
   right: 1.5rem;
+  bottom: 1.5rem;
   z-index: var(--z-max);
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 0.5rem;
+  max-width: min(26rem, calc(100vw - 2rem));
 }
 
 .toast-item {
-  padding: 0.75rem 1.1rem;
-  border-radius: var(--radius-md);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--color-white);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-  animation: slideIn 0.25s ease;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  color: var(--color-white);
+  animation: adm-toast-in var(--dur-base) var(--ease-standard);
 }
 
-.toast-item--success { background: var(--color-success); }
-.toast-item--error   { background: var(--color-danger);  }
-.toast-item--info    { background: var(--color-dark);  }
+.toast-item i { flex: none; }
 
-@keyframes slideIn {
-  from { transform: translateX(100%); opacity: 0; }
-  to   { transform: translateX(0);    opacity: 1; }
+.toast-item--success { background-color: var(--color-success); }
+.toast-item--error   { background-color: var(--color-danger); }
+.toast-item--info    { background-color: var(--color-dark); }
+
+@keyframes adm-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 640px) {
+  #toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    align-items: stretch;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-item { animation: none; }
 }

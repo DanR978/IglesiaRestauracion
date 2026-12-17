@@ -1,0 +1,51 @@
+/* ============================================================================
+ * components/season-sky.css — the season in the air (D-043)
+ * The canvas js/app/season-sky.js draws snow, blossoms, leaves, fireflies…
+ * over the page: click-through, above content, below dialogs and the header.
+ * ========================================================================== */
+.season-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.season-sky[hidden] {
+  display: none;
+}
+
+/* Its pause control lives in the footer's bottom bar, styled like its links. */
+.site-footer__sky {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--night-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-footer__sky:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer__sky:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 2px;
+}
+
+.site-footer__sky[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-sky {
+    display: none;
+  }
+}

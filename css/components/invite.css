@@ -1,0 +1,235 @@
+/* ============================================================================
+ * components/invite.css — the invitation to this year's celebration (D-043)
+ * Behaviour: js/components/annual-invite.js fills <section class="invite"
+ * data-invite> when a yearly celebration is on the calendar within 30 days.
+ * A night band, not a card: the flyer (whole, square) beside the invitation;
+ * on phones the flyer shrinks to a thumbnail beside the details.
+ * ========================================================================== */
+.invite {
+  padding-block: var(--space-section-tight);
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
+}
+
+.invite[hidden] {
+  display: none;
+}
+
+.invite__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 5.5rem);
+}
+
+.invite__flyer {
+  justify-self: center;
+  width: min(100%, 26rem);
+  /* Flyers are designed square: shown whole, never cropped by the arch. */
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background-color: rgb(244 232 210 / .08);
+  display: grid;
+  place-items: center;
+}
+
+.invite__flyer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.invite__flyer > .season-glyph {
+  width: 30%;
+  height: auto;
+  color: var(--seam-on-night);
+}
+
+.invite__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--seam-on-night);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.invite__kicker .season-glyph {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.invite__title {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.invite__line {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: var(--night-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.invite__when {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+}
+
+.invite__when > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid rgb(244 232 210 / .16);
+}
+
+.invite__when > div:last-child {
+  border-bottom: 1px solid rgb(244 232 210 / .16);
+}
+
+.invite__when dt {
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+}
+
+.invite__when dd {
+  margin: 0;
+  font-weight: var(--fw-medium);
+}
+
+.invite__soon {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1em 0.6em;
+  border-radius: var(--radius-full);
+  background-color: var(--night-ink);
+  color: var(--color-night);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.invite__answer {
+  margin-top: 1.75rem;
+}
+
+.invite__ask,
+.invite__reply {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  line-height: 1.15;
+}
+
+.invite__reply:focus,
+.invite__ask:focus {
+  outline: none;
+}
+
+.invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.invite__small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin: 1rem 0 0;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+}
+
+.invite__small a,
+.invite__change {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--night-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.invite__change {
+  color: var(--night-muted);
+}
+
+@media (max-width: 768px) {
+  .invite__inner {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "kicker kicker"
+      "title title"
+      "line line"
+      "flyer when"
+      "answer answer";
+    align-items: start;
+    gap: 1.25rem 1rem;
+  }
+
+  .invite__body {
+    display: contents;
+  }
+
+  .invite__kicker { grid-area: kicker; }
+  .invite__title { grid-area: title; }
+  .invite__line { grid-area: line; }
+
+  .invite__title {
+    margin: 0;
+    font-size: var(--fs-3xl);
+  }
+
+  .invite__line {
+    margin-top: 0;
+  }
+
+  .invite__flyer {
+    grid-area: flyer;
+    width: 5.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+  }
+
+  .invite__when {
+    grid-area: when;
+    margin: 0;
+  }
+
+  .invite__when > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+    padding-block: 0.5rem;
+  }
+
+  .invite__answer {
+    grid-area: answer;
+    margin-top: 0;
+  }
+
+  .invite__actions .ird-btn {
+    flex: 1 1 auto;
+  }
+}

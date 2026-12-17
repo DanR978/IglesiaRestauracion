@@ -60,6 +60,12 @@ jobs:
       - name: Inline shared HTML fragments
         run: node scripts/inline-includes.mjs
 
+      # Stamp /css/style.css?v=<hash> on every public page AFTER the generators
+      # (build-heads writes the bare URL), so fresh HTML never pairs with a
+      # 10-minute-old cached stylesheet. The admin keeps its own frozen file.
+      - name: Version the stylesheet URL
+        run: node scripts/version-assets.mjs
+
       # Build the SvelteKit rewrite and merge it into the SAME Pages artifact
       # under /app/ (MIGRATION.md D-008: one artifact, custom domain). The
       # legacy site at the root is untouched; web/ sources are pruned below so

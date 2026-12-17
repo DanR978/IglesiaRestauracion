@@ -5,7 +5,7 @@
 
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/css/style.css"
+OUT="${OUT:-$ROOT/css/style.css}"   # overridable: a watcher can build to a temp file
 
 echo ""
 echo "Building css/style.css..."

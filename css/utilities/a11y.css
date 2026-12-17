@@ -1,0 +1,24 @@
+/* ============================================================================
+ * utilities/a11y.css — screen-reader text and the scroll lock (D-042)
+ * html.is-locked is toggled by js/app/a11y.js (reference-counted); fixing the
+ * body at its offset is what stops iOS from scrolling the page behind a modal.
+ * ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.is-locked body {
+  position: fixed;
+  top: var(--lock-top, 0);
+  right: 0;
+  left: 0;
+  overflow-y: scroll;
+}
