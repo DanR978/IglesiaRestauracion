@@ -30,6 +30,23 @@
   --color-darkmode-font: #c2e6ff;
 
   --color-bg-light: #ffffff;
+
+  /* Night surfaces — the scrolled header bar, the mobile menu and the footer.
+     They are dark in BOTH themes (no dark-mode override below), so text on
+     them always uses these night inks, never --color-text (which reverses).
+     On --color-night: ink 14:1, muted 8.5:1, gold 7.9:1. */
+  --color-night: #14262b;
+  --color-night-raised: #1d353b;
+  --color-night-line: rgba(238, 243, 243, 0.16);
+  --color-night-ink: #eef3f3;
+  --color-night-muted: #a9c3c9;
+  --color-night-gold: #d9b072;
+
+  /* The business card in the footer is paper in both themes. Ink 13:1,
+     muted 5:1 on --color-paper. */
+  --color-paper: #f6f1e8;
+  --color-paper-ink: #17292e;
+  --color-paper-muted: #56666a;
   --mobile-menu-bg: #ffffff;
   --color-add: #72BB72;
 
@@ -370,6 +387,9 @@
     --image-shadow:             0 0px 10px rgba(0, 0, 0, 0.25);
 
     --container-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
+    /* Menus and dialogs lifted off the page; the business card's long, soft drop. */
+    --panel-shadow:             0 22px 44px -18px rgba(9, 22, 26, 0.45), 0 2px 8px rgba(9, 22, 26, 0.12);
+    --card-shadow:              0 30px 50px -24px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -444,13 +464,18 @@
     --fs-4xl:                clamp(3rem, 5vw, 4rem);                    /* 48–64px */
     --fs-btn:                clamp(0.875rem, 0.5vw + 0.5rem, 1.125rem); /* 14–18px */
 
-    --font-Lexend:           "Lexend Deca", sans-serif;
-    --font-Helvetica-Neue:   "Helvetica Neue", sans-serif;
-    --font-DM-Sans:          "DM Sans", sans-serif;
-    --font-Carattere:        "Carattere", cursive;
-    --font-Geist:            "Geist", sans-serif;
-    --font-Signika:          "Signika", sans-serif;
-    --font-base:             "Geist", "Lexend Deca", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Two self-hosted families (css/base/fonts.css): Geist for everything,
+       Newsreader for scripture and the few statements set whole. The old
+       names stay as aliases so no page loses its font; all point at the pair. */
+    --font-sans:             "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-serif:            "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+    --font-Lexend:           var(--font-sans);
+    --font-Helvetica-Neue:   var(--font-sans);
+    --font-DM-Sans:          var(--font-sans);
+    --font-Carattere:        var(--font-serif);
+    --font-Geist:            var(--font-sans);
+    --font-Signika:          var(--font-sans);
+    --font-base:             var(--font-sans);
 
     --fw-thin:               100;
     --fw-extralight:         200;
@@ -645,6 +670,64 @@ button:active {
 main:focus {
   outline: none;
 }
+/* -- base fonts -- */
+/* ============================================================================
+ * base/fonts.css — self-hosted faces (D-044)
+ * Geist (UI) and Newsreader (the Word), OFL — licences live beside the files
+ * in /fonts/. Only the latin slice downloads for Spanish text; latin-ext is
+ * fetched by the browser only if a page uses one of its characters.
+ * The *Fallback faces are metric-adjusted system fonts so the swap to the web
+ * font barely moves the layout.
+ * ========================================================================== */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  size-adjust: 96%;
+  ascent-override: 95%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 /* -- base forms -- */
 /* css/base/forms.css
    Global form-control baseline.
@@ -1639,119 +1722,181 @@ main:focus {
   text-transform: uppercase;
   color: var(--color-text);
 }
-/* -- components floating-ui -- */
-/* =============================================================================
-   FLOATING UI — dismiss × button + peek tab + reduced-motion fallback
-   ─────────────────────────────────────────────────────────────────────────
-   The show/hide *transform* logic for .whatsapp-fab and .mobile-bar lives
-   in their own component files (whatsapp-fab.css and mobile-bar.css) —
-   those files own the base hidden state + body.floating-ui--past-hero /
-   floating-ui--dismissed overrides.
-   This file owns just:
-     • the × dismiss button injected on the FAB
-     • the peek tab shown while dismissed
-     • the prefers-reduced-motion override
-   ============================================================================= */
-
-/* ── Dismiss × on the FAB ─────────────────────────────────────────── */
-.floating-ui__dismiss {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: rgba(20, 30, 35, 0.92);
-  color: var(--color-white);
-  border: 1.5px solid var(--color-white);
-  cursor: pointer;
-  padding: 0;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-  transition:
-    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.18s ease;
-  -webkit-tap-highlight-color: transparent;
-  z-index: 1;
-}
-
-.floating-ui__dismiss svg {
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-
-.floating-ui__dismiss:hover,
-.floating-ui__dismiss:focus-visible {
-  transform: scale(1.1);
-  background: var(--color-dark, #394548);
-  outline: none;
-}
-
-/* ── Peek tab — only shown while dismissed AND past the hero ──────── */
-.floating-ui__peek {
+/* -- components consent -- */
+/* ============================================================================
+ * components/consent.css — the cookie banner and preferences (D-044)
+ * Built by js/lib/consent.js. «Aceptar» and «Rechazar» carry equal weight.
+ * The filled buttons use the reversing ink pair (text on surface swapped), so
+ * they stay solid and legible in both themes.
+ * ========================================================================== */
+.consent {
   position: fixed;
-  right: clamp(0.5rem, 1.2vw, 1rem);
-  bottom: calc(0.4rem + env(safe-area-inset-bottom));
-  width: 44px;
-  height: 28px;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px 14px 4px 4px;
-  background: var(--color-dark, #394548);
-  color: var(--color-white);
-  border: 0;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: var(--z-overlay);
+  width: min(34rem, calc(100vw - 2rem));
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--panel-shadow);
+  animation: consent-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes consent-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.consent__title {
+  margin: 0 0 0.4rem;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+}
+
+.consent__text {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.consent__text a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.consent__actions,
+.consent-prefs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.consent__btn {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
   cursor: pointer;
+}
+
+.consent__btn--fill {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+.consent__btn--text {
+  border-color: transparent;
+  padding-inline: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.consent__btn:focus-visible,
+.consent-prefs :focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .consent {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .consent__btn--fill {
+    flex: 1 1 0;
+  }
+}
+
+/* ── Preferences dialog ───────────────────────────────────────────────── */
+.consent-prefs {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
   padding: 0;
-  z-index: 997;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transform: translateY(60%);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity   0.26s ease,
-    background-color 0.22s ease;
-  -webkit-tap-highlight-color: transparent;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--panel-shadow);
 }
 
-.floating-ui__peek svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.consent-prefs::backdrop {
+  background: rgba(9, 22, 26, 0.55);
 }
 
-body.floating-ui--past-hero.floating-ui--dismissed .floating-ui__peek {
-  display: inline-flex;
-  opacity: 1;
-  transform: none;
+.consent-prefs__form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
 }
 
-.floating-ui__peek:hover,
-.floating-ui__peek:focus-visible {
-  background: var(--color-secondary, #c89858);
-  outline: none;
+.consent-prefs__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
 }
 
-/* Kill the pulsing halo on the FAB while it's dismissed */
-body.floating-ui--dismissed .whatsapp-fab { animation: none; }
+.consent-prefs__lead {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
 
-/* ── Reduced motion: no slide, just opacity ───────────────────────── */
+.consent-prefs__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.consent-prefs__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.25rem 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.consent-prefs__item input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-text);
+}
+
+.consent-prefs__item label {
+  font-weight: var(--fw-semibold);
+}
+
+.consent-prefs__help {
+  grid-column: 2;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-fab,
-  .mobile-bar,
-  .floating-ui__peek {
-    transform: none !important;
-    transition: opacity 0.18s ease;
+  .consent {
+    animation: none;
   }
 }
 
@@ -1954,134 +2099,6 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
         color: var(--color-25);
     }
 }
-/* -- components mobile-bar -- */
-/* =============================================================================
-   COMPONENT — Mobile bottom action bar
-   Phone-only. Three persistent CTAs: Ver (online) / Donar / Visítanos.
-   Pattern lifted from Life.Church, Elevation, etc. — keeps the highest-
-   value actions one tap away regardless of scroll position.
-   ============================================================================= */
-
-.mobile-bar {
-  display: none;     /* shown only on mobile via media query below */
-}
-
-@media (max-width: 768px) {
-  .mobile-bar {
-    position: fixed;
-    left: 0.6rem;
-    right: 0.6rem;
-    bottom: calc(0.6rem + env(safe-area-inset-bottom));
-    z-index: 90;
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 0.4rem;
-    padding: 0.4rem;
-    background: rgba(28, 36, 39, 0.86);
-    backdrop-filter: blur(18px) saturate(1.3);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.36),
-      0 6px 16px rgba(0, 0, 0, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    /* Default: HIDDEN. Floating-ui state machine (floating-ui.js + .css)
-       reveals + dismisses via body classes. */
-    opacity: 0;
-    transform: translateY(140%);
-    pointer-events: none;
-    transition:
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity   0.26s ease;
-  }
-
-  /* Visible — user has scrolled past the hero */
-  body.floating-ui--past-hero .mobile-bar {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  /* Dismissed — user tapped × on the FAB */
-  body.floating-ui--dismissed .mobile-bar {
-    opacity: 0;
-    transform: translateY(140%);
-    pointer-events: none;
-  }
-
-  /* Hide the bar when the mobile menu overlay is open (it'd float on top) */
-  body:has(#mainNav.open) .mobile-bar { display: none; }
-
-  /* Fade out while a floating popup (e.g. calendar day-sheet) is open. */
-  body.has-floating-popup .mobile-bar {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.22s ease;
-  }
-
-  .mobile-bar__btn {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;            /* meet the 44px touch-target guideline */
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    padding: 0.6rem 0.75rem;
-    border-radius: 999px;
-    color: rgba(255, 255, 255, 0.85);
-    text-decoration: none;
-    font-family: var(--font-Signika);
-    font-weight: var(--fw-bold);
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: transparent;
-    transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .mobile-bar__btn i { font-size: 0.85rem; opacity: 0.85; }
-
-  .mobile-bar__btn:active {
-    background: rgba(255, 255, 255, 0.10);
-    transform: scale(0.97);
-  }
-
-  /* Primary CTA — solid amber fill, the visual anchor */
-  .mobile-bar__btn--primary {
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    box-shadow:
-      0 6px 16px rgba(200, 152, 88, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  }
-
-  .mobile-bar__btn--primary:active {
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    transform: scale(0.97);
-    box-shadow: 0 4px 10px rgba(200, 152, 88, 0.42);
-  }
-
-  .mobile-bar__btn--primary i { opacity: 1; }
-
-  /* Tiny phones: drop the labels, just the icons */
-  @media (max-width: 360px) {
-    .mobile-bar__label { display: none; }
-    .mobile-bar__btn { padding: 0.7rem 0.6rem; }
-  }
-}
-
-/* Add bottom padding to <main> on mobile so the bar doesn't cover content.
-   Includes the home-indicator safe area so the last content isn't hidden
-   behind the bar on notched phones. */
-@media (max-width: 768px) {
-  body main { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-}
-
 /* -- components page-transition -- */
 /* ═══════════════════════════════════════════════
    IRD Page Transition
@@ -2147,6 +2164,106 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   #ird-transition { display: none !important; }
 }
+/* -- components rhythm -- */
+/* ============================================================================
+ * components/rhythm.css — the weekly schedule list (D-044)
+ * <ul class="rhythm" data-rhythm> in the desktop menu card, the mobile menu,
+ * the footer and the homepage. js/app/rhythm.js appends a status chip
+ * («Hoy», «Mañana», «Reunidos ahora») to the matching row.
+ * .rhythm--night: on a night surface (mobile menu, footer).
+ * ========================================================================== */
+.rhythm {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rhythm__item {
+  display: grid;
+  grid-template-columns: 5.25rem auto 1fr;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  color: var(--color-text);
+}
+
+.rhythm__day {
+  font-weight: var(--fw-semibold);
+}
+
+.rhythm__time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rhythm__name {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.rhythm__status {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  padding: 0.05rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(127, 127, 127, 0.16);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+}
+
+.rhythm__status--now {
+  background: var(--color-secondary);
+  color: #ffffff;
+}
+
+.rhythm--night .rhythm__item {
+  color: var(--color-night-ink);
+}
+
+.rhythm--night .rhythm__name {
+  color: var(--color-night-muted);
+}
+
+.rhythm--night .rhythm__status {
+  background: var(--color-night-raised);
+  color: var(--color-night-ink);
+}
+
+.rhythm--night .rhythm__status--now {
+  background: var(--color-night-gold);
+  color: var(--color-night);
+}
+
+/* -- components season-sky -- */
+/* ============================================================================
+ * components/season-sky.css — the season in the air (D-044)
+ * The canvas js/app/season-sky.js draws (snow, leaves, palm fronds) over the
+ * page: click-through, above the content, below the header and dialogs.
+ * Its pause switch sits in the footer's bottom row (.site-foot__sky).
+ * ========================================================================== */
+.season-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.season-sky[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-sky {
+    display: none;
+  }
+}
+
 /* -- components states -- */
 /* ═══════════════════════════════════════════════════════════════
    EMPTY / LOADING STATES — calm, professional
@@ -2406,117 +2523,6 @@ body.floating-ui--dismissed .whatsapp-fab { animation: none; }
     }
   }
 }
-/* -- components whatsapp-fab -- */
-/* =============================================================================
-   COMPONENT — Floating WhatsApp button
-   Spanish-speaking audience uses WhatsApp ~5-10x more than email. This is
-   a tiny but disproportionately high-impact lead-capture move.
-   ============================================================================= */
-
-.whatsapp-fab {
-  position: fixed;
-  right: clamp(1rem, 2vw, 1.5rem);
-  bottom: clamp(1rem, 2vw, 1.5rem);
-  width: 56px;
-  height: 56px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: #25d366;
-  color: var(--color-white);
-  text-decoration: none;
-  z-index: 998;     /* below modal, above content */
-  box-shadow:
-    0 12px 30px rgba(37, 211, 102, 0.42),
-    0 4px 12px rgba(0, 0, 0, 0.18);
-  /* Default: HIDDEN. The floating-ui state machine in floating-ui.css /
-     floating-ui.js reveals + dismisses this via body classes. */
-  opacity: 0;
-  transform: translateY(140%) scale(0.92);
-  pointer-events: none;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity   0.26s ease,
-    box-shadow 0.22s ease;
-}
-
-/* Visible — user has scrolled past the hero */
-body.floating-ui--past-hero .whatsapp-fab {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-
-/* Dismissed — user tapped × (peek tab is rendered in floating-ui.css) */
-body.floating-ui--dismissed .whatsapp-fab {
-  opacity: 0;
-  transform: translateY(140%) scale(0.92);
-  pointer-events: none;
-}
-
-.whatsapp-fab svg {
-  width: 28px;
-  height: 28px;
-  fill: currentColor;
-}
-
-/* Hover only matters when the FAB is actually visible (past hero, not dismissed) */
-body.floating-ui--past-hero:not(.floating-ui--dismissed) .whatsapp-fab:hover,
-body.floating-ui--past-hero:not(.floating-ui--dismissed) .whatsapp-fab:focus-visible {
-  transform: translateY(-3px) scale(1.04);
-  color: var(--color-white);
-  text-decoration: none;
-  box-shadow:
-    0 18px 40px rgba(37, 211, 102, 0.52),
-    0 6px 16px rgba(0, 0, 0, 0.22);
-}
-
-.whatsapp-fab:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-}
-
-/* Pulsing halo for the first 2 visits (handled by CSS animation; subtle) */
-@keyframes whatsappPulse {
-  0%   { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0.5),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-  70%  { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-  100% { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0),
-                       0 12px 30px rgba(37, 211, 102, 0.42),
-                       0 4px 12px rgba(0, 0, 0, 0.18); }
-}
-
-.whatsapp-fab { animation: whatsappPulse 2.4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .whatsapp-fab { animation: none; }
-}
-
-/* While a floating popup (e.g. the calendar day-sheet) is open, OR the
-   mobile nav drawer is open (body gets .no-scroll), fade the FAB out so it
-   doesn't paint over the overlay. If the FAB was already hidden (user in
-   hero, or user has dismissed), this is a no-op. */
-body.has-floating-popup .whatsapp-fab,
-body.no-scroll .whatsapp-fab {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-
-/* Lift the FAB above the mobile bar on phones so they don't overlap */
-@media (max-width: 768px) {
-  .whatsapp-fab {
-    bottom: calc(4.5rem + env(safe-area-inset-bottom));
-    width: 52px;
-    height: 52px;
-  }
-  .whatsapp-fab svg { width: 26px; height: 26px; }
-}
-
 /* -- sections contact-form -- */
 .contact-wrapper {
   display: flex;
@@ -3246,1544 +3252,416 @@ textarea {
   }
 }
 /* -- sections footer -- */
-/* ═══════════════════════════════════════════════════════════════
-   FOOTER
-   ───────────────────────────────────────────────────────────────
-   NOTE on dark mode: the footer is INTENTIONALLY always-dark in both
-   color schemes. The slate `.footer-dark` background + light text is
-   the visual anchor of the page bottom regardless of the surrounding
-   page theme. The static hex colors (#f0f9ff, --static-white) are
-   intentional, not bugs.
-   ═══════════════════════════════════════════════════════════════ */
-
-.footer-dark {
-  padding: var(--pd-lg);
-  color: #f0f9ff;
-  background-color: var(--color-dark);
+/* ============================================================================
+ * sections/footer.css — the site footer (D-044)
+ * Markup: src/footer.html, inlined into every page's <footer id="footer">.
+ * A night band: the invitation, the church's business card (paper in both
+ * themes, 7:4 like the real thing), the link columns with the weekly
+ * schedule, the newsletter, and the legal row.
+ * ========================================================================== */
+.site-foot {
+  background: var(--color-night);
+  color: var(--color-night-ink);
 }
 
-/* ── Headings ── */
-.footer__subheading {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-weight: var(--fw-bold);
-  font-size: var(--size-3xl);
-  padding: var(--pd-auto);
-  position: relative;
-  padding-bottom: 0.75rem;
-}
-
-.footer__subheading::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 30px;
-  height: 2px;
-  background: var(--orange-55);
-  border-radius: 2px;
-}
-
-.footer__subheading-iglesia {
+.site-foot__inner {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  max-width: 76rem;
   margin: 0 auto;
-  font-weight: var(--fw-bold);
-  font-size: var(--size-lg);
-  padding: 0;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--static-white);
-  line-height: 1.8;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2.5rem) 2rem;
 }
 
-.footer__subheading-iglesia--sub {
-  font-size: var(--size-lg);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.2em;
-  opacity: 0.6;
+.site-foot :focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 2px;
 }
 
-/* ── Nav lists ── */
-.footer-dark ul {
-  padding: var(--pd-auto);
-  list-style: none;
-  line-height: 2;
-  font-size: clamp(1.1rem, 1.5vw + 0.4rem, 1.5rem);
-  margin-bottom: 0;
-}
-
-.footer-dark ul a {
-  color: var(--static-white);
-  text-decoration: none;
-  opacity: 0.6;
-  font-size: var(--size-lg);
-  font-weight: var(--fw-bold);
-  display: inline-block;
-  position: relative;
-  transition: opacity 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
-}
-
-.footer-dark ul a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  width: 0;
-  height: 3px;
-  border-radius: 10px;
-  background: var(--orange-55);
-  transition: width 0.3s ease, left 0.3s ease;
-}
-
-.footer-dark ul a:hover {
-  opacity: 1;
-  color: var(--orange-55);
-  padding-left: 4px;
-}
-
-.footer-dark ul a:hover::after {
-  width: 100%;
-  left: 0;
-}
-
-.footer-dark .item.text {
-  margin-bottom: 36px;
-}
-
-.footer-dark .item.text p {
-  opacity: 0.6;
-  margin-bottom: 0;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   CONTACT CARD — Glass Business Card
-   ═══════════════════════════════════════════════════════════════ */
-
-.contact-card {
-  min-width: 280px;
-  max-width: 340px !important;
-  padding: var(--pd-lg) var(--pd-md);
-  text-align: center;
-  background: linear-gradient(
-    160deg,
-    rgba(100, 140, 160, 0.25) 0%,
-    rgba(60, 80, 95, 0.35) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow:
-    0 12px 48px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  position: relative;
-  overflow: hidden;
-}
-
-.contact-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.03) 0%,
-    transparent 100%
-  );
-  pointer-events: none;
-  border-radius: 24px 24px 0 0;
-}
-
-/* ── Card logo ── */
-.contact-card__logo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* ── Invitation + card ────────────────────────────────────────────────── */
+.site-foot__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
   align-items: center;
-  margin: 0 1rem var(--pd-lg);
-  position: relative;
-  z-index: 1;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
-.contact-card__logo svg {
-  margin-bottom: var(--pd-sm);
-  width: 70px;
-  height: auto;
-  color: var(--static-white);
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+.site-foot__statement {
+  margin: 0 0 0.75rem;
+  color: var(--color-night-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
 }
 
-.glass-effect svg {
-  margin-bottom: var(--pd-lg);
-  width: 60px;
-  height: auto;
-}
-
-/* ── Contact items ── */
-.contact-us-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 0 1.5rem;
-  margin-bottom: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.contact-us-content p {
-  font-size: var(--size-lg);
-  opacity: 1;
-  margin: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+.site-foot__lead {
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  color: var(--color-night-muted);
+  font-size: 1.0625rem;
   line-height: 1.55;
 }
 
-.contact-us-content p i {
-  color: var(--orange-55);
-  font-size: 1.15rem;
-  margin-top: 0.15rem;
-  width: 24px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.contact-us-content p a {
-  color: var(--static-white);
-  text-decoration: none;
-  opacity: 0.7;
-  position: relative;
-  display: inline-block;
-  transition: opacity 0.25s ease, color 0.25s ease;
-}
-
-.contact-us-content p a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  width: 0;
-  height: 3px;
-  border-radius: 10px;
-  background: var(--orange-55);
-  transition: width 0.3s ease, left 0.3s ease;
-}
-
-.contact-us-content p a:hover {
-  opacity: 1;
-  color: var(--orange-55);
-}
-
-.contact-us-content p a:hover::after {
-  width: 100%;
-  left: 0;
-}
-
-.contact-us-content p span {
-  color: var(--static-white);
-  opacity: 0.7;
-}
-
-/* ── Copyright ── */
-.footer-dark .contact-card .copyright {
-  text-align: left;
-  font-size: 0.88rem;
-  margin-bottom: var(--pd-sm);
-  opacity: 0.45;
-  padding: var(--pd-md) 1.5rem 0;
-  line-height: 1.7;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-  z-index: 1;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SOCIAL ICONS — General
-   ═══════════════════════════════════════════════════════════════ */
-
-.item.social a {
-  border: 1px solid var(--color-white);
-  transition: all 0.3s ease;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
-  text-decoration: none;
-}
-
-.item.social a:hover {
-  text-decoration: none;
-}
-
-.item.social a[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
-  transform: translateY(-5px);
-}
-
-.item.social a[aria-label="TikTok"]:hover {
-  background: linear-gradient(to right, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
-  transform: translateY(-5px);
-}
-
-.item.social a[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
-  transform: translateY(-5px);
-}
-
-.item.social a[aria-label="Instagram"]:hover {
-  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
-  transform: translateY(-5px);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   SOCIAL ICONS — Inside Card (overrides)
-   ═══════════════════════════════════════════════════════════════ */
-
-.footer-dark .contact-card .item.social {
-  text-align: left;
-  width: auto;
-  margin: 0;
-  padding: 0 1.5rem;
-  display: flex;
-  gap: 0.75rem;
-  position: relative;
-  z-index: 1;
-}
-
-.footer-dark .contact-card .item.social > a {
-  font-size: 16px;
-  width: 48px;
-  height: 48px;
-  line-height: 48px;
+.site-foot__cta {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: none;
+  min-height: 48px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-full);
+  background: var(--color-night-gold);
+  color: var(--color-night);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.site-foot__cta:hover {
+  background: #e7c48e;
+  color: var(--color-night);
+  text-decoration: none;
+}
+
+.biz-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  aspect-ratio: 7 / 4;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: 6px;
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+  box-shadow: var(--card-shadow);
+  transform: rotate(-1deg);
+}
+
+.biz-card__mark {
+  display: block;
+  width: 4.5rem;
+  height: auto;
+  aspect-ratio: 2142 / 858;
+  margin-bottom: 0.75rem;
+  fill: currentColor;
+  color: var(--color-paper-ink);
+}
+
+.biz-card__name {
   margin: 0;
-  color: rgba(255, 255, 255, 0.5);
-  opacity: 1;
-  transition: all 0.3s ease;
+  color: var(--color-paper-ink);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.biz-card__tag {
+  margin: 0.2rem 0 0;
+  color: var(--color-paper-muted);
+  font-size: 0.875rem;
+}
+
+.biz-card__details {
+  display: grid;
+  gap: 0.35rem 1.25rem;
+  font-size: 0.9375rem;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.biz-card__row {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--color-paper-ink);
+}
+
+.biz-card__row i {
+  color: var(--color-paper-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.biz-card a {
+  color: var(--color-paper-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.biz-card a:hover {
+  color: var(--color-paper-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.biz-card a:focus-visible {
+  outline: 2px solid var(--color-paper-ink);
+  outline-offset: 2px;
+}
+
+/* Wide enough: phone and email on the left, the address on the right. */
+@container (min-width: 380px) {
+  .biz-card__details {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
+  .biz-card__row:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ── Link columns ─────────────────────────────────────────────────────── */
+.site-foot__nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-night-line);
+}
+
+.site-foot__heading {
+  margin: 0 0 0.75rem;
+  color: var(--color-night-muted);
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+}
+
+.site-foot__links {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-foot__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--color-night-ink);
   text-decoration: none;
 }
 
-.footer-dark .contact-card .item.social > a:hover {
-  color: var(--static-white);
-  transform: translateY(-3px);
-  border-color: transparent;
-  text-decoration: none;
+.site-foot__links a:hover {
+  color: var(--color-night-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.footer-dark .contact-card .item.social a[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
-}
-
-.footer-dark .contact-card .item.social a[aria-label="TikTok"]:hover {
-  background: linear-gradient(135deg, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 12px rgba(238, 29, 82, 0.4);
-}
-
-.footer-dark .contact-card .item.social a[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
-}
-
-.footer-dark .contact-card .item.social a[aria-label="Instagram"]:hover {
-  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 12px rgba(253, 29, 29, 0.4);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   GRID + SECTIONS
-   ═══════════════════════════════════════════════════════════════ */
-
-.row {
+/* ── Newsletter + social ──────────────────────────────────────────────── */
+.site-foot__connect {
   display: flex;
   flex-wrap: wrap;
-  margin-right: -15px;
-  margin-left: -15px;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-night-line);
 }
 
-.footer-grid {
-  display: grid;
-  gap: var(--size-4xl);
-  padding: var(--pd-sm);
-  justify-content: center;
-  align-items: start;
-  max-width: 70%;
-  margin: 0 auto;
-  justify-items: center;
+.site-foot__news {
+  flex: 1 1 22rem;
+  max-width: 34rem;
 }
 
-/* 4 nav columns: stacks on mobile, 2x2 on tablet, 4-wide on desktop */
-.left-group {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem 1.5rem;
-  width: 100%;
+.site-foot__news-text {
+  margin: 0 0 1rem;
+  color: var(--color-night-ink);
+  line-height: 1.5;
 }
 
-.footer-section {
-  text-align: left;
+.site-foot__form .newsletter__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-/* Nav-column headings + items shrink a touch since 4 columns share the row */
-.left-group .footer__subheading {
-  font-size: var(--size-2xl);
-  letter-spacing: 0.04em;
+.site-foot__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-night-ink);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-medium);
 }
 
-.left-group ul a {
-  font-size: var(--size-base);
+.site-foot__field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-foot__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-night-line);
+  border-radius: var(--radius-full);
+  background: var(--color-night-raised);
+  color: var(--color-night-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.site-foot__input:hover {
+  border-color: var(--color-night-muted);
+}
+
+.site-foot__submit {
+  min-height: 48px;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-night-gold);
+  color: var(--color-night);
+  font: inherit;
   font-weight: var(--fw-semibold);
+  cursor: pointer;
 }
 
-.left-group ul {
-  line-height: 1.85;
+.site-foot__submit:hover {
+  background: #e7c48e;
 }
 
-.footer-section.iglesia p {
-  padding: var(--pd-auto);
-  line-height: 1.6;
-  opacity: 0.6;
-  max-width: 460px;
-  min-width: 300px;
-  font-size: var(--size-xl);
+.site-foot__consent {
+  margin: 0.75rem 0 0;
+  color: var(--color-night-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
-.footer-section.glass-effect {
-  align-self: start;
+.site-foot__consent a {
+  color: var(--color-night-ink);
+  text-underline-offset: 0.2em;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════════════════ */
-
-/* ===== Mobile (<768px) ===== */
-@media (max-width: 767px) {
-  .left-group {
-    grid-template-columns: 1fr 1fr;   /* keep 2-up on phones — better space use */
-    gap: 1.8rem 1.2rem;
-  }
-
-  .footer-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    max-width: 100%;
-    margin-top: 1.5rem;
-  }
-
-  .footer-section.iglesia {
-    max-width: 640px;
-  }
-
-  .footer-section.contact-card {
-    margin-inline: auto;
-    margin-bottom: 4rem;
-    margin-top: 2rem;
-  }
-
-  .footer-dark {
-    padding: var(--pd-xs);
-  }
-
-  .footer__subheading {
-    font-size: var(--size-2xl);
-  }
-
-  .footer__subheading::after {
-    left: 5%;
-    transform: translateX(-50%);
-  }
-
-  .footer-dark ul a {
-    font-size: var(--size-base);
-  }
-
-  .footer-dark ul a:hover {
-    padding-left: 0;
-  }
-
-  .footer-section.iglesia p {
-    font-size: var(--size-lg);
-  }
-
-  .footer-dark .contact-card .item.social {
-    justify-content: center;
-  }
+.site-foot__social {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* ===== Tablet / iPad (768–1199px): two columns × three rows ===========
-   Nav fills rows 1–2 as a 2×2 grid (Nosotros | Conéctate / Eventos | Media),
-   then the description and contact card sit side-by-side as row 3. This
-   keeps the footer to two tidy columns instead of cramming nav + text +
-   card into a single cramped row. */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem 2rem;
-    align-items: start;
-    justify-items: start;
-    max-width: min(94%, 860px);
-    margin-inline: auto;
+.site-foot__social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-night-line);
+  border-radius: 50%;
+  color: var(--color-night-ink);
+  text-decoration: none;
+}
+
+.site-foot__social a:hover {
+  border-color: var(--color-night-ink);
+  color: var(--color-night-ink);
+}
+
+/* ── Legal row ────────────────────────────────────────────────────────── */
+.site-foot__legal {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-night-line);
+  color: var(--color-night-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.site-foot__copy,
+.site-foot__credit {
+  margin: 0;
+}
+
+.site-foot__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-foot__legal-links a,
+.site-foot__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-night-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.site-foot__legal-links a:hover,
+.site-foot__btn:hover {
+  color: var(--color-night-gold);
+}
+
+.site-foot__btn[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-foot__top {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Row 1–2: the four nav columns span the full width as a 2×2 grid. */
-  .left-group {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem 2rem;
+  .biz-card {
     width: 100%;
-    margin: 0;
+    max-width: 27rem;
   }
 
-  /* Row 3, column 1: church description. */
-  .footer-section.iglesia {
-    grid-column: 1;
-    margin: 0;
-    max-width: none;
-    text-align: left;
-  }
-
-  .footer-section.iglesia p {
-    min-width: 0;
-    max-width: none;
-  }
-
-  /* Row 3, column 2: contact card. */
-  .footer-section.contact-card {
-    grid-column: 2;
-    margin: 0;
-    justify-self: start;
-    width: 100%;
-    max-width: 360px !important;
-  }
-}
-
-/* ===== Desktop (≥1200px) ===== */
-@media (min-width: 1200px) {
-  .footer-grid {
-    display: grid;
-    grid-template-columns: minmax(360px, 1.4fr) minmax(250px, 1fr) auto;
-    gap: 2.5rem;
-    align-items: start;
-    justify-items: start;
-    max-width: 100%;
-  }
-
-  .left-group {
-    grid-column: 1;
+  .site-foot__nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
-    width: 100%;
   }
 
-  .footer-section.iglesia {
-    grid-column: 2;
-    margin: 0;
-    max-width: none;
-  }
-
-  .footer-section.contact-card {
-    grid-column: 3;
-    margin: 0;
-    max-width: none;
+  /* The schedule needs the full width for its «Hoy» / «Mañana» tags. */
+  .site-foot__col:last-child {
+    grid-column: 1 / -1;
   }
 }
+
+@media (max-width: 480px) {
+  .biz-card {
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  .site-foot__field {
+    flex-direction: column;
+  }
+
+  .site-foot__links a {
+    min-height: 44px;
+  }
+}
+
 /* -- sections header -- */
-/* -- sections header -- */
+/* -- sections header --
+   The hero frame every page shares: the image (and optional video) the
+   header partial paints behind the bar, and the hero title block. The bar
+   and both menus live in sections/site-head.css. */
 .header-grid {
   position: relative;
   inset: 0;
   display: grid;
   place-items: center;
-  height: 100vh;              
+  height: 100vh;
 }
 
-/* .header-container {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: var(--pd-md);
-  position: absolute;
-  z-index: var(--z-menu);
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  flex-basis: 400px;
-  flex-shrink: 0;
-} */
-
-.header-container a {
-  text-decoration: none;
-  color: var(--color-white);
-  font-size: var(--fs-sm);
-  font-family: var(--font-Helvetica-Neue);
-  font-weight: var(--fw-medium);
-}
-
-.header-container a:hover {
-  text-decoration: none;
-  color: var(--color-white)
-}
-
-.header-container nav {
-  display: flex;
-  margin-right: 50px;
-}
-
-.header-container nav a:hover {
-  color: var(--orange-55);
-  transition: color 0.3s ease;
-  text-decoration: none;
-}
-
-.nav-container {
-  position: fixed;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--pd-md);
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: var(--z-menu);
-  background-color: var(--transparent);
-  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow      0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              transform       0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  /* IMPORTANT: NO transform here by default. A transformed ancestor traps
-     position:fixed descendants (like the mobile menu .nav), which would
-     cause it to be scoped to this 80px header strip instead of the viewport.
-     Scroll-hide adds .nav-hidden which applies its own transform — that's
-     fine because at that point the menu isn't open. */
-  text-decoration: none;
-  max-width: 100vw;
-}
-
-.nav-container.scrolled {
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: saturate(1.1) blur(80px);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
-  opacity: 1;
-}
-
-.nav-container.scrolled::before {
-  opacity: .95;
-}
-
-.nav-container.nav-hidden {
-  transform: translateY(-100%);
-}
-
-/* CRITICAL: while the mobile menu is open, NOTHING on .nav-container may
-   create a containing block (transform / backdrop-filter / filter / etc),
-   otherwise position:fixed .nav re-anchors to the 80px header strip.
-   The scrolled-state styling isn't relevant while a full-screen menu is up. */
-.nav-container:has(.burger.open) {
-  transform: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  filter: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.nav-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .75s ease;
-}
-
-.logo {
-  color: var(--color-white);
-  font-weight: var(--fw-bold);
-  text-decoration: none;
-  font-size: var(--size-sm);
-  z-index: var(--z-menu);
-  transition: color 0.25s ease;
-}
-
-.logo:hover {
-  text-decoration: none;
-  color: var(--color-white);
-}
-
-.nav-container:has(.burger.open) .logo {
-  color: var(--color-text);
-  transition: color 0.25s ease;
-}
-
-/* Menu Styles */
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 2.3rem;
-  margin: 0 2rem;
-}
-
-.menu {
-  display: flex;
-  align-items: center;          /* keep all top-level items on one baseline */
-  list-style: none;
-  gap: var(--mg-sm);
-  margin: 0;
-  padding: 0;
-  gap: 2rem;
-}
-
-.menu-item {
-  position: relative;
-  color: var(--color-white);
-}
-
-.menu a,
-.menu-item>a,
-.submenu-toggle {
-  text-decoration: none;
-  color: var(--color-white);
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-md);
-  transition: color 0.3s ease;
-}
-
-.menu a:hover,
-.menu a:focus,
-.menu a:active {
-  color: var(--orange-55);
-  text-decoration: none;
-}
-
-/* === SUBMENU WRAPPER === */
-.menu-item.has-submenu {
-  position: relative;
-}
-
-/* Invisible hover bridge below the menu item */
-.menu-item.has-submenu::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 0;
-  height: 30px;
-  width: 100%;
-  background: transparent;
-  pointer-events: auto;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════
-   SUBMENU — base rule
-   ───────────────────────────────────────────────────────────────
-   Intentionally minimal. The mobile @media block below overrides
-   position/transform; the desktop hover redesign lives entirely
-   inside @media (min-width: 769px) so it can't leak to mobile.
-   ═══════════════════════════════════════════════════════════════ */
-.submenu {
-  position: absolute;
-  top: calc(100% + 0.75rem);
-  left: 0;
-  border-radius: 10px;
-  padding: 0.5rem 0;
-  display: block;
-  z-index: var(--z-menu);
-  min-width: 220px;
-  background: rgba(57, 69, 72, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--color-white);
-  box-shadow: var(--container-shadow);
-  max-width: 100%;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-
-.submenu li {
-  list-style: none;
-  width: 100%;
-}
-
-.submenu li a {
-  display: block;
-  width: calc(100% - 1rem);
-  box-sizing: border-box;
-  padding: 0.75rem 1.5rem;
-  color: var(--color-white);
-  text-decoration: none;
-  font-weight: 600;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  margin: 0 auto;
-}
-
-.submenu li a:hover {
-  background-color: var(--color-dark);
-  border-radius: 15px;
-}
-
-body.no-scroll {
-  overflow: hidden;
-}
-
-/* === CENTER-OUT UNDERLINE === */
-.menu-item>a {
-  position: relative;
-  display: inline-block;
-  color: var(--color-white);
-  text-decoration: none;
-  font-weight: bold;
-  padding: 1rem;
-}
-
-.menu-item>a::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 0.5rem;
-  transform: translateX(-50%);
-  width: 0;
-  height: 3px;
-  background-color: var(--orange-55, #fca311);
-  border-radius: 999px;
-  transition: width 0.4s ease-in-out;
-}
-
-.menu-item:hover>a::after {
-  width: 100%;
-}
-
-.burger {
-  display: none;
-}
-
-.accordion-toggle {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  text-decoration: none;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-bold) !important;
-  border: none;
-  color: var(--color-white);
-  text-align: left;
-  cursor: pointer;
-}
-
-.accordion-toggle:hover {
-  color: var(--color-secondary);
-}
-
-.accordion-toggle svg {
-  display: none;
-}
-
-/* EVENTOS is a direct link (no submenu) rendered as <a class="accordion-toggle">.
-   The base `.menu-item>a` rule adds display:inline-block + padding:1rem that the
-   <button> toggles never get, dropping it out of line on the desktop bar. Match
-   it to the button toggles (desktop only — the mobile drawer keeps its own). */
-@media (min-width: 1181px) {
-  .menu-item > a.accordion-toggle { display: flex; padding: 0; width: auto; }
-  .menu-item > a.accordion-toggle::after { content: none; }
-}
-
-/* The ← Atrás header is injected by JS for the mobile menu's nested-pane flow.
-   It must NOT appear in the desktop hover dropdown — hide it by default and
-   re-show inside the mobile @media block. */
-.submenu__head { display: none; }
-
-/* MOBILE MENU - nested panes, true horizontal swipe.   (max-width: 1180px)
-   Pattern: Southland Christian / iOS Settings.
-   - Root pane shows category names only
-   - Tapping a category slides root out left, sub-pane in from right
-   - Back button returns to root
-   Why 1180px: iPad mini (768/1024), iPad regular (820/1080), and iPad Air
-   (820/1180) all hit the burger in BOTH orientations. iPad Pro 11" landscape
-   (1194) and 12.9" landscape (1366) are juuust above and keep the desktop
-   nav — their primary keyboard-attached orientation. */
-@media (max-width: 1180px) {
-
-  /* Burger button */
-  .burger {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    /* 44x44 hit area (the visible bars stay 26px wide, centered) to meet the
-       44px touch-target guideline. */
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    z-index: var(--z-max);
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .burger:focus-visible {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  .burger .bar {
-    width: 26px;
-    height: 2px;
-    background: var(--color-white);
-    border-radius: 999px;
-    transform-origin: center;
-    transition: transform 0.32s cubic-bezier(.65,.05,.36,1), opacity 0.22s ease, background-color 0.25s ease;
-  }
-
-  .burger.open {
-    position: fixed;
-    top: calc(var(--pd-md) + env(safe-area-inset-top));
-    right: var(--pd-md);
-    z-index: calc(var(--z-modal, 100) + 10);
-  }
-
-  .burger.open .bar { background: var(--color-dark, #394548); }
-  .burger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .burger.open .bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
-  .burger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-  /* (.nav-container has no default transform now — see the rule near the top
-     of this file — so position:fixed .nav is correctly anchored to the
-     viewport. No workaround needed here.) */
-
-  /* When the menu is open, only the COLOR of the logo changes (white → black).
-     position:relative + z-index keeps it visible above the white .nav panel,
-     but no font-size/letter-spacing changes — so the text doesn't shift. */
-  .nav-container:has(.burger.open) .logo {
-    position: relative;
-    z-index: calc(var(--z-modal, 100) + 10);
-    color: var(--color-text);
-    transition: color 0.25s ease;
-  }
-
-  /* Panel: pure white, slides in from the right.
-     Layout uses flex-column so .menu (flex:1) sits between the brand bar at
-     top and .menu-donate at the bottom. Crucially, .menu is NOT position:absolute
-     — that way it doesn't become a containing block and submenus correctly
-     attach to .nav. */
-  .nav {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-modal, 100);
-    margin: 0;
-    background: #ffffff;
-    color: var(--color-dark, #394548);
-    display: flex;
-    flex-direction: column;
-    transform: translateX(100%);
-    pointer-events: none;
-    will-change: transform;
-    transition: transform 0.32s cubic-bezier(.4, 0, .2, 1);
-    overflow: hidden;
-    padding: 0;
-  }
-
-  .nav.open {
-    transform: translateX(0);
-    pointer-events: auto;
-  }
-
-  /* Break menu-item containing block so submenus attach to .nav */
-  .menu-item.has-submenu { position: static; }
-
-  /* Don't transform .menu when a submenu opens — applying transform to .menu
-     would make it a containing block for the submenu inside it, which would
-     drag the submenu off-screen along with it. The submenu has a white bg
-     and slides in on top, so .menu doesn't need to animate out. */
-  .nav.has-open-submenu .menu {
-    pointer-events: none;
-  }
-
-  /* Root menu = a flex item taking all available height between brand bar
-     and donate; items vertically centered inside it.
-     IMPORTANT: keep it position:static so submenus inside it walk past it
-     and attach to .nav as their containing block. */
-  .menu {
-    flex: 1 1 auto;
-    min-height: 0;
-    margin: 0;
-    padding: calc(5rem + env(safe-area-inset-top)) 1.6rem 1rem;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.25rem;
-    overflow-y: auto;
-    /* hide scrollbar visually (still scrollable) */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .menu::-webkit-scrollbar { display: none; }
-
-  .menu-item { width: 100%; padding: 0; color: var(--color-text); }
-
-  /* Category row — centered horizontally (text + chevron together in the middle) */
-  .accordion-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.85rem;
-    width: 100%;
-    margin: 0;
-    padding: 0.85rem 0;
-    background: transparent;
-    border: 0;
-    color: var(--color-dark, #394548);
-    font-family: var(--font-Signika, inherit);
-    font-size: 1.7rem;
-    font-weight: var(--fw-bold);
-    line-height: 1.15;
-    letter-spacing: -0.005em;
-    text-align: center;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    pointer-events: auto;
-    outline: none;                   /* kill black focus border on tap */
-    transition: color 0.22s ease;
-  }
-
-  /* EVENTOS is a direct link <a class="accordion-toggle">. The global `.menu a` /
-     `.menu-item>a` rules outrank .accordion-toggle and force white, padding, the
-     small desktop font-size and an orange hover — invisible and undersized on the
-     white drawer. Match it to the button toggles here. */
-  .menu-item > a.accordion-toggle {
-    display: flex; justify-content: center; width: 100%;
-    padding: 0.85rem 0;
-    color: var(--color-dark, #394548);
-    font-size: 1.7rem;
-    font-weight: var(--fw-bold);
-  }
-  .menu-item > a.accordion-toggle::after { content: none; }
-  .menu-item > a.accordion-toggle:hover,
-  .menu-item > a.accordion-toggle:focus,
-  .menu-item > a.accordion-toggle:active { color: var(--color-secondary, #c89858); }
-
-  /* Keyboard-only focus ring (taps don't show this) */
-  .accordion-toggle:focus-visible {
-    outline: 2px solid var(--color-secondary, #c89858);
-    outline-offset: 4px;
-    border-radius: 6px;
-  }
-
-  .accordion-toggle:hover,
-  .accordion-toggle:focus-visible,
-  .accordion-toggle:active { color: var(--color-secondary, #c89858); }
-
-  .accordion-toggle .chevron-icon {
-    display: block;
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-    order: 2;                       /* push the chevron to the right of the label */
-    color: rgba(52, 90, 101, 0.40);
-    transition: color 0.22s ease, transform 0.22s ease;
-  }
-
-  .accordion-toggle:hover .chevron-icon,
-  .accordion-toggle:focus-visible .chevron-icon,
-  .accordion-toggle:active .chevron-icon {
-    color: var(--color-secondary);
-    transform: translateX(3px);
-  }
-
-  /* DONAR pill — last flex item of .nav, anchored at the bottom.
-     z-index puts it above the submenu so it stays visible on any pane. */
-  .menu-donate {
-    position: relative;        /* needed for z-index */
-    flex: 0 0 auto;
-    z-index: 5;
-    margin: 0;
-    padding: 1rem 1.6rem calc(1.5rem + env(safe-area-inset-bottom));
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: linear-gradient(to top, #fff 75%, rgba(255,255,255,0));
-  }
-
-  .menu-donate .ird-btn--donate {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    width: 100%;
-    max-width: none;
-    padding: 1.05rem 1.5rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--color-secondary, #c89858);
-    color: var(--color-white);
-    font-size: 0.95rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.18em;
-    text-align: center;
-    text-decoration: none;
-    box-shadow: 0 12px 32px rgba(200, 152, 88, 0.32);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .menu-donate .ird-btn--donate::after {
-    content: "\2192";
-    font-size: 1.05rem;
-    transition: transform 0.2s ease;
-  }
-
-  .menu-donate .ird-btn--donate:hover,
-  .menu-donate .ird-btn--donate:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 40px rgba(200, 152, 88, 0.42);
-    color: var(--color-white);
-    text-decoration: none;
-  }
-
-  .menu-donate .ird-btn--donate:hover::after { transform: translateX(4px); }
-
-  /* Sub-pane: positioned absolute inside .nav (since .menu is now flex, not
-     positioned, the absolute walks up past it to .nav). Stops above the DONAR
-     area so the pill stays visible. */
-  .submenu {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: calc(6rem + env(safe-area-inset-bottom));
-    z-index: 2;
-    margin: 0;
-    list-style: none;
-    background: #ffffff;
-    color: var(--color-dark, #394548);
-    /* Reset the visibility/opacity from the desktop submenu rule so the
-       mobile pane is actually rendered (the desktop rule hides it for the
-       hover-dropdown animation, but mobile uses its own slide-in pattern). */
-    visibility: visible;
-    opacity: 1;
-    transform: translateX(100%);
-    transition: transform 0.32s cubic-bezier(.4, 0, .2, 1);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    /* hide scrollbar visually (still scrollable) */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding: calc(5.25rem + env(safe-area-inset-top)) 1.6rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    opacity: 1;
-    pointer-events: none;
-    max-width: 100%;
-    min-width: 0;
-    max-height: none;
-    will-change: transform;
-  }
-
-  .submenu::-webkit-scrollbar { display: none; }
-
-  .menu-item.is-open .submenu {
-    transform: translateX(0);
-    pointer-events: auto;
-  }
-
-  /* Used by the JS FLIP morph: position the submenu into its resting state
-     for a single frame WITHOUT making it visible, so we can measure the
-     title element's final position. visibility:hidden keeps it out of
-     pointer events and paint, while still computing layout. */
-  .submenu.is-measuring {
-    transform: translateX(0);
-    visibility: hidden;
-    transition: none;
-  }
-
-  /* Back button + items appear ALL TOGETHER (no stagger) AFTER the title
-     morph completes (~0.4s). Going OUT has no delay — they disappear with
-     the slide. */
-  .submenu .submenu-back,
-  .submenu li:not(.submenu__head) a {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    transition-delay: 0s;
-  }
-
-  .menu-item.is-open .submenu .submenu-back,
-  .menu-item.is-open .submenu li:not(.submenu__head) a {
-    opacity: 1;
-    transform: translateY(0);
-    transition-duration: 0.3s;
-    transition-delay: 0.4s;     /* wait for the morph to settle */
-  }
-
-  .submenu li { list-style: none; width: 100%; }
-
-  /* Back row */
-  .submenu .submenu__head {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin: 0 0 1.75rem;
-    padding: 0;
-  }
-
-  .submenu-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.4rem 0.3rem 0.4rem 0;
-    background: transparent;
-    border: 0;
-    color: var(--color-dark, #394548);
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    /* opacity + transform needed for staggered fade-in; color for hover */
-    transition: color 0.22s ease, opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .submenu-back i {
-    color: var(--color-secondary, #c89858);
-    font-size: 0.8rem;
-    transition: transform 0.22s ease;
-  }
-
-  .submenu-back:hover,
-  .submenu-back:focus-visible,
-  .submenu-back:active { color: var(--color-secondary, #c89858); }
-  .submenu-back:hover i,
-  .submenu-back:focus-visible i,
-  .submenu-back:active i { transform: translateX(-4px); }
-
-  .submenu__title {
-    font-family: var(--font-Signika, inherit);
-    font-size: 0.72rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(52, 90, 101, 0.55);
-    position: relative;
-    padding-left: 1rem;
-  }
-
-  .submenu__title::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1px;
-    height: 1rem;
-    background: rgba(52, 90, 101, 0.18);
-  }
-
-  /* Sub-pane items */
-  .submenu li:not(.submenu__head) a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    margin: 0;
-    padding: 0.65rem 0;
-    background: transparent;
-    color: var(--color-dark, #394548);
-    font-family: var(--font-Signika, inherit);
-    font-size: 1.55rem;
-    font-weight: var(--fw-bold);
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-    text-decoration: none;
-    /* opacity + transform are needed for the staggered fade-in earlier in
-       this stylesheet; color is for the hover state. Keep all three. */
-    transition: color 0.22s ease, opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .submenu li:not(.submenu__head) a::after {
-    content: "\2192";
-    margin-left: 0.6rem;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-    color: var(--color-secondary);
-    font-weight: 400;
-  }
-
-  .submenu li:not(.submenu__head) a:hover,
-  .submenu li:not(.submenu__head) a:focus-visible,
-  .submenu li:not(.submenu__head) a:active {
-    color: var(--color-secondary, #c89858);
-    background: transparent;
-    padding-left: 0;
-  }
-
-  .submenu li:not(.submenu__head) a:hover::after,
-  .submenu li:not(.submenu__head) a:focus-visible::after,
-  .submenu li:not(.submenu__head) a:active::after {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   DESKTOP SUBMENU — cinematic glass-card redesign  (≥769px only)
-   ───────────────────────────────────────────────────────────────
-   Wrapped entirely in this media query so it can't bleed to the
-   mobile menu — mobile keeps its own slide-in pane.
-   • Glass card drops down with origin-aware scale
-   • Amber hairline at the top draws in after the card lands
-   • Items stagger-fade-up from below
-   • Item hover: 4px amber accent slides up the left edge + label slides right
-   ═══════════════════════════════════════════════════════════════ */
-/* Desktop nav (hover dropdowns) starts ABOVE the burger breakpoint (1180px).
-   Previously this was min-width:769px, which overlapped the max-width:1180px
-   burger block — so between 769–1180px the desktop styles won and the mobile
-   menu couldn't open. */
-@media (min-width: 1181px) {
-
-  /* ── Card itself (overrides the simple base styling on desktop) ── */
-  .submenu {
-    top: calc(100% + 0.5rem);
-    left: 50%;
-    border-radius: 14px;
-    padding: 0.55rem 0;
-    min-width: 240px;
-    background: rgba(28, 36, 39, 0.78);
-    backdrop-filter: blur(22px) saturate(1.4);
-    -webkit-backdrop-filter: blur(22px) saturate(1.4);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow:
-      0 20px 50px rgba(0, 0, 0, 0.45),
-      0 6px 18px rgba(0, 0, 0, 0.30),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transform: translateX(-50%) translateY(-8px) scale(0.96);
-    transform-origin: top center;
-    transition:
-      opacity   0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: hidden;
-  }
-
-  /* Amber hairline at the very top of the card — draws in after the
-     card has landed (slight delay) for a layered feel. */
-  .submenu::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--color-secondary, #c89858), transparent);
-    transform: translateX(-50%);
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-  }
-
-  /* ── Items: hidden by default, stagger-fade-up when card opens ── */
-  .submenu li {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity   0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .submenu li a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: calc(100% - 0.85rem);
-    padding: 0.7rem 1.4rem 0.7rem 1.6rem;
-    color: rgba(255, 255, 255, 0.86);
-    font-family: var(--font-Geist);
-    font-size: 0.96rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-    border-radius: 9px;
-    transition:
-      color 0.22s ease,
-      background-color 0.25s ease,
-      padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* 4px amber accent bar that slides up the left edge on hover */
-  .submenu li a::before {
-    content: "";
-    position: absolute;
-    left: 0.55rem;
-    top: 50%;
-    width: 4px;
-    height: 0;
-    border-radius: 999px;
-    background: var(--color-secondary, #c89858);
-    transform: translateY(-50%);
-    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .submenu li a:hover,
-  .submenu li a:focus-visible {
-    color: var(--color-white);
-    background: rgba(255, 255, 255, 0.06);
-    padding-left: 1.85rem;
-    border-radius: 9px;
-  }
-
-  .submenu li a:hover::before,
-  .submenu li a:focus-visible::before {
-    height: 60%;
-  }
-
-  /* ── OPEN STATE: drives all the layered animations ────────────── */
-  .menu-item.has-submenu:hover .submenu,
-  .menu-item.has-submenu:focus-within .submenu {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-    pointer-events: auto;
-  }
-
-  .menu-item.has-submenu:hover .submenu::before,
-  .menu-item.has-submenu:focus-within .submenu::before {
-    width: 56%;
-  }
-
-  .menu-item.has-submenu:hover .submenu li,
-  .menu-item.has-submenu:focus-within .submenu li {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .menu-item.has-submenu:hover .submenu li:nth-child(1),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(1) { transition-delay: 0.08s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(2),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(2) { transition-delay: 0.14s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(3),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(3) { transition-delay: 0.20s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(4),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(4) { transition-delay: 0.26s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(5),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(5) { transition-delay: 0.32s; }
-  .menu-item.has-submenu:hover .submenu li:nth-child(6),
-  .menu-item.has-submenu:focus-within .submenu li:nth-child(6) { transition-delay: 0.38s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .submenu, .submenu li, .submenu::before { transition: none !important; }
-    .submenu li { opacity: 1; transform: none; }
-  }
-}
-
-.menu-donate {
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.menu-auth {
-  display: flex;
-  gap: .6rem;
-  align-items: center;
-}
-
-.icon-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background-color: var(--color-secondary);
-  color: var(--color-100);
-  text-decoration: none;
-  transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease;
-  box-shadow: 0 5px 20px rgba(200, 152, 88, 0.5),
-    0 4px 10px rgba(200, 152, 88, 0.5),
-    0 0 100px -10px var(--color-secondary);
-}
-
-.icon-btn:hover {
-  transform: translateY(-3px);
-  color: var(--color-white);
-  cursor: pointer;
-  box-shadow: 0 14px 28px rgba(200, 152, 88, 0.25),
-    0 10px 10px rgba(200, 152, 88, 0.22),
-    0 0 120px -10px var(--color-secondary);
-}
-
-.icon-btn:focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: 3px;
-}
-
-.icon {
-  width: 22px;
-  height: 22px;
-  display: block;
-  color: var(--color-white);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-#nav-login[data-state="in"] {
-  background: var(--orange-40);
-}
-
-@media (max-width: 1180px) {
-  .icon-btn {
-    width: auto;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    max-width: 100%;
-    width: 50%;
-  }
-
-  .menu-donate {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 2rem;
-    max-width: 100%;
-    width: 100%;
-    padding: var(--mg-md);
-  }
-}
-/* -- sections hero -- */
 .hero {
   position: absolute;
   display: flex;
@@ -4823,11 +3701,8 @@ body.no-scroll {
   font-weight: var(--fw-bold);
   color: var(--color-white);
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   max-width: 100%;
-  text-transform: uppercase;
   margin-bottom: 2rem;
 }
 
@@ -4836,9 +3711,7 @@ body.no-scroll {
   font-weight: var(--fw-bold);
   color: var(--color-white);
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   max-width: 100%;
   
 }
@@ -4847,9 +3720,7 @@ body.no-scroll {
   font-size: var(--size-xs);
   color: var(--color-white);
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   max-width: 90vw;
 }
 
@@ -6862,6 +5733,622 @@ body.no-scroll {
     background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.18), transparent);
   }
 }
+/* -- sections site-head -- */
+/* ============================================================================
+ * sections/site-head.css — header bar, desktop menu, mobile menu (D-044)
+ * Markup: src/header.html · behaviour: js/app/site-head.js
+ * The bar floats over each page's hero, turns night-solid once the page
+ * scrolls and slides away while reading. ≥1181px: the four groups open a
+ * panel of links beside a card of real church detail (address, this week's
+ * services, the next event, YouTube). ≤1180px: «Menú» opens the full-screen
+ * sheet with every link visible at once.
+ * ========================================================================== */
+
+.site-head {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-menu);
+  color: var(--color-night-ink);
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-head.is-solid,
+.site-head.has-panel {
+  background: var(--color-night);
+  box-shadow: 0 1px 0 var(--color-night-line);
+}
+
+.site-head.is-hidden {
+  transform: translateY(-100%);
+}
+
+.site-head__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4.75rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.site-head :focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 2px;
+}
+
+/* ── Brand: the mark and the name, one colour ─────────────────────────── */
+.site-head__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-head__brand:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-head__mark {
+  width: 4rem;
+  height: auto;
+  aspect-ratio: 2142 / 858;
+  fill: currentColor;
+}
+
+.site-head__name {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* ── Desktop groups ───────────────────────────────────────────────────── */
+.site-nav {
+  position: relative;
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.site-nav__trigger:hover,
+.site-nav__item.is-open .site-nav__trigger {
+  background: rgba(238, 243, 243, 0.14);
+}
+
+.site-nav__chevron {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav__item.is-open .site-nav__chevron {
+  transform: rotate(180deg);
+}
+
+/* Every panel opens from the nav's left edge, so the last group never runs
+   off a narrow desktop screen. */
+.site-nav__panel {
+  position: absolute;
+  top: calc(100% + 0.9rem);
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  width: min(42rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--panel-shadow);
+  animation: site-nav-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bridges the gap under the trigger, so the pointer can travel to the panel. */
+.site-nav__panel::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem 0 auto 0;
+  height: 0.9rem;
+}
+
+.site-nav__panel[hidden] {
+  display: none;
+}
+
+.site-nav__panel :focus-visible {
+  outline-color: var(--color-text);
+}
+
+@keyframes site-nav-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.site-nav__links {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav__label {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+}
+
+.site-nav__hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+/* The card beside the links: a fact you can use right away. */
+.site-nav__card {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: var(--radius-md);
+  background: rgba(127, 127, 127, 0.07);
+  font-size: 0.9375rem;
+}
+
+.site-nav__card-title {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+}
+
+.site-nav__card-text {
+  margin: 0;
+  color: var(--color-muted);
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.site-nav__card a {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-nav__card .loading {
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.site-nav__event {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0 -0.6rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.site-nav__card a.site-nav__event {
+  font-weight: var(--fw-regular);
+  text-decoration: none;
+}
+
+.site-nav__card a.site-nav__event:hover {
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.site-nav__event-name {
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-nav__event-when,
+.site-nav__event-where {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* ── Actions ──────────────────────────────────────────────────────────── */
+.site-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.site-head__give {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.site-head__give:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-head__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-full);
+  background: var(--color-night-gold);
+  color: var(--color-night);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.site-head__cta:hover {
+  background: #e7c48e;
+  color: var(--color-night);
+  text-decoration: none;
+}
+
+.site-head__menu {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.site-head__menu-icon {
+  width: 1.375rem;
+  height: 0.75rem;
+  border-block: 2px solid currentColor;
+}
+
+/* Shown only when JavaScript is off (the <noscript> rule in every <head>). */
+.site-head__nojs {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 1180px) {
+  .site-nav,
+  .site-head__give,
+  .site-head__cta {
+    display: none;
+  }
+
+  .site-head__menu {
+    display: inline-flex;
+  }
+
+  .site-head__bar {
+    min-height: 4rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-head__menu-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-head__bar {
+    gap: 0.75rem;
+  }
+
+  .site-head__mark {
+    width: 3.25rem;
+  }
+
+  .site-head__name {
+    font-size: 1rem;
+  }
+
+  .site-head__pre {
+    display: none;
+  }
+}
+
+/* ── Mobile sheet ─────────────────────────────────────────────────────── */
+.site-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(1rem, 5vw, 2rem) max(1.5rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-sheet[hidden] {
+  display: none;
+}
+
+.site-sheet.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+.site-sheet :focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 2px;
+}
+
+.site-sheet__top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  background: var(--color-night);
+}
+
+.site-sheet__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.site-sheet__close-icon {
+  position: relative;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.site-sheet__close-icon::before,
+.site-sheet__close-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.site-sheet__close-icon::after {
+  transform: rotate(-45deg);
+}
+
+.site-sheet__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  padding-block: 1.25rem 2rem;
+}
+
+.site-sheet__group {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-sheet.is-open .site-sheet__group {
+  opacity: 1;
+  transform: none;
+}
+
+.site-sheet.is-open .site-sheet__group:nth-child(1) { transition-delay: 0.08s; }
+.site-sheet.is-open .site-sheet__group:nth-child(2) { transition-delay: 0.12s; }
+.site-sheet.is-open .site-sheet__group:nth-child(3) { transition-delay: 0.16s; }
+.site-sheet.is-open .site-sheet__group:nth-child(4) { transition-delay: 0.2s; }
+
+.site-sheet__title {
+  margin: 0 0 0.35rem;
+  color: var(--color-night-muted);
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+}
+
+.site-sheet__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-sheet__links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-night-ink);
+  font-size: 1.125rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.site-sheet__links a:hover {
+  color: var(--color-night-gold);
+  text-decoration: none;
+}
+
+.site-sheet__foot {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-night-line);
+}
+
+.site-sheet__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.site-sheet__cta,
+.site-sheet__give {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-full);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  text-decoration: none;
+}
+
+.site-sheet__cta {
+  background: var(--color-night-gold);
+  color: var(--color-night);
+}
+
+.site-sheet__give {
+  border: 1px solid var(--color-night-line);
+  color: var(--color-night-ink);
+}
+
+.site-sheet__cta:hover {
+  background: #e7c48e;
+  color: var(--color-night);
+  text-decoration: none;
+}
+
+.site-sheet__give:hover {
+  border-color: var(--color-night-ink);
+  color: var(--color-night-ink);
+  text-decoration: none;
+}
+
+.site-sheet__address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  color: var(--color-night-muted);
+  font-size: 0.9375rem;
+}
+
+.site-sheet__address a {
+  color: var(--color-night-gold);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: 0.2em;
+}
+
+.site-sheet__social {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-sheet__social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-night-line);
+  border-radius: 50%;
+  color: var(--color-night-ink);
+  text-decoration: none;
+}
+
+.site-sheet__social a:hover {
+  border-color: var(--color-night-ink);
+  color: var(--color-night-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-head,
+  .site-nav__chevron,
+  .site-sheet,
+  .site-sheet__group {
+    transition: none;
+  }
+
+  .site-nav__panel {
+    animation: none;
+  }
+
+  .site-sheet {
+    clip-path: none;
+  }
+
+  .site-sheet__group {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* -- sections versiculo -- */
 .versiculo {
   display: flex;
@@ -9482,7 +8969,7 @@ body.no-scroll {
   padding: 1.4rem 1.5rem;
   margin: 0 0 0.9rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  font-family: 'Lexend Deca', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   line-height: 1.45;
 }
@@ -10811,20 +10298,17 @@ body.no-scroll {
   margin: clamp(1.5rem, 4vw, 2.5rem) auto;
 }
 
-/* No floating WhatsApp FAB / mobile action bar on the events page. */
-.page-events-hub .whatsapp-fab,
-.page-events-hub .mobile-bar,
-.page-events-hub .floating-ui__peek { display: none !important; }
-
-/* Simple solid header bar (no hero image) — just the church name + burger. */
+/* No hero photo here: the bar is solid from the start, and the header keeps
+   the bar's height so the toolbar starts below it. */
 .page-events-hub #header,
 .page-events-hub #header .header-grid { min-height: 0 !important; height: auto !important; }
+.page-events-hub #header { height: 4.75rem !important; }
 .page-events-hub #header .hero,
 .page-events-hub #header .overlay,
 .page-events-hub .hero-content { display: none !important; }
-.page-events-hub .nav-container {
-  position: relative; width: 100%;
-  background-color: var(--color-dark);
+.page-events-hub .site-head { background: var(--color-night); }
+@media (max-width: 1180px) {
+  .page-events-hub #header { height: 4rem !important; }
 }
 
 /* Category colors → exposed as --c so dots/placeholders share one source. */
@@ -12758,12 +12242,6 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
 }
 .ev2__pill:hover { border-color: var(--color-text); }
 
-/* Hide the floating WhatsApp cluster on these focused event pages to keep the
-   single register CTA the clear, uncluttered call to action. */
-.page-event-detail .whatsapp-fab,
-.page-event-detail .mobile-bar,
-.page-event-detail .floating-ui__peek { display: none !important; }
-
 .ev2__action-note { display: none; }   /* desktop: button only — note shows in the mobile footer bar */
 .ev2__register { width: 100%; justify-content: center; margin-top: .35rem; font-size: var(--fs-md); }
 .ev2__closed {
@@ -12979,6 +12457,55 @@ body.lightbox-open { overflow: hidden; position: fixed; left: 0; right: 0; }
     grid-template-columns: 1fr;
   }
 }
+/* -- utilities a11y -- */
+/* ============================================================================
+ * utilities/a11y.css — accessibility helpers every page uses (D-044)
+ * ========================================================================== */
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* «Saltar al contenido»: the first stop for keyboard users, visible on focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-splash);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-night);
+  color: var(--color-night-ink);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 2px;
+}
+
+/* The mobile menu locks the page behind it (iOS-safe: the body is pinned at
+   its scroll position, which js/app/site-head.js passes in --lock-top). */
+html.is-scroll-locked body {
+  position: fixed;
+  top: var(--lock-top, 0);
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
 /* -- utilities animations -- */
 /*****************************
  * ANIMATIONS: UTIL CLASSES

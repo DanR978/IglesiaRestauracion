@@ -4,7 +4,7 @@
 // Single source of truth for the <head> of every public page.
 //
 // The head boilerplate (charset, viewport, favicons, PWA tags, preconnect,
-// fonts, Font Awesome, analytics) used to be hand-copied into ~17 files, which
+// fonts, Font Awesome, consent + analytics) used to be hand-copied into ~17 files, which
 // is how doctrina ended up with empty favicons + empty og:image, several pages
 // lost the PWA/theme-color tags, and the title separator drifted between "|"
 // and "·". This builder regenerates the head from:
@@ -34,8 +34,6 @@ const BRAND     = 'Iglesia Restauración Divina';
 const SUPABASE  = 'https://snqwxgyhfiinouewxgiy.supabase.co';
 const WEBIMG    = `${SUPABASE}/storage/v1/object/public/web-images`;
 const DEFAULT_OG = `${WEBIMG}/canonical_website_visit.png`;
-const LIGHT_ICO  = `${WEBIMG}/light-church-logo.ico`;
-const DARK_ICO   = `${WEBIMG}/dark-church-logo.ico`;
 
 // Per-page data. Title is normalized here (separator "·", consistent brand
 // suffix). ogTitle/ogDescription default to the page title/description.
@@ -169,12 +167,10 @@ function buildHead(page, data, headHtml) {
     <!-- Warm up the origin that serves the logo, hero, and every content image. -->
     <link rel="preconnect" href="${SUPABASE}" crossorigin>
 
-    <!-- Favicons -->
-    <link rel="icon" href="${LIGHT_ICO}" media="(prefers-color-scheme:no-preference)">
-    <link rel="icon" href="${LIGHT_ICO}">
-    <link rel="icon" href="${LIGHT_ICO}" media="(prefers-color-scheme: light)">
-    <link rel="icon" href="${DARK_ICO}" media="(prefers-color-scheme: dark)">
-    <link rel="apple-touch-icon" sizes="180x180" href="${WEBIMG}/apple-touch-icon.png">
+    <!-- Favicons: the church mark (resources/brand/). -->
+    <link rel="icon" href="/resources/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/resources/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/resources/brand/apple-touch-icon.png">
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json">
@@ -199,13 +195,13 @@ function buildHead(page, data, headHtml) {
 
     <base href="/">
 
-    <!-- Fonts: one render-blocking request for all four families. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Carattere&family=Geist:wght@100..900&family=Lexend+Deca:wght@100..900&family=Signika:wght@300..700&display=swap" rel="stylesheet">
+    <!-- Fonts are self-hosted (css/base/fonts.css): no request to a font CDN. -->
+    <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Icons load without blocking the first paint. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
 
     <!-- Progressive enhancement: the scroll-reveal classes start at opacity:0
          and only become visible once JS adds .visible/.is-visible. If JS fails
@@ -215,9 +211,14 @@ function buildHead(page, data, headHtml) {
       .animate-reveal-image,.animate-reveal-text,.scroll-blur-in,.scroll-fade,.scroll-fade-up,
       .scroll-fade-left,.scroll-fade-right,.scroll-fade-scale,.reveal-stagger,.fade-in,
       .image-swipe-reveal{opacity:1!important;transform:none!important;filter:none!important}
+      .site-head__menu{display:none!important}
+      @media (max-width:1180px){.site-head__nojs{display:inline-flex!important}}
     </style></noscript>
 
-    <script defer src="/js/lib/analytics.js"></script>
+    <!-- Consent first: metrics.js loads Google Analytics only with it. -->
+    <script defer src="/js/lib/consent.js"></script>
+    <script defer src="/js/lib/metrics.js"></script>
+    <script type="module" src="/js/app/chrome.js"></script>
 ${jsonld}
     ${END}`;
 }

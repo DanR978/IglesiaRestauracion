@@ -124,12 +124,6 @@
 }
 .ev2__pill:hover { border-color: var(--color-text); }
 
-/* Hide the floating WhatsApp cluster on these focused event pages to keep the
-   single register CTA the clear, uncluttered call to action. */
-.page-event-detail .whatsapp-fab,
-.page-event-detail .mobile-bar,
-.page-event-detail .floating-ui__peek { display: none !important; }
-
 .ev2__action-note { display: none; }   /* desktop: button only — note shows in the mobile footer bar */
 .ev2__register { width: 100%; justify-content: center; margin-top: .35rem; font-size: var(--fs-md); }
 .ev2__closed {

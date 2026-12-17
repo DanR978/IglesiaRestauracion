@@ -39,17 +39,14 @@ import * as Captcha from "./lib/captcha.js";
 import * as Validators from "./lib/validators.js";
 import * as Forms from "./lib/forms.js";
 
+// The header, menus and footer behaviour live in /js/app/chrome.js (loaded by
+// every page's <head>); ui.js keeps its old exports for cached copies.
 import {
-  loadExternalScripts,
   setCurrentYear,
-  setupBurgerMenu,
-  setupStickyNav,
   setupFAQAccordion,
-  loadRandomVerse,
   initAnimations,
   setupDirectionsButton,
 } from "./app/ui.js";
-import { initFloatingUI } from "./app/floating-ui.js";
 import { initNewsletter } from "./lib/newsletter.js";
 
 // Expose namespace for legacy/partials
@@ -68,9 +65,7 @@ function wirePageOnce() {
   if (wired) return;
   wired = true;
 
-  loadExternalScripts?.();
   setCurrentYear?.();
-  loadRandomVerse?.();
   initAnimations?.();
   setupFAQAccordion?.();
   setupDirectionsButton?.();
@@ -82,16 +77,6 @@ function wirePageOnce() {
 
 // Wait for includes to finish before wiring
 document.addEventListener("includes:ready", wirePageOnce);
-
-// Burger menu after header is injected so listeners survive innerHTML swaps
-document.addEventListener("header:ready", () => {
-  setupStickyNav?.({ sentinelSelector: '.hero', scrollThreshold: 100, hideOnScroll: true });
-  setupBurgerMenu?.();
-});
-
-// Floating UI cluster (WhatsApp FAB + mobile bar) — lives in the footer
-// include, observes #header for hero-exit. Auto-boots on includes:ready.
-document.addEventListener("includes:ready", () => initFloatingUI?.());
 
 
 // ---------------------------------------------------------------------------

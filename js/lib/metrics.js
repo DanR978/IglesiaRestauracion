@@ -1,16 +1,20 @@
-// js/lib/analytics.js
+// js/lib/metrics.js
 // ─────────────────────────────────────────────────────────────────────────────
 // Site-wide visitor analytics. Two independent trackers:
 //
-//   1. Google Analytics 4 (GA4) — page views into the GA property.
+//   1. Google Analytics 4 (GA4) — page views into the GA property, loaded ONLY
+//      after the visitor accepts analytics cookies (js/lib/consent.js), and
+//      switched off again (cookies removed) if they withdraw it.
 //   2. First-party, cookieless beacons to the `track` Edge Function, which feed
 //      the admin "Analíticas" tab (supabase/functions/track,
 //      supabase/migrations/20261012_site_analytics.sql). No cookies, no
-//      storage id — the function derives an anonymous daily visitor hash.
+//      storage id — the function derives an anonymous daily visitor hash — so
+//      it needs no consent and runs for everyone (disclosed on /cookies/).
 //
-// Loaded in the <head> of every PUBLIC page (build-heads.mjs injects it; the
-// pages without a BUILD-HEAD include it by hand). The /admin panel is
-// intentionally NOT tagged, so staff activity never skews the visitor numbers.
+// Loaded in the <head> of every PUBLIC page right after consent.js
+// (build-heads.mjs injects both; the pages without a BUILD-HEAD include them by
+// hand). The /admin panel is intentionally NOT tagged, so staff activity never
+// skews the visitor numbers.
 //
 // Beyond page views, the first-party tracker records:
 //   • time actually spent on the page (visible tab only) + max scroll depth
@@ -18,12 +22,11 @@
 //   • conversions dispatched by page modules through js/lib/track.js
 //   • 404s (404.html includes this script with data-not-found)
 //
-// Usage: <script defer src="/js/lib/analytics.js"></script>
+// Usage: <script defer src="/js/lib/metrics.js"></script>
 //        add data-no-ga to load only the first-party tracker
 // Opt a browser out (e.g. staff): localStorage['ird.analytics.optout'] = '1'
 // — the admin Analíticas tab has a button for it.
 // ─────────────────────────────────────────────────────────────────────────────
-
 (function () {
   // Some pages include this script twice; run once.
   var root = document.documentElement;
@@ -38,9 +41,16 @@
   // form contents.
   var noGa = !!(tag && tag.hasAttribute('data-no-ga'));
 
-  // ── 1. GA4 ────────────────────────────────────────────────────────────────
+  // ── 1. GA4, only with consent ─────────────────────────────────────────────
   var GA_ID = 'G-GXK6QZWMC9';
-  if (GA_ID && !noGa) {
+  // Production hosts only, so `npm run dev` never pollutes the numbers.
+  var production = /(^|\.)irdlex\.org$/.test(location.hostname);
+  var gaLoaded = false;
+
+  function loadGa() {
+    window['ga-disable-' + GA_ID] = false;
+    if (gaLoaded) return;
+    gaLoaded = true;
     var lib = document.createElement('script');
     lib.async = true;
     lib.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -53,15 +63,35 @@
     gtag('config', GA_ID);
   }
 
+  // Withdrawn consent: stop sending and delete the _ga cookies GA set.
+  function stopGa() {
+    window['ga-disable-' + GA_ID] = true;
+    var host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(name)) return;
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function (scope) {
+        document.cookie = name + '=; Max-Age=0; path=/' + scope;
+      });
+    });
+  }
+
+  if (GA_ID && !noGa && production) {
+    var consent = window.IRDConsent;
+    if (consent && consent.has('analytics')) loadGa();
+    document.addEventListener('ird:consent', function (e) {
+      if (e.detail && e.detail.analytics) loadGa();
+      else stopGa();
+    });
+  }
+
   // ── 2. First-party beacons ────────────────────────────────────────────────
   var ENDPOINT = 'https://snqwxgyhfiinouewxgiy.supabase.co/functions/v1/track';
 
   function optedOut() {
     try { return localStorage.getItem('ird.analytics.optout') === '1'; } catch (_) { return false; }
   }
-  // Production hosts only, so `npm run dev` never pollutes the numbers.
-  if (!/(^|\.)irdlex\.org$/.test(location.hostname)) return;
-  if (navigator.webdriver || optedOut()) return;
+  if (!production || navigator.webdriver || optedOut()) return;
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();

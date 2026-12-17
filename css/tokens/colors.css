@@ -28,6 +28,23 @@
   --color-darkmode-font: #c2e6ff;
 
   --color-bg-light: #ffffff;
+
+  /* Night surfaces — the scrolled header bar, the mobile menu and the footer.
+     They are dark in BOTH themes (no dark-mode override below), so text on
+     them always uses these night inks, never --color-text (which reverses).
+     On --color-night: ink 14:1, muted 8.5:1, gold 7.9:1. */
+  --color-night: #14262b;
+  --color-night-raised: #1d353b;
+  --color-night-line: rgba(238, 243, 243, 0.16);
+  --color-night-ink: #eef3f3;
+  --color-night-muted: #a9c3c9;
+  --color-night-gold: #d9b072;
+
+  /* The business card in the footer is paper in both themes. Ink 13:1,
+     muted 5:1 on --color-paper. */
+  --color-paper: #f6f1e8;
+  --color-paper-ink: #17292e;
+  --color-paper-muted: #56666a;
   --mobile-menu-bg: #ffffff;
   --color-add: #72BB72;
 

@@ -594,7 +594,7 @@
   padding: 1.4rem 1.5rem;
   margin: 0 0 0.9rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  font-family: 'Lexend Deca', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   line-height: 1.45;
 }

@@ -7,20 +7,17 @@
   margin: clamp(1.5rem, 4vw, 2.5rem) auto;
 }
 
-/* No floating WhatsApp FAB / mobile action bar on the events page. */
-.page-events-hub .whatsapp-fab,
-.page-events-hub .mobile-bar,
-.page-events-hub .floating-ui__peek { display: none !important; }
-
-/* Simple solid header bar (no hero image) — just the church name + burger. */
+/* No hero photo here: the bar is solid from the start, and the header keeps
+   the bar's height so the toolbar starts below it. */
 .page-events-hub #header,
 .page-events-hub #header .header-grid { min-height: 0 !important; height: auto !important; }
+.page-events-hub #header { height: 4.75rem !important; }
 .page-events-hub #header .hero,
 .page-events-hub #header .overlay,
 .page-events-hub .hero-content { display: none !important; }
-.page-events-hub .nav-container {
-  position: relative; width: 100%;
-  background-color: var(--color-dark);
+.page-events-hub .site-head { background: var(--color-night); }
+@media (max-width: 1180px) {
+  .page-events-hub #header { height: 4rem !important; }
 }
 
 /* Category colors → exposed as --c so dots/placeholders share one source. */
