@@ -9669,7 +9669,7 @@ a.biz-card__row:hover > span {
 
 @media (max-width: 768px) {
   .dscp-materials__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 }
@@ -11780,7 +11780,7 @@ button.evhub-mini__cell:not(:disabled):hover { background: rgba(127, 127, 127, .
 .gal-filters {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.5rem var(--pd-md, 1.25rem) 0;
+  padding: clamp(2.5rem, 4vw, 3rem) var(--pd-md, 1.25rem) 0;
 }
 
 .gal-filterbar {

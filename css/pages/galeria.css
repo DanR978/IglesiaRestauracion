@@ -6,7 +6,7 @@
 .gal-filters {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.5rem var(--pd-md, 1.25rem) 0;
+  padding: clamp(2.5rem, 4vw, 3rem) var(--pd-md, 1.25rem) 0;
 }
 
 .gal-filterbar {
