@@ -1,6 +1,6 @@
 <script lang="ts">
   // Every page of the signed-in admin renders inside the shell (S37): topbar,
-  // grouped navigation (its drawer at ≤900px), the account footer, and the
+  // grouped navigation (a bottom tab bar at ≤900px, S37b), the account, and the
   // content column the page fills — max 1200px, token padding.
   //
   // The S38 guard runs here, in the browser, before the group's first page
@@ -9,7 +9,7 @@
   // sin-acceso/). Nothing renders until it answers; when it names another
   // page, the visit goes there in place of this history entry, as a redirect
   // from a load would. It decides again on each visit inside the group (a
-  // new path or query; a hash or the drawer's shallow entry is not a visit).
+  // new path or query; a hash or a shallow entry is not a visit).
   // A component, not a universal load: that load was the app's only one, and
   // Kit leaves universal-load support out of every page's runtime while no
   // route has one (S37 session file, "Public-page cost").

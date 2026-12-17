@@ -2,7 +2,7 @@
 // bookmark, or a link opened again) lands on the same page: the host answers
 // 200 with that route's shell, the app boots again, and the page renders its
 // own content — never a 404, never a blank shell. Each route is reloaded in
-// the state where it shows itself: Inicio and Mi cuenta signed in, the
+// the state where it shows itself: Inicio, Mi cuenta and Más signed in, the
 // sign-in pages signed out, verificar/ with a second factor pending,
 // sin-acceso/ for an account that is not staff. The first test keeps the
 // list honest: a new admin route needs its case here.
@@ -32,6 +32,7 @@ const CASES: Record<string, ReloadCase> = {
     h1: 'Mi cuenta',
     open: '/admin/cuenta/?seccion=seguridad',
   },
+  '/admin/mas/': { account: DEVELOPER, h1: 'Más' },
   '/admin/acceso/': { account: null, h1: 'Iniciar sesión' },
   '/admin/acceso/invitacion/': { account: null, h1: 'El enlace de invitación no es válido' },
   '/admin/acceso/oauth/': { account: null, h1: 'No pudimos iniciar tu sesión' },

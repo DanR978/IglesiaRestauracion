@@ -14,11 +14,13 @@
    * activity" — and perms is empty until the session is `ready`, so nothing
    * is read before then either.
    *
-   * Every card loads on its own (CardRead) and renders its own loading,
+   * Every card loads on its own (a Query) and renders its own loading,
    * empty or error state; a CardBoundary around each keeps a rendering bug
-   * in one card from blanking the rest. A tab coming back into view
-   * refetches at most once a minute (in-app browsers suspend background
-   * tabs — target-architecture §6), behind the content already shown.
+   * in one card from blanking the rest. Coming back to Inicio from another
+   * tab shows the last figures at once and refreshes the stale ones behind
+   * them (S37b). A browser tab coming back into view refetches at most once
+   * a minute (in-app browsers suspend background tabs —
+   * target-architecture §6), behind the content already shown.
    * ======================================================================== */
   import { untrack } from 'svelte';
   import Button from '#lib/components/Button.svelte';
@@ -26,7 +28,6 @@
   import KpiTile from '#lib/components/admin/dashboard/KpiTile.svelte';
   import NextEvents from '#lib/components/admin/dashboard/NextEvents.svelte';
   import RecentActivity from '#lib/components/admin/dashboard/RecentActivity.svelte';
-  import { CardRead } from '#lib/components/admin/dashboard/card-read.svelte.js';
   import {
     ACTIVITY_LIMIT,
     NEXT_EVENTS_LIMIT,
@@ -42,17 +43,23 @@
   import { fetchRecentActivity } from '#lib/repos/activity.js';
   import { fetchNextCalendarEvents } from '#lib/repos/events.js';
   import { perms } from '#lib/stores/perms.svelte.js';
+  import { Query } from '#lib/stores/query.svelte.js';
   import { session } from '#lib/stores/session.svelte.js';
 
   const summaryId = $props.id();
 
   const tileReads = Object.fromEntries(
-    TILES.map((tile) => [tile.key, new CardRead(tile.key, () => tile.read(instantOf(new Date())))]),
-  ) as Record<TileKey, CardRead<TileValue>>;
-  const events = new CardRead('events', () =>
+    TILES.map((tile) => [
+      tile.key,
+      new Query(`inicio:${tile.key}`, () => tile.read(instantOf(new Date()))),
+    ]),
+  ) as Record<TileKey, Query<TileValue>>;
+  const events = new Query('inicio:events', () =>
     fetchNextCalendarEvents(NEXT_EVENTS_LIMIT, instantOf(new Date()).today),
   );
-  const activity = new CardRead('activity', () => fetchRecentActivity({ limit: ACTIVITY_LIMIT }));
+  const activity = new Query('inicio:activity', () =>
+    fetchRecentActivity({ limit: ACTIVITY_LIMIT }),
+  );
 
   const tiles = $derived(TILES.filter((tile) => tile.visible(perms)));
   const showEvents = $derived(perms.has('inicio'));
@@ -67,14 +74,15 @@
   /** When the cards last loaded together (ms); 0 until the first load. */
   let refreshedAt = 0;
 
-  // First load — and a card that appears later (the role changed while the
-  // tab slept) loads on its own the moment it is shown.
+  // First show — and a card that appears later (the role changed while the
+  // tab slept) loads on its own the moment it is shown. A card with a fresh
+  // cached answer reads nothing.
   $effect(() => {
     const unloaded = shown.filter((read) => !read.started);
     if (unloaded.length === 0) return;
     if (refreshedAt === 0) refreshedAt = Date.now();
     untrack(() => {
-      for (const read of unloaded) void read.load();
+      for (const read of unloaded) void read.ensure();
     });
   });
 

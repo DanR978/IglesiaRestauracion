@@ -22,7 +22,7 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { setPageTitle } from './page-title.svelte';
+  import { setPageTitle, setTitleCollapsed } from './page-title.svelte';
   import { documentTitle } from './shell';
 
   interface Props {
@@ -36,7 +36,28 @@
 
   let { title, description, actions }: Props = $props();
 
+  let heading = $state<HTMLHeadingElement>();
+
   $effect(() => setPageTitle(title));
+
+  // The large title (S37b): report when the h1 has scrolled under the top
+  // bar, so the bar can show the compact title. The root margin is the bar's
+  // height, read from the shell's --adm-topbar-h.
+  $effect(() => {
+    const el = heading;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const bar = parseFloat(getComputedStyle(el).getPropertyValue('--adm-topbar-h')) || 3.5;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const observer = new IntersectionObserver(
+      ([entry]) => setTitleCollapsed(!entry.isIntersecting),
+      { rootMargin: `-${Math.round(bar * rem)}px 0px 0px 0px` },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      setTitleCollapsed(false);
+    };
+  });
 </script>
 
 <svelte:head>
@@ -46,7 +67,7 @@
 <!-- A <div>, not <header>: the topbar is the page's one banner. -->
 <div class="adm-page-header">
   <div class="adm-page-header__text">
-    <h1 class="adm-page-header__title">{title}</h1>
+    <h1 class="adm-page-header__title" bind:this={heading}>{title}</h1>
     {#if description}
       <p class="adm-page-header__description">{description}</p>
     {/if}
@@ -94,6 +115,15 @@
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem;
+  }
+
+  /* The phone's large title (S37b): bigger than the desktop h1, because the
+     compact bar repeats it once it scrolls away. */
+  @media (max-width: 900px) {
+    .adm-page-header__title {
+      font-size: var(--fs-2xl);
+      letter-spacing: -0.01em;
+    }
   }
 
   @media (max-width: 640px) {

@@ -38,7 +38,9 @@ export default defineConfig({
     // Merged over process.env; MSYS_NO_PATHCONV keeps Git Bash from rewriting /app (G-019).
     env: { BASE_PATH: BASE, PUBLIC_SUPABASE_URL: APP_SUPABASE_URL, MSYS_NO_PATHCONV: '1' },
   },
-  use: { baseURL: `${APP_ORIGIN}${BASE}/`, trace: 'retain-on-failure' },
+  // The admin's worker (S37b) answers requests before page.route() sees
+  // them; blocked except in the spec that proves it installs (pwa.spec.ts).
+  use: { baseURL: `${APP_ORIGIN}${BASE}/`, trace: 'retain-on-failure', serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: BUILD_CHECKS },
