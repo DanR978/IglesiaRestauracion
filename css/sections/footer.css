@@ -1,624 +1,555 @@
-/* ============================================================================
- * sections/footer.css — the site footer (D-044)
- * Markup: src/footer.html, inlined into every page's <footer id="footer">.
- * A night band: the invitation, the church's business card (the owner's
- * printed card, rebuilt in HTML so its phone, email and address are links),
- * whose «Horarios» button turns it over to the weekly schedule), the link
- * columns, the newsletter, the legal row.
- * Desktop: the card stands in its own column beside the rest, with the
- * newsletter and the social links under it.
- * ========================================================================== */
-.site-foot {
-  background: var(--color-night);
-  color: var(--color-night-ink);
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ───────────────────────────────────────────────────────────────
+   NOTE on dark mode: the footer is INTENTIONALLY always-dark in both
+   color schemes. The slate `.footer-dark` background + light text is
+   the visual anchor of the page bottom regardless of the surrounding
+   page theme. The static hex colors (#f0f9ff, --static-white) are
+   intentional, not bugs.
+   ═══════════════════════════════════════════════════════════════ */
+
+.footer-dark {
+  padding: var(--pd-lg);
+  color: #f0f9ff;
+  background-color: var(--color-dark);
 }
 
-.site-foot__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(17rem, 23vw, 19rem);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "invite side"
-    "nav    side"
-    "legal  legal";
-  align-items: start;
-  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 6vw, 5rem);
-  max-width: 76rem;
+/* ── Headings ── */
+.footer__subheading {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-weight: var(--fw-bold);
+  font-size: var(--size-3xl);
+  padding: var(--pd-auto);
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.footer__subheading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: var(--orange-55);
+  border-radius: 2px;
+}
+
+.footer__subheading-iglesia {
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2.5rem) 2rem;
+  font-weight: var(--fw-bold);
+  font-size: var(--size-lg);
+  padding: 0;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--static-white);
+  line-height: 1.8;
 }
 
-.site-foot :focus-visible {
-  outline: 2px solid var(--color-night-gold);
-  outline-offset: 2px;
+.footer__subheading-iglesia--sub {
+  font-size: var(--size-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.2em;
+  opacity: 0.6;
 }
 
-/* ── Invitation ───────────────────────────────────────────────────────── */
-.site-foot__invite {
-  grid-area: invite;
+/* ── Nav lists ── */
+.footer-dark ul {
+  padding: var(--pd-auto);
+  list-style: none;
+  line-height: 2;
+  font-size: clamp(1.1rem, 1.5vw + 0.4rem, 1.5rem);
+  margin-bottom: 0;
 }
 
-.site-foot__statement {
-  margin: 0 0 0.75rem;
-  color: var(--color-night-ink);
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: var(--fw-medium);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+.footer-dark ul a {
+  color: var(--static-white);
+  text-decoration: none;
+  opacity: 0.6;
+  font-size: var(--size-lg);
+  font-weight: var(--fw-bold);
+  display: inline-block;
+  position: relative;
+  transition: opacity 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
 }
 
-.site-foot__lead {
-  max-width: 34rem;
-  margin: 0 0 1.5rem;
-  color: var(--color-night-muted);
-  font-size: 1.0625rem;
+.footer-dark ul a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--orange-55);
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.footer-dark ul a:hover {
+  opacity: 1;
+  color: var(--orange-55);
+  padding-left: 4px;
+}
+
+.footer-dark ul a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.footer-dark .item.text {
+  margin-bottom: 36px;
+}
+
+.footer-dark .item.text p {
+  opacity: 0.6;
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT CARD — Glass Business Card
+   ═══════════════════════════════════════════════════════════════ */
+
+.contact-card {
+  min-width: 280px;
+  max-width: 340px !important;
+  padding: var(--pd-lg) var(--pd-md);
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    rgba(100, 140, 160, 0.25) 0%,
+    rgba(60, 80, 95, 0.35) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  border-radius: 24px 24px 0 0;
+}
+
+/* ── Card logo ── */
+.contact-card__logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 1rem var(--pd-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.contact-card__logo svg {
+  margin-bottom: var(--pd-sm);
+  width: 70px;
+  height: auto;
+  color: var(--static-white);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.glass-effect svg {
+  margin-bottom: var(--pd-lg);
+  width: 60px;
+  height: auto;
+}
+
+/* ── Contact items ── */
+.contact-us-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0 1.5rem;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-us-content p {
+  font-size: var(--size-lg);
+  opacity: 1;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   line-height: 1.55;
 }
 
-.site-foot__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0.65rem 1.35rem;
-  border-radius: var(--radius-full);
-  background: var(--color-night-gold);
-  color: var(--color-night);
-  font-weight: var(--fw-semibold);
-  text-decoration: none;
-}
-
-.site-foot__cta:hover {
-  background: #e7c48e;
-  color: var(--color-night);
-  text-decoration: none;
-}
-
-/* ── The business card ────────────────────────────────────────────────────
-   Proportions follow the owner's artboard (153 × 261): every size inside is
-   in cqi, a share of the card's own width, so it scales like the print.
-   Background: resources/brand/card-pattern.svg (the gradient, the fish, the
-   waves). Century Gothic when the device has it, as printed; Geist if not.
-   «— IGLESIA —» and the back's service names are lightened from the print's
-   #b3babd, and its times from #cc9954 to the card's light gold, to pass AA.
-   The back (businesscard_back_v2.svg, without its QR code) turns on a 3D
-   axis; js/components/biz-card.js keeps the face out of view inert. */
-/* The card, then the newsletter and social links under it. */
-.site-foot__side {
-  grid-area: side;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: clamp(2rem, 4vw, 2.5rem);
-}
-
-.biz-card {
-  container-type: inline-size;
-  width: 100%;
-  perspective: 1600px;
-}
-
-.biz-card__inner {
-  position: relative;
-  aspect-ratio: 153 / 261;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.biz-card.is-turned .biz-card__inner {
-  transform: rotateY(180deg);
-}
-
-.biz-card__face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #345964 url("/resources/brand/card-pattern.svg") center / cover no-repeat;
-  box-shadow: var(--card-shadow);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 15.15cqi;
-  color: #ffffff;
-  font-family: "Century Gothic", "CenturyGothic", Futura, "Avenir Next", var(--font-sans);
-  font-weight: var(--fw-bold);
-}
-
-/* The back's art waits until the card is near (biz-card.js), so its 100 KB
-   isn't fetched on every page for a face most visitors never turn. */
-.biz-card__back {
-  background: #345964 linear-gradient(150deg, #345964, #394548);
-  transform: rotateY(180deg);
-}
-
-.biz-card.is-near .biz-card__back {
-  background: #345964 url("/resources/brand/card-pattern-back.svg") center / cover no-repeat;
-}
-
-.biz-card__logo {
-  width: 12.3cqi;
-  height: 19.02cqi;
-  color: #ffffff;
-}
-
-.biz-card__name {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.4cqi;
-  margin: 5.6cqi 0 0;
-  color: #ffffff;
-  font-family: inherit;
-  font-weight: var(--fw-bold);
-  line-height: 1;
+.contact-us-content p i {
+  color: var(--orange-55);
+  font-size: 1.15rem;
+  margin-top: 0.15rem;
+  width: 24px;
   text-align: center;
-  text-transform: uppercase;
+  flex-shrink: 0;
 }
 
-.biz-card__pre {
+.contact-us-content p a {
+  color: var(--static-white);
+  text-decoration: none;
+  opacity: 0.7;
+  position: relative;
+  display: inline-block;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.contact-us-content p a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--orange-55);
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.contact-us-content p a:hover {
+  opacity: 1;
+  color: var(--orange-55);
+}
+
+.contact-us-content p a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.contact-us-content p span {
+  color: var(--static-white);
+  opacity: 0.7;
+}
+
+/* ── Copyright ── */
+.footer-dark .contact-card .copyright {
+  text-align: left;
+  font-size: 0.88rem;
+  margin-bottom: var(--pd-sm);
+  opacity: 0.45;
+  padding: var(--pd-md) 1.5rem 0;
+  line-height: 1.7;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SOCIAL ICONS — General
+   ═══════════════════════════════════════════════════════════════ */
+
+.item.social a {
+  border: 1px solid var(--color-white);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+}
+
+.item.social a:hover {
+  text-decoration: none;
+}
+
+.item.social a[aria-label="Facebook"]:hover {
+  background: #1877F2;
+  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
+  transform: translateY(-5px);
+}
+
+.item.social a[aria-label="TikTok"]:hover {
+  background: linear-gradient(to right, #69C9D0, #EE1D52);
+  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
+  transform: translateY(-5px);
+}
+
+.item.social a[aria-label="YouTube"]:hover {
+  background: #FF0000;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+  transform: translateY(-5px);
+}
+
+.item.social a[aria-label="Instagram"]:hover {
+  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
+  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
+  transform: translateY(-5px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SOCIAL ICONS — Inside Card (overrides)
+   ═══════════════════════════════════════════════════════════════ */
+
+.footer-dark .contact-card .item.social {
+  text-align: left;
+  width: auto;
+  margin: 0;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-dark .contact-card .item.social > a {
+  font-size: 16px;
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
   display: inline-flex;
   align-items: center;
-  gap: 1.9cqi;
-  color: #c5cbce;
-  font-size: 5.23cqi;
+  justify-content: center;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.footer-dark .contact-card .item.social > a:hover {
+  color: var(--static-white);
+  transform: translateY(-3px);
+  border-color: transparent;
+  text-decoration: none;
+}
+
+.footer-dark .contact-card .item.social a[aria-label="Facebook"]:hover {
+  background: #1877F2;
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
+}
+
+.footer-dark .contact-card .item.social a[aria-label="TikTok"]:hover {
+  background: linear-gradient(135deg, #69C9D0, #EE1D52);
+  box-shadow: 0 4px 12px rgba(238, 29, 82, 0.4);
+}
+
+.footer-dark .contact-card .item.social a[aria-label="YouTube"]:hover {
+  background: #FF0000;
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+}
+
+.footer-dark .contact-card .item.social a[aria-label="Instagram"]:hover {
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  box-shadow: 0 4px 12px rgba(253, 29, 29, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRID + SECTIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+  justify-content: center;
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--size-4xl);
+  padding: var(--pd-sm);
+  justify-content: center;
+  align-items: start;
+  max-width: 70%;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+/* 4 nav columns: stacks on mobile, 2x2 on tablet, 4-wide on desktop */
+.left-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1.5rem;
+  width: 100%;
+}
+
+.footer-section {
+  text-align: left;
+}
+
+/* Nav-column headings + items shrink a touch since 4 columns share the row */
+.left-group .footer__subheading {
+  font-size: var(--size-2xl);
   letter-spacing: 0.04em;
 }
 
-/* The print's em dashes, drawn as rules so screen readers skip them. */
-.biz-card__pre::before,
-.biz-card__pre::after {
-  content: "";
-  width: 5.9cqi;
-  border-top: 0.75cqi solid currentColor;
-}
-
-.biz-card__main {
-  font-size: 5.88cqi;
-  letter-spacing: 0.03em;
-}
-
-.biz-card__details {
-  display: grid;
-  align-self: stretch;
-  gap: 6.8cqi;
-  margin-top: 11.55cqi;
-  padding: 0 6cqi 0 10.97cqi;
-  font-size: 5.23cqi;
-  font-style: normal;
-  line-height: 1.625;
-}
-
-.biz-card__row {
-  display: grid;
-  grid-template-columns: 7.84cqi 1fr;
-  align-items: center;
-  column-gap: 3.45cqi;
-  margin: 0;
-  color: #ffffff;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-}
-
-/* On the print the address sits a touch closer to the email. */
-.biz-card__row:nth-child(3) {
-  margin-top: -0.65cqi;
-}
-
-.biz-card__icon {
-  width: 7.84cqi;
-  height: 7.84cqi;
-}
-
-a.biz-card__row:hover {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-a.biz-card__row:hover > span {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.biz-card a:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-.biz-card__title {
-  margin: 5.6cqi 0 0;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 5.88cqi;
-  font-weight: var(--fw-bold);
-  line-height: 1;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.biz-card__title:focus {
-  outline: none;
-}
-
-.biz-card__title:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-}
-
-.biz-card__times {
-  display: grid;
-  align-self: stretch;
-  gap: 7cqi;
-  margin: 9.3cqi 0 0;
-  padding: 0 0 0 18.4cqi;
-  list-style: none;
-}
-
-.biz-card__times li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 45.4cqi auto;
-  row-gap: 2.2cqi;
-  line-height: 1;
-}
-
-/* The print's gold bullet, drawn so screen readers skip it. */
-.biz-card__times li::before {
-  content: "";
-  position: absolute;
-  top: 1.9cqi;
-  left: -5.45cqi;
-  width: 2.1cqi;
-  height: 2.1cqi;
-  border-radius: 50%;
-  background: #cc9954;
-}
-
-.biz-card__day {
-  font-size: 5.88cqi;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.biz-card__hour {
-  color: #e3c69f;
-  font-size: 5.88cqi;
-  letter-spacing: 0.02em;
-}
-
-.biz-card__what {
-  grid-column: 1 / -1;
-  color: #c5cbce;
-  font-size: 4.575cqi;
-  letter-spacing: 0.02em;
-}
-
-.biz-card__site {
-  position: absolute;
-  bottom: 11.4cqi;
-  margin: 0;
-  font-size: 5.88cqi;
-  letter-spacing: 0.02em;
-}
-
-/* Same spot on both faces, where the print's QR code was, so the pointer
-   that turns the card can turn it back. */
-.biz-card__turn {
-  position: absolute;
-  top: 131cqi;
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 2.4cqi;
-  min-height: 44px;
-  padding: 0 5.2cqi;
-  border: 1px solid rgba(227, 198, 159, 0.7);
-  border-radius: 999px;
-  background: rgba(16, 38, 44, 0.35);
-  color: #ffffff;
-  font: inherit;
-  font-size: 4.6cqi;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transform: translateX(-50%);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.biz-card__turn[hidden] {
-  display: none;
-}
-
-.biz-card__turn svg {
-  width: 5.4cqi;
-  height: 5.4cqi;
-  fill: none;
-  stroke: #e3c69f;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.biz-card__turn:hover {
-  border-color: #e3c69f;
-  background: rgba(16, 38, 44, 0.6);
-}
-
-.biz-card__turn:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
-/* ── Link columns ─────────────────────────────────────────────────────── */
-.site-foot__nav {
-  grid-area: nav;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
-  gap: 2rem 1.5rem;
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--color-night-line);
-}
-
-.site-foot__heading {
-  margin: 0 0 0.75rem;
-  color: var(--color-night-muted);
-  font-size: 0.875rem;
-  font-weight: var(--fw-medium);
-  letter-spacing: 0;
-}
-
-.site-foot__links {
-  display: grid;
-  justify-items: start;
-  gap: 0.1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Text at rest, never boxed; a small chevron says each one goes somewhere,
-   and the pointer or focus lifts it onto a soft highlight. The negative
-   margin keeps the text in line with the heading above. */
-.site-foot__links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  margin-inline: -0.6rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: 10px;
-  color: var(--color-night-ink);
-  font-weight: var(--fw-medium);
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.site-foot__links a::after {
-  content: "";
-  flex: none;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-  opacity: 0.5;
-  transform: rotate(45deg);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
-
-.site-foot__links a:hover {
-  background-color: rgba(238, 243, 243, 0.08);
-  color: var(--color-night-gold);
-  text-decoration: none;
-}
-
-.site-foot__links a:hover::after {
-  color: var(--color-night-gold);
-  opacity: 1;
-  transform: translateX(3px) rotate(45deg);
-}
-
-.site-foot__links a:focus-visible {
-  outline: 2px solid var(--color-night-gold);
-  outline-offset: 2px;
-}
-
-/* ── Newsletter + social ──────────────────────────────────────────────── */
-.site-foot__connect {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2rem;
-}
-
-.site-foot__news {
-  flex: 1 1 min(22rem, 100%);
-  min-width: 0;
-  max-width: 34rem;
-}
-
-.site-foot__news-text {
-  margin: 0 0 1rem;
-  color: var(--color-night-ink);
-  line-height: 1.5;
-}
-
-.site-foot__form .newsletter__hp {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.site-foot__label {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: var(--color-night-ink);
-  font-size: 0.9375rem;
-  font-weight: var(--fw-medium);
-}
-
-.site-foot__field {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.site-foot__input {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 48px;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--color-night-line);
-  border-radius: var(--radius-full);
-  background: var(--color-night-raised);
-  color: var(--color-night-ink);
-  font: inherit;
-  font-size: 1rem;
-}
-
-.site-foot__input:hover {
-  border-color: var(--color-night-muted);
-}
-
-.site-foot__submit {
-  min-height: 48px;
-  padding: 0.6rem 1.25rem;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-night-gold);
-  color: var(--color-night);
-  font: inherit;
+.left-group ul a {
+  font-size: var(--size-base);
   font-weight: var(--fw-semibold);
-  cursor: pointer;
 }
 
-.site-foot__submit:hover {
-  background: #e7c48e;
+.left-group ul {
+  line-height: 1.85;
 }
 
-.site-foot__consent {
-  margin: 0.75rem 0 0;
-  color: var(--color-night-muted);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+.footer-section.iglesia p {
+  padding: var(--pd-auto);
+  line-height: 1.6;
+  opacity: 0.6;
+  max-width: 460px;
+  min-width: 300px;
+  font-size: var(--size-xl);
 }
 
-.site-foot__consent a {
-  color: var(--color-night-ink);
-  text-underline-offset: 0.2em;
+.footer-section.glass-effect {
+  align-self: start;
 }
 
-.site-foot__social {
-  display: flex;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
 
-.site-foot__social a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-night-line);
-  border-radius: 50%;
-  color: var(--color-night-ink);
-  text-decoration: none;
-}
-
-.site-foot__social a:hover {
-  border-color: var(--color-night-ink);
-  color: var(--color-night-ink);
-}
-
-/* ── Legal row ────────────────────────────────────────────────────────── */
-.site-foot__legal {
-  grid-area: legal;
-  display: grid;
-  gap: 0.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-night-line);
-  color: var(--color-night-muted);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-
-.site-foot__copy,
-.site-foot__credit {
-  margin: 0;
-}
-
-.site-foot__legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-foot__legal-links a,
-.site-foot__btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-night-ink);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.site-foot__legal-links a:hover,
-.site-foot__btn:hover {
-  color: var(--color-night-gold);
-}
-
-.site-foot__btn[hidden] {
-  display: none;
-}
-
-/* Narrow: after the pages, the card at a size a hand would hold, the
-   newsletter and the social links under it. */
-@media (max-width: 900px) {
-  .site-foot__inner {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas:
-      "invite"
-      "nav"
-      "side"
-      "legal";
+/* ===== Mobile (<768px) ===== */
+@media (max-width: 767px) {
+  .left-group {
+    grid-template-columns: 1fr 1fr;   /* keep 2-up on phones — better space use */
+    gap: 1.8rem 1.2rem;
   }
 
-  .biz-card {
-    justify-self: center;
-    width: min(72%, 16rem);
+  .footer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 100%;
+    margin-top: 1.5rem;
   }
 
-  .site-foot__nav {
+  .footer-section.iglesia {
+    max-width: 640px;
+  }
+
+  .footer-section.contact-card {
+    margin-inline: auto;
+    margin-bottom: 4rem;
+    margin-top: 2rem;
+  }
+
+  .footer-dark {
+    padding: var(--pd-xs);
+  }
+
+  .footer__subheading {
+    font-size: var(--size-2xl);
+  }
+
+  .footer__subheading::after {
+    left: 5%;
+    transform: translateX(-50%);
+  }
+
+  .footer-dark ul a {
+    font-size: var(--size-base);
+  }
+
+  .footer-dark ul a:hover {
+    padding-left: 0;
+  }
+
+  .footer-section.iglesia p {
+    font-size: var(--size-lg);
+  }
+
+  .footer-dark .contact-card .item.social {
+    justify-content: center;
+  }
+}
+
+/* ===== Tablet / iPad (768–1199px): two columns × three rows ===========
+   Nav fills rows 1–2 as a 2×2 grid (Nosotros | Conéctate / Eventos | Media),
+   then the description and contact card sit side-by-side as row 3. This
+   keeps the footer to two tidy columns instead of cramming nav + text +
+   card into a single cramped row. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 2rem;
+    align-items: start;
+    justify-items: start;
+    max-width: min(94%, 860px);
+    margin-inline: auto;
+  }
+
+  /* Row 1–2: the four nav columns span the full width as a 2×2 grid. */
+  .left-group {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 2rem;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Row 3, column 1: church description. */
+  .footer-section.iglesia {
+    grid-column: 1;
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  .footer-section.iglesia p {
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* Row 3, column 2: contact card. */
+  .footer-section.contact-card {
+    grid-column: 2;
+    margin: 0;
+    justify-self: start;
+    width: 100%;
+    max-width: 360px !important;
+  }
+}
+
+/* ===== Desktop (≥1200px) ===== */
+@media (min-width: 1200px) {
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(360px, 1.4fr) minmax(250px, 1fr) auto;
+    gap: 2.5rem;
+    align-items: start;
+    justify-items: start;
+    max-width: 100%;
+  }
+
+  .left-group {
+    grid-column: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    width: 100%;
   }
-}
 
-@media (max-width: 480px) {
-  .site-foot__submit {
-    padding-inline: 1rem;
+  .footer-section.iglesia {
+    grid-column: 2;
+    margin: 0;
+    max-width: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .biz-card__inner,
-  .biz-card__turn,
-  .site-foot__links a,
-  .site-foot__links a::after {
-    transition: none;
+  .footer-section.contact-card {
+    grid-column: 3;
+    margin: 0;
+    max-width: none;
   }
 }

@@ -4,9 +4,6 @@
     --image-shadow:             0 0px 10px rgba(0, 0, 0, 0.25);
 
     --container-shadow:         0 10px 30px rgba(0, 0, 0, 0.25);
-    /* Menus and dialogs lifted off the page; the business card's long, soft drop. */
-    --panel-shadow:             0 22px 44px -18px rgba(9, 22, 26, 0.45), 0 2px 8px rgba(9, 22, 26, 0.12);
-    --card-shadow:              0 30px 50px -24px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.18);
 }
 
 @media (prefers-color-scheme: dark) {

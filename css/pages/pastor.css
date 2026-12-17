@@ -117,7 +117,7 @@
 
 /* --- Mobile ---------------------------------------------------------- */
 @media (max-width: 600px) {
-  .pastor-bio { padding-inline: 1.25rem; }
+  .pastor-bio { padding-inline: 1.1rem; }
   .pastor-bio__block { padding-left: 0.9rem; }
   .pastor-bio__cta-row { flex-direction: column; }
   .pastor-bio__cta-row .ird-btn { width: 100%; text-align: center; }

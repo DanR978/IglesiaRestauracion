@@ -74,8 +74,7 @@ function render() {
   const img = $('lbImg');
   if (img) {
     img.src = p.public_url || p.thumbnail_url || '';
-    // The open photo is the content here: without a caption it still has a name.
-    img.alt = p.caption || `Foto ${state.index + 1} de ${state.photos.length}`;
+    img.alt = p.caption || '';
     if (p.width)  img.width  = p.width;
     if (p.height) img.height = p.height;
   }

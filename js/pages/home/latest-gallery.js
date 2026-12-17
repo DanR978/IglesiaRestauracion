@@ -21,7 +21,6 @@ import { esc } from '/js/utils/escape.js';
 import {
   fetchAlbums, fetchPhotos, formatEventDate, EVENT_TYPE_LABEL,
 } from '/js/lib/gallery.js';
-import { youthSeal, isYouthAlbum } from '/js/lib/youth-logo.js';
 
 const THUMB_COUNT = 4;     // supporting thumbnails shown beside the feature
 
@@ -54,15 +53,14 @@ function render(album, photos) {
     <div class="hg-spread">
 
       <!-- Feature cover -->
-      <a class="hg-feature" href="${href}">
+      <a class="hg-feature" href="${href}" aria-label="Ver álbum ${esc(album.title)}">
         <div class="hg-feature__frame">
           <img src="${esc(pickSrc(feature))}"
-               alt="Ver el álbum ${esc(album.title)}"
+               alt="${esc(album.title)}"
                loading="lazy"
                decoding="async">
           <div class="hg-feature__shade"></div>
           ${typeLabel ? `<span class="hg-feature__tag">${esc(typeLabel)}</span>` : ''}
-          ${isYouthAlbum(album) ? youthSeal('hg-feature__seal') : ''}
         </div>
       </a>
 
@@ -82,7 +80,7 @@ function render(album, photos) {
         ${sidekick.length ? `
           <div class="hg-side__strip">
             ${sidekick.map((p, i) => `
-              <a class="hg-thumb" href="${href}" aria-label="${(i === sidekick.length - 1 && extra > 0) ? `+${extra} fotos más` : 'Ver más fotos'}">
+              <a class="hg-thumb" href="${href}" aria-label="Ver más fotos">
                 <img src="${esc(pickSrc(p))}" alt="" loading="lazy" decoding="async">
                 ${(i === sidekick.length - 1 && extra > 0)
                     ? `<span class="hg-thumb__more">+${extra}</span>`
@@ -91,6 +89,13 @@ function render(album, photos) {
             `).join('')}
           </div>` : ''}
 
+        <a class="hg-cta" href="/galeria">
+          <span>Ver galería completa</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="13 6 19 12 13 18"/>
+          </svg>
+        </a>
       </aside>
 
     </div>`;

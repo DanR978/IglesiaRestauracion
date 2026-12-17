@@ -1,29 +1,11 @@
 /* css/base/forms.css
-   Global form-control baseline: controls use the page font and text colour,
-   and nothing else — each form styles its own fields (contact form:
-   sections/contact-form.css; the footer newsletter: sections/footer.css).
+   Global form-control baseline.
 
    iOS Safari auto-zooms the page when you focus a text field whose font-size is
-   under 16px. Best practice (keeps pinch-zoom enabled for accessibility, unlike
-   the maximum-scale=1 hack): form controls are at least 16px on small screens,
-   so focus never triggers an automatic zoom. */
-input,
-select,
-textarea,
-button {
-  font: inherit;
-}
-
-input,
-select,
-textarea {
-  color: var(--color-text);
-}
-
-textarea {
-  resize: vertical;
-}
-
+   under 16px. The site's inputs use ~0.95rem by design, which trips this on
+   phones. Best practice (keeps pinch-zoom enabled for accessibility, unlike the
+   maximum-scale=1 hack): bump form controls to 16px on small screens so focus
+   never triggers an automatic zoom. Desktop sizing is untouched. */
 @media (max-width: 768px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
   select,

@@ -18,7 +18,6 @@ import { escapeHtml } from '/js/utils/escape.js';
 import { submitInterest } from '/js/lib/discipleship.js';
 import { trackEvent } from '/js/lib/track.js';
 import { el } from '/js/utils/dom.js';
-import { checkDraw } from '/js/components/check-draw.js';
 
 const TOTAL_STEPS = 4;
 
@@ -313,13 +312,8 @@ function renderStep4(host) {
 
   host.appendChild(review);
 
-  host.appendChild(el('p', { class: 'sw-legal' }, [
-    'Tu información solo la verá el pastor y el liderazgo de la iglesia. No la compartimos con nadie más. ',
-    el('a', { href: '/poliza-de-privacidad/', target: '_blank', rel: 'noopener' }, [
-      'Política de privacidad',
-      el('span', { class: 'sr-only' }, ' (se abre en una pestaña nueva)'),
-    ]),
-  ]));
+  host.appendChild(el('p', { class: 'sw-legal' },
+    'Tu información solo la verá el pastor y el liderazgo de la iglesia. No la compartimos con nadie más.'));
 
   host.appendChild(nav({
     back: '← Atrás', onBack: () => { step = 3; render(); },
@@ -375,7 +369,7 @@ function renderSuccess(name) {
   const body  = rootEl.querySelector('#swBody');
   body.innerHTML = `
     <div class="sw-thanks" role="status" aria-live="polite">
-      <div class="sw-thanks__icon sw-thanks__icon--check" aria-hidden="true">${checkDraw()}</div>
+      <div class="sw-thanks__icon" aria-hidden="true"><i class="fas fa-heart"></i></div>
       <h2 class="sw-thanks__title">¡Gracias${first ? ', ' + escapeHtml(first) : ''} por tu interés!</h2>
       <p class="sw-thanks__body">El pastor recibió tu solicitud y se pondrá en contacto contigo pronto.</p>
       <blockquote class="sw-thanks__verse">

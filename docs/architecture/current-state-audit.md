@@ -165,7 +165,7 @@ Issues that matter for link-out traffic (details and rules in [mobile-compatibil
 | @zag-js/vanilla, pin-input | `js/lib/captcha.js` | 1.44.0 (esm.sh) | yes | |
 | jQuery / Bootstrap bundle | `js/app/ui.js` | 3.6.4 / 4.6.2 (cdnjs) | yes | loaded but unused |
 | Font Awesome | all pages | 6.5.0 (cdnjs, SRI on public pages and in the port) | yes | |
-| GA4 | `js/lib/metrics.js` (only after cookie consent, `js/lib/consent.js`) | `G-GXK6QZWMC9` | — | alongside first-party `track` (D-026, D-044) |
+| GA4 | `js/lib/analytics.js` | `G-GXK6QZWMC9` | — | alongside first-party `track` (D-026) |
 | Edge Function deps | `supabase/functions/*` | std 0.177.0, supabase-js `@2` (major only) | partial | |
 
 ## 9. Testing, deployment, CI/CD, environment

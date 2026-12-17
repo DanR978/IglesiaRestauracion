@@ -26,7 +26,5 @@
     --mg-2xl:                calc(96px + 2.5vw);
     --mg-auto:               auto;
 
-    /* Was 320px: with the containers' side margins that made a 320px phone
-       scroll sideways. Containers shrink with the screen instead. */
-    --min-div-size: 0px;
+    --min-div-size: 320px;
 }

@@ -1,14 +1,16 @@
-<!-- Upcoming events: the flyers in depth, the one in front described beside it
-     (js/components/events.js renders into #events-grid; css/components/event-carousel.css). -->
-<section class="events" aria-labelledby="events-title-home" data-events data-events-carousel data-limit="6">
+<!-- Events (Upcoming-only) -->
+<section class="events l-container" aria-labelledby="events-title-home" data-events data-limit="4">
   <div class="event__header">
-    <h2 id="events-title-home">Próximos eventos</h2>
-    <a class="home-link" href="/eventos/">Ver todos los eventos</a>
+    <h2 id="events-title-home" class="animate-fade-in" data-threshold="1">Proximos Eventos</h2>
+    <div class="event__header__actions animate-fade-in" data-threshold="1">
+      <a class="ird-btn ird-btn--teal" href="eventos">Más eventos</a>
+      <a class="ird-btn ird-btn--teal" href="/calendario">Ver Calendario</a>
+    </div>
   </div>
 
-  <div class="events__grid evc" id="events-grid" hidden></div>
+  <div class="events__grid" id="events-grid" role="list"></div>
 
   <div class="events__empty" hidden>
-    <p>No hay eventos anunciados todavía. <a href="/calendario/">Mira el calendario</a>.</p>
+    <p class="animate-fade-in" data-threshold="1">No hay eventos próximos por ahora. ¡Vuelve pronto!</p>
   </div>
 </section>

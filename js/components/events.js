@@ -1,8 +1,6 @@
 import { esc } from '/js/utils/escape.js';
 import { richToPlain } from '/js/lib/sanitize-html.js';
-import { depthCarousel } from '/js/components/depth-carousel.js';
-// /js/events.js — renderer: simple grid, month accordion, or (data-events-carousel)
-// the flyers in depth with the one in front described beside them.
+// /js/events.js — dual-mode renderer (simple grid OR month accordion)
 // Usage: window.Rail.setEvents([{ id, title, date:'YYYY-MM-DD', time?, location?, image?, url?, description?, starts_at? }])
 (() => {
   'use strict';
@@ -41,16 +39,13 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
   const monthKey = (dateStr = '') => { const [y, m] = dateStr.split('-'); return (y && m) ? `${y}-${m}` : ''; };
   const monthLabel = (ym) => {
     const [y, m] = ym.split('-').map(Number);
-    const label = new Date(y, (m || 1) - 1, 1).toLocaleDateString('es', { month: 'long' });
-    return label.charAt(0).toUpperCase() + label.slice(1);
+    return new Date(y, (m || 1) - 1, 1).toLocaleDateString('es', { month: 'long' }).toUpperCase();
   };
 
-  // «Viernes, 18 de diciembre» — the date as people say it.
+  // MM/DD/YYYY
   const fmtDate = (dateStr) => {
     const [y, m, d] = (dateStr || '').split('-').map(Number);
-    if (!(y && m && d)) return dateStr || '';
-    const label = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-    return label.charAt(0).toUpperCase() + label.slice(1);
+    return (y && m && d) ? `${pad(m)}/${pad(d)}/${y}` : (dateStr || '');
   };
 
   /* ========== time parsing & calendar link (Google) ========== */
@@ -161,9 +156,9 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
     const hrefAttr = hasLink ? `href="${href}"` : '';
 
     article.innerHTML = `
-      <${tag} class="event__linkwrap" ${hrefAttr}>
+      <${tag} class="event__linkwrap" ${hrefAttr} aria-label="${esc(title)}">
         <div class="event__media">
-          <img src="${esc(ev.image || '')}" alt="" loading="lazy" decoding="async">
+          <img src="${esc(ev.image || '')}" alt="${esc(title)}" loading="lazy" decoding="async">
         </div>
 
         <div class="event__body">
@@ -245,65 +240,6 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
     if (window.initAnimations) requestAnimationFrame(() => window.initAnimations());
   }
 
-  const ARROW = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-  // The flyers in depth (js/components/depth-carousel.js): each poster is a
-  // button that brings its event forward; the panel beside them describes the
-  // event in front and holds its actions.
-  function renderCarousel(container, list) {
-    if (!container) return;
-    container.hidden = false;
-    const posters = list.map((ev, i) => {
-      const title = ev.title || 'Evento';
-      const label = `${title}, ${fmtDate(ev.date).toLowerCase()}`;
-      return `<button type="button" class="evc__poster" aria-label="${esc(label)}">
-          ${ev.image
-            ? `<img src="${esc(ev.image)}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">`
-            : `<span class="evc__blank" aria-hidden="true">${esc(title)}</span>`}
-        </button>`;
-    }).join('');
-
-    container.innerHTML = `
-      <div class="evc__stage" role="group" aria-roledescription="carrusel" aria-label="Carteles de los próximos eventos">
-        <div class="evc__posters">${posters}</div>
-      </div>
-      <div class="evc__info">
-        <div class="evc__now" aria-live="polite">
-          <p class="evc__date"></p>
-          <h3 class="evc__title"></h3>
-          <p class="evc__meta"></p>
-        </div>
-        <div class="evc__actions">
-          <a class="ird-btn ird-btn--ink evc__more" href="/eventos/">Ver evento</a>
-        </div>
-        ${list.length > 1 ? `<div class="evc__nav">
-          <button type="button" class="evc__arrow" data-prev aria-label="Evento anterior">${ARROW('M15 6l-6 6 6 6')}</button>
-          <button type="button" class="evc__arrow" data-next aria-label="Evento siguiente">${ARROW('M9 6l6 6-6 6')}</button>
-        </div>` : ''}
-      </div>`;
-
-    const now = container.querySelector('.evc__now');
-    const fill = (i) => {
-      const ev = list[i];
-      now.querySelector('.evc__date').textContent = fmtDate(ev.date);
-      now.querySelector('.evc__title').textContent = ev.title || 'Evento';
-      now.querySelector('.evc__meta').textContent = [ev.time, ev.location].filter(Boolean).join(', ');
-      container.querySelector('.evc__more').href = ev.id ? `/eventos/evento.html?id=${encodeURIComponent(ev.id)}` : '/eventos/';
-      // Replay the panel's short fade so the change reads as a change.
-      now.classList.remove('is-new');
-      void now.offsetWidth;
-      now.classList.add('is-new');
-    };
-
-    depthCarousel(container.querySelector('.evc__stage'), {
-      items: '.evc__poster',
-      prev: container.querySelector('[data-prev]'),
-      next: container.querySelector('[data-next]'),
-      mode: 'line',
-      onChange: fill,
-    });
-  }
-
   function renderMonthAccordion(section, list) {
     const placeholder = section.querySelector('.events__grid, #events-grid');
     if (placeholder) placeholder.hidden = true;
@@ -355,8 +291,7 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
 
     if (!list.length) {
       if (empty) empty.hidden = false;
-      // The carousel has nothing to show at all; the grid stays as an empty list.
-      if (grid) { grid.hidden = section.hasAttribute('data-events-carousel'); grid.innerHTML = ''; }
+      if (grid) { grid.hidden = false; grid.innerHTML = ''; }
       const hostWrapper = section.querySelector('[data-months] .accordion-faq__wrapper');
       if (hostWrapper) hostWrapper.innerHTML = '';
       return;
@@ -365,7 +300,6 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
     if (empty) empty.hidden = true;
 
     if (monthMode) renderMonthAccordion(section, list);
-    else if (section.hasAttribute('data-events-carousel')) renderCarousel(grid, list);
     else renderSimpleGrid(grid, list);
   }
 

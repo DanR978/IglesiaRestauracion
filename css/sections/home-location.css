@@ -1,60 +1,160 @@
-/* ============================================================================
- * sections/home-location.css — where we meet (D-044)
- * The address and the way there beside the map, on /visitanos/ (MapLibre
- * with OpenFreeMap tiles, mounted by js/pages/home/map.js into #homeMap).
- * Spacing and the stone band come from pages/home/home.css.
- * ========================================================================== */
+/* =========================================================
+   HOME — LOCATION / MAP
+   A single rounded card: dark-teal info panel beside an
+   embedded map. Fixed dark panel reads premium on both the
+   light and dark page themes.
+   --------------------------------------------------------- */
+.home-location {
+  padding: clamp(3rem, 7vw, 6rem) 1.25rem;
+}
+
 .home-location__inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.home-location__head {
+  text-align: center;
+  margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.home-location__kicker {
+  font-family: var(--font-Signika);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: var(--color-secondary, #c89858);
+  margin: 0 0 0.7rem;
+}
+
+.home-location__title {
+  font-family: var(--font-lexend);
+  font-weight: var(--fw-bold);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.home-location__card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  grid-template-columns: 1fr;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--color-dark, #394548);
+  box-shadow: var(--container-shadow, 0 10px 30px rgba(0, 0, 0, 0.25));
+}
+
+@media (min-width: 860px) {
+  .home-location__card { grid-template-columns: 0.92fr 1.08fr; }
+}
+
+.home-location__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.05rem;
+  padding: clamp(1.9rem, 4vw, 3rem);
+  color: var(--color-white);
+}
+
+.home-location__panel-eyebrow {
+  display: inline-flex;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: 0.5rem;
+  font-family: var(--font-Signika);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--color-secondary, #c89858);
+  margin: 0;
 }
 
 .home-location__address {
-  margin: 0 0 0.75rem;
-  color: var(--color-text);
-  font-size: 1.25rem;
   font-style: normal;
-  line-height: 1.45;
+  font-family: var(--font-lexend);
+  font-weight: var(--fw-semibold);
+  font-size: clamp(1.2rem, 1vw + 1rem, 1.55rem);
+  line-height: 1.4;
+  color: var(--color-white);
+  margin: 0;
 }
 
 .home-location__note {
-  margin: 0 0 1.5rem;
-  color: var(--color-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.95rem;
   line-height: 1.5;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0;
+}
+
+.home-location__note i {
+  color: var(--color-secondary, #c89858);
+  margin-top: 0.15rem;
+}
+
+.home-location__actions {
+  margin-top: 0.5rem;
 }
 
 .home-location__map {
-  position: relative;
+  border: 0;
+  display: block;
   width: 100%;
-  min-height: 20rem;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: rgba(127, 127, 127, 0.15);
+  height: 100%;
+  min-height: 360px;
+  background: var(--color-90, #ddeaee); /* calm fill while tiles load */
+  z-index: 0; /* keep MapLibre's controls under the page chrome */
 }
 
-/* No map could load (map.js): the box holds a link to Google Maps instead. */
-.home-location__map--link {
-  display: grid;
-  place-items: center;
+@media (max-width: 859px) {
+  .home-location__map { min-height: 300px; }
 }
 
-/* Touch layouts: MapLibre's zoom buttons (29px) grow to a 44px target. */
-@media (max-width: 1180px) {
-  .home-location__map .maplibregl-ctrl-group button {
-    width: 44px;
-    height: 44px;
-  }
+/* Branded map marker — a clean gold dot with a white ring. */
+.ird-pin__dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-secondary, #c89858);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-@media (max-width: 900px) {
-  .home-location__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* Map popup — match the site's rounded, soft-shadow surfaces. MapLibre paints
+   the bubble #fff in both themes and sets no ink, so it would inherit the
+   dark-mode light text; pin it to the dark ink a light fill needs. */
+.home-location__map .maplibregl-popup-content {
+  border-radius: 12px;
+  padding: 12px 34px 12px 14px;
+  color: var(--color-dark, #394548);
+  font-family: var(--font-Signika);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
 
-  .home-location__map {
-    min-height: 16rem;
-  }
+/* The global button reset zeroes MapLibre's sizing, leaving an 8px-wide target. */
+.home-location__map .maplibregl-popup-close-button {
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full, 9999px);
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.home-location__map .maplibregl-popup-close-button:hover {
+  background: rgba(127, 127, 127, .12);
+}
+
+.home-location__map .maplibregl-popup-close-button:focus-visible {
+  outline: 2px solid var(--color-secondary, #9a6a2c);
+  outline-offset: 0;
 }

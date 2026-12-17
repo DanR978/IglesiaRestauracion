@@ -86,10 +86,7 @@ public visitors don't download it. A new admin CSS file **must be added as a `<l
 - **Color:** `var(--color-*)`, `var(--cat-*)`, `var(--gray-*)`. House style keeps a literal fallback:
   `background: var(--color-dark, #394548)`.
   - `--color-primary` **does not exist and is intentionally removed** — use `--color-dark`.
-  - `--gold-bright` is **decorative only** (fails contrast for text). For gold text on the page use
-    `--color-gold-text` (it reverses: 8.6:1 on the dark page). `--color-secondary` stays the same in
-    both themes for the gold buttons, so as text it is only 3.7:1 in dark mode.
-    `node scripts/check-contrast.mjs` asserts every ink/surface pair in all three palettes.
+  - `--gold-bright` is **decorative only** (fails contrast for text). For gold text use `--color-secondary`.
   - `--color-text` auto-reverses for dark mode. Use it for body/heading text.
 - **Spacing:** `--pd-*` (padding), `--mg-*` (margin), `--gap-*` (gap). These are **fluid**
   (`calc()`/`clamp()` with `vw`), not a linear px scale — that's why little of the site needs
@@ -244,15 +241,6 @@ Every async view renders all three. There is no shared helper yet, so match thes
 '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>…</p></div>'
 ```
 
-### Third parties wait for consent
-
-Google Analytics and the YouTube player set cookies, so they load only after the visitor accepts
-([`js/lib/consent.js`](js/lib/consent.js), `window.IRDConsent`; policy at `/cookies/`). Show a
-YouTube video with `videoFacade({ id, title })` from
-[`js/components/video-facade.js`](js/components/video-facade.js) — never a raw `youtube.com/embed`
-iframe. Don't embed Google Maps either: link to it. The cookieless first-party counter
-(`js/lib/metrics.js`) is the only measurement that runs without consent.
-
 ### Two toast systems — not interchangeable
 
 - **Admin:** `import { toast, confirm } from './ui.js'` → `toast(msg, 'success'|'error'|'info')`
@@ -340,11 +328,6 @@ feat/<slug>  →  develop  →  main
 
 - **New public page ⇒ update four places:** `vite.config.js` `pageDirs`, `build-heads.mjs` `PAGES` +
   `CRUMB`, `build-sitemap.mjs` `PAGES`. (Six existing pages already violate this — see open questions.)
-- **Inner pages open with `section.page-hero`** as the first child of `<main id="main">`, under
-  `<header id="header" data-hero-size="bar">` (the header keeps only the fixed bar). Markup in the
-  header comment of [`css/components/page-hero.css`](css/components/page-hero.css); photos from
-  `resources/media/img/<slug>-{640,1280,1920}.webp`, the church's own, with real alt text. Only the
-  homepage keeps the full-height video hero.
 - **Changed anything in the SW app shell? Bump `CACHE_VERSION` in [sw.js:14](sw.js#L14).**
 
 ### Commands

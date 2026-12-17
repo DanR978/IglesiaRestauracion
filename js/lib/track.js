@@ -2,7 +2,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Record a conversion (a sign-up, a sent form…) in the first-party analytics.
 //
-// The collector itself is js/lib/metrics.js — a classic script in every
+// The collector itself is js/lib/analytics.js — a classic script in every
 // public page's <head>. This only dispatches the DOM event it listens for, so
 // a page module needs no import order with it, and on a page without the
 // collector (admin, dev server) the call is a harmless no-op.

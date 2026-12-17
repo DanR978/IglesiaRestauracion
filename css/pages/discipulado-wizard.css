@@ -53,37 +53,61 @@
 }
 
 /* =========================================================
-   "ESTOY INTERESADO" — bottom of /discipulado/ (D-044)
-   Opens the lightweight interest popup. A stone band in the
-   homepage's language, like its «Dónde nos reunimos».
+   "ESTOY INTERESADO" CTA — bottom of /discipulado/ hub page
+   Opens the lightweight interest popup. Slightly tinted bg
+   so it visually separates from the schedule strip above.
    ========================================================= */
 
 .dscp-interest-cta {
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
-  background: var(--color-95);
-}
-
-/* With no group to show, the groups and their schedule are hidden
-   (js/pages/discipulado/index.js) and this band comes straight after the
-   study notebooks' stone band: it carries it on instead of stacking a second
-   one under it. */
-.dscp-groups[hidden] ~ .dscp-schedule[hidden] ~ .dscp-interest-cta {
-  padding-top: 0;
-  background: var(--color-95);
+  padding: clamp(3rem, 5vw + 1rem, 5rem) var(--pd-md, 1.25rem);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgba(200, 152, 88, 0.06), transparent 70%),
+    var(--color-bg-light, #fff);
 }
 
 .dscp-interest-cta__inner {
-  max-width: 72rem;
+  max-width: 560px;
   margin: 0 auto;
-  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.dscp-interest-cta__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2vw + 0.85rem, 2.1rem);
+  letter-spacing: -0.012em;
+  color: var(--color-text, #394548);
 }
 
 .dscp-interest-cta__lead {
-  max-width: 38rem;
-  margin: 0 0 1.5rem;
-  color: var(--color-text);
-  font-size: 1.0625rem;
+  margin: 0 auto 1.6rem;
+  max-width: 42ch;
+  font-family: var(--font-Lexend);
+  font-weight: 300;
+  font-size: 1rem;
   line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.dscp-interest-cta .ird-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  /* Override the global .ird-btn clamp width so the label never wraps —
+     size to content and stay on one line at every breakpoint. */
+  width: auto;
+  max-width: 100%;
+  white-space: nowrap;
+  padding: 0.85em 1.9em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dscp-interest-cta {
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, rgba(200, 152, 88, 0.08), transparent 70%),
+      var(--color-bg-light, #121c1f);
+  }
 }
 
 /* =========================================================
@@ -457,17 +481,6 @@
   font-size: 1.6rem;
 }
 
-/* Done: the checkmark draws itself (components/check-draw.css). */
-.sw-thanks__icon--check {
-  background: none;
-  color: var(--color-gold-text);
-}
-
-.sw-thanks__icon--check .check-draw {
-  width: 64px;
-  height: 64px;
-}
-
 .sw-thanks__title {
   margin: 0 0 0.6rem;
   font-family: var(--font-Signika);
@@ -581,7 +594,7 @@
   padding: 1.4rem 1.5rem;
   margin: 0 0 0.9rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  font-family: var(--font-sans);
+  font-family: 'Lexend Deca', system-ui, sans-serif;
   font-size: 0.82rem;
   line-height: 1.45;
 }

@@ -4,7 +4,7 @@
 // Single source of truth for the <head> of every public page.
 //
 // The head boilerplate (charset, viewport, favicons, PWA tags, preconnect,
-// fonts, Font Awesome, consent + analytics) used to be hand-copied into ~17 files, which
+// fonts, Font Awesome, analytics) used to be hand-copied into ~17 files, which
 // is how doctrina ended up with empty favicons + empty og:image, several pages
 // lost the PWA/theme-color tags, and the title separator drifted between "|"
 // and "·". This builder regenerates the head from:
@@ -34,6 +34,8 @@ const BRAND     = 'Iglesia Restauración Divina';
 const SUPABASE  = 'https://snqwxgyhfiinouewxgiy.supabase.co';
 const WEBIMG    = `${SUPABASE}/storage/v1/object/public/web-images`;
 const DEFAULT_OG = `${WEBIMG}/canonical_website_visit.png`;
+const LIGHT_ICO  = `${WEBIMG}/light-church-logo.ico`;
+const DARK_ICO   = `${WEBIMG}/dark-church-logo.ico`;
 
 // Per-page data. Title is normalized here (separator "·", consistent brand
 // suffix). ogTitle/ogDescription default to the page title/description.
@@ -45,15 +47,15 @@ const PAGES = {
     ogTitle: `IRDLex · ${BRAND} · Lexington, KY`,
     ogType: 'website',
   },
-  'quienes-somos/index.html':       { title: `Quiénes somos · ${BRAND}` },
-  'lideres/index.html':             { title: `Nuestros líderes · ${BRAND}` },
-  'vision-valores/index.html':      { title: `Visión y valores · ${BRAND}` },
-  'doctrina/index.html':            { title: `Nuestra doctrina · ${BRAND}` },
-  'contacto/index.html':            { title: `Contáctanos · ${BRAND}` },
+  'quienes-somos/index.html':       { title: `Quiénes Somos · ${BRAND}` },
+  'lideres/index.html':             { title: `Nuestros Líderes · ${BRAND}` },
+  'vision-valores/index.html':      { title: `Visión y Valores · ${BRAND}` },
+  'doctrina/index.html':            { title: `Nuestra Doctrina · ${BRAND}` },
+  'contacto/index.html':            { title: `Contáctanos · IRDLex · ${BRAND}` },
   'visitanos/index.html':           { title: `Visítanos · ${BRAND}` },
-  'proximos-pasos/index.html':      { title: `Próximos pasos · ${BRAND}` },
+  'proximos-pasos/index.html':      { title: `Próximos Pasos · ${BRAND}` },
   'discipulado/index.html':         { title: `Discipulado · ${BRAND}` },
-  'discipulado/grupo/index.html':   { title: `Unirme a un grupo de discipulado · ${BRAND}` },
+  'discipulado/grupo/index.html':   { title: `Unirme a Discipulado · ${BRAND}` },
   'eventos/index.html':             { title: `Eventos · ${BRAND}` },
   'calendario/index.html':          { title: `Calendario · ${BRAND}` },
   'sermones/index.html':            { title: `Sermones · ${BRAND}` },
@@ -61,27 +63,20 @@ const PAGES = {
   'galeria/album/index.html':       { title: `Álbum · Galería · ${BRAND}` },
   'donacion/index.html':            { title: `Donar · ${BRAND}` },
   'linktree/index.html':            { title: `Enlaces · ${BRAND}` },
-  'poliza-de-privacidad/index.html':{ title: `Política de privacidad · ${BRAND}` },
-  'terminos/index.html':            { title: `Términos y condiciones · ${BRAND}` },
-  'cookies/index.html':             { title: `Política de cookies · ${BRAND}` },
-  'accesibilidad/index.html':       { title: `Accesibilidad · ${BRAND}` },
-  'oracion/index.html':             { title: `Pide oración · ${BRAND}` },
-  'navidad/index.html':             { title: `Navidad: Emanuel, Dios con nosotros · ${BRAND}` },
-  'semana-santa/index.html':        { title: `Semana Santa: de la cruz a la tumba vacía · ${BRAND}` },
-  'accion-de-gracias/index.html':   { title: `Acción de Gracias · ${BRAND}` },
+  'poliza-de-privacidad/index.html':{ title: `Política de Privacidad · ${BRAND}` },
 };
 
 // Short breadcrumb labels per route segment (used to emit a BreadcrumbList on
 // every inner page). Parent segments resolve to their own folder index.
 const CRUMB = {
   '':                     'Inicio',
-  'quienes-somos':        'Quiénes somos',
-  'lideres':              'Nuestros líderes',
-  'vision-valores':       'Visión y valores',
+  'quienes-somos':        'Quiénes Somos',
+  'lideres':              'Nuestros Líderes',
+  'vision-valores':       'Visión y Valores',
   'doctrina':             'Doctrina',
   'contacto':             'Contacto',
   'visitanos':            'Visítanos',
-  'proximos-pasos':       'Próximos pasos',
+  'proximos-pasos':       'Próximos Pasos',
   'discipulado':          'Discipulado',
   'discipulado/grupo':    'Unirme',
   'eventos':              'Eventos',
@@ -91,14 +86,7 @@ const CRUMB = {
   'galeria/album':        'Álbum',
   'donacion':             'Donar',
   'linktree':             'Enlaces',
-  'poliza-de-privacidad': 'Política de privacidad',
-  'terminos':             'Términos y condiciones',
-  'cookies':              'Política de cookies',
-  'accesibilidad':        'Accesibilidad',
-  'oracion':              'Pide oración',
-  'navidad':              'Navidad',
-  'semana-santa':         'Semana Santa',
-  'accion-de-gracias':    'Acción de Gracias',
+  'poliza-de-privacidad': 'Política de Privacidad',
 };
 
 // Build a BreadcrumbList JSON-LD for an inner page from its folder path.
@@ -172,9 +160,6 @@ function buildHead(page, data, headHtml) {
   return `${START}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <!-- Marks that JavaScript runs, before first paint: styles can then hide
-         no-JS fallbacks (and show them when it doesn't). -->
-    <script>document.documentElement.classList.add('js')</script>
     <meta name="robots" content="${attr(robots)}">
     <title>${data.title}</title>
     <meta name="description" content="${attr(description)}">
@@ -184,10 +169,12 @@ function buildHead(page, data, headHtml) {
     <!-- Warm up the origin that serves the logo, hero, and every content image. -->
     <link rel="preconnect" href="${SUPABASE}" crossorigin>
 
-    <!-- Favicons: the church mark (resources/brand/). -->
-    <link rel="icon" href="/resources/brand/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/resources/brand/favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="/resources/brand/apple-touch-icon.png">
+    <!-- Favicons -->
+    <link rel="icon" href="${LIGHT_ICO}" media="(prefers-color-scheme:no-preference)">
+    <link rel="icon" href="${LIGHT_ICO}">
+    <link rel="icon" href="${LIGHT_ICO}" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="${DARK_ICO}" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" sizes="180x180" href="${WEBIMG}/apple-touch-icon.png">
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json">
@@ -212,13 +199,13 @@ function buildHead(page, data, headHtml) {
 
     <base href="/">
 
-    <!-- Fonts are self-hosted (css/base/fonts.css): no request to a font CDN. -->
-    <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Fonts: one render-blocking request for all four families. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carattere&family=Geist:wght@100..900&family=Lexend+Deca:wght@100..900&family=Signika:wght@300..700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/css/style.css">
-    <!-- Icons load without blocking the first paint. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <!-- Progressive enhancement: the scroll-reveal classes start at opacity:0
          and only become visible once JS adds .visible/.is-visible. If JS fails
@@ -228,14 +215,9 @@ function buildHead(page, data, headHtml) {
       .animate-reveal-image,.animate-reveal-text,.scroll-blur-in,.scroll-fade,.scroll-fade-up,
       .scroll-fade-left,.scroll-fade-right,.scroll-fade-scale,.reveal-stagger,.fade-in,
       .image-swipe-reveal{opacity:1!important;transform:none!important;filter:none!important}
-      .site-head__menu{display:none!important}
-      @media (max-width:1180px){.site-head__nojs{display:inline-flex!important}}
     </style></noscript>
 
-    <!-- Consent first: metrics.js loads Google Analytics only with it. -->
-    <script defer src="/js/lib/consent.js"></script>
-    <script defer src="/js/lib/metrics.js"></script>
-    <script type="module" src="/js/app/chrome.js"></script>
+    <script defer src="/js/lib/analytics.js"></script>
 ${jsonld}
     ${END}`;
 }

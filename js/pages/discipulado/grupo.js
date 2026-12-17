@@ -28,8 +28,8 @@ let _currentGroup = null;
 function renderDetail(g) {
   _currentGroup = g;
   const meta = levelMeta(g.level);
-  $('dgHeroTitle').textContent    = g.name || 'Grupo de discipulado';
-  $('dgHeroSubtitle').textContent = meta.label ? `Nivel ${g.level}: ${meta.label}` : `Nivel ${g.level}`;
+  $('dgHeroTitle').textContent    = (g.name || 'GRUPO DE DISCIPULADO').toUpperCase();
+  $('dgHeroSubtitle').textContent = `NIVEL ${g.level} · ${(meta.label || '').toUpperCase()}`;
   document.title = `${g.name} | Discipulado · Iglesia Restauración Divina`;
 
   const display = displayStatus(g);
@@ -130,7 +130,7 @@ function renderDetail(g) {
 }
 
 function renderNotFound(reason = 'No encontramos este grupo.') {
-  $('dgHeroTitle').textContent    = 'Grupo no disponible';
+  $('dgHeroTitle').textContent    = 'GRUPO NO DISPONIBLE';
   $('dgHeroSubtitle').textContent = '';
   $('dgDetail').innerHTML = `
     <div class="dscp-empty">

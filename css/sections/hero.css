@@ -49,111 +49,198 @@
   .hero-video { display: none !important; }
 }
 
-/* ── Hero text (home) ───────────────────────────────────────────────────
-   Low on the video, at the left of the screen: the church's name in
-   capitals, the tagline, the Sunday hour, two buttons side by side. Only the
-   name and the hour are bold; a soft shadow keeps the type readable on any
-   frame. Inner pages open with their own section.page-hero
-   (components/page-hero.css). */
+/* Hero Content */
 .hero-content {
   position: absolute;
-  right: max(1.25rem, 6vw);
-  bottom: clamp(3rem, 11vh, 7.5rem);
-  left: max(1.25rem, 6vw);
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: var(--z-base);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  max-width: 62rem;
-  color: #ffffff;
-  text-align: left;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content .hero-kicker {
+  font-size: var(--fs-md);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  color: var(--color-white);
 }
 
 .hero-content .hero-title {
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(2.25rem, 1rem + 5.4vw, 5.6rem);
+  font-size: var(--size-xl);
   font-weight: var(--fw-bold);
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
   text-transform: uppercase;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  margin-bottom: 2rem;
 }
 
-.hero-tagline {
-  margin: 0.75rem 0 0;
-  color: #ffffff;
-  font-size: clamp(1.25rem, 0.95rem + 1.3vw, 2rem);
-  font-weight: var(--fw-regular);
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
-}
-
-.hero-service {
-  margin: 0.9rem 0 0;
-  color: #ffffff;
-  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+.hero__page-title {
+  font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+.hero__page-subtitle {
+  font-size: var(--size-xs);
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90vw;
+}
+
+@media (min-width: 768px) {
+  .hero-content .hero-title {
+    font-size: var(--size-4xl);
+  }
+}
+
+/* =============================================================================
+   HERO v2 — service info + primary CTA + EN VIVO indicator
+   ============================================================================= */
+.hero-content--v2 {
+  /* GCC-style minimal hero — kicker + title + one CTA. No clutter. */
+  top: 70%;
+  width: min(92vw, 760px);
+  gap: 0;
+}
+
+/* Premium kicker — primary (slate) color, sits on a frosted pill so it
+   stays readable on any hero photo. */
+.hero-content--v2 .hero-kicker {
+  display: inline-block;
+  font-family: var(--font-Signika);
+  font-size: 0.74rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-dark, #394548);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+  text-shadow: none;
+}
+
+.hero-content--v2 .hero-title {
+  white-space: normal;          /* let it wrap on small screens */
+  overflow: visible;
+  text-overflow: clip;
+  max-width: 100%;
+  text-transform: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  font-size: clamp(2rem, 4vw + 1rem, 4rem);
+  margin-bottom: 1.4rem;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+/* ── CTA wrap (single primary pill — GCC-style minimal hero) ──────── */
+.hero-cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.hero-cta__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 0.75rem;
-  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  padding: 1.05rem 2.25rem;
+  min-width: 240px;
+  width: auto;             /* override any inherited width */
+  max-width: 92vw;
+  white-space: nowrap;     /* keep "PLANEA TU VISITA" on a single line */
+  border-radius: 999px;
+  background: var(--color-secondary, #c89858);
+  color: var(--color-white);
+  font-family: var(--font-Signika);
+  font-weight: var(--fw-bold);
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  box-shadow:
+    0 14px 36px rgba(200, 152, 88, 0.42),
+    0 4px 12px rgba(200, 152, 88, 0.30);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              gap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-actions .ird-btn {
-  min-height: 52px;
-  padding: 0.9rem 1.6rem;
-  font-weight: var(--fw-medium);
+.hero-cta__primary > span {
+  /* The label span — kept on one line, no shrinking */
+  display: inline-block;
+  white-space: nowrap;
 }
 
-.hero-actions__play {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-left: -0.2rem;
-  fill: currentColor;
+.hero-cta__primary svg {
+  width: 24px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* The words sit at the bottom left: the scrim leans that way too. */
-#header:not([data-hero-size]) .overlay {
-  background:
-    linear-gradient(to right, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 65%),
-    linear-gradient(to top, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.3) 35%, rgb(0 0 0 / 0.12) 60%, rgb(0 0 0 / 0.2) 100%);
+.hero-cta__primary:hover,
+.hero-cta__primary:focus-visible {
+  transform: translateY(-2px);
+  color: var(--color-white);
+  text-decoration: none;
+  gap: 0.95rem;
+  box-shadow:
+    0 18px 44px rgba(200, 152, 88, 0.52),
+    0 6px 16px rgba(200, 152, 88, 0.38);
 }
 
-/* Phones: the two buttons stay side by side, a little tighter. */
-@media (max-width: 480px) {
-  .hero-actions {
-    gap: 0.6rem;
-  }
-
-  .hero-actions .ird-btn {
-    padding: 0.85rem 1rem;
-    font-size: 0.9375rem;
-  }
-}
+.hero-cta__primary:hover svg,
+.hero-cta__primary:focus-visible svg { transform: translateX(3px); }
 
 /* ───────────────────────────────────────────────────────────────
-   INNER PAGES: THE BAR ONLY
+   INTERIOR PAGE HERO SIZE
    The home hero is full-height (base.css `#header { min-height:100svh }`).
-   Inner pages open with their own section.page-hero, so their header,
-   `data-hero-size="bar"`, keeps only the fixed bar floating over it. The id
-   in the selector outranks the base `#header` rule without `!important`.
+   Interior pages opt into a short hero with `data-hero-size="page"`.
+   Scoping these to `#header` (id) gives them higher specificity than the
+   base `#header` / `.header-grid` / `.hero-content` rules, so CSS owns the
+   sizing outright — no inline styles, no `!important` war.
    ─────────────────────────────────────────────────────────────── */
-#header[data-hero-size="bar"] {
-  min-height: 0;
-  background: none;
+#header[data-hero-size="page"] {
+  height: 30vh;
+  min-height: 30vh;
+  max-height: 30vh;
+  overflow: hidden;
 }
 
-#header[data-hero-size="bar"] .header-grid {
-  display: none;
+/* The injected .header-grid is the containing block for the absolutely
+   positioned .hero-content, so it must be clamped too. */
+#header[data-hero-size="page"] .header-grid {
+  height: 30vh;
+  min-height: 30vh;
+}
+
+#header[data-hero-size="page"] + .hero-content {
+  top: 20%;
 }

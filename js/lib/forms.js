@@ -24,36 +24,34 @@ function setFieldError(input, message) {
   }
   err.textContent = message;
   input.setAttribute('aria-invalid', 'true');
-  // Keep any hint the field already points to; add the error after it.
-  const ids = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
-  ids.add(err.id);
-  input.setAttribute('aria-describedby', [...ids].join(' '));
+  input.setAttribute('aria-describedby', err.id);
 }
 
 function clearFieldError(input) {
   if (!input) return;
   input.removeAttribute('aria-invalid');
-  const errId = `${input.id || input.name || 'field'}-error`;
-  document.getElementById(errId)?.remove();
-  const ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
-  if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
-  else input.removeAttribute('aria-describedby');
+  const errId = input.getAttribute('aria-describedby');
+  input.removeAttribute('aria-describedby');
+  if (errId) document.getElementById(errId)?.remove();
 }
 
-// A visual count under the message («0 de 1000»). Screen readers get the
-// field's own maxlength, so the count is hidden from them rather than read
-// out on every keystroke. Styles: .form-count (sections/contact-form.css).
-export function setupMessageCounter(form, { minChars = 20, defaultMax = 1000 } = {}) {
+export function setupMessageCounter(form, { minChars = 20, defaultMax = 300 } = {}) {
   const field = form.querySelector("#message");
   if (!field) return { minChars };
   if (!field.maxLength || field.maxLength < 1) field.maxLength = defaultMax;
 
-  const counter = document.createElement("p");
-  counter.className = "form-count";
-  counter.setAttribute("aria-hidden", "true");
-  field.parentNode.appendChild(counter);
+  const parent = field.parentNode;
+  if (getComputedStyle(parent).position === "static") parent.style.position = "relative";
 
-  const update = () => { counter.textContent = `${field.value.length} de ${field.maxLength}`; };
+  const counter = document.createElement("div");
+  Object.assign(counter.style, {
+    position: "absolute", bottom: "6px", right: "10px",
+    fontSize: "12px", color: "var(--color-black)", opacity: "0.8", pointerEvents: "none"
+  });
+  counter.textContent = `0 / ${field.maxLength}`;
+  parent.appendChild(counter);
+
+  const update = () => { counter.textContent = `${field.value.length} / ${field.maxLength}`; };
   field.addEventListener("input", update); update();
   return { minChars };
 }
@@ -65,8 +63,7 @@ export function attachAjaxToForm(form) {
 
   if (!form.querySelector('input[name="_honey"]')) {
     const honey = document.createElement("input");
-    honey.type = "text"; honey.name = "_honey"; honey.className = "form-hp"; honey.tabIndex = -1;
-    honey.autocomplete = "off"; honey.setAttribute("aria-hidden", "true");
+    honey.type = "text"; honey.name = "_honey"; honey.style.display = "none"; honey.tabIndex = -1;
     form.appendChild(honey);
   }
 
@@ -89,7 +86,6 @@ export function attachAjaxToForm(form) {
     const phoneEl = form.querySelector('input[type="tel"]');
     const nameEl  = form.querySelector("#first-name");
     const msgEl   = form.querySelector("#message");
-    const consentEl = form.querySelector('input[name="consent"]');
 
     const email = emailEl?.value || "";
     const phone = phoneEl?.value || "";
@@ -97,13 +93,12 @@ export function attachAjaxToForm(form) {
     const msg   = msgEl?.value || "";
 
     // Validate everything, surface every error inline, focus the first offender.
-    [nameEl, phoneEl, emailEl, msgEl, consentEl].forEach(clearFieldError);
+    [nameEl, phoneEl, emailEl, msgEl].forEach(clearFieldError);
     const errors = [];
-    if (!isValidName(name))                  errors.push([nameEl,  "Escribe tu nombre (al menos 3 letras)."]);
-    if (!isValidUSPhone(phone))              errors.push([phoneEl, "Escribe un teléfono de 10 dígitos."]);
-    if (!isValidEmail(email))                errors.push([emailEl, "Escribe un correo válido, como nombre@ejemplo.com."]);
+    if (!isValidName(name))                  errors.push([nameEl,  "Nombre inválido (mínimo 3 letras)."]);
+    if (!isValidUSPhone(phone))              errors.push([phoneEl, "Teléfono inválido."]);
+    if (!isValidEmail(email))                errors.push([emailEl, "Correo electrónico inválido."]);
     if (msg.trim().length < MIN_MSG_CHARS)   errors.push([msgEl,   `El mensaje debe tener al menos ${MIN_MSG_CHARS} caracteres.`]);
-    if (consentEl && !consentEl.checked)     errors.push([consentEl, "Marca la casilla para que podamos responderte."]);
     if (errors.length) {
       errors.forEach(([el, m]) => setFieldError(el, m));
       errors[0][0]?.focus();

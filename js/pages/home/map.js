@@ -1,13 +1,12 @@
 // js/pages/home/map.js
-// Clean, branded location map for the homepage «Dónde nos reunimos» section.
+// Clean, branded location map for the home "Visítanos" section.
 // MapLibre GL + OpenFreeMap's "Positron" style — a minimal grayscale basemap
 // with a single branded marker. OpenFreeMap is free with no API key or account;
 // CARTO's Positron tiles (the previous source) started requiring a key and
 // rendered "API KEY REQUIRED" across the whole map.
 // MapLibre is fetched only when the map scrolls into view, so pages that never
-// reach it pay nothing. Without WebGL, or if the basemap can't load, the box
-// becomes a link to Google Maps: an embedded Google map would set Google's
-// cookies before the visitor has chosen (cookie policy, /cookies/).
+// reach it pay nothing. Without WebGL, or if the basemap can't load, the
+// section falls back to the same Google embed no-JS visitors get.
 
 const EL = document.getElementById('homeMap');
 
@@ -20,7 +19,7 @@ if (EL) {
   const MAPLIBRE_CSS = 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.11.2/dist/maplibre-gl.css';
   const CSS_SRI = 'sha384-ntw3zEt6rcVML7jDK0ULmHa5hxLB23afsPqzqfY+gLgMfAkbFCnCgPpkZvV5mmZX';
   const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-  const GOOGLE_MAPS = 'https://www.google.com/maps/search/?api=1&query=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503';
+  const GOOGLE_EMBED = 'https://www.google.com/maps?q=2601+Clays+Mill+Rd,+Lexington,+KY+40503&output=embed';
 
   const UI_STRINGS = {
     'Map.Title': 'Mapa',
@@ -43,19 +42,15 @@ if (EL) {
       document.head.appendChild(l);
     });
 
-  const showMapLink = (map) => {
+  const showGoogleEmbed = (map) => {
     try { map?.remove(); } catch {}
-    // The box stops being a picture of the map and holds a working link.
-    EL.removeAttribute('role');
-    EL.removeAttribute('aria-label');
-    EL.classList.add('home-location__map--link');
-    const a = document.createElement('a');
-    a.className = 'ird-btn ird-btn--ghost';
-    a.href = GOOGLE_MAPS;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.innerHTML = 'Ver el mapa en Google Maps<span class="sr-only"> (se abre en una pestaña nueva)</span>';
-    EL.replaceChildren(a);
+    const frame = document.createElement('iframe');
+    frame.className = 'home-location__map';
+    frame.title = `Mapa de ${LABEL} en ${ADDR}`;
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer-when-downgrade';
+    frame.src = GOOGLE_EMBED;
+    EL.replaceChildren(frame);
   };
 
   let booted = false;
@@ -67,8 +62,8 @@ if (EL) {
     try {
       [ml] = await Promise.all([import(MAPLIBRE_JS), loadCSS(MAPLIBRE_CSS, CSS_SRI)]);
     } catch (e) {
-      console.warn('[map] MapLibre failed to load, linking to Google Maps', e);
-      showMapLink();
+      console.warn('[map] MapLibre failed to load, using the Google embed', e);
+      showGoogleEmbed();
       return;
     }
 
@@ -83,8 +78,8 @@ if (EL) {
         locale: UI_STRINGS,
       });
     } catch (e) {
-      console.warn('[map] WebGL unavailable, linking to Google Maps', e);
-      showMapLink();
+      console.warn('[map] WebGL unavailable, using the Google embed', e);
+      showGoogleEmbed();
       return;
     }
 
@@ -95,19 +90,14 @@ if (EL) {
     map.on('error', (e) => {
       if (settled) return;
       settled = true;
-      console.warn('[map] basemap failed to load, linking to Google Maps', e?.error);
-      showMapLink(map);
+      console.warn('[map] basemap failed to load, using the Google embed', e?.error);
+      showGoogleEmbed(map);
     });
 
     map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');
 
-    // Live, the box holds controls: it is a labelled region, no longer a picture.
-    EL.setAttribute('role', 'region');
-    EL.setAttribute('aria-label', `Mapa: ${ADDR}`);
-
     const pin = document.createElement('div');
     pin.className = 'ird-pin';
-    pin.setAttribute('role', 'img');
     pin.setAttribute('aria-label', LABEL);
     pin.innerHTML = '<span class="ird-pin__dot"></span>';
 

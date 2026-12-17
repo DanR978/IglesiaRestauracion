@@ -1,166 +1,213 @@
-/* ============================================================================
- * components/toast.css — the public notices, stacked (D-044)
- * Behaviour: js/lib/toast.js, which sets on each notice --i (0 = newest),
- * --y (its place when the stack is spread), data-front / data-behind, and on
- * the stack --front-h. Collapsed, the notices behind peek above the newest,
- * a little smaller; pointed at or focused, the stack spreads into a column.
- * A sideways drag (--drag) dismisses one.
- * ========================================================================== */
+/* ====== Tunable timing variables (non-color) ====== */
+:root {
+  --toast-enter-ms: 1000ms;
+  --toast-exit-ms: 1000ms;
+  --toast-ease-in: cubic-bezier(.22, .61, .36, 1);
+  --toast-ease-out: cubic-bezier(.4, 0, .2, 1);
+  --toast-enter-delay: 150ms;
+  /* delay before the slide-in starts */
+  --toast-exit-delay-auto: 1000ms;
+  /* pause before auto slide-out */
+
+  /* width controls */
+  --toast-minw: 300px;
+  --toast-maxw: 500px;
+  /* change to make it wider/narrower */
+  --toast-w: max-content;
+  /* or a fixed value like 360px */
+}
+
+/* Root (bottom-right on desktop, centered on mobile) */
 #toast-root {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  bottom: 12px;
+  right: 12px;
+  display: grid;
+  gap: 10px;
   z-index: var(--z-max);
-  width: min(24rem, calc(100vw - 2rem));
-  pointer-events: none;
-  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.toast {
-  --drag: 0px;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: calc(10 - var(--i, 0));
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3.5rem;
-  padding: 0.55rem 0.4rem 0.55rem 0.95rem;
-  border: 1px solid rgba(127, 127, 127, 0.22);
-  border-radius: 14px;
-  background-color: var(--color-surface);
-  box-shadow: 0 14px 32px -12px rgba(9, 22, 26, 0.35), 0 2px 6px rgba(9, 22, 26, 0.12);
-  color: var(--color-text);
-  opacity: 0;
-  pointer-events: auto;
-  touch-action: pan-y;
-  transform: translateX(var(--drag)) translateY(calc(100% + 1.5rem));
-  transform-origin: 50% 100%;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, height 0.3s ease;
-}
-
-/* In the stack: each one behind sits a little higher and a little smaller. */
-.toast.is-in {
-  opacity: 1;
-  transform: translateX(var(--drag)) translateY(calc(var(--i, 0) * -12px)) scale(calc(1 - var(--i, 0) * 0.05));
-}
-
-#toast-root:not(.is-spread) .toast:not([data-front]) {
-  height: var(--front-h);
-  overflow: hidden;
-}
-
-#toast-root:not(.is-spread) .toast:not([data-front]) > * {
-  opacity: 0;
-}
-
-.toast[data-behind] {
-  opacity: 0;
   pointer-events: none;
 }
 
-/* Spread: a column, newest at the bottom. */
-#toast-root.is-spread .toast.is-in {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(var(--drag)) translateY(calc(var(--y, 0px) * -1));
-}
-
-.toast.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-  transition: none;
-}
-
-.toast.is-out,
-#toast-root.is-spread .toast.is-out {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(var(--out-x, 0%)) translateY(calc(var(--i, 0) * -12px)) scale(0.96);
-}
-
-.toast > * {
-  transition: opacity 0.2s ease;
-}
-
-.toast__mark {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
-.toast--ok .toast__mark {
-  color: var(--color-success);
-}
-
-.toast__mark .check-draw {
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
-.toast__alert {
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: none;
-  stroke: var(--color-danger);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.toast__msg {
-  margin: 0;
-  color: inherit;
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.toast__close {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--color-muted);
-  cursor: pointer;
-}
-
-.toast__close:hover {
-  background-color: rgba(127, 127, 127, 0.12);
-  color: var(--color-text);
-}
-
-.toast__close:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: -2px;
-}
-
-.toast__icon {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-/* Phones: centred at the bottom. */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   #toast-root {
-    right: 50%;
-    transform: translateX(50%);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .toast__msg {
+    font-size: var(--fs-lg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #toast-root,
-  .toast,
-  .toast > * {
-    transition: none;
+/* Card base (neutral defaults) */
+.toast {
+  pointer-events: auto;
+  background-color: var(--color-surface);
+  /* neutral = page panel */
+  color: var(--color-text);
+  /* neutral text */
+  border-radius: 12px;
+  padding: 12px 14px 12px 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25), 0 2px 8px rgba(0, 0, 0, .18);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+
+  /* width */
+  width: var(--toast-w);
+  min-width: var(--toast-minw);
+  max-width: min(92vw, var(--toast-maxw));
+}
+
+/* Status backgrounds */
+.toast.ok {
+  background-color: #33d17a;
+  color: var(--color-white);
+}
+
+/* green bg, white content */
+.toast.err {
+  background-color: #ff5c5c;
+  color: var(--color-white);
+}
+
+/* red bg, white content */
+
+/* (Optional) drop accent stripe if you had one previously */
+.toast.ok, .toast.err {
+  border-left: 0;
+}
+
+/* Message text follows currentColor */
+.toast__msg {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: currentColor;
+}
+
+/* Close button (SVG X) */
+.toast__close {
+  all: unset;
+  cursor: pointer;
+  line-height: 0;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.toast__close:focus {
+  outline: none;
+}
+
+/* X icon inherits currentColor */
+.toast__icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  /* <-- key: matches text color */
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke 0.2s ease, background-color 0.2s ease;
+}
+
+/* Hover / Active — lighter overlay per status */
+.toast.ok .toast__close:hover,
+.toast.ok .toast__close:active {
+  background-color: rgba(51, 209, 122, 0.15);
+}
+
+.toast.err .toast__close:hover,
+.toast.err .toast__close:active {
+  background-color: rgba(255, 92, 92, 0.15);
+}
+
+.toast:not(.ok):not(.err) .toast__close:hover,
+.toast:not(.ok):not(.err) .toast__close:active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Enter / Exit (keyframes + delays via vars) */
+.toast.show {
+  animation: slideInFromRightEdge var(--toast-enter-ms) var(--toast-ease-in) both;
+}
+
+.toast.hide {
+  animation: slideOutToRightEdge var(--toast-exit-ms) var(--toast-ease-out) both;
+}
+
+/* Only auto-dismiss should wait before sliding out */
+.toast.delayed-hide {
+  animation-delay: var(--toast-exit-delay-auto);
+}
+
+/* Optional: delay before entering (pacing) */
+.toast.delayed-enter {
+  animation-delay: var(--toast-enter-delay);
+}
+
+/* Desktop/tablet: slide from RIGHT edge */
+@keyframes slideInFromRightEdge {
+  from {
+    transform: translateX(calc(100% + 16px));
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutToRightEdge {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(calc(100% + 16px));
+    opacity: 0;
+  }
+}
+
+/* Mobile: when root is centered, slide from BOTTOM edge instead */
+@media (max-width: 768px) {
+  .toast.show {
+    animation: slideInFromBottomEdge var(--toast-enter-ms) var(--toast-ease-in) both;
+  }
+
+  .toast.hide {
+    animation: slideOutToBottomEdge var(--toast-exit-ms) var(--toast-ease-out) both;
+  }
+
+  @keyframes slideInFromBottomEdge {
+    from {
+      transform: translateY(calc(100% + 16px));
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOutToBottomEdge {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    to {
+      transform: translateY(calc(100% + 16px));
+      opacity: 0;
+    }
   }
 }
