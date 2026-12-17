@@ -24,7 +24,8 @@
   margin: var(--mg-md);
 }
 
-/* Header: the title on the left, its two links on the right. */
+/* Header: the title on the left; on the homepage, the way to every event on
+   the right. */
 .event__header {
   display: flex;
   flex-wrap: wrap;
@@ -43,13 +44,6 @@
   font-weight: var(--fw-semibold);
   line-height: 1.15;
   letter-spacing: -0.015em;
-}
-
-.event__header__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 /* =========================================================

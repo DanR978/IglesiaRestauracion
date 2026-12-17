@@ -275,7 +275,6 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
         </div>
         <div class="evc__actions">
           <a class="ird-btn ird-btn--ink evc__more" href="/eventos/">Ver evento</a>
-          <a class="ird-btn ird-btn--ghost evc__cal" href="#" target="_blank" rel="noopener">Agregar al calendario<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         </div>
         ${list.length > 1 ? `<div class="evc__nav">
           <button type="button" class="evc__arrow" data-prev aria-label="Evento anterior">${ARROW('M15 6l-6 6 6 6')}</button>
@@ -290,7 +289,6 @@ import { depthCarousel } from '/js/components/depth-carousel.js';
       now.querySelector('.evc__title').textContent = ev.title || 'Evento';
       now.querySelector('.evc__meta').textContent = [ev.time, ev.location].filter(Boolean).join(', ');
       container.querySelector('.evc__more').href = ev.id ? `/eventos/evento.html?id=${encodeURIComponent(ev.id)}` : '/eventos/';
-      container.querySelector('.evc__cal').href = buildGoogleCalUrl(ev);
       // Replay the panel's short fade so the change reads as a change.
       now.classList.remove('is-new');
       void now.offsetWidth;
