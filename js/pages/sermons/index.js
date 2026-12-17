@@ -249,7 +249,7 @@ async function showPlaylistVideos(playlistId, playlistTitle) {
 
         <div class="sermon-stage">
           <div class="sermon-player">
-            <div class="sermon-player__frame offset-frame">
+            <div class="sermon-player__frame">
               <iframe
                 title="${esc(activeVideo.title)}"
                 src="https://www.youtube.com/embed/${encodeURIComponent(activeVideo.videoId)}?autoplay=1&rel=0"

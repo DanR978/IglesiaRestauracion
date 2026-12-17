@@ -1,215 +1,142 @@
 /* ============================================================================
- * pages/not-found.css — 404 «Te saliste del camino» (D-042)
- * The horizon line is broken at the centre; js/pages/not-found.js arms it
- * (.nf.is-armed) and joins it in gold (.nf.is-joined). Without that module
- * the resting state is the line already joined and every link visible.
+ * pages/not-found.css — 404 «Esta página no existe» (D-042)
+ * The page hero, with the Word in its window instead of a photo: Lucas 19:10
+ * on vellum, standing on the horizon. Then four ways on.
+ * js/pages/not-found.js fills .nf-hero__note with the address that failed
+ * and, when it is close to a real page, offers it.
  * ========================================================================== */
-.nf {
-  padding-top: calc(var(--header-h) + clamp(2.5rem, 1.5rem + 4vw, 5rem));
+
+/* The arch keeps the hero's 4:5 window but may grow taller, so the verse is
+   never clipped on a narrow phone. Its padding is measured in the window's own
+   width (cqi), which keeps the text clear of the curve at every size. */
+.nf-hero .page-hero__media {
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  overflow: visible;
+  background-color: var(--color-vellum);
+}
+
+.nf-hero__verse {
+  padding: 30% 10% 12%;
+  padding: 30cqi 11cqi 12cqi;
   text-align: center;
 }
 
-.nf__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.nf-hero__verse .verse__text {
+  font-size: var(--fs-xl);
 }
 
-.nf__code {
-  margin-bottom: 1rem;
-}
-
-.nf__title {
-  max-width: 14ch;
-  margin: 0;
-  font-size: var(--fs-5xl);
-  font-weight: var(--fw-semibold);
-  line-height: 0.98;
-  letter-spacing: var(--tracking-display);
+.nf-hero__verse .verse__text p {
+  max-width: 17ch;
+  margin-inline: auto;
   text-wrap: balance;
 }
 
-.nf__lead {
-  max-width: 40ch;
-  margin-top: 1.5rem;
-  color: var(--color-muted);
+.nf-hero__verse .verse__ref {
+  margin-top: 1rem;
 }
 
-/* ── The horizon ─────────────────────────────────────────────────────────── */
-.nf-path {
-  position: relative;
-  height: clamp(3.5rem, 2.75rem + 3vw, 6rem);
-  margin-top: clamp(1rem, 0.25rem + 2.5vw, 2.5rem);
+.nf-hero__note {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
 }
 
-.nf-path__line {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.nf-path__line path {
-  fill: none;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.nf-path__ground {
-  stroke: var(--color-text);
-  stroke-width: 1.5;
-  opacity: .7;
-}
-
-/* Resting state: the gap already joined in gold (the bridge is clipped to
-   the gap in the markup). Armed, the ground loses its middle. */
-.nf-path__bridge {
-  stroke: var(--seam);
-  stroke-width: 3;
-}
-
-.nf.is-armed .nf-path__ground {
-  clip-path: url(#nfGroundClip);
-}
-
-.nf.is-joined .nf-path__ground {
-  opacity: 1;
-  transition: opacity var(--dur-reveal) var(--ease-standard);
-}
-
-.nf-path__handle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  transform: translate(calc(var(--nf-x, 40vw) - 50%), calc(var(--nf-y, 50%) - 50%));
-  cursor: grab;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.nf-path__handle[hidden] {
+.nf-hero__note[hidden] {
   display: none;
 }
 
-.nf-path__handle::before {
-  content: "";
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 3px solid var(--seam);
-  border-radius: 50%;
-  background-color: var(--color-paper);
-  transition: transform var(--dur-base) var(--ease-standard);
+.nf-hero__url {
+  font-weight: var(--fw-semibold);
 }
 
-.nf-path__handle:hover::before,
-.nf-path.is-dragging .nf-path__handle::before {
-  transform: scale(1.2);
+.nf-hero__note a {
+  color: var(--color-link);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.nf-path.is-dragging .nf-path__handle {
-  cursor: grabbing;
+/* ── Ways on ─────────────────────────────────────────────────────────────── */
+.nf-ways {
+  padding-block: var(--space-section-tight) var(--space-section);
 }
 
-.nf-path__handle:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 0;
-}
-
-/* ── The ways back ───────────────────────────────────────────────────────── */
-.nf__ways {
-  display: grid;
-  justify-items: center;
-  margin-top: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
-}
-
-.nf__prompt,
-.nf__nav {
-  grid-area: 1 / 1;
-}
-
-.nf__prompt {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.nf__prompt[hidden] {
-  display: none;
-}
-
-.nf__hint {
-  max-width: 34ch;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-}
-
-.nf__nav-title {
+.nf-ways__title {
   margin: 0 0 1rem;
   color: var(--color-muted);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
+  letter-spacing: 0;
 }
 
-.nf__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+.nf-ways__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nf.is-armed:not(.is-joined) .nf__nav {
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(0.75rem);
+.nf-way {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.1rem 0 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-.nf.is-joined .nf__nav {
-  transition:
-    opacity var(--dur-reveal) var(--ease-standard) 150ms,
-    transform var(--dur-reveal) var(--ease-standard) 150ms;
+.nf-way__label {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
 }
 
-/* ── The word ────────────────────────────────────────────────────────────── */
-.nf__word {
-  padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) var(--space-section-tight);
+.nf-way__note {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.nf__verse {
-  max-width: 46rem;
-  margin-inline: auto;
+.nf-way:hover {
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-.nf__verse .verse__text p {
-  margin-inline: auto;
+.nf-way:hover .nf-way__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.nf-way:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+@media (max-width: 768px) {
+  .nf-ways__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
-  .nf__links {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 20rem;
+  .nf-ways__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .nf__links .ird-btn {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nf-path__handle::before,
-  .nf.is-joined .nf__nav,
-  .nf.is-joined .nf-path__ground {
-    transition: none;
+  .nf-way {
+    padding-block: 0.9rem 1.1rem;
   }
 }

@@ -1,22 +1,38 @@
 /* ============================================================================
- * pages/sermons/sermon.css — /sermones/ (D-042)
+ * pages/sermons/sermon.css — /sermones/ (D-042, round 2)
  * Two views rendered by js/pages/sermons/index.js into #sermonContent:
- *   grid   — the series (.sermon-grid > button.sermon-card)
+ *   grid   — the series (.sermon-grid > button.sermon-card); on phones a
+ *            compact list: a small poster beside the title and count
  *   series — back link + series title, the player beside the message list
  *            (.sermon-stage > .sermon-player + ol.sermon-video-list)
  * The page's own values live on .page-sermones, never :root — this file is
- * concatenated into the site-wide bundle.
+ * concatenated into the site-wide bundle. Gold: the seam under Romanos 10:17.
  * ========================================================================== */
 .page-sermones {
   --sermon-thumb-radius: var(--radius-xl);
   --sermon-row-radius: var(--radius-lg);
-  --sermon-thumb-shadow: var(--shadow-soft);
   --sermon-list-w: 24rem;
 }
 
 /* The library heading belongs to the grid view; a series shows its own. */
 .sermon-library:has(.sermon-header-row) .sermon-library__head {
   display: none;
+}
+
+.sermon-library__head {
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.sermon-library__head .section-head__title {
+  margin: 0;
+}
+
+.sermon-library__note {
+  max-width: 48ch;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
 }
 
 #sermonContent {
@@ -26,15 +42,16 @@
 /* ── Series grid ─────────────────────────────────────────────────────────── */
 .sermon-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(2rem, 1.25rem + 2vw, 3rem) clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
 }
 
 .sermon-card {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 0.9rem;
   width: 100%;
+  min-width: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -50,8 +67,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--sermon-thumb-radius);
-  background-color: var(--color-night);
-  box-shadow: var(--sermon-thumb-shadow);
+  background-color: rgb(127 127 127 / .12);
 }
 
 .sermon-card__thumb img {
@@ -63,12 +79,12 @@
 
 .sermon-card__play {
   position: absolute;
-  right: 1rem;
-  bottom: 1rem;
+  right: 0.875rem;
+  bottom: 0.875rem;
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3rem;
+  height: 3rem;
   border-radius: 50%;
   background-color: var(--night-ink);
   color: var(--color-night);
@@ -76,10 +92,11 @@
   transition: transform var(--dur-base) var(--ease-standard);
 }
 
+/* The triangle's visual weight sits left of its box: nudge it to the centre. */
 .sermon-card__play svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-left: 0.15rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  transform: translateX(0.08rem);
   fill: currentColor;
 }
 
@@ -88,11 +105,11 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem 1rem;
+  gap: 0.2rem 1rem;
 }
 
 .sermon-card__title {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-tight);
   line-height: var(--lh-snug);
@@ -172,11 +189,8 @@
   min-width: 0;
 }
 
-/* .offset-frame draws the hairline behind; the iframe carries the radius. */
 .sermon-player__frame {
   aspect-ratio: 16 / 9;
-  margin: 0.875rem 0 0 0.875rem;
-  color: var(--color-text);
 }
 
 .sermon-player__frame iframe {
@@ -186,12 +200,11 @@
   border: 0;
   border-radius: var(--radius-xl);
   background-color: var(--color-night);
-  box-shadow: var(--shadow-float);
 }
 
 .sermon-player__content {
   max-width: var(--measure);
-  margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  margin-top: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
 }
 
 .sermon-player__title {
@@ -264,7 +277,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background-color: var(--color-night);
+  background-color: rgb(127 127 127 / .12);
 }
 
 .sermon-video__thumb img {
@@ -300,13 +313,21 @@
   box-shadow: inset 3px 0 0 var(--color-text);
 }
 
-/* ── Scripture ───────────────────────────────────────────────────────────── */
+/* ── Scripture: one plate, centred, as wide as the words ─────────────────── */
+.sermon-word__verse {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
 .sermon-word__verse .verse__text {
   font-size: var(--fs-2xl);
 }
 
 .sermon-word__verse .verse__text p {
   max-width: 26ch;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
 .sermon-word__verse .seam {
@@ -314,9 +335,8 @@
 }
 
 @media (max-width: 768px) {
-  .sermon-grid,
   .sermon-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sermon-video-list {
@@ -325,17 +345,50 @@
   }
 }
 
-@media (max-width: 480px) {
+/* Phones: the series become a compact list — a small poster, the title and
+   the count — so ten series fit in a screen or two instead of ten. */
+@media (max-width: 600px) {
+  .sermon-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .sermon-card {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .sermon-card__thumb {
+    border-radius: var(--radius-md);
+  }
+
   .sermon-card__play {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
+    display: none;
+  }
+
+  .sermon-card__body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .sermon-card__title {
+    font-size: var(--fs-md);
+  }
+
+  .sermon-card:focus-visible .sermon-card__thumb {
+    outline-offset: 2px;
   }
 
   .sermon-video {
-    grid-template-columns: 6rem minmax(0, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-inline: 0.25rem;
   }
 }
 

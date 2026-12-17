@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://www.irdlex.org/linktree/">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#10262C">
-    <script>(function(h){h.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)h.classList.add('motion');})(document.documentElement)</script>
+    <script>(function(h){h.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)h.classList.add('motion');try{var s=sessionStorage,n=performance.getEntriesByType('navigation')[0],q=new URLSearchParams(location.search).get('loader'),k=Number(s.getItem('ird.nav'))||0,w=k?'nav':n&&n.type==='back_forward'?'back':s.getItem('ird.seen')?'':'first';s.removeItem('ird.nav');s.setItem('ird.seen','1');if(q==='0')w='';else if(q==='1'&&!w)w='first';if(!rm&&w){h.classList.add('is-loading');h.dataset.loader=w;h.style.setProperty('--loader-elapsed',(w==='nav'?Math.min(Math.max(Date.now()-k,0),4500):0)+'ms')}}catch(e){}})(document.documentElement)</script>
 
     <link rel="preconnect" href="https://snqwxgyhfiinouewxgiy.supabase.co" crossorigin>
     <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -103,7 +103,7 @@
   </head>
 
 <body class="page-linktree">
-  <main id="main" class="lt grain">
+  <main id="main" class="lt">
     <div class="lt__inner">
       <header class="lt__head">
         <a class="lt__brand" href="/" aria-label="Iglesia Restauración Divina, inicio">
@@ -114,25 +114,26 @@
         <span class="seam seam--center" data-seam aria-hidden="true"></span>
       </header>
 
-      <a class="lt-link lt-link--season" data-season-pill href="/navidad/" hidden>Navidad</a>
+      <section class="lt__sunday" aria-label="El próximo domingo">
+        <div class="countdown countdown--compact lt__countdown" data-countdown data-dow="0" data-start="14:00" data-end="16:00" data-name="servicio de adoración" data-live="https://www.youtube.com/@Lex.IglesiaRestauracionDivina/live">
+          <p class="countdown__when">Domingos a las 2:00 PM</p>
+        </div>
+        <a class="ird-btn ird-btn--primary ird-btn--block lt__visit" href="/visitanos/">Planea tu visita</a>
+        <p class="lt__visit-note">Servicio de adoración en español, de 2:00 a 4:00 PM.</p>
+      </section>
 
       <nav class="lt__group" aria-labelledby="ltSiteTitle">
         <h2 class="lt__group-title" id="ltSiteTitle">En el sitio</h2>
         <ul class="lt__list">
-          <li><a class="lt-link lt-link--primary" href="/visitanos/">
-            <i class="fas fa-location-dot" aria-hidden="true"></i>
-            <span class="lt-link__label">Planea tu visita</span>
-            <span class="lt-link__note">Domingos 2:00 PM, en español</span></a></li>
           <li><a class="lt-link" href="/">
-            <i class="fas fa-globe" aria-hidden="true"></i>
-            <span class="lt-link__label">Sitio web</span>
-            <span class="lt-link__note">irdlex.org</span></a></li>
+            <span class="lt-link__icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">Sitio web</span><span class="lt-link__note">irdlex.org</span></span></a></li>
           <li><a class="lt-link" href="/sermones/">
-            <i class="fas fa-play" aria-hidden="true"></i>
-            <span class="lt-link__label">Sermones</span></a></li>
+            <span class="lt-link__icon"><i class="fas fa-play" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">Sermones</span></span></a></li>
           <li><a class="lt-link" href="/donacion/">
-            <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
-            <span class="lt-link__label">Dar</span></a></li>
+            <span class="lt-link__icon"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">Dar</span></span></a></li>
         </ul>
       </nav>
 
@@ -140,28 +141,26 @@
         <h2 class="lt__group-title" id="ltSocialTitle">Síguenos y escríbenos</h2>
         <ul class="lt__list">
           <li><a class="lt-link" href="https://www.facebook.com/iglesiarestauracionlex1/" rel="noopener">
-            <i class="fab fa-facebook-f" aria-hidden="true"></i>
-            <span class="lt-link__label">Facebook</span></a></li>
+            <span class="lt-link__icon"><i class="fab fa-facebook-f" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">Facebook</span></span></a></li>
           <li><a class="lt-link" href="https://www.instagram.com/iglesiarestauracion.divina" rel="noopener">
-            <i class="fab fa-instagram" aria-hidden="true"></i>
-            <span class="lt-link__label">Instagram</span>
-            <span class="lt-link__note">@iglesiarestauracion.divina</span></a></li>
+            <span class="lt-link__icon"><i class="fab fa-instagram" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">Instagram</span><span class="lt-link__note">@iglesiarestauracion.divina</span></span></a></li>
           <li><a class="lt-link" href="https://www.youtube.com/@Lex.IglesiaRestauracionDivina" rel="noopener">
-            <i class="fab fa-youtube" aria-hidden="true"></i>
-            <span class="lt-link__label">YouTube</span></a></li>
+            <span class="lt-link__icon"><i class="fab fa-youtube" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">YouTube</span></span></a></li>
           <li><a class="lt-link" href="https://www.tiktok.com/@iglesia.restaurac91" rel="noopener">
-            <i class="fab fa-tiktok" aria-hidden="true"></i>
-            <span class="lt-link__label">TikTok</span>
-            <span class="lt-link__note">@iglesia.restaurac91</span></a></li>
+            <span class="lt-link__icon"><i class="fab fa-tiktok" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">TikTok</span><span class="lt-link__note">@iglesia.restaurac91</span></span></a></li>
           <li><a class="lt-link" href="https://wa.me/18592708521?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20de%20Iglesia%20Restauraci%C3%B3n%20Divina." rel="noopener">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i>
-            <span class="lt-link__label">WhatsApp</span>
-            <span class="lt-link__note">(859) 270-8521</span></a></li>
+            <span class="lt-link__icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+            <span class="lt-link__text"><span class="lt-link__label">WhatsApp</span><span class="lt-link__note">(859) 270-8521</span></span></a></li>
         </ul>
       </nav>
 
       <footer class="lt__foot">
         <p>2601 Clays Mill Rd<br>Lexington, KY 40503</p>
+        <a class="lt__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503" rel="noopener">Cómo llegar</a>
       </footer>
     </div>
   </main>

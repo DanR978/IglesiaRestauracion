@@ -12,7 +12,7 @@
     <link rel="canonical" href="https://www.irdlex.org/">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#10262C">
-    <script>(function(h){h.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)h.classList.add('motion');try{var q=new URLSearchParams(location.search).get('intro');if(!rm&&q!=='0'&&!location.hash&&(q==='1'||sessionStorage.getItem('ird.intro')!=='1'))h.classList.add('intro')}catch(e){}})(document.documentElement)</script>
+    <script>(function(h){h.classList.add('js');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)h.classList.add('motion');try{var s=sessionStorage,n=performance.getEntriesByType('navigation')[0],q=new URLSearchParams(location.search).get('loader'),k=Number(s.getItem('ird.nav'))||0,w=k?'nav':n&&n.type==='back_forward'?'back':s.getItem('ird.seen')?'':'first';s.removeItem('ird.nav');s.setItem('ird.seen','1');if(q==='0')w='';else if(q==='1'&&!w)w='first';if(!rm&&w){h.classList.add('is-loading');h.dataset.loader=w;h.style.setProperty('--loader-elapsed',(w==='nav'?Math.min(Math.max(Date.now()-k,0),4500):0)+'ms')}}catch(e){}})(document.documentElement)</script>
 
     <link rel="preconnect" href="https://snqwxgyhfiinouewxgiy.supabase.co" crossorigin>
     <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,7 +57,6 @@
     </style></noscript>
 
     <script type="module" src="/js/app/site.js"></script>
-    <script type="module" src="/js/app/intro.js"></script>
     <script defer src="/js/lib/analytics.js"></script>
     <script type="application/ld+json">
 {
@@ -180,7 +179,7 @@
       "name": "¿A qué hora son los servicios?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Servicio dominical de adoración: domingos de 2:00 a 4:00 PM. Estudio bíblico: martes a las 7:00 PM. Servicio de oración: viernes a las 7:00 PM. Todos en hora del Este."
+        "text": "Domingos de 2:00 a 4:00 PM, servicio de adoración. Martes a las 7:00 PM, estudio bíblico. Viernes a las 7:00 PM, servicio de oración. Todo en hora del Este."
       }
     },
     {
@@ -188,7 +187,7 @@
       "name": "¿Dónde se reúnen y hay estacionamiento?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nos reunimos en 2601 Clays Mill Rd, Lexington, KY 40503. Hay estacionamiento gratuito en el lugar."
+        "text": "En 2601 Clays Mill Rd, Lexington, KY 40503. El estacionamiento es gratis, en el lugar."
       }
     },
     {
@@ -196,7 +195,7 @@
       "name": "¿Los servicios son en español?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, todos nuestros servicios son en español. Eres bienvenido sin importar tu nivel del idioma."
+        "text": "Sí, todos. Eres bienvenido sin importar tu nivel del idioma."
       }
     },
     {
@@ -204,7 +203,7 @@
       "name": "¿Qué puedo esperar en mi primera visita?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un ambiente cálido y familiar. Ven como estés: no hay código de vestimenta. Aquí eres recibido, no juzgado. Planea tu visita ."
+        "text": "Un ambiente cálido y familiar. Ven como estés: aquí eres recibido, no juzgado. En Visítanos está todo lo que necesitas saber."
       }
     },
     {
@@ -212,7 +211,7 @@
       "name": "¿Tienen actividades para niños?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Nuestro ministerio infantil funciona durante todo el servicio dominical, de 2:00 a 4:00 PM. Los niños aprenden la Palabra de Dios de forma apropiada para su edad, con personal capacitado y en un espacio seguro."
+        "text": "Sí. El ministerio infantil funciona durante todo el servicio del domingo, con personal capacitado y en un espacio seguro."
       }
     }
   ]
@@ -229,6 +228,40 @@
     <symbol id="ird-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="ird-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
+
+<div class="ird-loader" aria-hidden="true">
+    <svg class="ird-loader__mark" viewBox="0 0 2142 858" focusable="false">
+        <defs>
+            <path id="ird-pass-1" d="M1100.7,922.3L1114.3,916.2L1137.5,907.2L1181,892.7L1204.6,886.4L1228,881.5L1244.7,878.9L1261.3,877.3L1308.3,877.3L1328.7,879.6L1344.3,882.8L1357.3,886.3L1371.7,891.4L1417,912.4L1435.9,919.8L1462.7,926.8L1493,930.7L1520.7,931L1539.3,929.7L1562.3,926.1L1576.4,923L1593.9,917.7L1608.9,911.9L1626.1,903.1L1635.8,897L1647.7,887.7L1656.8,878.3L1662.8,870.2L1669.1,858.3L1671.7,841.7L1672.7,737L1673,514.3L1675.6,496.3L1678.7,485.8L1684.4,473.7L1690.6,463.3L1702.7,447.7L1712.7,437.8L1723.7,428.7L1741.3,417.2L1749.3,413L1766.6,405.5L1792.1,397.7L1814.3,393.6L1841.7,391.7L1867.3,392.7L1887.3,395.2L1899.3,397.8L1925,405.9L1946.1,415.8L1956.7,422.1L1970.9,433L1987.5,449.6L1998.3,464.7L2006.6,481.2L2010.6,492.3L2013.2,505.3L2014.7,535.3L2014.3,753.3L2013.7,788.3L2011.7,810L2007.8,822.7L2001.9,837.3L1995,850.4L1986.2,864L1964.4,888.2L1955.8,896L1951.5,898.8L1946,901.9L1939.8,905.2L1933.1,908.7L1926.3,912L1919.7,915.2L1913.5,918.1L1908.4,920.4L1903.3,922.7L1898.3,924.9L1893.3,927L1888.4,928.9L1883.7,930.5L1879,931.9L1854.3,935.3L1828.3,936.3L1804.3,935.3L1788.8,933.5L1770.7,930.1L1746.3,924.3L1728.7,919.1L1720.4,915.8L1718.5,912.7L1718.1,910.3L1720.5,900L1725.3,894.3L1730.9,889.8L1742.7,882.6L1754,877.6L1797.3,861.5L1820,851.6L1827,847.3L1834.3,841.7L1841,834L1843.4,829.3L1844.8,819.3L1843.1,813.3L1840.6,810.7L1828.9,805.6L1803.3,799L1793.4,795.6L1790.9,793.3L1789.2,788L1792.2,777.3L1817.1,753.2L1818.9,750.7L1821.5,741.3L1822.3,727L1822.3,617.7L1822,605.3L1820.9,596.3L1819.3,594.6L1813.7,593.7L1768,593.2L1763.4,591L1761.7,585.3L1762,567L1762.8,562L1764.3,559.8L1775.7,558.3L1811,558.3L1818.7,557.5L1820.7,555.7L1822,549L1822.3,541L1822.3,496.3L1823.2,477.3L1824,474.6L1825.7,473.1L1835.7,471.7L1857.3,472L1863.3,473.1L1865,474.9L1866,485.7L1866,550L1868.1,556.5L1871.3,557.9L1877.7,558.3L1911.7,558.3L1921,559.2L1923.7,559.8L1925.3,561L1926.8,566.7L1927,586.3L1926.1,590L1924,592.3L1919.7,593.3L1874.3,593.3L1869,594.8L1866.9,597.3L1866.3,600L1866,630.3"/>
+            <path id="ird-pass-2" d="M1866,630.3L1866,717L1865,739.7L1862.8,751.3L1849.4,767.9L1847.2,775.3L1849.3,783L1855,787.3L1868.7,792.3L1895.3,797.2L1904.1,799.6L1911.6,803.1L1913.7,805.4L1914.9,808L1916.9,818.3L1915.5,827.3L1913.6,833.4L1907.6,844.3L1881.9,880.4L1878.4,886.3L1876.9,893.3L1877.1,896.7L1878.7,901.5L1881,904.3L1883.6,905.9L1887.3,907.8L1891.9,909.9L1897.1,912.1L1902.6,914.2L1908.2,916.3L1913.5,918.1L1919.6,920L1926,921.9L1932.6,923.6L1939.3,925.2L1945.9,926.6L1952.5,927.8L1958.7,928.7L1993.3,929L2016.3,927.3L2041.7,923.4L2061.7,919L2108,905.4L2136.3,898.2L2165.3,893.7L2190,892.3L2212.3,893.9L2231.8,897.7L2246.7,902.6L2261.7,909.1L2309.3,932.5L2319,935.7L2326.7,937.2L2336.3,938.3L2344.7,938.3L2356.3,937.4L2375,934.5L2395.7,929.6L2414.3,924L2460.3,906.8L2498,890"/>
+            <mask id="ird-zone-1" maskUnits="userSpaceOnUse" x="1060" y="360" width="1480" height="620">
+                <rect x="1060" y="360" width="1480" height="620" fill="#FFFFFF"/>
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <use href="#ird-pass-2" stroke="#000000" stroke-width="33"/>
+                    <use href="#ird-pass-1" stroke="#FFFFFF" stroke-width="27"/>
+                </g>
+                <path d="M1881.48,919.96C1894.03,917.11 1905.93,911.88 1917.91,907.19L1917.91,875L1858,875L1858,912Z" fill="#000000"/>
+                <path d="M1947.34,916.59C1937.58,923.44 1926.94,929.37 1915.63,933.14L1915.63,955L1995,955L1995,914Z" fill="#000000"/>
+            </mask>
+            <mask id="ird-zone-2" maskUnits="userSpaceOnUse" x="1060" y="360" width="1480" height="620">
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <use href="#ird-pass-2" stroke="#FFFFFF" stroke-width="34"/>
+                    <use href="#ird-pass-1" stroke="#000000" stroke-width="25"/>
+                    <use href="#ird-pass-2" stroke="#FFFFFF" stroke-width="28"/>
+                </g>
+                <path d="M1881.48,919.96C1894.03,917.11 1905.93,911.88 1917.91,907.19L1917.91,875L1858,875L1858,912Z" fill="#FFFFFF"/>
+                <path d="M1947.34,916.59C1937.58,923.44 1926.94,929.37 1915.63,933.14L1915.63,955L1995,955L1995,914Z" fill="#FFFFFF"/>
+            </mask>
+            <mask id="ird-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="2142" height="858">
+                <g transform="matrix(1,0,0,1,-1114.9,-121.047)"><g transform="matrix(1.5051,0,0,1.5051,-523.55,-451.944)">
+                    <g mask="url(#ird-zone-1)"><path class="ird-loader__pen" pathLength="0.7560" d="M1100.7,922.3L1114.3,916.2L1137.5,907.2L1181,892.7L1204.6,886.4L1228,881.5L1244.7,878.9L1261.3,877.3L1308.3,877.3L1328.7,879.6L1344.3,882.8L1357.3,886.3L1371.7,891.4L1417,912.4L1435.9,919.8L1462.7,926.8L1493,930.7L1520.7,931L1539.3,929.7L1562.3,926.1L1576.4,923L1593.9,917.7L1608.9,911.9L1626.1,903.1L1635.8,897L1647.7,887.7L1656.8,878.3L1662.8,870.2L1669.1,858.3L1671.7,841.7L1672.7,737L1673,514.3L1675.6,496.3L1678.7,485.8L1684.4,473.7L1690.6,463.3L1702.7,447.7L1712.7,437.8L1723.7,428.7L1741.3,417.2L1749.3,413L1766.6,405.5L1792.1,397.7L1814.3,393.6L1841.7,391.7L1867.3,392.7L1887.3,395.2L1899.3,397.8L1925,405.9L1946.1,415.8L1956.7,422.1L1970.9,433L1987.5,449.6L1998.3,464.7L2006.6,481.2L2010.6,492.3L2013.2,505.3L2014.7,535.3L2014.3,753.3L2013.7,788.3L2011.7,810L2007.8,822.7L2001.9,837.3L1995,850.4L1986.2,864L1964.4,888.2L1955.8,896L1951.5,898.8L1946,901.9L1939.8,905.2L1933.1,908.7L1926.3,912L1919.7,915.2L1913.5,918.1L1908.4,920.4L1903.3,922.7L1898.3,924.9L1893.3,927L1888.4,928.9L1883.7,930.5L1879,931.9L1854.3,935.3L1828.3,936.3L1804.3,935.3L1788.8,933.5L1770.7,930.1L1746.3,924.3L1728.7,919.1L1720.4,915.8L1718.5,912.7L1718.1,910.3L1720.5,900L1725.3,894.3L1730.9,889.8L1742.7,882.6L1754,877.6L1797.3,861.5L1820,851.6L1827,847.3L1834.3,841.7L1841,834L1843.4,829.3L1844.8,819.3L1843.1,813.3L1840.6,810.7L1828.9,805.6L1803.3,799L1793.4,795.6L1790.9,793.3L1789.2,788L1792.2,777.3L1817.1,753.2L1818.9,750.7L1821.5,741.3L1822.3,727L1822.3,617.7L1822,605.3L1820.9,596.3L1819.3,594.6L1813.7,593.7L1768,593.2L1763.4,591L1761.7,585.3L1762,567L1762.8,562L1764.3,559.8L1775.7,558.3L1811,558.3L1818.7,557.5L1820.7,555.7L1822,549L1822.3,541L1822.3,496.3L1823.2,477.3L1824,474.6L1825.7,473.1L1835.7,471.7L1857.3,472L1863.3,473.1L1865,474.9L1866,485.7L1866,550L1868.1,556.5L1871.3,557.9L1877.7,558.3L1911.7,558.3L1921,559.2L1923.7,559.8L1925.3,561L1926.8,566.7L1927,586.3L1926.1,590L1924,592.3L1919.7,593.3L1874.3,593.3L1869,594.8L1866.9,597.3L1866.3,600L1866,630.3"/></g>
+                    <g mask="url(#ird-zone-2)"><path class="ird-loader__pen ird-loader__pen--late" pathLength="0.2440" d="M1866,630.3L1866,717L1865,739.7L1862.8,751.3L1849.4,767.9L1847.2,775.3L1849.3,783L1855,787.3L1868.7,792.3L1895.3,797.2L1904.1,799.6L1911.6,803.1L1913.7,805.4L1914.9,808L1916.9,818.3L1915.5,827.3L1913.6,833.4L1907.6,844.3L1881.9,880.4L1878.4,886.3L1876.9,893.3L1877.1,896.7L1878.7,901.5L1881,904.3L1883.6,905.9L1887.3,907.8L1891.9,909.9L1897.1,912.1L1902.6,914.2L1908.2,916.3L1913.5,918.1L1919.6,920L1926,921.9L1932.6,923.6L1939.3,925.2L1945.9,926.6L1952.5,927.8L1958.7,928.7L1993.3,929L2016.3,927.3L2041.7,923.4L2061.7,919L2108,905.4L2136.3,898.2L2165.3,893.7L2190,892.3L2212.3,893.9L2231.8,897.7L2246.7,902.6L2261.7,909.1L2309.3,932.5L2319,935.7L2326.7,937.2L2336.3,938.3L2344.7,938.3L2356.3,937.4L2375,934.5L2395.7,929.6L2414.3,924L2460.3,906.8L2498,890"/></g>
+                </g></g>
+            </mask>
+        </defs>
+        <use class="ird-loader__ink" href="#ird-mark" mask="url(#ird-reveal)"/>
+    </svg>
+</div>
 
 <div class="site-bar">
     <div class="site-bar__inner">
@@ -265,6 +298,7 @@
                             <li><a class="site-mega__link" href="/visitanos/"><span class="site-mega__label">Visítanos</span><span class="site-mega__blurb">Horarios, cómo llegar y qué esperar.</span></a></li>
                             <li><a class="site-mega__link" href="/proximos-pasos/"><span class="site-mega__label">Próximos pasos</span><span class="site-mega__blurb">Salvación, bautismo y servir.</span></a></li>
                             <li><a class="site-mega__link" href="/discipulado/"><span class="site-mega__label">Discipulado</span><span class="site-mega__blurb">Grupos que crecen juntos cada semana.</span></a></li>
+                            <li><a class="site-mega__link" href="/oracion/"><span class="site-mega__label">Pide oración</span><span class="site-mega__blurb">Cuéntanos cómo podemos orar por ti.</span></a></li>
                             <li><a class="site-mega__link" href="/contacto/"><span class="site-mega__label">Contáctanos</span><span class="site-mega__blurb">Escríbenos o llámanos.</span></a></li>
                         </ul>
                         <figure class="site-mega__photo">
@@ -307,7 +341,6 @@
         </nav>
 
         <div class="site-bar__actions">
-            <a class="season-pill site-bar__season" data-season-pill href="/navidad/" hidden>Navidad</a>
             <a class="site-bar__give" href="/donacion/">Dar</a>
             <a class="ird-btn ird-btn--primary ird-btn--sm site-bar__cta" href="/visitanos/">Planea tu visita</a>
             <button id="siteMenuToggle" class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu">
@@ -353,6 +386,7 @@
                         <li><a href="/visitanos/">Visítanos</a></li>
                         <li><a href="/proximos-pasos/">Próximos pasos</a></li>
                         <li><a href="/discipulado/">Discipulado</a></li>
+                        <li><a href="/oracion/">Pide oración</a></li>
                         <li><a href="/contacto/">Contáctanos</a></li>
                     </ul>
                 </div>
@@ -386,7 +420,6 @@
     </nav>
 
     <div class="site-menu__foot">
-        <a class="season-pill" data-season-pill href="/navidad/" hidden>Navidad</a>
         <a class="ird-btn ird-btn--primary site-menu__cta" href="/visitanos/">Planea tu visita</a>
         <ul class="rhythm rhythm--compact" data-rhythm aria-label="Horario semanal">
             <li class="rhythm__item" data-dow="0" data-start="14:00" data-end="16:00"><span class="rhythm__day">Domingo</span><span class="rhythm__time">2:00 PM</span><span class="rhythm__name">Adoración</span></li>
@@ -415,113 +448,105 @@
         <div class="home-hero__media">
           <img class="home-hero__img" src="/resources/media/img/home-hero-1280.webp"
             srcset="/resources/media/img/home-hero-640.webp 640w, /resources/media/img/home-hero-1280.webp 1280w, /resources/media/img/home-hero-1920.webp 1920w"
-            sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+            sizes="100vw" width="1280" height="720"
+            alt="Un domingo en la iglesia: la congregación escucha la predicación." fetchpriority="high" decoding="async">
         </div>
-        <div class="home-hero__body container">
-          <p class="home-hero__place">Iglesia Restauración Divina, en Lexington, Kentucky</p>
-          <h1 id="homeHeroTitle" class="home-hero__title" data-rise="hero">Amar hasta restaurar.</h1>
-          <span class="seam home-hero__seam" data-seam aria-hidden="true"></span>
-          <p class="home-hero__lead">Un lugar donde eres recibido, no juzgado. Domingos a las 2:00&nbsp;PM, en español.</p>
+        <div class="home-hero__body">
+          <svg class="home-hero__mark" viewBox="0 0 2142 858" aria-hidden="true" focusable="false"><use href="#ird-mark"/></svg>
+          <h1 id="homeHeroTitle" class="home-hero__title" data-rise="hero">Amar hasta restaurar</h1>
+          <p class="home-hero__lead">Domingos a las 2:00&nbsp;PM, en español</p>
           <div class="actions home-hero__actions">
             <a class="ird-btn ird-btn--primary" href="/visitanos/">Planea tu visita</a>
             <a class="ird-btn ird-btn--ghost-light" href="#ultimo-mensaje">Ver el último mensaje</a>
           </div>
-        </div>
-        <button type="button" class="home-hero__toggle" data-hero-toggle aria-label="Pausar el video de fondo" aria-pressed="false" hidden>
-          <svg class="home-hero__icon home-hero__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>
-          <svg class="home-hero__icon home-hero__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.2v11.6L18 12z"/></svg>
-        </button>
-      </section>
-
-      <section id="seasonSpotlight" class="season-spotlight section--night grain" aria-labelledby="seasonSpotlightTitle" hidden></section>
-
-      <section class="section hm-first" aria-labelledby="hmFirstTitle">
-        <div class="container hm-first__grid">
-          <figure class="media media-arch hm-first__media" data-reveal>
-            <img src="/resources/media/img/hermanos-1280.webp"
-              srcset="/resources/media/img/hermanos-640.webp 640w, /resources/media/img/hermanos-1280.webp 1280w"
-              sizes="(max-width: 768px) 100vw, 40vw" width="1280" height="1067"
-              alt="Tres personas de la iglesia, abrazadas y sonrientes, después del servicio." loading="lazy" decoding="async">
-          </figure>
-          <div class="hm-first__body">
-            <h2 id="hmFirstTitle" class="section-head__title hm-first__title">Tu primer domingo con nosotros</h2>
-            <p class="lead hm-first__lead">No necesitas conocer a nadie ni saber qué hacer. Esto es lo que vas a encontrar.</p>
-            <ul class="hm-first__list">
-              <li class="hm-first__item">
-                <h3 class="hm-first__name">Dos horas, sin prisa</h3>
-                <p class="hm-first__text">Adoración, oración y un mensaje claro de la Palabra, de 2:00 a 4:00&nbsp;PM. Vístete cómodo: aquí lo importante eres tú, no tu ropa.</p>
-              </li>
-              <li class="hm-first__item">
-                <h3 class="hm-first__name">Una familia, no un evento</h3>
-                <p class="hm-first__text">Te recibimos con un saludo, no con un formulario. Vengas solo o con tu familia, hay un lugar para ti.</p>
-              </li>
-              <li class="hm-first__item">
-                <h3 class="hm-first__name">Tus hijos, bien cuidados</h3>
-                <p class="hm-first__text">Ministerio infantil durante todo el servicio, de 2:00 a 4:00&nbsp;PM, con personal capacitado y un espacio seguro para que crezcan en la fe.</p>
-              </li>
-            </ul>
-            <a class="ird-btn ird-btn--link hm-first__more" href="/visitanos/">Conoce más antes de venir</a>
+          <div class="countdown countdown--compact countdown--night home-hero__countdown" data-countdown data-dow="0" data-start="14:00" data-end="16:00" data-name="servicio de adoración" data-live="https://www.youtube.com/@Lex.IglesiaRestauracionDivina/live">
+            <p class="countdown__when">Domingos a las 2:00 PM</p>
           </div>
+          <p class="home-hero__season" id="homeSeason" hidden></p>
         </div>
+        <svg class="home-hero__veta" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="home-hero__ground" d="M0 23C190 12 380 9 600 17S1000 33 1200 25S1380 13 1440 15V40H0Z"/>
+          <path class="home-hero__line" pathLength="1" d="M0 23C190 12 380 9 600 17S1000 33 1200 25S1380 13 1440 15"/>
+        </svg>
       </section>
 
-      <section class="section section--surface hm-mission" aria-labelledby="hmMissionTitle">
+      <section id="invitacion" class="invite" data-invite hidden aria-labelledby="inviteTitle"></section>
+
+      <!-- Icons: Lucide (ISC), lucide.dev — lucide-static@1.85.0, inlined -->
+      <section class="section section--tight hm-mission" aria-labelledby="hmMissionTitle">
         <div class="container">
           <h2 id="hmMissionTitle" class="hm-mission__title">Nuestra misión</h2>
-          <p class="hm-mission__statement" data-lit>Jesús vino a reconciliar al mundo con Dios por medio de la cruz. Vino a buscar y a salvar lo que se había perdido. Por eso existimos: para adorar a Dios, amar a nuestro prójimo y compartir las buenas nuevas de Jesús.</p>
-          <ol class="hm-steps" aria-label="Cinco pasos para seguir a Jesús" data-reveal>
-            <li class="hm-steps__item"><span class="step-num" aria-hidden="true">1</span><span class="hm-steps__text">Cree en Jesús.</span></li>
-            <li class="hm-steps__item"><span class="step-num" aria-hidden="true">2</span><span class="hm-steps__text">Arrepiéntete de tu pecado.</span></li>
-            <li class="hm-steps__item"><span class="step-num" aria-hidden="true">3</span><span class="hm-steps__text">Recibe nueva vida.</span></li>
-            <li class="hm-steps__item"><span class="step-num" aria-hidden="true">4</span><span class="hm-steps__text">Toma tu cruz.</span></li>
-            <li class="hm-steps__item"><span class="step-num" aria-hidden="true">5</span><span class="hm-steps__text">Síguelo.</span></li>
-          </ol>
-          <a class="ird-btn ird-btn--link hm-mission__more" href="/vision-valores/">Nuestra visión y valores</a>
+          <div class="hm-mission__stage" data-mission data-active="0">
+            <div class="hm-mission__tabs" role="tablist" aria-labelledby="hmMissionTitle">
+              <button class="hm-way" type="button" role="tab" id="hmWayTab0" aria-controls="hmWayPanel0" aria-selected="true" tabindex="0" style="--focus: 44% 42%">
+                <span class="hm-way__verb">
+                  <svg class="hm-way__draw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" pathLength="1"/><circle cx="18" cy="16" r="3" pathLength="1"/><circle cx="6" cy="19" r="3" pathLength="1"/></svg>Adorar
+                </span>
+                <span class="hm-way__arch">
+                  <img src="/resources/media/img/alabanza-640.webp"
+                    srcset="/resources/media/img/alabanza-640.webp 640w, /resources/media/img/alabanza-1280.webp 1280w"
+                    sizes="(max-width: 640px) 92vw, 46vw" width="640" height="422"
+                    alt="Un hombre levanta los brazos en adoración frente al equipo de alabanza, en la Vigilia de Octubre." loading="lazy" decoding="async">
+                </span>
+              </button>
+              <button class="hm-way" type="button" role="tab" id="hmWayTab1" aria-controls="hmWayPanel1" aria-selected="false" tabindex="-1" style="--focus: 58% 42%">
+                <span class="hm-way__verb">
+                  <svg class="hm-way__draw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" pathLength="1"/></svg>Amar
+                </span>
+                <span class="hm-way__arch">
+                  <img src="/resources/media/img/madre-hija-640.webp"
+                    srcset="/resources/media/img/madre-hija-640.webp 640w, /resources/media/img/madre-hija-1280.webp 1280w"
+                    sizes="(max-width: 640px) 92vw, 46vw" width="640" height="360"
+                    alt="Una madre abraza a su hija pequeña en la Vigilia de Diciembre." loading="lazy" decoding="async">
+                </span>
+              </button>
+              <button class="hm-way" type="button" role="tab" id="hmWayTab2" aria-controls="hmWayPanel2" aria-selected="false" tabindex="-1" style="--focus: 50% 72%">
+                <span class="hm-way__verb">
+                  <svg class="hm-way__draw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" pathLength="1"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" pathLength="1"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" pathLength="1"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg>Compartir
+                </span>
+                <span class="hm-way__arch">
+                  <img src="/resources/media/img/ebv-640.webp"
+                    srcset="/resources/media/img/ebv-640.webp 640w, /resources/media/img/ebv-1280.webp 1280w"
+                    sizes="(max-width: 640px) 92vw, 46vw" width="640" height="408"
+                    alt="Niños y maestras de la Escuela Bíblica de Vacaciones, detrás de letras que forman el nombre de Jesús." loading="lazy" decoding="async">
+                </span>
+              </button>
+            </div>
+            <div class="hm-mission__lines">
+              <p class="hm-way__line" role="tabpanel" tabindex="0" id="hmWayPanel0" aria-labelledby="hmWayTab0"><svg class="hm-way__mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" pathLength="1"/><circle cx="18" cy="16" r="3" pathLength="1"/><circle cx="6" cy="19" r="3" pathLength="1"/></svg>A Dios, con todo lo que somos</p>
+              <p class="hm-way__line" role="tabpanel" tabindex="0" id="hmWayPanel1" aria-labelledby="hmWayTab1" hidden><svg class="hm-way__mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" pathLength="1"/></svg>Al prójimo, como Cristo nos amó</p>
+              <p class="hm-way__line" role="tabpanel" tabindex="0" id="hmWayPanel2" aria-labelledby="hmWayTab2" hidden><svg class="hm-way__mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" pathLength="1"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" pathLength="1"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" pathLength="1"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg>A Jesús, con Lexington y las naciones</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section section--band hm-week" aria-labelledby="hmWeekTitle">
+      <section class="section section--tight section--surface hm-sunday" aria-labelledby="hmSundayTitle">
         <div class="container">
-          <div class="section-head">
-            <h2 id="hmWeekTitle" class="section-head__title">Cada semana, un lugar para ti</h2>
-            <p class="section-head__note">Todos los servicios son en español, en hora del Este.</p>
-          </div>
-          <ul class="rhythm" data-rhythm aria-label="Horario semanal">
-            <li class="rhythm__item" data-dow="0" data-start="14:00" data-end="16:00"><span class="rhythm__day">Domingo</span><span class="rhythm__time">2:00 PM</span><span class="rhythm__name">Servicio de adoración</span></li>
-            <li class="rhythm__item" data-dow="2" data-start="19:00" data-end="20:30"><span class="rhythm__day">Martes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Estudio bíblico</span></li>
-            <li class="rhythm__item" data-dow="5" data-start="19:00" data-end="20:30"><span class="rhythm__day">Viernes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Servicio de oración</span></li>
+          <h2 id="hmSundayTitle" class="hm-sunday__title">Un domingo con nosotros</h2>
+          <ul class="hm-sunday__list">
+            <li class="hm-sunday__item">
+              <svg class="hm-sunday__icon" viewBox="0 0 24 24" data-draw aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M12 6v6l4 2" pathLength="1"/></svg>
+              <span class="hm-sunday__text">Domingos, 2:00&nbsp;PM</span>
+            </li>
+            <li class="hm-sunday__item">
+              <svg class="hm-sunday__icon" viewBox="0 0 24 24" data-draw aria-hidden="true" focusable="false"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" pathLength="1"/><path d="M15 12h.01" pathLength="1"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" pathLength="1"/><path d="M9 12h.01" pathLength="1"/></svg>
+              <span class="hm-sunday__text">Niños, todo el servicio</span>
+            </li>
+            <li class="hm-sunday__item">
+              <svg class="hm-sunday__icon" viewBox="0 0 24 24" data-draw aria-hidden="true" focusable="false"><path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" pathLength="1"/><rect width="18" height="18" x="3" y="3" rx="2" pathLength="1"/></svg>
+              <span class="hm-sunday__text">Estacionamiento gratis</span>
+            </li>
+            <li class="hm-sunday__item">
+              <svg class="hm-sunday__icon" viewBox="0 0 24 24" data-draw aria-hidden="true" focusable="false"><path d="M10 21H2" pathLength="1"/><path d="M10 3H7a2 2 0 00-2 2v16" pathLength="1"/><path d="M14 12h.01" pathLength="1"/><path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" pathLength="1"/><path d="M22 21h-3" pathLength="1"/></svg>
+              <span class="hm-sunday__text">Ven como estés</span>
+            </li>
           </ul>
-
-          <div class="hm-sermon" id="ultimo-mensaje">
-            <div class="hm-sermon__player offset-frame" id="latestSermonPlayer">
-              <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando el último mensaje...</div>
-            </div>
-            <div class="hm-sermon__side">
-              <h3 class="hm-sermon__heading">El último mensaje</h3>
-              <div class="hm-sermon__info" id="latestSermonInfo"></div>
-              <a class="ird-btn ird-btn--ghost-light" href="/sermones/">Ver todos los mensajes</a>
-            </div>
-          </div>
+          <a class="ird-btn ird-btn--link hm-sunday__more" href="/visitanos/">Todo sobre tu visita</a>
         </div>
       </section>
 
-      <section class="section hm-verse" aria-labelledby="hmVerseTitle">
-        <div class="container hm-verse__wrap">
-          <div class="hm-verse__plate" data-reveal>
-            <div class="hm-verse__head">
-              <h2 id="hmVerseTitle" class="hm-verse__title">Versículo del día</h2>
-              <p class="hm-verse__date" id="dailyVerseDate" hidden></p>
-            </div>
-            <figure class="verse verse--inline hm-verse__figure" id="dailyVerse" data-verse-ref="Salmos 23:3">
-              <blockquote class="verse__text"><p id="dailyVerseText">Confortará mi alma; Me guiará por sendas de justicia por amor de su nombre.</p></blockquote>
-              <figcaption class="verse__ref" id="dailyVerseRef">Salmos 23:3</figcaption>
-            </figure>
-            <span class="seam" data-seam aria-hidden="true"></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="section hm-events">
+      <div class="section section--tight hm-events">
         <div class="container">
           <section class="home-signup" id="homeSignupSection" aria-labelledby="homeSignupTitle" hidden>
             <div class="home-signup__inner" id="homeSignup"></div>
@@ -530,67 +555,114 @@
         </div>
       </div>
 
-      <section class="section section--surface hm-gallery" id="homeGallerySection" aria-labelledby="homeGalleryTitle">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="homeGalleryTitle" class="section-head__title">Momentos de nuestra familia</h2>
-            <a class="ird-btn ird-btn--ghost" href="/galeria/">Ver la galería</a>
+      <section class="section section--tight section--night hm-sermon" id="ultimo-mensaje" aria-labelledby="hmSermonTitle">
+        <div class="container hm-sermon__inner">
+          <h2 id="hmSermonTitle" class="hm-sermon__label">El último mensaje</h2>
+          <div class="hm-sermon__info" id="latestSermonInfo"></div>
+          <svg class="hm-sermon__wave" viewBox="0 0 600 48" preserveAspectRatio="none" data-sermon-wave aria-hidden="true" focusable="false">
+            <path d="M0 24C100 16 200 16 300 24S500 32 600 24"/>
+          </svg>
+          <div class="hm-sermon__player" id="latestSermonPlayer">
+            <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando el último mensaje...</div>
           </div>
-          <div class="hm-gallery__showcase" id="homeGallery">
-            <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando fotos...</div>
+          <div class="hm-sermon__actions">
+            <a class="ird-btn ird-btn--ghost-light" href="https://www.youtube.com/@Lex.IglesiaRestauracionDivina" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i>Visita nuestro canal<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            <a class="ird-btn ird-btn--link" id="latestSermonAll" href="/sermones/">Todos los mensajes</a>
           </div>
         </div>
       </section>
 
-      <section class="section hm-connect" aria-labelledby="hmConnectTitle">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="hmConnectTitle" class="section-head__title">Crece con nosotros</h2>
-            <p class="section-head__note">La fe se vive en comunidad. Estos son buenos lugares para empezar.</p>
+      <section class="section section--tight hm-celebra" aria-labelledby="hmCelebraTitle">
+        <div class="container hm-celebra__head">
+          <h2 id="hmCelebraTitle" class="hm-celebra__title">Celebramos a&nbsp;Cristo en todo</h2>
+          <figure class="verse verse--inline hm-celebra__verse" data-verse-ref="Colosenses 3:17">
+            <blockquote class="verse__text"><p>Y todo lo que hacéis, sea de palabra o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias a Dios Padre por medio de él.</p></blockquote>
+            <figcaption class="verse__ref">Colosenses 3:17</figcaption>
+          </figure>
+        </div>
+        <ul class="hm-ways" aria-label="Así celebramos a Cristo: nuestros álbumes">
+          <li><a class="hm-moment" href="/galeria/album/?id=a694c28f-e3b3-45b8-9c0c-678397611154" style="--focus: 54% 40%">
+            <span class="hm-moment__word">Adoramos</span><span class="sr-only">: álbum Vigilia de Octubre</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/voces-640.webp" width="640" height="360" alt="Jóvenes cantan junto a un líder de alabanza." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=a694c28f-e3b3-45b8-9c0c-678397611154" style="--focus: 58% 52%">
+            <span class="hm-moment__word">Oramos</span><span class="sr-only">: álbum Vigilia de Octubre</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/oracion-640.webp" width="640" height="412" alt="Hermanos abrazados por los hombros oran frente al equipo de alabanza." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=9b90bbac-2dcc-463a-8325-53c86f1c9cea" style="--focus: 76% 50%">
+            <span class="hm-moment__word">Aprendemos</span><span class="sr-only">: álbum Noche de Jóvenes</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/estudio-jovenes-640.webp" width="640" height="360" alt="Jóvenes con sus Biblias y apuntes en la Noche de Jóvenes." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=6bcac01e-7576-40e9-a499-e7bf960a7e56" style="--focus: 34% 34%">
+            <span class="hm-moment__word">Enseñamos</span><span class="sr-only">: álbum Escuela Bíblica de Vacaciones</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/ebv-alabanza-640.webp" width="640" height="925" alt="Niños de la Escuela Bíblica de Vacaciones adoran con las manos en alto." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=080fb779-77e7-4d04-8fb0-c41749748403" style="--focus: 52% 55%">
+            <span class="hm-moment__word">Jugamos</span><span class="sr-only">: álbum Día del niño</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/nino-juego-640.webp" width="640" height="360" alt="Niños tomados de la mano juegan en círculo sobre el césped." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=bb421132-43f1-4ba6-be7a-78de1e49ee90" style="--focus: 66% 52%">
+            <span class="hm-moment__word">Amamos</span><span class="sr-only">: álbum Noche de Parejas</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/parejas-640.webp" width="640" height="360" alt="Un matrimonio se abraza y sonríe en la Noche de Parejas." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=a3fe6f91-9a52-4d97-b33d-b39a12d3cf36" style="--focus: 50% 47%">
+            <span class="hm-moment__word">Acampamos</span><span class="sr-only">: álbum Campamento</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/familia-2-640.webp" width="640" height="853" alt="Hermanos de la iglesia posan juntos al aire libre en el campamento." loading="lazy" decoding="async"></span>
+          </a></li>
+          <li><a class="hm-moment" href="/galeria/album/?id=16a8fb36-dfa7-47ed-b025-30d2112c7832" style="--focus: 74% 45%">
+            <span class="hm-moment__word">Compartimos</span><span class="sr-only">: álbum Aniversario #18</span>
+            <span class="hm-moment__arch"><img src="/resources/media/img/comunion-640.webp" width="640" height="360" alt="Hermanos se sirven de una larga mesa de comida en el aniversario de la iglesia." loading="lazy" decoding="async"></span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="section section--tight hm-verse" aria-labelledby="hmVerseTitle">
+        <div class="container hm-verse__wrap">
+          <div class="hm-verse__door" data-verse-door>
+            <svg class="hm-verse__arch" aria-hidden="true" focusable="false"><path pathLength="1" d=""/></svg>
+            <h2 id="hmVerseTitle" class="hm-verse__title">Versículo del día</h2>
+            <p class="hm-verse__date" id="dailyVerseDate" hidden></p>
+            <figure class="verse verse--inline hm-verse__figure" id="dailyVerse" data-verse-ref="Salmos 23:3">
+              <blockquote class="verse__text"><p id="dailyVerseText">Confortará mi alma; Me guiará por sendas de justicia por amor de su nombre.</p></blockquote>
+              <figcaption class="verse__ref" id="dailyVerseRef">Salmos 23:3</figcaption>
+            </figure>
           </div>
-          <ul class="tiles hm-connect__tiles">
-            <li><a class="tiles__item" href="/discipulado/">
-              <h3 class="tiles__title">Discipulado</h3>
-              <p class="tiles__body">Cinco niveles para crecer en Cristo, en grupos que se reúnen en hogares cada semana.</p>
-            </a></li>
-            <li><a class="tiles__item" href="/proximos-pasos/">
-              <h3 class="tiles__title">Próximos pasos</h3>
-              <p class="tiles__body">Salvación, bautismo y servicio. Te acompañamos en cada paso de tu camino con Jesús.</p>
-            </a></li>
-            <li><a class="tiles__item" href="/lideres/">
-              <h3 class="tiles__title">Nuestros líderes</h3>
-              <p class="tiles__body">Personas reales que te acompañan. Conoce a quienes Dios ha puesto para guiar y cuidar.</p>
-            </a></li>
-            <li><a class="tiles__item" href="/donacion/">
-              <h3 class="tiles__title">Dar</h3>
-              <p class="tiles__body">Tu generosidad sostiene el servicio a familias en Lexington. Puedes dar en persona o por correo.</p>
-            </a></li>
-          </ul>
+          <div class="hm-verse__actions">
+            <button type="button" class="ird-btn ird-btn--ghost hm-verse__share" data-verse-share>Compartir</button>
+            <a class="ird-btn ird-btn--link" href="/oracion/">Pide oración</a>
+          </div>
+          <p class="sr-only" aria-live="polite" data-verse-status></p>
         </div>
       </section>
 
-      <section class="section section--night grain hm-visit" id="ubicacion" aria-labelledby="homeLocationTitle">
+      <section class="section section--tight hm-nations" aria-labelledby="hmNationsTitle">
+        <div class="container hm-nations__inner">
+          <h2 id="hmNationsTitle" class="hm-nations__statement">Dios nos llamó a ser una familia de todas las naciones.</h2>
+          <div class="hm-nations__side">
+            <ul class="hm-nations__list" aria-label="Las naciones de nuestra familia, hasta ahora">
+              <li>Guatemala</li>
+              <li>México</li>
+              <li>Honduras</li>
+              <li>El Salvador</li>
+              <li>Estados Unidos</li>
+              <li>Colombia</li>
+            </ul>
+            <a class="ird-btn ird-btn--link hm-nations__more" href="/quienes-somos/#naciones">Conoce de dónde venimos</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight section--night hm-visit" id="ubicacion" aria-labelledby="homeLocationTitle">
         <div class="container hm-visit__grid">
           <div class="hm-visit__body">
-            <h2 id="homeLocationTitle" class="section-head__title hm-visit__title">Te esperamos en Lexington</h2>
+            <h2 id="homeLocationTitle" class="hm-visit__title">Te esperamos en Lexington</h2>
             <address class="hm-visit__address">2601 Clays Mill Rd<br>Lexington, KY 40503</address>
-            <dl class="hm-visit__facts">
-              <div class="hm-visit__fact">
-                <dt>Domingos</dt>
-                <dd>De 2:00 a 4:00&nbsp;PM, en español.</dd>
-              </div>
-              <div class="hm-visit__fact">
-                <dt>Estacionamiento</dt>
-                <dd>Gratuito, en el lugar. Entra con confianza: alguien te recibirá en la puerta.</dd>
-              </div>
-            </dl>
-            <div class="actions">
+            <div class="actions hm-visit__actions">
               <!-- Google Maps works without JS, on every device and for crawlers;
                    the script below swaps in Apple Maps on iPhone and iPad. -->
               <a id="comoLlegar" class="ird-btn ird-btn--light"
                  href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503"
-                 target="_blank" rel="noopener">Cómo llegar</a>
-              <a class="ird-btn ird-btn--ghost-light" href="/visitanos/">Qué esperar en tu visita</a>
+                 target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
             </div>
             <script>
               (function () {
@@ -622,11 +694,11 @@
       </section>
 
       <!-- FAQ:auto -->
-      <section class="section section--accordion-faq hm-faq" aria-labelledby="hmFaqTitle">
+      <section class="section section--tight section--accordion-faq hm-faq" aria-labelledby="hmFaqTitle">
         <div class="container hm-faq__grid">
           <div class="hm-faq__head">
-            <h2 id="hmFaqTitle" class="section-head__title">Preguntas frecuentes</h2>
-            <p class="hm-faq__note">¿Tienes otra pregunta? <a href="/contacto/">Escríbenos</a> o llámanos al <a href="tel:+18592708521">(859)&nbsp;270-8521</a>.</p>
+            <h2 id="hmFaqTitle" class="hm-faq__title">Preguntas frecuentes</h2>
+            <p class="hm-faq__note">¿Otra pregunta? <a href="/contacto/">Escríbenos</a> o llama al <a href="tel:+18592708521">(859)&nbsp;270-8521</a>.</p>
           </div>
           <div class="accordion-faq__wrapper">
             <div class="accordion-faq__item">
@@ -638,7 +710,7 @@
                 </span>
               </button>
               <div class="accordion-faq__answer">
-                Servicio dominical de adoración: domingos de 2:00 a 4:00 PM. Estudio bíblico: martes a las 7:00 PM. Servicio de oración: viernes a las 7:00 PM. Todos en hora del Este.
+                Domingos de 2:00 a 4:00 PM, servicio de adoración. Martes a las 7:00 PM, estudio bíblico. Viernes a las 7:00 PM, servicio de oración. Todo en hora del Este.
               </div>
             </div>
 
@@ -651,7 +723,7 @@
                 </span>
               </button>
               <div class="accordion-faq__answer">
-                Nos reunimos en 2601 Clays Mill Rd, Lexington, KY 40503. Hay estacionamiento gratuito en el lugar.
+                En 2601 Clays Mill Rd, Lexington, KY 40503. El estacionamiento es gratis, en el lugar.
               </div>
             </div>
 
@@ -664,7 +736,7 @@
                 </span>
               </button>
               <div class="accordion-faq__answer">
-                Sí, todos nuestros servicios son en español. Eres bienvenido sin importar tu nivel del idioma.
+                Sí, todos. Eres bienvenido sin importar tu nivel del idioma.
               </div>
             </div>
 
@@ -677,7 +749,7 @@
                 </span>
               </button>
               <div class="accordion-faq__answer">
-                Un ambiente cálido y familiar. Ven como estés: no hay código de vestimenta. Aquí eres recibido, no juzgado. <a href="/visitanos/">Planea tu visita</a>.
+                Un ambiente cálido y familiar. Ven como estés: aquí eres recibido, no juzgado. En <a href="/visitanos/">Visítanos</a> está todo lo que necesitas saber.
               </div>
             </div>
 
@@ -690,21 +762,8 @@
                 </span>
               </button>
               <div class="accordion-faq__answer">
-                Sí. Nuestro ministerio infantil funciona durante todo el servicio dominical, de 2:00 a 4:00 PM. Los niños aprenden la Palabra de Dios de forma apropiada para su edad, con personal capacitado y en un espacio seguro.
+                Sí. El ministerio infantil funciona durante todo el servicio del domingo, con personal capacitado y en un espacio seguro.
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="closing-cta" aria-labelledby="hmClosingTitle">
-        <div class="container closing-cta__inner">
-          <p id="hmClosingTitle" class="closing-cta__statement">Hay un lugar para ti en esta familia.</p>
-          <div>
-            <p class="closing-cta__body">Ven este domingo a las 2:00 PM. Te recibimos tal como eres.</p>
-            <div class="closing-cta__actions">
-              <span class="closing-cta__action"><a class="ird-btn ird-btn--primary" href="/visitanos/">Planea tu visita</a><span class="seam" data-seam aria-hidden="true"></span></span>
-              <a class="ird-btn ird-btn--ghost-light" href="/contacto/">Escríbenos</a>
             </div>
           </div>
         </div>
@@ -714,40 +773,13 @@
 
     <footer id="footer">
 <!-- BUILD-INLINE:footer -->
-<!-- ─── Mobile bottom action bar — pinned to bottom on phones only ── -->
-<nav class="mobile-bar" aria-label="Acciones rápidas">
-  <a href="/sermones/" class="mobile-bar__btn" aria-label="Ver sermones">
-    <i class="fas fa-play" aria-hidden="true"></i>
-    <span class="mobile-bar__label">Ver</span>
-  </a>
-  <a href="/donacion/" class="mobile-bar__btn" aria-label="Dar">
-    <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
-    <span class="mobile-bar__label">Dar</span>
-  </a>
-  <a href="/visitanos/" class="mobile-bar__btn mobile-bar__btn--primary" aria-label="Visítanos">
-    <i class="fas fa-location-dot" aria-hidden="true"></i>
-    <span class="mobile-bar__label">Visítanos</span>
-  </a>
-</nav>
-
-<!-- ─── Floating WhatsApp button — Spanish-speaking audience prefers WA ── -->
-<a href="https://wa.me/18592708521?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20de%20Iglesia%20Restauraci%C3%B3n%20Divina."
-   class="whatsapp-fab"
-   target="_blank"
-   rel="noopener"
-   aria-label="Contáctanos por WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.745.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.495 2.49-1.27.158-.355.158-.66.114-1.04-.13-.92-2.6-1.7-2.6-1.7zM16 .5C7.45.5.5 7.45.5 16c0 3.04.857 5.95 2.485 8.45L.5 31.5l7.05-2.486A15.41 15.41 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5zm0 28.395c-2.572 0-5.06-.688-7.265-2.005l-.515-.315-5.36 1.92 1.92-5.36-.315-.515A12.85 12.85 0 0 1 2.605 16C2.605 8.605 8.605 2.605 16 2.605S29.395 8.605 29.395 16 23.395 28.895 16 28.895z"/>
-  </svg>
-</a>
-
-<div class="site-footer grain">
+<div class="site-footer grain" data-sky-quiet>
   <div class="site-footer__inner container container--wide">
     <div class="site-footer__intro">
       <a class="site-footer__brand" href="/" aria-label="Iglesia Restauración Divina, inicio">
         <svg viewBox="0 0 2142 858" aria-hidden="true" focusable="false"><use href="#ird-mark"/></svg>
       </a>
-      <p class="site-footer__tagline">Amar hasta restaurar.</p>
+      <p class="site-footer__tagline">Amar hasta restaurar</p>
       <ul class="rhythm rhythm--compact" data-rhythm aria-label="Horario semanal">
         <li class="rhythm__item" data-dow="0" data-start="14:00" data-end="16:00"><span class="rhythm__day">Domingo</span><span class="rhythm__time">2:00 PM</span><span class="rhythm__name">Servicio de adoración</span></li>
         <li class="rhythm__item" data-dow="2" data-start="19:00" data-end="20:30"><span class="rhythm__day">Martes</span><span class="rhythm__time">7:00 PM</span><span class="rhythm__name">Estudio bíblico</span></li>
@@ -772,6 +804,7 @@
           <li><a href="/visitanos/">Visítanos</a></li>
           <li><a href="/proximos-pasos/">Próximos pasos</a></li>
           <li><a href="/discipulado/">Discipulado</a></li>
+          <li><a href="/oracion/">Pide oración</a></li>
           <li><a href="/contacto/">Contáctanos</a></li>
         </ul>
       </div>
@@ -818,6 +851,7 @@
     <ul>
       <li><a href="/poliza-de-privacidad/">Política de privacidad</a></li>
       <li><a href="/linktree/">Enlaces</a></li>
+      <li><button type="button" class="site-footer__sky" data-sky-toggle aria-pressed="false" hidden>Pausar animación</button></li>
     </ul>
   </div>
 </div>
@@ -826,11 +860,12 @@
 
     <script type="module" src="/js/main.js"></script>
     <script type="module" src="/js/app/hero-video.js"></script>
-    <script type="module" src="/js/app/season-spotlight.js"></script>
+    <script type="module" src="/js/components/annual-invite.js"></script>
     <script type="module" src="/js/app/daily-verse.js"></script>
+    <script type="module" src="/js/pages/home/home.js"></script>
+    <script type="module" src="/js/pages/home/mission.js"></script>
     <script type="module" src="/js/pages/home/signup-cta.js"></script>
     <script type="module" src="/js/pages/home/latest-sermon.js"></script>
-    <script type="module" src="/js/pages/home/latest-gallery.js"></script>
     <script type="module" src="/js/pages/home/map.js"></script>
     <script type="module" src="/js/utils/load-icons.js"></script>
     <script type="module" src="/js/include.js"></script>

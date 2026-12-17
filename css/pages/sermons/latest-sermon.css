@@ -1,8 +1,8 @@
 /* ============================================================================
  * pages/sermons/latest-sermon.css — the homepage's latest message (D-042)
  * js/pages/home/latest-sermon.js renders a .lite-video poster button into
- * #latestSermonPlayer (an .offset-frame on the heritage band); a click swaps
- * in the youtube-nocookie player. Layout lives in pages/home/home.css.
+ * #latestSermonPlayer (on the heritage band); a click swaps in the
+ * youtube-nocookie player. Layout lives in pages/home/home.css.
  * ========================================================================== */
 #latestSermonPlayer .lite-video {
   border: 0;

@@ -1,155 +1,395 @@
 /* ============================================================================
- * pages/home/home.css — the homepage sections after the hero (D-042)
- * Prefix .hm-. Shared pieces (section, section-head, tiles, rhythm, verse,
- * seam, closing-cta) come from layout/ and components/; only what is
- * particular to the homepage lives here.
+ * pages/home/home.css — the homepage after the hero (D-042)
+ * Short, visual, interactive: every section is about one phone screen.
+ * Prefix .hm-. Shared pieces (section, verse, the events spotlight, the
+ * buttons) come from layout/, components/ and sections/; only the homepage's
+ * own frame lives here. Behaviour: js/pages/home/mission.js and home.js.
+ * Icons: Lucide (ISC), lucide.dev — inlined in index.html, ~2px round strokes.
+ * Every icon element has pathLength="1" and they share one draw-on; the
+ * verse's door is our own arch line. Reduced motion shows everything drawn.
  * ========================================================================== */
 
-/* ── Primera vez ─────────────────────────────────────────────────────────── */
-.hm-first__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: clamp(2.5rem, 1rem + 6vw, 7rem);
-}
-
-/* Square arch: the three faces sit in the middle band, clear of the curve. */
-.hm-first__media {
-  max-width: 32rem;
-  aspect-ratio: 1;
-}
-
-.hm-first__media img {
-  object-position: 45% 50%;
-}
-
-.hm-first__title {
-  max-width: 14ch;
-}
-
-.hm-first__lead {
-  margin-top: 1.25rem;
-  color: var(--color-muted);
-}
-
-.hm-first__list {
-  margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
-  padding: 0;
-  list-style: none;
-  border-bottom: 1px solid var(--color-hairline);
-}
-
-.hm-first__item {
-  display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  gap: 0.5rem 2rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--color-hairline);
-}
-
-.hm-first__name {
+/* ── Shared: section titles and icons ────────────────────────────────────── */
+:is(.hm-sunday__title, .hm-events__title, .hm-celebra__title, .hm-visit__title, .hm-faq__title) {
   margin: 0;
-  font-size: var(--fs-md);
+  font-size: var(--fs-2xl);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-display);
   line-height: var(--lh-snug);
+  text-wrap: balance;
 }
 
-.hm-first__text {
-  margin: 0;
-  max-width: 46ch;
-  color: var(--color-muted);
+:is(.hm-way__draw, .hm-way__mini, .hm-sunday__icon) {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
 }
 
-.hm-first__more {
-  margin-top: 1.25rem;
+/* One draw-on for every icon: each line strokes in once, 700ms on the house
+   easing, 60ms after the one before (--d delays a whole icon). The dash is
+   1 on / 1.2 off from 1.1, so no round cap shows before its line draws. */
+:is(.hm-way__draw, .hm-way__mini, .hm-sunday__icon) > :nth-child(2) { --s: 60ms; }
+:is(.hm-way__draw, .hm-way__mini, .hm-sunday__icon) > :nth-child(3) { --s: 120ms; }
+:is(.hm-way__draw, .hm-way__mini, .hm-sunday__icon) > :nth-child(4) { --s: 180ms; }
+:is(.hm-way__draw, .hm-way__mini, .hm-sunday__icon) > :nth-child(5) { --s: 240ms; }
+
+html.motion :is(.hm-way__draw, .hm-sunday__icon) > * {
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.1;
 }
 
-/* ── Misión ──────────────────────────────────────────────────────────────── */
+/* Drawn: a Sunday icon once it is in view (home.js), a mission icon when its
+   way is chosen. */
+html.motion :is(.hm-sunday__icon.is-drawn, .hm-way[aria-selected="true"] .hm-way__draw) > * {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 700ms var(--ease-standard) calc(var(--d, 0ms) + var(--s, 0ms));
+}
+
+/* Text links sit flush with the text above them (the button keeps its inline
+   padding for the focus ring). */
+:is(.hm-sunday__more, .hm-nations__more) {
+  margin-inline-start: -0.15em;
+}
+
+@keyframes hm-draw {
+  from {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.1;
+  }
+
+  to {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hm-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ── Nuestra misión: three arches, one tablist ───────────────────────────── */
 .hm-mission__title {
-  margin: 0 0 1.5rem;
+  margin: 0 0 clamp(1.25rem, 1rem + 1vw, 2rem);
   color: var(--color-muted);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
-.hm-mission__statement {
-  max-width: 30ch;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-regular);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
-  font-optical-sizing: auto;
-  text-wrap: pretty;
+.hm-mission__stage {
+  --cols: 2.3fr 1fr 1fr;
+  --gap: clamp(0.75rem, 0.25rem + 1.4vw, 1.5rem);
 }
 
-.hm-steps {
+.hm-mission__stage[data-active="1"] {
+  --cols: 1fr 2.3fr 1fr;
+}
+
+.hm-mission__stage[data-active="2"] {
+  --cols: 1fr 1fr 2.3fr;
+}
+
+/* The arches and their one-liners share the columns, so both widen together. */
+.hm-mission__tabs,
+.hm-mission__lines {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: clamp(3rem, 2rem + 4vw, 5.5rem) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--color-hairline);
+  grid-template-columns: var(--cols);
+  column-gap: var(--gap);
+  transition: grid-template-columns 900ms var(--ease-in-out);
 }
 
-.hm-steps__item {
+.hm-way {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  padding: 1.5rem 1.25rem 0.5rem 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hm-steps__item + .hm-steps__item {
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--color-hairline);
+.hm-way:hover,
+.hm-way[aria-selected="true"] {
+  color: var(--color-text);
 }
 
-.hm-steps__text {
+.hm-way:focus-visible {
+  outline: none;
+}
+
+.hm-way:focus-visible .hm-way__arch {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* The verb leads the tab's name; the arch is drawn above it. */
+.hm-way__arch {
+  order: -1;
+  position: relative;
+  display: block;
+  height: clamp(17rem, 9rem + 19vw, 28rem);
+  overflow: hidden;
+  border-radius: var(--radius-arch);
+  background-color: var(--color-surface);
+}
+
+.hm-way__arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  filter: saturate(.65);
+  transition:
+    transform 1400ms var(--ease-standard),
+    filter 700ms var(--ease-standard);
+}
+
+.hm-way[aria-selected="true"] .hm-way__arch img {
+  filter: none;
+  transform: scale(1.04);
+}
+
+.hm-way__verb {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-standard);
+}
+
+/* The selected verb's icon opens a space beside it and draws in. */
+.hm-way__draw {
+  --d: 200ms;
+  flex: none;
+  width: 0;
+  height: 2.5rem;
+  stroke-width: 1.2;
+  opacity: 0;
+  transition:
+    width 600ms var(--ease-standard),
+    margin 600ms var(--ease-standard),
+    opacity var(--dur-base) var(--ease-standard);
+}
+
+.hm-way[aria-selected="true"] .hm-way__draw {
+  width: 2.5rem;
+  margin-inline-end: 0.75rem;
+  opacity: 1;
+}
+
+.hm-mission__lines {
+  margin-top: 0.25rem;
+}
+
+.hm-way__line {
+  grid-row: 1;
+  max-width: 30ch;
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  font-optical-sizing: auto;
+}
+
+.hm-way__line:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+.hm-way__line:nth-child(2) {
+  grid-column: 2;
+}
+
+.hm-way__line:nth-child(3) {
+  grid-column: 3;
+}
+
+.hm-way__mini {
+  display: none;
+}
+
+html.motion .hm-mission__stage.is-ready .hm-way__line:not([hidden]) {
+  animation: hm-line-in 700ms var(--ease-standard) 250ms both;
+}
+
+/* No JS: every way's one-liner under its arch. */
+html:not(.js) .hm-way__line[hidden] {
+  display: block;
+}
+
+/* ── Un domingo con nosotros: four facts, drawn ──────────────────────────── */
+.hm-sunday__title {
+  margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+}
+
+.hm-sunday__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-sunday__item {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.hm-sunday__icon {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 1;
+  color: var(--color-text);
+}
+
+.hm-sunday__item:nth-child(2) .hm-sunday__icon { --d: 100ms; }
+.hm-sunday__item:nth-child(3) .hm-sunday__icon { --d: 200ms; }
+.hm-sunday__item:nth-child(4) .hm-sunday__icon { --d: 300ms; }
+
+.hm-sunday__text {
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-tight);
   line-height: var(--lh-snug);
 }
 
-.hm-mission__more {
-  margin-top: 2rem;
+.hm-sunday__more {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
 }
 
-/* ── Ritmo + último mensaje (heritage band) ──────────────────────────────── */
-.hm-sermon {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+
+/* ── Próximos eventos: the spotlight (src/4-events.html) ─────────────────── */
+.hm-events__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+/* Nothing scheduled: an invitation between hairlines, not a box. */
+.hm-events .events__empty:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-  scroll-margin-top: calc(var(--header-h) + 2rem);
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0;
+  border: 0;
+  border-block: 1px solid var(--color-hairline);
+  border-radius: 0;
+}
+
+/* ── El último mensaje (night): one centred column ───────────────────────── */
+.hm-sermon__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.hm-sermon__label {
+  margin: 0;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.hm-sermon__info {
+  display: grid;
+  justify-items: center;
+  margin-top: 0.75rem;
+}
+
+.hm-sermon__info:empty {
+  display: none;
+}
+
+.hm-sermon__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.hm-sermon__meta {
+  max-width: 46ch;
+  margin: 0.75rem 0 0;
+  color: var(--night-muted);
+  font-size: var(--fs-sm);
+}
+
+/* «La veta» as the message's sound: a slim wave between the words and the
+   player that breathes, and rises when the play button is near (home.js). */
+.hm-sermon__wave {
+  display: block;
+  width: min(100%, 16rem);
+  height: 2.25rem;
+  margin-block: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  overflow: visible;
+  color: var(--seam);
+}
+
+.hm-sermon__wave[hidden] {
+  display: none;
+}
+
+.hm-sermon__wave path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .hm-sermon__player {
-  margin: 0.875rem 0 0 0.875rem;
-  color: var(--band-ink);
+  width: min(100%, 60rem);
 }
 
-.hm-sermon__player .loading,
-.hm-sermon__player .empty-state {
+.hm-sermon__player[hidden] {
+  display: none;
+}
+
+.hm-sermon__player .loading {
   display: grid;
   place-content: center;
-  gap: 0.5rem;
   aspect-ratio: 16 / 9;
-  border: 1px solid rgb(244 232 210 / .2);
+  padding: 1.5rem;
+  border: 1px solid rgb(244 232 210 / .16);
   border-radius: var(--radius-xl);
-  background-color: rgb(var(--scrim-rgb) / .35);
-  color: var(--band-muted);
-}
-
-.hm-sermon__player .empty-state i {
-  color: var(--band-ink);
-}
-
-.hm-sermon__player .empty-state a {
-  color: var(--band-ink);
+  color: var(--night-muted);
 }
 
 .hm-sermon__frame {
@@ -161,109 +401,133 @@
   height: 100%;
 }
 
-.hm-sermon__heading {
-  margin: 0 0 1rem;
-  color: var(--band-muted);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+/* A calm play button: a cream ring over the picture, not a white disc. */
+.hm-sermon__lite .lite-video__play span {
+  width: 5rem;
+  height: 5rem;
+  border: 1.5px solid rgb(244 232 210 / .8);
+  background-color: rgb(var(--scrim-rgb) / .42);
+  color: var(--night-ink);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard);
 }
 
-.hm-sermon__info {
-  margin-bottom: 1.75rem;
+.hm-sermon__lite .lite-video__play svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-.hm-sermon__title {
-  margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--lh-snug);
-  text-wrap: balance;
+.hm-sermon__lite:hover .lite-video__play span {
+  background-color: rgb(var(--scrim-rgb) / .62);
+  transform: scale(1.05);
 }
 
-.hm-sermon__date {
-  margin: 0.75rem 0 0;
-  color: var(--band-muted);
-  font-size: var(--fs-sm);
+.hm-sermon__lite:focus-visible {
+  outline: 2px solid var(--night-ink);
+  outline-offset: 4px;
 }
 
-.hm-sermon__desc {
-  margin: 1rem 0 0;
-  color: var(--band-muted);
-  max-width: 42ch;
+.hm-sermon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
-/* ── Versículo del día ───────────────────────────────────────────────────── */
-.hm-verse__wrap {
-  max-width: 62rem;
+.hm-sermon__actions [hidden] {
+  display: none;
 }
 
-.hm-verse__plate {
-  padding: clamp(2.25rem, 1.25rem + 4.5vw, 5.5rem);
-  border-radius: var(--radius-2xl);
-  background-color: var(--color-vellum);
+/* ── Celebramos a Cristo en todo: eight arches, one word each ────────────── */
+.hm-celebra__head {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  align-items: end;
+  gap: 0.75rem clamp(2rem, 1rem + 4vw, 5rem);
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+
+.hm-celebra__title {
+  max-width: 14ch;
+}
+
+.hm-celebra__verse .verse__text {
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.hm-celebra__verse .verse__text p {
+  max-width: 58ch;
+}
+
+.hm-celebra__verse .verse__ref {
+  margin-top: 0.5rem;
+}
+
+.hm-ways {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(0.75rem, 0.25rem + 1vw, 1.25rem);
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-moment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.hm-moment:hover {
   color: var(--color-text);
 }
 
-.hm-verse__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+.hm-moment:focus-visible {
+  outline: none;
 }
 
-.hm-verse__title {
-  margin: 0;
+.hm-moment:focus-visible .hm-moment__arch {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.hm-moment__arch {
+  order: -1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-arch);
+  background-color: var(--color-surface);
+}
+
+.hm-moment__arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transition: transform 900ms var(--ease-standard);
+}
+
+.hm-moment__word {
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-}
-
-.hm-verse__date {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-}
-
-.hm-verse__figure .verse__text {
-  font-size: var(--fs-2xl);
-  line-height: 1.28;
-}
-
-.hm-verse__figure .verse__text p {
-  max-width: 30ch;
-}
-
-.hm-verse__figure .verse__ref {
-  margin-top: 1.75rem;
-}
-
-.hm-verse__plate .seam {
-  margin-block: 1rem 0;
-}
-
-/* ── Eventos wrapper ─────────────────────────────────────────────────────── */
-.hm-events {
-  padding-top: 0;
-}
-
-/* ── Conéctate ───────────────────────────────────────────────────────────── */
-.hm-connect__tiles {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--color-hairline);
-}
-
-.hm-connect__tiles > li {
-  display: flex;
-}
-
-.hm-connect__tiles .tiles__item {
-  flex: 1;
-  min-height: 13rem;
-}
-
-.hm-connect__tiles .tiles__title {
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.3;
+  text-align: center;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
@@ -271,30 +535,158 @@
   transition: text-decoration-color var(--dur-fast) var(--ease-standard);
 }
 
-.hm-connect__tiles .tiles__item:hover .tiles__title,
-.hm-connect__tiles .tiles__item:focus-visible .tiles__title {
+.hm-moment:hover .hm-moment__word,
+.hm-moment:focus-visible .hm-moment__word {
   text-decoration-color: currentColor;
 }
 
-.hm-connect__tiles .tiles__item:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: -4px;
+@media (hover: hover) and (pointer: fine) {
+  .hm-moment:hover .hm-moment__arch img {
+    transform: scale(1.06);
+  }
 }
 
-.hm-connect__tiles .tiles__body {
-  margin-top: auto;
+/* ── Versículo del día: the verse inside the door ────────────────────────── */
+.hm-verse__wrap {
+  display: grid;
+  justify-items: center;
+  container-type: inline-size;
 }
 
-/* ── Visítanos (night band) ──────────────────────────────────────────────── */
+.hm-verse__door {
+  position: relative;
+  width: min(100%, 25rem);
+  padding: 4.75rem 2rem 2.25rem;
+  padding-top: calc(min(100cqi, 25rem) * .19);
+  text-align: center;
+}
+
+.hm-verse__arch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--seam);
+  pointer-events: none;
+}
+
+.hm-verse__arch path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+html.motion .hm-verse__arch path {
+  stroke-dasharray: 1 1.2;
+  transition: stroke-dashoffset 1400ms var(--ease-standard);
+}
+
+html.motion .hm-verse__door:not(.is-drawn) .hm-verse__arch path {
+  stroke-dashoffset: 1.1;
+}
+
+/* No JS: the door is a plain gold outline. */
+html:not(.js) .hm-verse__door {
+  border: 1.5px solid var(--seam);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+
+.hm-verse__title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.hm-verse__date {
+  margin: 0.15rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+}
+
+.hm-verse__figure {
+  margin-top: 1.25rem;
+}
+
+.hm-verse__figure .verse__text {
+  font-size: var(--fs-lg);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.hm-verse__figure .verse__text p {
+  max-width: none;
+}
+
+.hm-verse__figure .verse__ref {
+  margin-top: 1rem;
+}
+
+.hm-verse__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.hm-verse__share {
+  min-width: 8.5rem;
+}
+
+/* ── Una familia de muchas naciones ──────────────────────────────────────── */
+.hm-nations {
+  border-block: 1px solid var(--color-hairline);
+  background-color: var(--color-surface);
+}
+
+.hm-nations__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 1.25rem clamp(2rem, 1rem + 4vw, 5rem);
+}
+
+.hm-nations__statement {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.hm-nations__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.5;
+}
+
+.hm-nations__more {
+  margin-top: 0.5rem;
+}
+
+/* ── Te esperamos en Lexington (night band) ──────────────────────────────── */
 .hm-visit__grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: stretch;
-  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-}
-
-.hm-visit__body {
-  align-self: center;
+  align-items: center;
+  gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
 }
 
 .hm-visit__title {
@@ -302,41 +694,22 @@
 }
 
 .hm-visit__address {
-  margin: 1.75rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--font-serif);
   font-size: var(--fs-xl);
   font-style: normal;
   line-height: 1.3;
 }
 
-.hm-visit__facts {
-  margin: 2rem 0 0;
-  border-top: 1px solid rgb(244 232 210 / .16);
-}
-
-.hm-visit__fact {
-  display: grid;
-  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
-  gap: 0.25rem 1.5rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid rgb(244 232 210 / .16);
-}
-
-.hm-visit__fact dt {
-  color: var(--night-muted);
-  font-size: var(--fs-sm);
-}
-
-.hm-visit__fact dd {
-  margin: 0;
+.hm-visit__actions {
+  margin-top: 1.5rem;
 }
 
 .hm-visit__map.home-location__map,
 .hm-visit__map .home-location__map {
-  min-height: 26rem;
-  height: 100%;
-  border-radius: var(--radius-2xl);
+  height: clamp(16rem, 11rem + 10vw, 22rem);
   overflow: hidden;
+  border-radius: var(--radius-2xl);
   background-color: rgb(244 232 210 / .06);
 }
 
@@ -356,22 +729,17 @@
   font-size: var(--fs-sm);
 }
 
-/* ── FAQ ─────────────────────────────────────────────────────────────────── */
-.section.hm-faq {
-  padding-block: var(--space-section);
-  padding-inline: 0;
-}
-
+/* ── Preguntas frecuentes ────────────────────────────────────────────────── */
 .hm-faq__grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   align-items: start;
-  gap: 2rem clamp(2.5rem, 1rem + 5vw, 6rem);
+  gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
 }
 
 .hm-faq__note {
   max-width: 30ch;
-  margin: 1.25rem 0 0;
+  margin: 1rem 0 0;
   color: var(--color-muted);
 }
 
@@ -397,7 +765,7 @@
 .hm-faq .accordion-faq__question:hover {
   gap: 1.5rem;
   min-height: 3.5rem;
-  padding: 1.35rem 0;
+  padding: 1.2rem 0;
   background: none;
   color: var(--color-text);
   font-family: var(--font-sans);
@@ -426,7 +794,7 @@
 }
 
 .hm-faq .accordion-faq__answer.open {
-  padding: 0 0 1.5rem;
+  padding: 0 0 1.4rem;
 }
 
 .hm-faq .accordion-faq__answer a {
@@ -435,70 +803,192 @@
   text-underline-offset: 0.2em;
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────────── */
+/* ── Tablets ─────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .hm-first__grid,
-  .hm-sermon,
+  .hm-celebra__head,
+  .hm-nations__inner,
   .hm-visit__grid,
   .hm-faq__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .hm-first__media {
-    max-width: 22rem;
+  .hm-way__verb {
+    font-size: var(--fs-lg);
   }
 
-  .hm-mission__statement {
-    font-size: var(--fs-2xl);
+  .hm-way__draw {
+    height: 2.25rem;
   }
 
-  .hm-first__item {
-    grid-template-columns: 1fr;
+  .hm-way[aria-selected="true"] .hm-way__draw {
+    width: 2.25rem;
+    margin-inline-end: 0.6rem;
   }
 
-  .hm-steps {
-    grid-template-columns: 1fr;
+  /* The eight arches become one swipeable row, the next one peeking. */
+  .hm-ways {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(6.5rem, 26vw, 8.5rem);
+    width: 100%;
+    padding: 0.5rem var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .hm-steps__item,
-  .hm-steps__item + .hm-steps__item {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 1.25rem;
-    padding: 1.1rem 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--color-hairline);
+  .hm-ways::-webkit-scrollbar {
+    display: none;
   }
 
-  .hm-steps .step-num {
-    min-width: 1.5ch;
+  .hm-ways > li {
+    scroll-snap-align: start;
+  }
+}
+
+/* ── Phones: the verbs as tabs over one arch that crossfades ─────────────── */
+@media (max-width: 640px) {
+  .hm-mission__tabs {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0;
+    transition: none;
   }
 
-  .hm-connect__tiles {
+  /* The arch's room, under the row of verbs; every arch is laid into it. */
+  .hm-mission__tabs::after {
+    content: "";
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 6;
+    margin-top: 1.25rem;
+  }
+
+  .hm-way {
+    position: static;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .hm-way__verb {
+    justify-content: center;
+    border-bottom: 2px solid var(--color-hairline);
+    font-size: var(--fs-md);
+  }
+
+  .hm-way[aria-selected="true"] .hm-way__verb {
+    border-bottom-color: currentColor;
+  }
+
+  .hm-way__draw {
+    display: none;
+  }
+
+  .hm-way__arch {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 700ms var(--ease-standard),
+      visibility 0s linear 700ms;
+  }
+
+  .hm-way[aria-selected="true"] .hm-way__arch {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 700ms var(--ease-standard);
+  }
+
+  .hm-way:focus-visible .hm-way__arch {
+    outline: none;
+  }
+
+  .hm-way:focus-visible .hm-way__verb {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .hm-mission__lines {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1rem;
+    transition: none;
+  }
+
+  .hm-mission__lines .hm-way__line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .hm-mission__lines .hm-way__line[hidden] {
+    display: none;
+  }
+
+  html:not(.js) .hm-mission__lines .hm-way__line[hidden] {
+    display: flex;
+    grid-row: auto;
+  }
+
+  .hm-way__mini {
+    display: block;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    stroke-width: 1.2;
+  }
+
+  /* The same draw-on, each time a way's line appears. */
+  html.motion .hm-mission__stage.is-ready .hm-way__line:not([hidden]) .hm-way__mini > * {
+    animation: hm-draw 700ms var(--ease-standard) calc(150ms + var(--s, 0ms)) both;
+  }
+
+  .hm-sunday__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
   }
 
-  .hm-visit__map.home-location__map,
-  .hm-visit__map .home-location__map {
-    min-height: 20rem;
+}
+
+@media (max-width: 480px) {
+  /* «Estacionamiento» is one long word; two columns still hold it at 320px. */
+  .hm-sunday__list {
+    column-gap: 1rem;
+  }
+
+  .hm-sunday__text {
+    font-size: var(--fs-base);
+  }
+
+  .hm-verse__door {
+    padding-inline: 1.5rem;
+  }
+
+  .hm-verse__figure .verse__text {
+    font-size: var(--fs-md);
   }
 }
 
-@media (max-width: 600px) {
-  .hm-connect__tiles {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .hm-mission__tabs,
+  .hm-mission__lines,
+  .hm-way__arch,
+  .hm-way__arch img,
+  .hm-way__draw,
+  .hm-moment__arch img,
+  .hm-sermon__lite .lite-video__play span {
+    transition: none;
   }
 
-  .hm-connect__tiles .tiles__item {
-    min-height: 0;
+  .hm-way[aria-selected="true"] .hm-way__arch img {
+    transform: none;
   }
-
-  .hm-visit__fact {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ── Closing CTA: keep the ghost button its own height beside the seam ───── */
-.page-home .closing-cta__actions {
-  align-items: flex-start;
 }

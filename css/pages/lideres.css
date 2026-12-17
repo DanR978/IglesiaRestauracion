@@ -4,11 +4,27 @@
  * #leadersDirectory). Wide screens: the ministry's name and verse on the
  * left, its people on the right. Each person is a square tile the photo
  * fills edge to edge (owner decision), initials underneath for a missing or
- * broken photo; name and role sit below it, never on the photo.
+ * broken photo; name and role sit below it, never on the photo. The roster
+ * closes with a quiet invitation to serve; the page, with the Sunday band.
  * ========================================================================== */
 
-/* Room for the roster while it loads, so the closing band below doesn't
-   start in view and jump down when the sections arrive. */
+.lideres__head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+}
+
+.lideres__head .section-head__title {
+  text-wrap: balance;
+}
+
+.lideres__lead {
+  max-width: 54ch;
+  color: var(--color-muted);
+}
+
+/* Room for the roster while it loads, so what follows doesn't start in view
+   and jump down when the sections arrive. */
 .lideres__directory[aria-busy="true"] {
   min-height: 60vh;
 }
@@ -32,7 +48,10 @@
   padding-bottom: 0;
 }
 
+/* Wide screens: a ministry's name stays in view beside a long roster. */
 .ministry__head {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -208,6 +227,33 @@
   }
 }
 
+/* ── An invitation to serve, under the last ministry ────────────────────── */
+.lideres__serve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.lideres__serve-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+}
+
+.lideres__serve-body {
+  max-width: 52ch;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+}
+
 /* ── Narrow ─────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .ministry {
@@ -215,6 +261,7 @@
   }
 
   .ministry__head {
+    position: static;
     flex-direction: row;
     align-items: baseline;
   }

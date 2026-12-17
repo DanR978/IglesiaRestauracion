@@ -1,42 +1,22 @@
 /* ============================================================================
  * pages/quienes-somos.css — /quienes-somos/ (D-042)
- * The «¿Por qué Restauración?» story (js/pages/quienes-somos/story.js), who
- * we are, the pastor (#nuestro-pastor, target of /pastor/) and his bio.
- * Absorbs the former sections/home-pastor.css and pages/pastor.css.
+ * «¿Por qué Restauración?», who
+ * we are, the pastor (#nuestro-pastor, target of /pastor/) and his bio. The
+ * nations section between them is css/components/naciones.css.
  * ========================================================================== */
 
-/* ── The mark, in pieces ──────────────────────────────────────────────────
-   #qs-pieces is one symbol drawn by every figure on the page. Each piece
-   reads its colour (--qs-c-*) and its trace (--qs-d-*, ≥1 = hidden,
-   0 = drawn) from the <use> that shows it; custom properties inherit into
-   the symbol's shadow tree. Registered so the trace can ease. */
-@property --qs-d-arch  { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --qs-d-cross { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --qs-d-road  { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --qs-d-veta  { syntax: "<number>"; inherits: true; initial-value: 0; }
-
-.qs-symbols {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
+/* ── «¿Por qué Restauración?» ───────────────────────────────────────────── */
 .qs-story {
-  --qs-ghost: rgb(244 232 210 / .16);
-  --qs-lit: var(--night-ink);
-  --qs-dim: rgb(244 232 210 / .5);
-  --qs-gold: var(--seam-on-night);
-  overflow: clip;
-}
-
-.qs-story__inner {
-  display: grid;
-  gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  --qs-rule: color-mix(in srgb, var(--night-ink) 14%, transparent);
 }
 
 .qs-story__head {
-  max-width: 40rem;
+  max-width: 44rem;
+}
+
+.qs-story__head .section-head__title,
+.qs-about .section-head__title {
+  text-wrap: balance;
 }
 
 .qs-story__lead {
@@ -44,194 +24,127 @@
   color: var(--color-muted);
 }
 
-/* Stacked panels (phones, reduced motion, no JS): a hairline grid of four
-   figures, two across on wide screens. */
-.qs-story__stage {
-  display: none;
-}
-
-.qs-story__steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  border-radius: var(--radius-2xl);
-  overflow: hidden;
-  background-color: rgb(244 232 210 / .14);
-}
-
-.qs-step {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1.75rem, 1.2rem + 2vw, 3rem);
-  background-color: var(--color-night);
-}
-
-.qs-step__fig svg {
-  display: block;
-  width: min(100%, 22rem);
-  height: auto;
-  margin-bottom: 0.5rem;
-  overflow: visible;
-}
-
-.qs-step[data-piece="arch"] .qs-step__fig  { --qs-c-arch: var(--qs-lit); }
-.qs-step[data-piece="cross"] .qs-step__fig { --qs-c-cross: var(--qs-lit); }
-.qs-step[data-piece="road"] .qs-step__fig  { --qs-c-road: var(--qs-lit); }
-.qs-step[data-piece="veta"] .qs-step__fig  { --qs-c-veta: var(--qs-gold); }
-
-.qs-step__title {
-  margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--lh-snug);
-}
-
-.qs-step__body {
-  max-width: 44ch;
-  margin: 0;
+/* «Dios restaura…» — each line completes the sentence. */
+.qs-restore__intro {
+  margin: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0 0;
   color: var(--color-muted);
   font-size: var(--fs-md);
-  line-height: var(--lh-body);
 }
 
-.qs-step__verse {
-  margin-top: 0.5rem;
-  border-radius: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgb(244 232 210 / .14);
-}
-
-.qs-step__verse .verse__text {
-  font-size: var(--fs-md);
-}
-
-.qs-step__verse .verse__ref {
-  margin-top: 0.75rem;
-}
-
-/* ── Live: a sticky stage beside four tall panels (>768, motion allowed) ── */
-.qs-story.is-live .qs-story__inner {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  column-gap: clamp(3rem, 1rem + 5vw, 7rem);
-  row-gap: 0;
-}
-
-.qs-story.is-live .qs-story__head {
-  grid-column: 1 / -1;
-}
-
-.qs-story.is-live .qs-story__stage {
-  display: flex;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.qs-story.is-live .qs-story__steps {
-  grid-column: 2;
-  grid-row: 2;
-  grid-template-columns: 1fr;
-  gap: 0;
-  border-radius: 0;
-  overflow: visible;
-  background: none;
-}
-
-.qs-story.is-live .qs-step {
-  justify-content: center;
-  min-height: 60svh;
+.qs-restore {
+  margin: 0.75rem 0 0;
   padding: 0;
-  background: none;
-  opacity: .38;
-  transition: opacity var(--dur-reveal) var(--ease-standard);
+  list-style: none;
+  border-top: 1px solid var(--qs-rule);
 }
 
-.qs-story.is-live .qs-step:last-child {
-  min-height: 80svh;
+.qs-restore__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
+  border-bottom: 1px solid var(--qs-rule);
 }
 
-.qs-story.is-live .qs-step.is-active {
-  opacity: 1;
+.qs-restore__phrase {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--night-ink);
+  text-wrap: balance;
 }
 
-.qs-story.is-live .qs-step__fig {
-  display: none;
+.qs-restore__verse {
+  margin: 0;
 }
 
-.qs-mark {
+.qs-restore__verse .verse__text p {
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.qs-restore__verse .verse__ref {
+  margin-top: 0.5rem;
+}
+
+/* The ending: the whole mark, the motto beneath. */
+.qs-end {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.qs-end__mark {
   display: block;
-  width: 100%;
+  width: min(100%, 36rem);
   height: auto;
+  aspect-ratio: 1440 / 590;
   overflow: visible;
+  color: var(--night-ink);
 }
 
-.qs-mark__ghost {
-  --qs-c-arch: var(--qs-ghost);
-  --qs-c-cross: var(--qs-ghost);
-  --qs-c-road: var(--qs-ghost);
-  --qs-c-veta: var(--qs-ghost);
+.qs-story__motto {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
 }
 
-/* Live layer: nothing drawn at step 0; each step traces its piece in full
-   cream and quiets the ones before it; the last lights the whole mark. */
-.qs-mark__live {
-  --qs-d-arch: 1.05;
-  --qs-d-cross: 1.05;
-  --qs-d-road: 1.05;
-  --qs-d-veta: 1.05;
-  --qs-c-arch: var(--qs-dim);
-  --qs-c-cross: var(--qs-dim);
-  --qs-c-road: var(--qs-dim);
-  --qs-c-veta: var(--qs-gold);
-  transition:
-    --qs-d-arch var(--dur-seam) var(--ease-in-out),
-    --qs-d-cross var(--dur-seam) var(--ease-in-out),
-    --qs-d-road var(--dur-seam) var(--ease-in-out),
-    --qs-d-veta 1600ms var(--ease-in-out);
+@media (max-width: 768px) {
+  .qs-restore__item {
+    grid-template-columns: 1fr;
+  }
 }
 
-.qs-story[data-step="1"] .qs-mark__live { --qs-d-arch: 0; --qs-c-arch: var(--qs-lit); }
-.qs-story[data-step="2"] .qs-mark__live { --qs-d-arch: 0; --qs-d-cross: 0; --qs-c-cross: var(--qs-lit); }
-.qs-story[data-step="3"] .qs-mark__live { --qs-d-arch: 0; --qs-d-cross: 0; --qs-d-road: 0; --qs-c-road: var(--qs-lit); }
-.qs-story[data-step="4"] .qs-mark__live {
-  --qs-d-arch: 0;
-  --qs-d-cross: 0;
-  --qs-d-road: 0;
-  --qs-d-veta: 0;
-  --qs-c-arch: var(--qs-lit);
-  --qs-c-cross: var(--qs-lit);
-  --qs-c-road: var(--qs-lit);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .qs-mark__live,
-  .qs-story.is-live .qs-step {
-    transition: none;
+@media (max-width: 480px) {
+  .qs-restore__phrase {
+    font-size: var(--fs-3xl);
   }
 }
 
 /* ── Who we are ─────────────────────────────────────────────────────────── */
 .qs-about__intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  align-items: start;
-  gap: 1.5rem clamp(2rem, 1rem + 4vw, 6rem);
+  gap: 1.25rem;
 }
 
 .qs-about__lead {
-  max-width: 56ch;
+  max-width: 60ch;
+}
+
+.qs-about__photo {
+  margin: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0 0;
+}
+
+.qs-about__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 559;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.qs-about__photo figcaption {
+  margin-top: 0.875rem;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
 }
 
 .qs-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.5rem clamp(2rem, 1rem + 4vw, 6rem);
-  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
 }
 
 .qs-fact {
@@ -261,35 +174,17 @@
   width: 100%;
 }
 
-.qs-about .actions {
-  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-}
-
 /* ── Our pastor ─────────────────────────────────────────────────────────── */
-.qs-pastor {
-  scroll-margin-top: var(--header-h);
-}
-
 .qs-pastor__inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: clamp(3rem, 1rem + 6vw, 8rem);
-}
-
-.qs-pastor__media {
-  max-width: 30rem;
-  margin: 0.875rem 0 0 0.875rem;
-  color: var(--color-muted);
+  gap: clamp(2.5rem, 1rem + 6vw, 7rem);
 }
 
 .qs-pastor__photo {
-  aspect-ratio: 4 / 5;
-}
-
-/* The offset hairline follows the arch it sits behind. */
-.qs-pastor__media::before {
-  border-radius: var(--radius-arch);
+  width: 100%;
+  max-width: 28rem;
 }
 
 /* Initials sit under the photo; if it fails to load, story.js removes it. */
@@ -311,10 +206,10 @@
 }
 
 .qs-pastor__title {
-  margin: 0 0 1.5rem;
-  color: var(--color-muted);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-medium);
+  margin: 0 0 1.75rem;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
 }
 
 .qs-pastor__quote {
@@ -322,7 +217,7 @@
 }
 
 .qs-pastor__quote p {
-  max-width: 26ch;
+  max-width: 28ch;
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--fs-2xl);
@@ -332,15 +227,11 @@
   text-wrap: pretty;
 }
 
-.qs-pastor .seam {
-  margin-block: 1.75rem 1.25rem;
-}
-
 .qs-pastor__sign {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  margin: 0;
+  margin: 1.75rem 0 0;
 }
 
 .qs-pastor__name {
@@ -355,7 +246,7 @@
 
 .pastor-bio {
   max-width: 52ch;
-  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-hairline);
 }
@@ -374,15 +265,18 @@
 
 /* ── Phones ─────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .qs-story__steps,
-  .qs-about__intro,
   .qs-facts,
   .qs-pastor__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .qs-pastor__media {
+  .qs-pastor__photo {
     max-width: 22rem;
-    margin-right: 0.875rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .qs-about__photo img {
+    aspect-ratio: 4 / 3;
   }
 }

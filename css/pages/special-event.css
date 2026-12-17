@@ -2,29 +2,30 @@
  * pages/special-event.css — /eventos/registro.html (D-042)
  * A quiet page behind the registration wizard (js/pages/eventos/registro.js
  * opens it on arrival): the event name and one button to reopen the wizard.
- * The wizard itself is styled in css/pages/discipulado-wizard.css.
+ * Restyle only (the VBS season freezes its markup and logic). No seam, no
+ * Sunday band: a focused tool. The wizard itself is styled in
+ * css/pages/discipulado-wizard.css.
  * ========================================================================== */
 .ee-reg {
   display: grid;
-  min-height: 70svh;
+  min-height: min(70svh, 40rem);
   place-items: center;
   padding: calc(var(--header-h) + var(--space-section-tight)) var(--gutter) var(--space-section);
 }
 
 .ee-reg-card {
-  width: min(100%, 36rem);
-  padding: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+  width: min(100%, 34rem);
+  padding: clamp(1.75rem, 1.25rem + 2.5vw, 3rem);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-xl);
   background-color: var(--color-surface);
   color: var(--color-text);
   text-align: center;
-  box-shadow: var(--shadow-soft);
 }
 
 .ed-tag {
   display: inline-block;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
   color: var(--color-muted);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
@@ -42,19 +43,21 @@
 
 .ee-reg-card__sub {
   max-width: 36ch;
-  margin: 1rem auto 1.75rem;
+  margin: 0.9rem auto 1.5rem;
   color: var(--color-muted);
   font-size: var(--fs-base);
   line-height: var(--lh-body);
+  text-wrap: balance;
 }
 
 .ee-reg-card .ird-btn {
   min-width: min(100%, 16rem);
+  min-height: 3.25rem;
 }
 
 /* Loading and "not available" states share the centre of the page. */
 .ed-status {
-  width: min(100%, 36rem);
+  width: min(100%, 34rem);
   color: var(--color-muted);
   font-size: var(--fs-md);
   text-align: center;
@@ -66,8 +69,28 @@
   font-size: var(--fs-2xl);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
 }
 
 .ed-status p {
-  margin: 0 0 1.75rem;
+  max-width: 40ch;
+  margin: 0 auto 1.5rem;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .ee-reg {
+    min-height: min(60svh, 30rem);
+    padding-top: calc(var(--header-h) + 2rem);
+    padding-bottom: var(--space-section-tight);
+  }
+
+  .ed-title {
+    font-size: var(--fs-2xl);
+  }
+
+  .ee-reg-card .ird-btn {
+    width: 100%;
+  }
 }

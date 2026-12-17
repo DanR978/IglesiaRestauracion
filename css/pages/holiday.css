@@ -3,15 +3,28 @@
  * Shared by the three evergreen holiday pages (body.page-holiday). Prefix
  * .hol-. Each page has one interactive moment:
  *   .hol-names   Navidad — the four names of Isaías 9:6 (tablist, night)
- *   .hol-week    Semana Santa — eight days, night → dawn (tablist / accordion)
+ *   .hol-week    Semana Santa — eight days, night to dawn (tablist / accordion);
+ *                la veta runs along the days already walked
  *   .hol-thanks  Acción de Gracias — «Doy gracias por…» cards that turn over
- * Plus «la historia» on la veta, verse plates, and «Celebra con nosotros».
+ * Plus «la historia» on la veta, verse plates, and «Celebra con nosotros»:
+ * the season's events as agenda rows beside a true photo from our albums.
+ * Every page then closes with the Sunday invitation (src/domingo.html).
  * ========================================================================== */
 
-/* Photo focus per page (the subject of each hero image). */
-.page-navidad .page-hero { --hero-focus: 50% 58%; }
-.page-semana-santa .page-hero { --hero-focus: 50% 34%; }
-.page-accion-de-gracias .page-hero { --hero-focus: 50% 40%; }
+/* Photo focus per page (the subject of each hero image, inside the arch). */
+.page-navidad .page-hero { --hero-focus: 42% 40%; }
+.page-semana-santa .page-hero { --hero-focus: 46% 40%; }
+.page-accion-de-gracias .page-hero { --hero-focus: 56% 40%; }
+
+/* Section heads read top to bottom: the note sits under its title. */
+.page-holiday .section-head {
+  display: block;
+}
+
+.page-holiday .section-head :is(.section-head__note, .hol-week__note) {
+  max-width: 48ch;
+  margin-top: 1rem;
+}
 
 /* ── La historia: three stops joined by the gold line ─────────────────────── */
 .hol-story {
@@ -104,28 +117,31 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: clamp(3rem, 2rem + 4vw, 5rem);
-  border-top: 1px solid rgb(244 232 210 / .18);
 }
 
 .hol-names__tabs[hidden] {
   display: none;
 }
 
+/* Each name sits on the hairline; the chosen one on a firmer line. Shadows,
+   not borders, so choosing a name never moves the row by a pixel. */
 .hol-names__tab {
+  display: flex;
+  align-items: flex-start;
   min-height: 2.75rem;
-  border-radius: var(--radius-xs);
-  margin: -1px 0 0;
+  margin: 0;
   padding: 1.25rem 1.25rem 1rem 0;
   border: 0;
-  border-top: 2px solid transparent;
+  border-radius: 0;
   background: none;
+  box-shadow: inset 0 1px 0 rgb(244 232 210 / .18);
   color: var(--night-muted);
   font-family: var(--font-serif);
   font-size: var(--fs-lg);
   line-height: 1.2;
   text-align: left;
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-base) var(--ease-standard);
+  transition: color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
 }
 
 .hol-names__tab:hover,
@@ -134,7 +150,7 @@
 }
 
 .hol-names__tab[aria-selected="true"] {
-  border-top-color: var(--night-ink);
+  box-shadow: inset 0 2px 0 var(--night-ink);
 }
 
 .hol-names__tab:focus-visible,
@@ -311,98 +327,54 @@
   border-radius: 0;
 }
 
-/* ── Celebra con nosotros ─────────────────────────────────────────────────── */
-.hol-events__list {
+/* ── Celebra con nosotros: the season's agenda beside a photo of ours ─────── */
+.hol-celebra__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: start;
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+}
+
+.hol-celebra__main .section-head__title {
   margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.hol-celebra__note {
+  max-width: 48ch;
+  margin: 1rem 0 clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.hol-celebra__main .hol-celebra__verse {
+  margin: 1.25rem 0 clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+/* One column of agenda rows beside the photo, hairline on top. */
+.hol-events .events__grid {
+  grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--color-hairline);
 }
 
-.hol-events__item {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.5rem;
-  min-height: 2.75rem;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--color-hairline);
-  color: var(--color-text);
-  text-decoration: none;
+.hol-celebra__photo {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  margin: 0;
 }
 
-.hol-events__item:hover {
-  color: var(--color-text);
+.hol-celebra__photo .media {
+  width: 100%;
 }
 
-.hol-events__item:hover .hol-events__title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.hol-events__item:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 4px;
-  border-radius: var(--radius-xs);
-}
-
-.hol-events__date {
-  display: grid;
-  justify-items: start;
-  line-height: 1;
-}
-
-.hol-events__day {
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-display);
-  font-variant-numeric: tabular-nums;
-}
-
-.hol-events__month {
-  margin-top: 0.35rem;
+.hol-celebra__photo figcaption {
+  margin-top: 0.75rem;
   color: var(--color-muted);
   font-size: var(--fs-sm);
-}
-
-.hol-events__main {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.hol-events__title {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-}
-
-.hol-events__when,
-.hol-events__where {
-  color: var(--color-muted);
-}
-
-.hol-events__when::first-letter {
-  text-transform: uppercase;
-}
-
-.hol-events__where {
-  font-size: var(--fs-sm);
-}
-
-.hol-events__time {
-  white-space: nowrap;
-}
-
-.hol-events__img {
-  width: 7rem;
-  height: 7rem;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
 }
 
 .hol-weekly {
-  margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
 }
 
 /* ── FAQ heading on the shared accordion ──────────────────────────────────── */
@@ -417,6 +389,7 @@
   --wk-ink: var(--night-ink);
   --wk-muted: var(--night-muted);
   --wk-line: rgb(244 232 210 / .18);
+  --wk-seam: var(--seam-on-night);
   --color-text: var(--wk-ink);
   --color-muted: var(--wk-muted);
   --gold-ink: var(--night-gold);
@@ -432,6 +405,7 @@
   --wk-ink: var(--color-night);
   --wk-muted: color-mix(in srgb, var(--color-night) 74%, var(--mark-cream));
   --wk-line: rgb(16 38 44 / .2);
+  --wk-seam: var(--gold-bright);
   --gold-ink: var(--color-night);
   background-color: var(--mark-cream);
 }
@@ -454,7 +428,7 @@
 }
 
 .hol-week__tab {
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   display: grid;
   align-content: start;
   gap: 0.3rem;
@@ -489,8 +463,14 @@
 }
 
 .hol-week__tab[aria-selected="true"] {
-  border-top-color: var(--wk-ink);
   color: var(--wk-ink);
+}
+
+/* La veta along the week: the days already walked, up to the chosen one,
+   carry the gold line from Ramos toward the empty tomb. */
+.hol-week__tab:has(~ .hol-week__tab[aria-selected="true"]),
+.hol-week__tab[aria-selected="true"] {
+  border-top-color: var(--wk-seam);
 }
 
 .hol-week__tab:focus-visible,
@@ -613,6 +593,9 @@
 }
 
 /* ── Doy gracias por… (Acción de Gracias) ─────────────────────────────────── */
+/* The section title begins the sentence; each door finishes it. Three arches
+   (the door of the mark) that turn over to a reflection and a verse. Tablets
+   and phones: a compact list that opens in place (see the 768 breakpoint). */
 .hol-thanks__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -638,33 +621,29 @@
   flex-direction: column;
   gap: 1rem;
   padding: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-arch);
 }
 
 .hol-thanks__face--front {
-  justify-content: space-between;
+  justify-content: flex-end;
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
 }
 
+/* The text starts below the curve of the arch. */
 .hol-thanks__face--back {
+  padding-top: clamp(4.5rem, 3rem + 3vw, 6rem);
   background-color: var(--color-vellum);
-}
-
-.hol-thanks__lead {
-  margin: 0;
-  color: var(--color-muted);
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
 }
 
 .hol-thanks__topic {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-2xl);
   font-weight: var(--fw-medium);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -685,7 +664,7 @@
 }
 
 .hol-thanks__face--back .verse__text {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
 }
 
 /* No JS: front and back read one under the other, with nothing to turn. */
@@ -704,7 +683,7 @@
   z-index: 1;
   width: 100%;
   border: 0;
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-arch);
   background: none;
   cursor: pointer;
 }
@@ -737,9 +716,17 @@
   transform: rotateY(180deg);
 }
 
-@media (hover: hover) and (pointer: fine) {
+/* The face turned away is hidden once the turn ends (and shown again the
+   moment the turn starts), so it is never read, focused or hit-tested. */
+.hol-thanks.is-ready .hol-thanks__card:not(.is-turned) .hol-thanks__face--back,
+.hol-thanks.is-ready .hol-thanks__card.is-turned .hol-thanks__face--front {
+  visibility: hidden;
+  transition: visibility 0s linear var(--dur-reveal);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
   .hol-thanks.is-ready .hol-thanks__card:not(.is-turned):hover .hol-thanks__face--front {
-    box-shadow: var(--shadow-float);
+    box-shadow: inset 0 0 0 1px var(--color-text);
   }
 }
 
@@ -756,20 +743,114 @@
     position: static;
   }
 
+  /* Tablets keep the photo beside the agenda, a little narrower. */
+  .hol-celebra__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    gap: 2rem;
+  }
+
   .hol-names__tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
   }
 
   .hol-names__tab {
+    padding: 1rem 0 0.9rem;
     font-size: var(--fs-md);
   }
 
+  /* Doy gracias por…: one line per prompt; the chosen one opens beneath it. */
   .hol-thanks__list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--color-hairline);
   }
 
-  .hol-thanks__inner {
-    min-height: 19rem;
+  .hol-thanks__card {
+    perspective: none;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .hol-thanks__inner,
+  .hol-thanks:not(.is-ready) .hol-thanks__inner {
+    gap: 0;
+    min-height: 0;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__inner {
+    transform-style: flat;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__card.is-turned .hol-thanks__inner {
+    transform: none;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__face {
+    grid-area: auto;
+    backface-visibility: visible;
+  }
+
+  .hol-thanks__face--front {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.5rem;
+    padding: 1rem 0.25rem 1rem 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .hol-thanks:not(.is-ready) .hol-thanks__face--front {
+    min-height: 0;
+  }
+
+  .hol-thanks__topic {
+    font-size: var(--fs-xl);
+  }
+
+  .hol-thanks__hint {
+    display: none;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__face--front::after {
+    content: "";
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.3rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--dur-base) var(--ease-standard);
+  }
+
+  .hol-thanks.is-ready .is-turned .hol-thanks__face--front::after {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .hol-thanks__face--back,
+  .hol-thanks.is-ready .hol-thanks__face--back {
+    margin: 0 0 1.25rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-xl);
+    transform: none;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__card:not(.is-turned) .hol-thanks__face--back {
+    display: none;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__card.is-turned .hol-thanks__face--front {
+    visibility: visible;
+  }
+
+  .hol-thanks.is-ready .hol-thanks__card.is-turned .hol-thanks__face--back {
+    animation: hol-panel-in var(--dur-reveal) var(--ease-standard);
+  }
+
+  .hol-thanks__toggle {
+    border-radius: var(--radius-sm);
   }
 
   /* The accordion: full-bleed steps of light, night to dawn. */
@@ -813,12 +894,18 @@
     font-size: var(--fs-3xl);
   }
 
-  .hol-events__item {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: 1rem;
+  .hol-celebra__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .hol-events__img {
-    display: none;
+  .hol-celebra__photo {
+    position: static;
+    width: min(100%, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-thanks.is-ready .hol-thanks__card.is-turned .hol-thanks__face--back {
+    animation: none;
   }
 }

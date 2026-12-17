@@ -2,7 +2,9 @@
  * /js/pages/holiday/events.js — «Celebra con nosotros» on the holiday pages
  * ----------------------------------------------------------------------------
  * Lists the events that fall in the holiday's current-or-next promotion
- * window (js/lib/seasons.js nextWindow), from today on. Loading, empty and
+ * window (js/lib/seasons.js nextWindow), from today on, as the site's compact
+ * agenda rows (css/sections/events.css: the date as type, the title, when, the
+ * place only when it is not the church, a small flyer). Loading, empty and
  * error states; the empty state invites people to Sunday service.
  *
  * Usage:
@@ -18,12 +20,16 @@ import { fetchSeasonEvents } from '/js/lib/season-events.js';
 import { eventUrl } from '/js/lib/special-events.js';
 
 const TZ = 'America/New_York';
+// Events at the church don't repeat its address on every row.
+const AT_CHURCH = /2601\s+clays\s+mill/i;
 const fmtDay = new Intl.DateTimeFormat('es-US', { timeZone: TZ, day: 'numeric' });
 const fmtMonth = new Intl.DateTimeFormat('es-US', { timeZone: TZ, month: 'short' });
 const fmtDate = new Intl.DateTimeFormat('es-US', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' });
 const fmtTime = new Intl.DateTimeFormat('es-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
 
-const time = (d) => fmtTime.format(d).replace(/\s*a\.\s*m\./i, ' AM').replace(/\s*p\.\s*m\./i, ' PM');
+// A no-break space keeps «7:00 PM» on one line.
+const time = (d) => fmtTime.format(d).replace(/\s*a\.\s*m\./i, ' AM').replace(/\s*p\.\s*m\./i, ' PM');
+const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const safeImage = (url) => (/^https:\/\//i.test(url) ? url : '');
 
 function hrefFor(ev) {
@@ -32,20 +38,18 @@ function hrefFor(ev) {
 
 function itemHtml(ev) {
   const img = safeImage(ev.imageUrl);
-  return html`<li>
-    <a class="hol-events__item" href="${hrefFor(ev)}">
-      <span class="hol-events__date" aria-hidden="true">
-        <span class="hol-events__day">${fmtDay.format(ev.startsAt)}</span>
-        <span class="hol-events__month">${fmtMonth.format(ev.startsAt).replace('.', '')}</span>
-      </span>
-      <span class="hol-events__main">
-        <span class="hol-events__title">${ev.title}</span>
-        <span class="hol-events__when">${fmtDate.format(ev.startsAt)}, <span class="hol-events__time">${time(ev.startsAt)}</span></span>
-        ${ev.location ? html`<span class="hol-events__where">${ev.location}</span>` : ''}
-      </span>
-      ${img ? html`<img class="hol-events__img" src="${img}" alt="" width="112" height="112" loading="lazy" decoding="async">` : ''}
+  const place = ev.location && !AT_CHURCH.test(ev.location) ? ev.location : '';
+  return html`<article class="event" role="listitem">
+    <a class="event__linkwrap" href="${hrefFor(ev)}">
+      <span class="event__date" aria-hidden="true"><span class="event__day">${fmtDay.format(ev.startsAt)}</span><span class="event__month">${fmtMonth.format(ev.startsAt).replace('.', '')}</span></span>
+      <div class="event__body">
+        <h3 class="event__title">${ev.title}</h3>
+        <span class="event__when">${capital(fmtDate.format(ev.startsAt))}, ${time(ev.startsAt)}</span>
+        ${place ? html`<span class="event__place">${place}</span>` : ''}
+      </div>
+      ${img ? html`<span class="event__thumb"><img src="${img}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>` : ''}
     </a>
-  </li>`;
+  </article>`;
 }
 
 export async function mountSeasonEvents(container, key) {
@@ -66,5 +70,5 @@ export async function mountSeasonEvents(container, key) {
     render(container, emptyHtml('fa-calendar-check', html`Todavía no hay actividades especiales publicadas para esta temporada. Mientras tanto, te esperamos el domingo a las 2:00 PM. <a href="/visitanos/">Planea tu visita</a>`));
     return;
   }
-  render(container, html`<ol class="hol-events__list">${data.map(itemHtml)}</ol>`);
+  render(container, html`<div class="events__grid hol-events__list" role="list">${data.map(itemHtml)}</div>`);
 }

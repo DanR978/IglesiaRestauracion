@@ -76,7 +76,7 @@ function sectionBlock(s) {
         ${s.icon ? html`<span class="ministry__icon" aria-hidden="true"><i class="fas ${s.icon}"></i></span>` : ''}
         <div class="ministry__heading">
           <h3 class="ministry__name">${s.name}</h3>
-          ${s.verse_text ? html`<p class="ministry__verse">"${s.verse_text}"${s.verse_ref ? html` <cite>${s.verse_ref}</cite>` : ''}</p>` : ''}
+          ${s.verse_text ? html`<p class="ministry__verse">${s.verse_text}${s.verse_ref ? html` <cite>${s.verse_ref}</cite>` : ''}</p>` : ''}
         </div>
       </header>
       ${s.members.length ? html`<ul class="ministry__people">${s.members.map(personCard)}</ul>` : ''}

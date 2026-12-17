@@ -66,7 +66,7 @@ function renderDetail(album, photos) {
         <span><i class="far fa-calendar-alt"></i> ${esc(dateLabel)}</span>
         <span><i class="fas fa-image"></i> ${photos.length} ${photos.length === 1 ? 'foto' : 'fotos'}</span>
       </p>
-      ${album.description && !htmlIsEmpty(album.description) ? `<div class="gal-detail-card__desc rich-content">${renderRichText(album.description)}</div>` : ''}
+      ${album.description && !htmlIsEmpty(album.description) ? `<div class="gal-detail-card__desc rich-content">${renderRichText(album.description).replace(/^(?:\s|&nbsp;)+/, '')}</div>` : ''}
     </div>
   `;
 }

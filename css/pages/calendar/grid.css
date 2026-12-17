@@ -2,8 +2,8 @@
  * pages/calendar/grid.css — the public month grid (CalendarGrid, mode public)
  * Used by the Mes view of /eventos/. The admin calendar has its own frozen
  * copy in css/admin-base.css, so nothing here reaches the admin.
- * One surface panel, hairline cells, ink numbers; category pills use the
- * fixed --cat-* pairs (light fill + dark ink, readable in both themes) and the
+ * One surface panel, hairline cells, ink numbers; category pills are ink on
+ * a faint tint of the category hue with its dot (as in the agenda), and the
  * hub prints a legend under the grid.
  * ========================================================================== */
 .evhub-cal .cal-grid__weekdays,
@@ -91,20 +91,32 @@
   gap: 0.2rem;
 }
 
+/* The agenda's language: the category as a dot beside ink, on a faint tint
+   of its hue that sits quietly on the panel in either theme. */
 .cal-event-pill {
   display: flex;
   align-items: center;
+  gap: 0.35rem;
   padding: 0.2rem 0.4rem;
   overflow: hidden;
   border-radius: var(--radius-xs);
-  background-color: var(--c-bg, var(--cat-otro));
-  color: var(--c, var(--cat-otro-t));
+  background-color: color-mix(in oklab, var(--c, var(--cat-otro-t)) 12%, transparent);
+  color: var(--color-text);
   font-size: var(--fs-xxs);
   font-weight: var(--fw-semibold);
   line-height: 1.35;
   white-space: nowrap;
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+.cal-event-pill::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: color-mix(in oklab, var(--c, var(--color-muted)) 80%, var(--color-text));
 }
 
 .cal-event-pill--cancelled {
@@ -154,4 +166,8 @@
 
 @media (max-width: 768px) {
   .cal-day { min-height: 5.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-day { transition: none; }
 }

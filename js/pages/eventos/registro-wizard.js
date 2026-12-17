@@ -366,7 +366,7 @@ function renderStep4(host) {
     next: 'Revisar →', onNext: () => {
       stashSignature();
       if (state.sig_mode === 'draw' && !state.sig_image)
-        return flashError('Dibuja tu firma para continuar, o usa «Escribir nombre».');
+        return flashError('Dibuja tu firma para continuar, o escribe tu nombre.');
       if (state.sig_mode === 'type' && state.sig_name.trim().length < 3)
         return flashError('Escribe tu nombre completo como firma.', 'rwSigName');
       if (!state.signed_at) state.signed_at = new Date().toISOString();

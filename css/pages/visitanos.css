@@ -1,38 +1,149 @@
 /* ============================================================================
  * pages/visitanos.css — «Te esperamos el domingo» (D-042)
- * The facts first (address, copy, map, the week), then the one interactive
- * moment: «Del estacionamiento a tu asiento», a road slider linked to a row
- * of scroll-snap cards (js/pages/visitanos/journey.js). Without JS or with
- * reduced motion the stops are a plain ordered list.
+ * The hero carries the live countdown to Sunday (components/countdown.css).
+ * «Tu primer domingo» is the afternoon in order, set like an order of service:
+ * the time on the left, what happens on the right — first at the door, then
+ * the two hours inside, with real photos from the church's albums and their
+ * true album named under each one. Then the place (address, «Copiar
+ * dirección», the map, the week) and the questions.
  * ========================================================================== */
 .vis-hero {
   --hero-focus: 50% 58%;
 }
 
-/* ── The facts ──────────────────────────────────────────────────────────── */
-.vis-facts__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: start;
-  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+.vis-hero__countdown {
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
 }
 
-.vis-facts__title,
-.vis-week__title {
-  margin: 0 0 clamp(1.75rem, 1.25rem + 2vw, 3rem);
+/* ── Tu primer domingo ──────────────────────────────────────────────────── */
+.vis-first__head {
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.vis-first__title,
+.vis-place__title {
+  margin: 0;
   font-size: var(--fs-3xl);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-display);
   line-height: var(--lh-snug);
 }
 
-.vis-place .label {
-  margin-bottom: 0.5rem;
+.vis-first__note {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+/* One row per part of the afternoon: when, then what. */
+.vis-first__row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 1rem + 3vw, 4rem);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.vis-first__time {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+/* "De 2:00 / a 4:00 PM": break between the halves, never inside one. */
+.vis-first__time > span {
+  white-space: nowrap;
+}
+
+.vis-first__span {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.vis-first__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 1rem + 2vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vis-first__item-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+.vis-first__item-body {
+  max-width: 34ch;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+}
+
+.vis-moment__media {
+  width: 100%;
+  max-width: 17rem;
+  margin-bottom: 1.25rem;
+}
+
+.vis-moment__media > img {
+  object-position: var(--focus, 50% 50%);
+}
+
+.vis-moment__credit {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+}
+
+.vis-moment__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.vis-moment__credit a:hover {
+  color: var(--color-text);
+}
+
+.vis-first__row--verse {
+  padding-bottom: 0;
+  border-top: 0;
+}
+
+.vis-first__verse {
+  grid-column: 2;
+  max-width: 34rem;
+}
+
+.vis-first__verse .verse__text {
+  font-size: var(--fs-xl);
+}
+
+/* ── Dónde estamos ──────────────────────────────────────────────────────── */
+.vis-place__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
 }
 
 .vis-place__address {
   display: grid;
   gap: 0.35rem;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   font-style: normal;
 }
 
@@ -46,6 +157,11 @@
 .vis-place__city {
   color: var(--color-muted);
   font-size: var(--fs-md);
+}
+
+.vis-place__parking {
+  margin: 1rem 0 0;
+  font-size: var(--fs-base);
 }
 
 .vis-place__actions {
@@ -80,27 +196,21 @@
   color: var(--color-danger);
 }
 
-.vis-facts__list {
-  margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
-  border-bottom: 1px solid var(--color-hairline);
-}
-
-.vis-facts__row {
-  display: grid;
-  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
-  gap: 0.35rem 1.5rem;
-  padding-block: 1.15rem;
-  border-top: 1px solid var(--color-hairline);
-}
-
-.vis-facts__row dt {
+.vis-week__title {
+  margin: clamp(2.75rem, 2rem + 2.5vw, 4rem) 0 0.5rem;
+  font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
 }
 
-.vis-facts__row dd {
-  margin: 0;
+.vis-week {
+  max-width: 30rem;
+}
+
+.vis-week__tz {
+  margin: 0.9rem 0 0;
   color: var(--color-muted);
-  max-width: 44ch;
+  font-size: var(--fs-xs);
 }
 
 .vis-map {
@@ -110,11 +220,11 @@
 }
 
 .vis-map__frame {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-soft);
+  background-color: var(--color-paper);
+  box-shadow: 0 0 0 1px var(--color-hairline);
 }
 
 .vis-map__frame iframe {
@@ -125,7 +235,7 @@
 }
 
 .vis-map__caption {
-  margin-top: 0.9rem;
+  margin-top: 0.75rem;
   font-size: var(--fs-sm);
 }
 
@@ -137,281 +247,35 @@
   text-underline-offset: 0.25em;
 }
 
-.vis-week {
-  margin-top: var(--space-section);
-}
+@media (max-width: 1180px) {
+  .vis-first__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.vis-week__note {
-  margin-top: 0.6rem;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-
-.vis-week__tz {
-  margin: 0.9rem 0 0;
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
-}
-
-/* ── «Del estacionamiento a tu asiento» ─────────────────────────────────── */
-.vis-journey {
-  overflow: hidden;
-}
-
-/* Static ordered list: no JS, reduced motion, or before the module runs. */
-.vis-stops {
-  max-width: 48rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vis-stop {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  column-gap: 1.25rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid rgb(244 232 210 / .16);
-}
-
-.vis-stop .step-num {
-  grid-row: span 2;
-  font-size: var(--fs-xl);
-}
-
-.vis-stop__title {
-  margin: 0;
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--lh-snug);
-}
-
-.vis-stop__body {
-  max-width: 50ch;
-  margin: 0.6rem 0 0;
-  color: var(--color-muted);
-}
-
-/* The road (only shown once journey.js has enhanced the section). */
-.vis-road {
-  --road-h: clamp(4.5rem, 3.6rem + 3vw, 6.5rem);
-  position: relative;
-  height: calc(var(--road-h) + 2.25rem);
-  margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem);
-  cursor: pointer;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.vis-road__line {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: var(--road-h);
-  overflow: visible;
-}
-
-.vis-road__line path {
-  fill: none;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.vis-road__base {
-  stroke: rgb(244 232 210 / .3);
-  stroke-width: 2;
-  stroke-dasharray: 3 9;
-}
-
-.vis-road__done {
-  stroke: var(--night-ink);
-  stroke-width: 3;
-}
-
-/* The walked stretch: the same road, clipped at the thumb. */
-.vis-road__line--done {
-  clip-path: inset(-50% calc((1 - var(--walked, 0.06)) * 100%) -50% 0);
-  transition: clip-path var(--dur-reveal) var(--ease-standard);
-}
-
-.vis-road__stops {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vis-road__stop {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--x, 0) * 100%);
-  width: 0;
-}
-
-.vis-road__dot {
-  position: absolute;
-  top: calc(var(--y, 0.5) * var(--road-h));
-  left: 0;
-  width: 0.8rem;
-  height: 0.8rem;
-  border: 2px solid rgb(244 232 210 / .55);
-  border-radius: 50%;
-  background-color: var(--color-night);
-  translate: -50% -50%;
-  transition: background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard);
-}
-
-.vis-road__stop.is-reached .vis-road__dot {
-  border-color: var(--night-ink);
-  background-color: var(--night-ink);
-}
-
-.vis-road__label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  color: var(--night-muted);
-  font-size: var(--fs-sm);
-  white-space: nowrap;
-  translate: -50% 0;
-  transition: color var(--dur-base) var(--ease-standard);
-}
-
-.vis-road__stop:first-child .vis-road__label {
-  translate: -1rem 0;
-}
-
-.vis-road__stop:last-child .vis-road__label {
-  translate: calc(-100% + 1rem) 0;
-}
-
-.vis-road__stop.is-reached .vis-road__label {
-  color: var(--night-ink);
-}
-
-.vis-road__thumb {
-  position: absolute;
-  top: calc(var(--y, 0.62) * var(--road-h));
-  left: calc(var(--x, 0.06) * 100%);
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background-color: var(--night-ink);
-  box-shadow: 0 0 0 0.4rem var(--color-night);
-  color: var(--color-night);
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-  font-variant-numeric: lining-nums;
-  line-height: 1;
-  cursor: grab;
-  touch-action: none;
-  translate: -50% -50%;
-  transition:
-    top var(--dur-reveal) var(--ease-standard),
-    left var(--dur-reveal) var(--ease-standard);
-}
-
-.vis-road__thumb:focus-visible {
-  outline: 2px solid var(--night-ink);
-  outline-offset: 0.5rem;
-  border-radius: 50%;
-}
-
-.vis-road.is-dragging .vis-road__thumb {
-  cursor: grabbing;
-}
-
-.vis-road.is-dragging :is(.vis-road__thumb, .vis-road__line--done) {
-  transition: none;
-}
-
-/* Enhanced: the list becomes a scroll-snap row, one stop at a time. */
-.vis-journey.is-enhanced .vis-stops {
-  --stop-w: min(30rem, 86%);
-  position: relative;
-  display: flex;
-  gap: 1rem;
-  max-width: none;
-  padding-block: 0.375rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.vis-journey.is-enhanced .vis-stops::-webkit-scrollbar {
-  display: none;
-}
-
-/* Room after the last card so every stop can snap to the start. */
-.vis-journey.is-enhanced .vis-stops::after {
-  content: "";
-  flex: 0 0 calc(100% - var(--stop-w) - 1rem);
-}
-
-.vis-journey.is-enhanced .vis-stops:focus-visible {
-  outline: 2px solid var(--night-ink);
-  outline-offset: 2px;
-  border-radius: var(--radius-xl);
-}
-
-.vis-journey.is-enhanced .vis-stop {
-  flex: 0 0 var(--stop-w);
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  min-height: 15rem;
-  padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  border: 1px solid rgb(244 232 210 / .16);
-  border-radius: var(--radius-xl);
-  scroll-snap-align: start;
-  cursor: pointer;
-  transition: border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard);
-}
-
-.vis-journey.is-enhanced .vis-stop .step-num {
-  grid-row: auto;
-  margin-bottom: 1.5rem;
-  font-size: var(--fs-2xl);
-}
-
-.vis-journey.is-enhanced .vis-stop:not(.is-active) .vis-stop__title {
-  color: var(--night-muted);
-}
-
-.vis-journey.is-enhanced .vis-stop.is-active {
-  border-color: rgb(244 232 210 / .5);
-  background-color: rgb(244 232 210 / .05);
-  cursor: default;
-}
-
-.vis-journey__verse {
-  max-width: 30rem;
-  margin: clamp(3rem, 2rem + 4vw, 5.5rem) 0 0 auto;
-  padding: 0;
-}
-
-.vis-journey__verse .verse__text {
-  font-size: var(--fs-lg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vis-road__line--done,
-  .vis-road__thumb,
-  .vis-road__dot,
-  .vis-journey.is-enhanced .vis-stop {
-    transition: none;
+  .vis-first__verse {
+    grid-column: auto;
   }
 }
 
 @media (max-width: 768px) {
-  .vis-facts__grid {
+  .vis-first__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  /* Each moment becomes a row: a small arch beside its words. */
+  .vis-moment {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1.5rem;
+  }
+
+  .vis-moment__media {
+    margin-bottom: 0;
+  }
+
+  .vis-place__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -422,22 +286,18 @@
   .vis-map__frame {
     aspect-ratio: 4 / 3;
   }
-
-  .vis-journey__verse {
-    margin-left: 0;
-  }
 }
 
 @media (max-width: 600px) {
-  .vis-road {
-    height: var(--road-h);
+  .vis-moment {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
   }
+}
 
-  .vis-road__label {
-    display: none;
-  }
-
-  .vis-facts__row {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 480px) {
+  .vis-moment {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    column-gap: 1rem;
   }
 }

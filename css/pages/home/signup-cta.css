@@ -1,7 +1,8 @@
 /* ============================================================================
  * pages/home/signup-cta.css — special-event promo at the head of Eventos
  * (js/pages/home/signup-cta.js). One live event → a featured panel; two or
- * more → a heading and a grid. Hidden entirely when nothing is live.
+ * more → a heading and a grid (a swipeable row on phones, so a season of
+ * sign-ups never pushes the agenda a screen down). Hidden when nothing is live.
  * ========================================================================== */
 .home-signup {
   margin-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
@@ -109,6 +110,14 @@
 }
 
 /* ── Two or more events ──────────────────────────────────────────────────── */
+/* The note sits under the heading, like the agenda's own. */
+.home-signup__head {
+  display: grid;
+  justify-content: start;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+
 .home-signup__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
@@ -258,5 +267,30 @@
   .home-signup__media {
     min-height: 0;
     aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-signup__grid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(80vw, 18rem);
+    gap: 0.875rem;
+    margin-inline: calc(-1 * var(--gutter));
+    /* Room for the cards' shadow and focus ring inside the scroller. */
+    padding: 0.5rem var(--gutter) 1.5rem;
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .home-signup__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .seh-card {
+    scroll-snap-align: start;
   }
 }

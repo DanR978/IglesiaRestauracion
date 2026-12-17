@@ -1,13 +1,15 @@
-<!-- Homepage events: the next four upcoming (js/components/events.js fills the grid) -->
-<div class="events hm-events__list" data-events data-limit="4">
-  <div class="section-head events__head">
-    <h2 id="events-title-home" class="section-head__title">Próximos eventos</h2>
-    <a class="ird-btn ird-btn--ghost" href="/eventos/?view=month">Ver calendario</a>
+<!-- Homepage events: the next one as a large flyer, the following five as rows that
+     preview into it (js/components/events.js, data-events-style="spotlight") -->
+<div class="events hm-events__list" data-events data-events-style="spotlight" data-limit="6">
+  <div class="hm-events__head">
+    <h2 id="events-title-home" class="hm-events__title">Próximos eventos</h2>
+    <a class="ird-btn ird-btn--link hm-events__more" href="/eventos/">Ver todos</a>
   </div>
 
   <div class="events__grid" id="events-grid" role="list" aria-labelledby="events-title-home"></div>
 
   <div class="events__empty" hidden>
-    <p>No hay eventos programados por ahora. Te esperamos el domingo a las 2:00 PM, y aquí verás lo próximo en cuanto lo anunciemos.</p>
+    <p>Pronto anunciaremos lo que viene. Mientras tanto, te esperamos cada domingo a las 2:00 PM.</p>
+    <a class="ird-btn ird-btn--link hm-events__calendar" href="/eventos/?view=month">Ver el calendario</a>
   </div>
 </div>

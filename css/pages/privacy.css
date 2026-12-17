@@ -5,9 +5,75 @@
  * borders. Inline styles can only be beaten with !important, so this file is
  * the one sanctioned place for it: everything inside .prv-legal speaks the
  * site's type and ink instead.
+ * Around it: the notice reads in one measure on the left; «Sobre este aviso»
+ * (language, contact, a way back to its index) stays beside it (>768) or
+ * comes first (phones).
  * ========================================================================== */
 .prv-section {
-  padding-top: 0;
+  padding-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.prv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(13rem, 17rem);
+  grid-template-areas:
+    "legal aside"
+    "credit .";
+  justify-content: space-between;
+  column-gap: clamp(2.5rem, 0.25rem + 5.5vw, 6.5rem);
+  align-items: start;
+}
+
+.prv-legal {
+  grid-area: legal;
+}
+
+/* ── Sobre este aviso ────────────────────────────────────────────────────── */
+.prv-aside {
+  grid-area: aside;
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.prv-aside__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.prv-aside__text {
+  margin: 0.6rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.prv-aside__text a {
+  color: var(--color-link);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.prv-aside__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.prv-aside__link:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
 }
 
 .prv-legal {
@@ -111,9 +177,28 @@
 }
 
 .prv-credit {
+  grid-area: credit;
   max-width: var(--measure);
   margin-top: var(--space-section-tight);
   opacity: .7;
+}
+
+@media (max-width: 768px) {
+  .prv-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "aside"
+      "legal"
+      "credit";
+  }
+
+  /* Straight after the hero's horizon: no second rule above it. */
+  .prv-aside {
+    position: static;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 @media (max-width: 600px) {
