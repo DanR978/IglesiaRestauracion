@@ -372,10 +372,10 @@ function renderSuccess(name) {
       <div class="sw-thanks__icon" aria-hidden="true"><i class="fas fa-heart"></i></div>
       <h2 class="sw-thanks__title">¡Gracias${first ? ', ' + escapeHtml(first) : ''} por tu interés!</h2>
       <p class="sw-thanks__body">El pastor recibió tu solicitud y se pondrá en contacto contigo pronto.</p>
-      <blockquote class="sw-thanks__verse">
-        «Fíate de Jehová de todo tu corazón, Y no te apoyes en tu propia prudencia.»
-        <footer>— Proverbios 3:5</footer>
-      </blockquote>
+      <figure class="verse verse--inline sw-thanks__verse" data-verse-ref="Proverbios 3:5">
+        <blockquote class="verse__text"><p>Fíate de Jehová de todo tu corazón, Y no te apoyes en tu propia prudencia.</p></blockquote>
+        <figcaption class="verse__ref">Proverbios 3:5</figcaption>
+      </figure>
       <button type="button" class="sw-btn sw-btn--primary" id="swClose">Cerrar</button>
     </div>`;
   rootEl.querySelector('#swProgress').innerHTML = '';

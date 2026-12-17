@@ -567,21 +567,18 @@
   line-height: var(--lh-body);
 }
 
+/* Scripture as scripture: the verse component, no quotation marks. */
 .sw-thanks__verse {
   max-width: 30rem;
   margin: 0 auto 1.5rem;
-  color: var(--color-text);
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
 }
 
-.sw-thanks__verse footer {
+.sw-thanks__verse .verse__text p {
+  max-width: none;
+}
+
+.sw-thanks__verse .verse__ref {
   margin-top: 0.6rem;
-  color: var(--gold-ink);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
 }
 
 /* ── Phones: the popup becomes the whole screen ─────── */
