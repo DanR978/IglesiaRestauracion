@@ -1,0 +1,176 @@
+/* ============================================================================
+ * pages/legal.css — privacy, terms, cookies, accessibility (D-044)
+ * One readable column (~70 characters), numbered sections, definition lists
+ * for "what / why", tables for the cookie inventory.
+ * ========================================================================== */
+.legal {
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.legal__doc {
+  max-width: 44rem;
+  margin: 0 auto;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.legal__doc h2 {
+  margin: 2.75rem 0 0.75rem;
+  color: var(--color-text);
+  font-size: clamp(1.35rem, 1vw + 1rem, 1.6rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+  scroll-margin-top: 6rem;
+}
+
+.legal__doc p,
+.legal__doc ul,
+.legal__doc ol {
+  margin: 0 0 1rem;
+}
+
+.legal__doc ul,
+.legal__doc ol {
+  padding-left: 1.25rem;
+}
+
+.legal__doc li + li {
+  margin-top: 0.4rem;
+}
+
+.legal__doc a {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+/* Bold here is emphasis, not the site's gold accent. */
+.legal__doc strong {
+  color: inherit;
+}
+
+.legal__doc code {
+  padding: 0.05rem 0.35rem;
+  border-radius: var(--radius-xs);
+  background: rgba(127, 127, 127, 0.14);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.legal__updated {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.legal__lead {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+.legal__toc {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: var(--radius-lg);
+}
+
+.legal__doc .legal__toc-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.legal__toc ol {
+  margin: 0;
+  columns: 2 16rem;
+  column-gap: 2rem;
+}
+
+.legal__toc li + li {
+  margin-top: 0.2rem;
+}
+
+.legal__toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: var(--fw-regular);
+}
+
+.legal__card {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(127, 127, 127, 0.08);
+  list-style: none;
+}
+
+.legal__doc .legal__card {
+  padding-left: 1.25rem;
+}
+
+.legal__list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.legal__list > div {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.22);
+}
+
+.legal__list dt {
+  margin-bottom: 0.25rem;
+  font-weight: var(--fw-semibold);
+}
+
+.legal__list dd {
+  margin: 0;
+}
+
+.legal__table-wrap {
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+}
+
+.legal__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.legal__table th,
+.legal__table td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.22);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal__table th {
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 600px) {
+  .legal__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .legal__table tr {
+    display: grid;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.22);
+  }
+
+  .legal__table td {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+}

@@ -1,3 +1,11 @@
+/* ============================================================================
+ * /js/components/missionSlideShow.js — «Nuestra misión» on the homepage
+ * Fades the five steps of the mission in and out of #drawText, one at a
+ * time, starting when the section first scrolls into view. #drawText is
+ * aria-hidden: the whole sentence sits beside it for screen readers. With
+ * reduced motion it shows the whole mission once (.is-static), no loop.
+ * Usage: <script type="module" src="/js/components/missionSlideShow.js">
+ * ========================================================================== */
 (function () {
   const PHRASES = [
     "Cree en Jesús",
@@ -19,15 +27,15 @@
   const span = document.getElementById("drawText");
   if (!span) return;
 
+  const title = span.closest(".home-mission__title");
+
   // Respect reduced-motion: show the full mission statement once, no looping.
   // (The CSS motion guard can't stop this JS timer loop, so we opt out here.)
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    span.textContent = PHRASES.join(" · ");
-    span.classList.add("visible");
+    span.textContent = PHRASES.join(". ") + ".";
+    title?.classList.add("is-static");
     return;
   }
-
-  const h2 = span.closest(".mission-title");
 
   let FADE = 0;
   const HOLD = 2000
@@ -61,15 +69,15 @@
     cycle();
   }
 
-  if (!h2 || h2.classList.contains("visible")) {
+  // Start the first time the mission scrolls into view.
+  if (!title || !("IntersectionObserver" in window)) {
     start();
   } else {
-    const mo = new MutationObserver(() => {
-      if (h2.classList.contains("visible")) {
-        mo.disconnect(); start();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect(); start();
       }
-    });
-    mo.observe(h2, { attributes: true, attributeFilter: ["class"] });
-    setTimeout(start, 800);
+    }, { threshold: 0.4 });
+    io.observe(title);
   }
 })();

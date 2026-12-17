@@ -6,6 +6,11 @@
      The bright original lives on as --gold-bright for decorative, non-text use. */
   --color-secondary: #9a6a2c;
   --gold-bright: #c89858;
+  /* Gold TEXT that reverses: kickers, scripture references, <strong>.
+     --color-secondary stays the same in both themes for the gold buttons,
+     which leaves it 3.7:1 on the dark page. This one is 5.1:1 on the stone
+     band (--color-95) here and 8.6:1 on the dark page. */
+  --color-gold-text: #8a5f24;
   --color-accent: #be660e;
   --color-info: #2d4e57;
   --color-muted: #736960;
@@ -28,6 +33,23 @@
   --color-darkmode-font: #c2e6ff;
 
   --color-bg-light: #ffffff;
+
+  /* Night surfaces — the scrolled header bar, the mobile menu and the footer.
+     They are dark in BOTH themes (no dark-mode override below), so text on
+     them always uses these night inks, never --color-text (which reverses).
+     On --color-night: ink 14:1, muted 8.5:1, gold 7.9:1. */
+  --color-night: #14262b;
+  --color-night-raised: #1d353b;
+  --color-night-line: rgba(238, 243, 243, 0.16);
+  --color-night-ink: #eef3f3;
+  --color-night-muted: #a9c3c9;
+  --color-night-gold: #d9b072;
+
+  /* The hands of the youth logo («I Am Legacy», js/lib/youth-logo.js): the
+     logo's own charcoal here, light in dark mode so they don't vanish into
+     the page. Its gold rings and teal lettering stay as designed. */
+  --youth-logo-ink: #2b2b2b;
+
   --mobile-menu-bg: #ffffff;
   --color-add: #72BB72;
 
@@ -147,7 +169,10 @@
     --color-accent: #be660e;
     --color-info: #2d4e57;
     --color-muted: #aa9b8c;     /* warmer light brown that reads on dark */
+    --color-danger: #f87171;    /* error text: 5.6:1 on the dark surface */
+    --color-gold-text: #d9b072;
     --color-dark: #313537;
+    --youth-logo-ink: #f0f5f7;
     /* Foreground text auto-reverses to light here. */
     --color-text: #f0f5f7;
     /* Panels lift just off --color-bg-light (#121c1f) rather than going white:
@@ -264,7 +289,10 @@
   --color-accent: #be660e;
   --color-info: #2d4e57;
   --color-muted: #aa9b8c;
+  --color-danger: #f87171;
+  --color-gold-text: #d9b072;
   --color-dark: #313537;
+  --youth-logo-ink: #f0f5f7;
   --color-text: #f0f5f7;
   --color-surface: #1a262a;
   --color-white: #dfdedc;

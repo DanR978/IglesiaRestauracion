@@ -17,6 +17,7 @@ import {
   formatEventDate,
 } from '/js/lib/gallery.js';
 import { $ } from '/js/utils/dom.js';
+import { youthSeal, isYouthAlbum } from '/js/lib/youth-logo.js';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -151,9 +152,10 @@ function albumCard(a, { isRecent = false } = {}) {
   const typeLabel = a.event_type ? EVENT_TYPE_LABEL[a.event_type] : '';
   const dateLabel = a.event_date ? formatEventDate(a.event_date) : `Año ${a.year}`;
   const photoCount = a.photo_count ?? 0;
+  const youth = isYouthAlbum(a);
 
   return `
-    <a class="gal-album animate-fade-in" data-threshold="0.2" href="${detailUrl}">
+    <a class="gal-album${youth ? ' gal-album--youth' : ''} animate-fade-in" data-threshold="0.2" href="${detailUrl}">
       <div class="gal-album__cover">
         <img loading="lazy" decoding="async"
              src="${escapeHtml(cover)}"
@@ -164,6 +166,7 @@ function albumCard(a, { isRecent = false } = {}) {
         ${isRecent ? `<span class="gal-album__featured"><i class="fas fa-clock"></i> Más reciente</span>` : ''}
       </div>
       <div class="gal-album__body">
+        ${youth ? youthSeal('gal-album__seal') : ''}
         <h3 class="gal-album__title">${escapeHtml(a.title)}</h3>
         <p class="gal-album__meta">
           <span><i class="far fa-calendar-alt"></i> ${escapeHtml(dateLabel)}</span>

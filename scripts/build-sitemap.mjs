@@ -32,6 +32,13 @@ const PAGES = [
   { path: '/galeria/album/',         file: 'galeria/album/index.html',         priority: '0.6', freq: 'weekly'  },
   { path: '/linktree/',              file: 'linktree/index.html',              priority: '0.5', freq: 'monthly' },
   { path: '/poliza-de-privacidad/',  file: 'poliza-de-privacidad/index.html',  priority: '0.3', freq: 'yearly'  },
+  { path: '/terminos/',              file: 'terminos/index.html',              priority: '0.3', freq: 'yearly'  },
+  { path: '/cookies/',               file: 'cookies/index.html',               priority: '0.3', freq: 'yearly'  },
+  { path: '/accesibilidad/',         file: 'accesibilidad/index.html',         priority: '0.3', freq: 'yearly'  },
+  { path: '/oracion/',               file: 'oracion/index.html',               priority: '0.8', freq: 'monthly' },
+  { path: '/navidad/',               file: 'navidad/index.html',               priority: '0.7', freq: 'yearly'  },
+  { path: '/semana-santa/',          file: 'semana-santa/index.html',          priority: '0.7', freq: 'yearly'  },
+  { path: '/accion-de-gracias/',     file: 'accion-de-gracias/index.html',     priority: '0.6', freq: 'yearly'  },
 ];
 
 function lastmod(file) {

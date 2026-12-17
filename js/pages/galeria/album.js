@@ -16,6 +16,7 @@ import {
 } from '/js/lib/gallery.js';
 import { openLightbox } from '/js/components/lightbox.js';
 import { $ } from '/js/utils/dom.js';
+import { youthLogo, isYouthAlbum } from '/js/lib/youth-logo.js';
 
 const params = new URLSearchParams(location.search);
 const SLUG = params.get('slug') || '';
@@ -25,16 +26,29 @@ let currentAlbum  = null;
 let currentPhotos = [];
 
 function renderHero(album) {
-  $('galAlbumTitle').textContent = (album.title || 'ÁLBUM').toUpperCase();
-  $('galAlbumSubtitle').textContent =
-    (album.event_type ? `${(EVENT_TYPE_LABEL[album.event_type] || '').toUpperCase()} · ` : '')
-    + `${album.year}`;
+  $('galAlbumTitle').textContent = album.title || 'Álbum';
+  $('galAlbumSubtitle').textContent = album.event_date
+    ? formatEventDate(album.event_date)
+    : String(album.year || '');
   document.title = `${album.title} | Galería · Iglesia Restauración Divina`;
 
-  if (album.cover_url) {
-    const headerEl = document.getElementById('header');
-    if (headerEl) headerEl.setAttribute('data-hero', album.cover_url);
-  }
+  // The album cover becomes the hero photo. The page-hero starts with
+  // data-cover="pending" (photo hidden) so the default photo never flashes
+  // before the real cover; "ready" reveals whichever image ended up set.
+  const hero = $('galAlbumHero');
+  const img  = hero?.querySelector('.page-hero__img');
+  const reveal = () => hero?.setAttribute('data-cover', 'ready');
+  if (!img || !album.cover_url) { reveal(); return; }
+  const probe = new Image();
+  probe.onload = () => {
+    img.removeAttribute('srcset');
+    img.removeAttribute('sizes');
+    img.src = album.cover_url;
+    img.alt = `Portada del álbum ${album.title || ''}`.trim();
+    reveal();
+  };
+  probe.onerror = reveal;
+  probe.src = album.cover_url;
 }
 
 function renderDetail(album, photos) {
@@ -44,6 +58,7 @@ function renderDetail(album, photos) {
   const typeLabel = album.event_type ? EVENT_TYPE_LABEL[album.event_type] : '';
   root.innerHTML = `
     <div class="gal-detail-card glass-card animate-fade-in" data-threshold="0.3">
+      ${isYouthAlbum(album) ? youthLogo('gal-detail-card__logo') : ''}
       <div class="gal-detail-card__head">
         ${typeLabel ? `<span class="gal-detail-card__tag">${esc(typeLabel)}</span>` : ''}
         ${album.is_featured ? `<span class="gal-detail-card__featured"><i class="fas fa-star"></i> Destacado</span>` : ''}
@@ -93,7 +108,8 @@ function renderGrid(photos) {
 }
 
 function notFound(msg = 'Este álbum no está disponible.') {
-  $('galAlbumTitle').textContent = 'ÁLBUM NO DISPONIBLE';
+  $('galAlbumTitle').textContent = 'Álbum no disponible';
+  $('galAlbumHero')?.setAttribute('data-cover', 'ready');
   $('galAlbumSubtitle').textContent = '';
   $('galAlbumDetail').innerHTML = `
     <div class="gal-empty">

@@ -146,6 +146,14 @@
   }
 }
 
+/* A youth album wears the youth logo's seal in the corner (js/lib/youth-logo.js). */
+.hg-feature__seal {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: clamp(4.5rem, 3.5rem + 3vw, 6rem);
+}
+
 /* Kill the on-click halo on iOS/Android but keep keyboard focus visible */
 .hg-feature:focus { outline: none; }
 .hg-feature:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 4px; border-radius: var(--radius-lg, 1rem); }

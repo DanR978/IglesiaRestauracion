@@ -1,188 +1,111 @@
-/* Local custom props scoped to this page only */
-.lt {
-  --stagger-step: 340ms;
-  --fade-ease: cubic-bezier(.22, .61, .36, 1);
-}
-
-/* Page background + layout wrapper */
+/* ============================================================================
+ * pages/linktree.css — /linktree/, where the social profiles point (D-044)
+ * The church's photo under a dark veil; the mark, the name and the Sunday
+ * time; the website first, in the homepage hero's gold, then the profiles,
+ * outlined. They arrive one after another; with reduced motion they are
+ * simply there. The veil keeps the page dark in both themes, so the ink is
+ * the fixed night ink.
+ * ========================================================================== */
 .lt {
   position: relative;
+  display: grid;
+  place-items: center;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 30px 15px;
-  background: url("https://raw.githubusercontent.com/DanR978/IglesiaRestauracion/refs/heads/main/resources/media/images/linktree.png") no-repeat center center fixed;
-  background-size: cover;
+  min-height: 100svh;
+  padding: clamp(2rem, 6vh, 4rem) clamp(1rem, 5vw, 1.5rem);
+  background: url("/resources/media/img/alabanza-1280.webp") center / cover no-repeat;
+  color: var(--color-night-ink);
 }
 
-/* Dark overlay for readability */
 .lt::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 0;
+  background: rgba(6, 14, 17, 0.64);
 }
 
-/* Container */
-.lt .linktree-container {
-  max-width: 420px;
-  width: 100%;
-  text-align: center;
+.lt__inner {
   position: relative;
-  z-index: 1;
-  /* above overlay */
-}
-
-/* Optional logo (kept here if you add it later) */
-.lt .logo {
-  width: 100px;
-  border-radius: 50%;
-  margin-bottom: 15px;
-  border: 3px solid var(--color-white);
-}
-
-/* Titles */
-.lt .lt-title {
-  margin: 2rem 0 0.5rem;
-  font-size: var(--fs-2xl);
-  font-family: var(--font-Signika);
-  color: var(--color-white);
-}
-
-.lt .lt-connect {
-  font-size: var(--fs-2xl);
-  font-family: var(--font-Signika);
-  color: var(--color-white);
-  margin: 0;
-}
-
-/* Links layout */
-.lt .links {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  justify-content: center;
-  height: 80vh;
-  max-height: 100%;
-}
-
-/* Buttons */
-.lt .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  text-decoration: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-weight: bold;
-  transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s;
   width: 100%;
-  max-width: 350px;
-  /* fixed; replaced invalid minmax() usage */
-  margin: 0 auto;
-  /* center within column */
-  font-family: var(--font-Signika);
+  max-width: 22rem;
+  text-align: center;
 }
 
-/* Icon size */
-.lt .btn i {
-  font-size: 1.2rem;
+.lt__mark {
+  display: block;
+  width: 6.5rem;
+  aspect-ratio: 2142 / 858;
+  margin: 0 auto 1.25rem;
+  background-color: var(--color-night-gold);
+  -webkit-mask: url("/resources/brand/ird-mark.svg") center / contain no-repeat;
+  mask: url("/resources/brand/ird-mark.svg") center / contain no-repeat;
 }
 
-/* Mobile title sizing */
-@media (max-width: 480px) {
-  .lt .lt-connect {
-    font-size: var(--fs-3xl);
+.lt__title {
+  margin: 0;
+  color: var(--color-night-ink);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lt__lead {
+  margin: 0.6rem 0 2rem;
+  color: var(--color-night-ink);
+}
+
+.lt__link {
+  width: 100%;
+}
+
+.lt__link i {
+  font-size: 1.1em;
+}
+
+/* The site's small gold label, over the profiles. */
+.lt__kicker {
+  margin: 2.25rem 0 1rem;
+  color: var(--color-night-gold);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.lt__links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One after another: the heading, the website, then each profile. */
+.lt__inner > :not(.lt__links),
+.lt__links > li {
+  animation: lt-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lt__inner > :nth-child(2) { animation-delay: 60ms; }
+.lt__inner > :nth-child(3) { animation-delay: 120ms; }
+.lt__inner > :nth-child(4) { animation-delay: 220ms; }
+.lt__inner > :nth-child(5) { animation-delay: 320ms; }
+.lt__links > li:nth-child(1) { animation-delay: 380ms; }
+.lt__links > li:nth-child(2) { animation-delay: 440ms; }
+.lt__links > li:nth-child(3) { animation-delay: 500ms; }
+.lt__links > li:nth-child(4) { animation-delay: 560ms; }
+
+@keyframes lt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
-/* Platform hover styles */
-.lt .btn[aria-label="Facebook"]:hover {
-  background: #1877F2;
-  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="TikTok"]:hover {
-  background: linear-gradient(to right, #69C9D0, #EE1D52);
-  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="YouTube"]:hover {
-  background: #FF0000;
-  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="Instagram"]:hover {
-  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
-  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-.lt .btn[aria-label="Website"]:hover {
-  background: linear-gradient(to right, #2a6e4d, #34a853);
-  box-shadow: 0 4px 10px rgba(15, 157, 88, 0.4);
-  transform: translateY(3px);
-  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
-}
-
-/* Animations */
-.lt .fade-in {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: fadeInUp .55s var(--fade-ease) forwards;
-}
-
-/* Cascading order */
-.lt .links>.btn:nth-of-type(1) {
-  animation-delay: calc(var(--stagger-step) * 1);
-}
-
-.lt .links>.btn:nth-of-type(2) {
-  animation-delay: calc(var(--stagger-step) * 2);
-}
-
-.lt .links>.btn:nth-of-type(3) {
-  animation-delay: calc(var(--stagger-step) * 3);
-}
-
-.lt .links>.btn:nth-of-type(4) {
-  animation-delay: calc(var(--stagger-step) * 4);
-}
-
-.lt .links>.btn:nth-of-type(5) {
-  animation-delay: calc(var(--stagger-step) * 5);
-}
-
-/* CONNECTATE comes after buttons */
-.lt .lt-connect.fade-in {
-  animation-delay: calc(var(--stagger-step) * 6);
-}
-
-/* Keyframes (global by spec, but harmless) */
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .lt .fade-in {
+  .lt__inner > :not(.lt__links),
+  .lt__links > li {
     animation: none;
-    opacity: 1;
-    transform: none;
   }
 }

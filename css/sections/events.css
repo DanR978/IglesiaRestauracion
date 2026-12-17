@@ -24,25 +24,26 @@
   margin: var(--mg-md);
 }
 
-/* Header */
+/* Header: the title on the left; on the homepage, the way to every event on
+   the right. */
 .event__header {
-  text-align: center;
-  margin: 2.2rem 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto 1.75rem;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem) 0;
 }
 
 .event__header h2 {
+  margin: 0;
   color: var(--color-text);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-extrabold);
-  margin-bottom: 1rem;
-}
-
-.event__header__actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 /* =========================================================
@@ -66,60 +67,7 @@
   margin: 0 auto;
 }
 
-/* ===== HOME (4-events) RESPONSIVE RULES =====
-   Goal:
-   - <= 450px: ALWAYS try to fit 2 cards per row (2-up)
-   - <= 350px: switch to 1 per row (vertical)
-   - Text shrinks proportionally using your clamp variables
-*/
-@media (max-width: 480px) {
-  /* Tighten spacing so 2-up is realistic */
-  .events[aria-labelledby="events-title-home"] {
-    --card-max: var(--card-max-sm);
-  }
-
-  /* Force the grid to behave like 2-up by capping overall width to 2 cards */
-  .events[aria-labelledby="events-title-home"] .events__grid {
-    max-width: calc((2 * var(--card-max)) + (1 * var(--ev-gap)));
-    margin-bottom: var(--mg-lg);
-  }
-
-  /* Shrink typography + padding to keep aspect ratio clean */
-  .events[aria-labelledby="events-title-home"] .event__body {
-    padding: var(--size-xs);
-    gap: var(--mg-xxs);
-  }
-
-  .events[aria-labelledby="events-title-home"] .event__title {
-    font-size: var(--size-sm);
-    line-height: 1.1;
-    margin-bottom: 0.25rem;
-  }
-
-  .events[aria-labelledby="events-title-home"] .event__row {
-    font-size: var(--fs-xs);
-    line-height: 2.3;
-    gap: 0.35rem;
-  }
-
-  .events[aria-labelledby="events-title-home"] .event__row svg {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
-  }
-}
-
-/* <= 350px: go vertical (1-up) */
-@media (max-width: 350px) {
-  .events[aria-labelledby="events-title-home"] {
-    --ev-gap: var(--mg-xs);
-    --card-max: var(--card-max-xs);
-  }
-
-  .events[aria-labelledby="events-title-home"] .events__grid {
-    max-width: var(--card-max);
-  }
-}
+/* The homepage shows the events as a carousel: components/event-carousel.css. */
 
 /* =========================================================
    CARD

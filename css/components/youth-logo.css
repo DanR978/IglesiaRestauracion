@@ -1,0 +1,25 @@
+/* =============================================================================
+   COMPONENT — Youth logo («I Am Legacy»)
+   Markup from js/lib/youth-logo.js: an <svg class="youth-logo"> drawing
+   resources/brand/youth-i-am-legacy.svg with <use>. Its hands take
+   --youth-logo-ink (css/tokens/colors.css), which reverses with the theme.
+   The page that places it sets its width.
+   ============================================================================= */
+
+.youth-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The logo on a white disc, for over a photo. The disc stays white in both
+   themes, so the hands keep the logo's own charcoal instead of reversing. */
+.youth-seal {
+  --youth-logo-ink: #2b2b2b;
+  display: block;
+  width: 4.5rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--panel-shadow);
+}

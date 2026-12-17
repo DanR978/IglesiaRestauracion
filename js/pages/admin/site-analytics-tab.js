@@ -1,7 +1,7 @@
 // js/pages/admin/site-analytics-tab.js
 // ─────────────────────────────────────────────────────────────────────────────
 // "Analíticas" — website traffic from the first-party tracker
-// (js/lib/analytics.js → track Edge Function → analytics_summary RPC).
+// (js/lib/metrics.js → track Edge Function → analytics_summary RPC).
 //
 // One RPC per range change; everything below the controls is rendered from
 // that one payload. Breakdown cards with sub-views (Entrada/Salida, …) swap
@@ -27,7 +27,7 @@ const TITLE_SUFFIX = /\s*[·|–-]\s*Iglesia Restauraci[oó]n Divina.*$/i;
 const DAYS_S   = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const MONTHS_S = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
-// Event names sent by js/lib/analytics.js (clicks) and js/lib/track.js callers.
+// Event names sent by js/lib/metrics.js (clicks) and js/lib/track.js callers.
 const EVENT_LABELS = {
   newsletter_signup:     'Suscripción al boletín',
   contact_form:          'Formulario de contacto',

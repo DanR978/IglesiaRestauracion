@@ -14,6 +14,7 @@ import { escapeHtml } from '/js/utils/escape.js';
 import { submitInterest } from '/js/lib/discipleship.js';
 import { trackEvent } from '/js/lib/track.js';
 import { el } from '/js/utils/dom.js';
+import { checkDraw } from '/js/components/check-draw.js';
 
 let rootEl = null;
 let onSubmittedCb = null;
@@ -106,8 +107,13 @@ function renderForm() {
 
   body.appendChild(grid);
 
-  body.appendChild(el('p', { class: 'sw-legal' },
-    'Tu información solo la verá el pastor y el liderazgo de la iglesia.'));
+  body.appendChild(el('p', { class: 'sw-legal' }, [
+    'Tu información solo la verá el pastor y el liderazgo de la iglesia. ',
+    el('a', { href: '/poliza-de-privacidad/', target: '_blank', rel: 'noopener' }, [
+      'Política de privacidad',
+      el('span', { class: 'sr-only' }, ' (se abre en una pestaña nueva)'),
+    ]),
+  ]));
 
   body.appendChild(nav({
     next: 'Enviar', nextId: 'ipSubmit',
@@ -154,7 +160,7 @@ function renderSuccess(name) {
   const body  = rootEl.querySelector('#ipBody');
   body.innerHTML = `
     <div class="sw-thanks" role="status" aria-live="polite">
-      <div class="sw-thanks__icon" aria-hidden="true"><i class="fas fa-heart"></i></div>
+      <div class="sw-thanks__icon sw-thanks__icon--check" aria-hidden="true">${checkDraw()}</div>
       <h2 class="sw-thanks__title">¡Gracias${first ? ', ' + escapeHtml(first) : ''}!</h2>
       <p class="sw-thanks__body">El pastor recibió tu interés y se pondrá en contacto contigo pronto.</p>
       <blockquote class="sw-thanks__verse">
