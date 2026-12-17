@@ -88,6 +88,9 @@ export default defineConfig(({ mode }) => ({
         mode: 'hash',
         directives: cspDirectives(loadEnv(mode, WEB_DIR, 'PUBLIC_').PUBLIC_SUPABASE_URL),
       },
+      // The admin registers its own worker, scoped to the admin (S37b): the
+      // default would put every public page under it too.
+      serviceWorker: { register: false },
       // Inline each page's small per-component stylesheets: every one is a
       // render-blocking request, and a page with several primitives spent a
       // whole extra round trip on them before first paint (G-041). Kit's

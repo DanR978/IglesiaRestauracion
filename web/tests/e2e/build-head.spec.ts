@@ -22,6 +22,7 @@ const ADMIN_ROUTES = [
   '/admin/acceso/sin-acceso/',
   '/admin/acceso/verificar/',
   '/admin/cuenta/',
+  '/admin/mas/',
 ];
 const ROBOTS = '<meta name="robots" content="noindex, nofollow" />';
 const CSP_META = /<meta http-equiv="content-security-policy" content="([^"]*)">/g;

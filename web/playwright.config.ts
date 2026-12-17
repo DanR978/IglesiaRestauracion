@@ -63,7 +63,9 @@ export default defineConfig({
     // Merged over process.env: the anon key still comes from web/.env or CI.
     env: { PUBLIC_SUPABASE_URL: SUPABASE_URL },
   },
-  use: { baseURL: ORIGIN, trace: 'retain-on-failure' },
+  // The admin's worker (S37b) answers requests before page.route() sees
+  // them; the mocks must see every request.
+  use: { baseURL: ORIGIN, trace: 'retain-on-failure', serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: CHROMIUM_ONLY },

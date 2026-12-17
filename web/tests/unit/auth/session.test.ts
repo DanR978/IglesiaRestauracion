@@ -159,6 +159,7 @@ describe('auth/session', () => {
       expect(ROUTES).toEqual({
         home: '/app/admin/',
         account: '/app/admin/cuenta/',
+        more: '/app/admin/mas/',
         login: '/app/admin/acceso/',
         verify: '/app/admin/acceso/verificar/',
         oauth: '/app/admin/acceso/oauth/',

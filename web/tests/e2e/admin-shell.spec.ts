@@ -2,7 +2,8 @@
 // What jsdom cannot show: the prerendered shell is a real file that boots
 // (D-036) and carries noindex; a signed-out visit is turned to the sign-in
 // page; and, with a mocked signed-in session, the rendered shell — landmarks,
-// nav, the drawer at 360px with the Back gesture, logout, the expired screen,
+// nav, the phone app at 360px (S37b: tab bar, Más, the account menu, the
+// compact title), logout, the expired screen,
 // the sticky topbar's scroll padding, no sideways scroll, axe in both themes.
 //
 // No backend is contacted: the e2e build's Supabase is the preview itself,
@@ -168,8 +169,7 @@ async function openShell(page: Page, theme?: 'light' | 'dark'): Promise<void> {
 }
 
 const navigation = (page: Page) => page.getByRole('navigation', { name: 'Navegación del panel' });
-const burger = (page: Page) => page.getByRole('button', { name: 'Abrir menú' });
-const drawer = (page: Page) => page.getByRole('dialog', { name: 'Menú del panel' });
+const tabBar = (page: Page) => page.getByRole('navigation', { name: 'Secciones del panel' });
 
 async function seriousViolations(page: Page): Promise<string[]> {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -239,7 +239,8 @@ test.describe('signed in — desktop', () => {
 
     await expect(page).toHaveTitle('Inicio · Panel · Iglesia Restauración Divina');
     await expect(page.getByRole('banner')).toContainText('Iglesia Restauración Divina');
-    await expect(burger(page)).toBeHidden();
+    await expect(tabBar(page)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Tu cuenta' })).toBeHidden();
     const nav = navigation(page);
     await expect(nav.getByRole('link', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
     await expect(nav.getByRole('link', { name: 'Mi cuenta' })).toHaveAttribute(
@@ -364,114 +365,170 @@ test.describe('signed in — desktop', () => {
   }
 });
 
-test.describe('signed in — 360px, the drawer', () => {
+test.describe('signed in — 360px, the phone app', () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test('the topbar shows the burger and the page title; nothing scrolls sideways', async ({
+  test('a bottom tab bar and the avatar; the title waits for the large one to scroll away', async ({
     page,
     baseURL,
   }) => {
     await fakeBackend(page, baseURL);
     await openShell(page);
 
-    await expect(burger(page)).toBeVisible();
-    await expect(burger(page)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('.adm-topbar__title')).toHaveText('Inicio');
-    await expect(page.locator('.adm-topbar__brand')).toBeHidden();
-    // Closed, the drawer is out of reach: inert, and entirely off-screen.
-    const sidebar = page.locator('.adm-sidebar');
-    expect(await sidebar.evaluate((el) => (el as HTMLElement).inert)).toBe(true);
-    const box = await sidebar.boundingBox();
-    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(0);
-    const bar = await page.getByRole('banner').boundingBox();
-    expect(bar?.height).toBeCloseTo(56, 0);
-    expect(await scrollsSideways(page)).toBe(false);
-  });
-
-  test('opens as a dialog that holds focus; Escape closes it and focus returns', async ({
-    page,
-    baseURL,
-  }) => {
-    await fakeBackend(page, baseURL);
-    await openShell(page);
-
-    await burger(page).click();
-    const panel = drawer(page);
-    await expect(panel).toBeVisible();
-    await expect(burger(page)).toHaveAttribute('aria-expanded', 'true');
-    await expect(panel).toBeFocused();
-    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
-
-    // Tab never leaves it.
-    for (let i = 0; i < 8; i++) {
-      await page.keyboard.press('Tab');
-      expect(
-        await panel.evaluate((el) => el.contains(document.activeElement)),
-        `Tab ${i + 1} stays in the drawer`,
-      ).toBe(true);
+    await expect(navigation(page)).toHaveCount(0);
+    const bar = tabBar(page);
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole('link')).toHaveText(['Inicio', 'Más']);
+    await expect(bar.getByRole('link', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
+    // Fixed to the bottom edge, every tab a full-height target.
+    const box = await bar.boundingBox();
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeCloseTo(740, 0);
+    for (const tab of await bar.getByRole('link').all()) {
+      expect((await tab.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
     }
 
-    await page.keyboard.press('Escape');
-    await expect(drawer(page)).toHaveCount(0);
-    await expect(burger(page)).toBeFocused();
-    await expect(burger(page)).toHaveAttribute('aria-expanded', 'false');
-    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+    const account = page.getByRole('button', { name: 'Tu cuenta' });
+    await expect(account).toBeVisible();
+    expect((await account.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(44);
+    await expect(page.locator('.adm-topbar__brand')).toBeHidden();
+    const banner = await page.getByRole('banner').boundingBox();
+    expect(banner?.height).toBeCloseTo(56, 0);
+
+    // At the top, the page's own large title says it; the bar stays quiet.
+    const title = page.locator('.adm-topbar__title');
+    await expect(title).toHaveText('Inicio');
+    await expect(title).not.toHaveClass(/is-shown/);
+    await page.evaluate(() => {
+      const spacer = document.createElement('div');
+      spacer.style.blockSize = '2000px';
+      document.querySelector('.adm-main__column')?.append(spacer);
+      window.scrollTo(0, 600);
+    });
+    await expect(title).toHaveClass(/is-shown/);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(title).not.toHaveClass(/is-shown/);
+
     expect(await scrollsSideways(page)).toBe(false);
   });
 
-  test('Back closes it without leaving the page', async ({ page, baseURL }) => {
+  test('Más lists the rest — the legacy places open the panel — and the account', async ({
+    page,
+    baseURL,
+  }) => {
     await fakeBackend(page, baseURL);
     await openShell(page);
-    const here = page.url();
 
-    await burger(page).click();
-    await expect(drawer(page)).toBeVisible();
-    await page.goBack();
+    await tabBar(page).getByRole('link', { name: 'Más' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Más' })).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/admin/mas/');
+    await expect(tabBar(page).getByRole('link', { name: 'Más' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
 
-    await expect(drawer(page)).toHaveCount(0);
-    expect(page.url()).toBe(here);
-    await expect(page.getByRole('heading', { level: 1, name: 'Inicio' })).toBeVisible();
+    const legacy = page.getByRole('region', { name: 'En el panel actual' });
+    await expect(legacy.getByRole('link', { name: 'Tesorería' })).toHaveAttribute(
+      'href',
+      '/admin/',
+    );
+    await expect(legacy.getByRole('link', { name: 'Tesorería' })).toHaveAttribute(
+      'rel',
+      'external',
+    );
+
+    // The last row clears the tab bar once scrolled to.
+    const last = page.getByRole('button', { name: 'Cerrar sesión' });
+    await last.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const row = await last.boundingBox();
+    const bar = await tabBar(page).boundingBox();
+    expect((row?.y ?? 0) + (row?.height ?? 0)).toBeLessThanOrEqual(bar?.y ?? 0);
+
+    await page.getByRole('link', { name: 'Mi cuenta' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Mi cuenta' })).toBeVisible();
+    expect(await scrollsSideways(page)).toBe(false);
   });
 
-  test('the scrim and "Cerrar menú" close it', async ({ page, baseURL }) => {
+  test('a row given focus behind either bar comes out from under it (WCAG 2.4.11)', async ({
+    page,
+    baseURL,
+  }) => {
     await fakeBackend(page, baseURL);
     await openShell(page);
+    await tabBar(page).getByRole('link', { name: 'Más' }).click();
+    const row = page.getByRole('region', { name: 'En el panel actual' }).getByRole('link', {
+      name: 'Tesorería',
+    });
+    await expect(row).toBeVisible();
+    const bar = await tabBar(page).boundingBox();
+    const banner = await page.getByRole('banner').boundingBox();
+    const top = async () => (await row.boundingBox())?.y ?? 0;
+    const bottom = async () => {
+      const box = await row.boundingBox();
+      return (box?.y ?? 0) + (box?.height ?? 0);
+    };
 
-    await burger(page).click();
-    await expect(drawer(page)).toBeVisible();
-    // The scrim, beside the 82vw panel.
-    await page.mouse.click(345, 400);
-    await expect(drawer(page)).toHaveCount(0);
+    // Each time the row is on screen but behind a bar: nothing to scroll for
+    // a browser that only knows the viewport's edges. (The spacers let the
+    // row sit that low, and that high, on any screen.)
+    await row.evaluate((el) => {
+      const column = document.querySelector('.adm-main__column');
+      for (const end of ['prepend', 'append'] as const) {
+        const spacer = document.createElement('div');
+        spacer.style.blockSize = '1000px';
+        column?.[end](spacer);
+      }
+      window.scrollBy(0, el.getBoundingClientRect().bottom - (window.innerHeight - 2));
+    });
+    expect(await bottom()).toBeGreaterThan(bar?.y ?? 0);
+    await row.focus();
+    await expect(row).toBeFocused();
+    // Within a pixel: scroll offsets are whole pixels, layout is not.
+    await expect.poll(bottom).toBeLessThanOrEqual((bar?.y ?? 0) + 1);
 
-    await burger(page).click();
-    await drawer(page).getByRole('button', { name: 'Cerrar menú' }).click();
-    await expect(drawer(page)).toHaveCount(0);
-    await expect(burger(page)).toBeFocused();
+    await row.evaluate((el) => {
+      el.blur();
+      window.scrollBy(0, el.getBoundingClientRect().top - 2);
+    });
+    expect(await top()).toBeLessThan((banner?.y ?? 0) + (banner?.height ?? 0));
+    await row.focus();
+    await expect.poll(top).toBeGreaterThanOrEqual((banner?.y ?? 0) + (banner?.height ?? 0) - 1);
   });
 
-  test('picking a page closes it, and Back does not bring it back', async ({ page, baseURL }) => {
+  test('the avatar opens the account menu; Mi cuenta goes to the account page', async ({
+    page,
+    baseURL,
+  }) => {
     await fakeBackend(page, baseURL);
     await openShell(page);
 
-    await burger(page).click();
-    await drawer(page).getByRole('link', { name: 'Inicio' }).click();
-    await expect(drawer(page)).toHaveCount(0);
+    await page.getByRole('button', { name: 'Tu cuenta' }).click();
+    const menu = page.getByRole('menu');
+    await expect(menu).toBeVisible();
+    // A bottom sheet at this width: its own Cancelar closes it.
+    await expect(menu.getByRole('menuitem')).toHaveText([
+      'Mi cuenta',
+      'Abrir panel actual',
+      'Cerrar sesión',
+      'Cancelar',
+    ]);
 
-    await page.goBack();
-    await expect(page.getByRole('heading', { level: 1, name: 'Inicio' })).toBeVisible();
-    await expect(drawer(page)).toHaveCount(0);
+    await menu.getByRole('menuitem', { name: 'Mi cuenta' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Mi cuenta' })).toBeVisible();
+    // Mi cuenta has no tab: no tab is marked open.
+    await expect(tabBar(page).locator('[aria-current="page"]')).toHaveCount(0);
   });
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`axe with the drawer open: no serious or critical violations (${theme})`, async ({
+    test(`axe on Más with the tab bar: no serious or critical violations (${theme})`, async ({
       page,
       baseURL,
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await fakeBackend(page, baseURL);
       await openShell(page, theme);
-      await burger(page).click();
-      await expect(drawer(page)).toBeVisible();
+      await tabBar(page).getByRole('link', { name: 'Más' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Más' })).toBeVisible();
 
       expect(await seriousViolations(page)).toEqual([]);
     });

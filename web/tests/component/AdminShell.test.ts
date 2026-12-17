@@ -1,18 +1,18 @@
 // S37 — <AdminShell> under jsdom, at base '' (the $app/paths stub): the
 // landmarks and the skip link, the grouped nav with aria-current, the one
-// legacy link, the account footer, the drawer at ≤900px (a shallow history
-// entry: aria-expanded, focus moved in / trapped / returned, Escape, scrim,
-// "Cerrar menú", Back, a nav pick), the expired screen, the error state with
-// Retry, and leaving when the session turns away mid-page. Logout is in
+// legacy link, the account footer, the phone layout at ≤900px (S37b: the
+// tab bar and Más, the avatar's account menu, the compact title), the
+// expired screen, the error state with Retry, and leaving when the session
+// turns away mid-page. Logout is in
 // AdminShell.logout.test.ts (its flag is module state). The S38 stores are
 // stand-ins (fixtures/shell-stores); $app/state and $app/navigation are the
 // tests/stubs; leaveTo (a full page load) is a spy.
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pushState } from '$app/navigation';
 import { SURFACES } from '#lib/auth/surfaces.js';
 import { actionSheet, showActionSheet } from '#lib/components/action-sheet.svelte.js';
+import { setTitleCollapsed } from '#lib/components/admin/shell/page-title.svelte.js';
 import { leaveTo } from '#lib/components/admin/shell/shell.js';
 import { focusTrapDepth } from '#lib/focus-trap.js';
 import { bodyScrollLockDepth } from '#lib/scroll-lock.js';
@@ -35,7 +35,7 @@ const { shell, retry, resetShell } = await stores;
 const NAV = SURFACES.filter((s) => s.ported);
 const LEGACY = SURFACES.filter((s) => !s.ported);
 
-/** The viewport the drawer media query sees: ≤900px or wider. */
+/** The viewport the compact media query sees: ≤900px or wider. */
 function viewport(compact: boolean): void {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: query === '(max-width: 900px)' ? compact : false,
@@ -49,20 +49,6 @@ function viewport(compact: boolean): void {
   }));
 }
 
-/** Back, as the browser plays it: the drawer's shallow entry gives way to the one before. */
-function goBack(): void {
-  page.state = {};
-}
-
-/** Press a key on whatever has focus, so it propagates like a real one. */
-function press(key: string, init: KeyboardEventInit = {}): Promise<boolean> {
-  return fireEvent.keyDown(document.activeElement ?? document.body, { key, ...init });
-}
-
-const isInert = (el: Element | null) => (el as HTMLElement & { inert?: boolean }).inert === true;
-
-const burger = () => screen.getByRole('button', { name: 'Abrir menú' });
-const drawer = () => screen.getByRole('dialog', { name: 'Menú del panel' });
 const navLink = (name: string | RegExp) =>
   within(screen.getByRole('navigation', { name: 'Navegación del panel' })).getByRole('link', {
     name,
@@ -73,8 +59,6 @@ beforeEach(() => {
   resetPage('/admin/');
   viewport(false);
   vi.mocked(leaveTo).mockClear();
-  vi.mocked(pushState).mockClear();
-  vi.spyOn(history, 'back').mockImplementation(goBack);
   document.body.style.overflow = '';
 });
 
@@ -183,164 +167,113 @@ describe('AdminShell — the account footer', () => {
   });
 });
 
-describe('AdminShell — the drawer (≤900px)', () => {
+describe('AdminShell — the phone layout (≤900px)', () => {
   beforeEach(() => viewport(true));
 
-  it('the burger opens it with a history entry, as a modal dialog that holds focus', async () => {
+  const tabBar = () => screen.getByRole('navigation', { name: 'Secciones del panel' });
+  const tabs = () =>
+    within(tabBar())
+      .getAllByRole('link')
+      .map((a) => a.textContent?.trim());
+  const tab = (name: string) => within(tabBar()).getByRole('link', { name });
+
+  it('a bottom tab bar replaces the sidebar, the open tab marked aria-current="page"', () => {
     render(AdminShellHarness);
-    const menu = burger();
-    expect(menu).toHaveAttribute('aria-expanded', 'false');
+
+    expect(screen.queryByRole('navigation', { name: 'Navegación del panel' })).toBeNull();
+    // Mi cuenta is behind the avatar, never a tab; the legacy places need Más.
+    expect(tabs()).toEqual(['Inicio', 'Más']);
+    expect(tab('Inicio')).toHaveAttribute('href', '/admin/');
+    expect(tab('Inicio')).toHaveAttribute('aria-current', 'page');
+    expect(tab('Más')).toHaveAttribute('href', '/admin/mas/');
+    expect(tab('Más')).not.toHaveAttribute('aria-current');
+    // Switching tabs never waits on a download.
+    expect(tabBar()).toHaveAttribute('data-sveltekit-preload-code', 'eager');
+    // No drawer, no burger, nothing trapped or locked.
+    expect(screen.queryByRole('button', { name: 'Abrir menú' })).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
-    // Closed, its links are out of the tab order and the accessibility tree.
-    // (The `inert` property: jsdom does not reflect it to the attribute.)
-    const sidebar = document.getElementById(menu.getAttribute('aria-controls') ?? '');
-    expect(isInert(sidebar)).toBe(true);
-
-    await fireEvent.click(menu);
-
-    expect(pushState).toHaveBeenCalledExactlyOnceWith('', { drawer: true });
-    const panel = drawer();
-    expect(panel).toBe(sidebar);
-    expect(isInert(panel)).toBe(false);
-    expect(panel).toHaveAttribute('aria-modal', 'true');
-    expect(menu).toHaveAttribute('aria-expanded', 'true');
-    expect(menu).toHaveAttribute('aria-controls', panel.id);
-    expect(document.activeElement).toBe(panel);
-    expect(bodyScrollLockDepth()).toBe(1);
-    expect(focusTrapDepth()).toBe(1);
-    // A pick replaces the drawer's history entry, so Back will not reopen it.
-    expect(panel).toHaveAttribute('data-sveltekit-replacestate');
-  });
-
-  it('a second tap while the entry is on its way pushes nothing more', async () => {
-    let finish = () => {};
-    vi.mocked(pushState).mockImplementationOnce(
-      (_url, state) =>
-        new Promise<void>((done) => {
-          finish = () => {
-            page.state = state;
-            done();
-          };
-        }),
-    );
-    render(AdminShellHarness);
-
-    await fireEvent.click(burger());
-    await fireEvent.click(burger());
-    finish();
-    await waitFor(() => expect(drawer()).toBeInTheDocument());
-    expect(pushState).toHaveBeenCalledTimes(1);
-  });
-
-  it('Escape closes it through history and gives focus back to the burger', async () => {
-    render(AdminShellHarness);
-    await fireEvent.click(burger());
-
-    await press('Escape');
-
-    expect(history.back).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(document.activeElement).toBe(burger());
-    expect(burger()).toHaveAttribute('aria-expanded', 'false');
     expect(bodyScrollLockDepth()).toBe(0);
     expect(focusTrapDepth()).toBe(0);
   });
 
-  it('a click on the scrim closes it', async () => {
+  it('has no Más when every place fits and none is left in the legacy panel', () => {
+    shell.legacy = [];
     render(AdminShellHarness);
-    await fireEvent.click(burger());
 
-    await fireEvent.click(document.body.querySelector('.adm-drawer-scrim') as HTMLElement);
-
-    expect(history.back).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(document.activeElement).toBe(burger());
+    expect(tabs()).toEqual(['Inicio']);
   });
 
-  it('"Cerrar menú" closes it', async () => {
+  it('Más is the open tab on the Más page', () => {
+    resetPage('/admin/mas/');
     render(AdminShellHarness);
-    await fireEvent.click(burger());
 
-    await fireEvent.click(within(drawer()).getByRole('button', { name: 'Cerrar menú' }));
-
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(document.activeElement).toBe(burger());
+    expect(tab('Más')).toHaveAttribute('aria-current', 'page');
+    expect(tab('Inicio')).not.toHaveAttribute('aria-current');
   });
 
-  it('Back closes it (the shallow entry is gone)', async () => {
+  it('the avatar opens the account menu: Mi cuenta, the legacy panel, Cerrar sesión', async () => {
     render(AdminShellHarness);
-    await fireEvent.click(burger());
+    const button = screen.getByRole('button', { name: 'Tu cuenta' });
+    expect(button).toHaveAttribute('aria-haspopup', 'menu');
 
-    goBack();
+    await fireEvent.click(button);
+
+    const sheet = actionSheet.current;
+    expect(sheet?.trigger).toBe(button);
+    expect(sheet?.title).toBe('Ana Pérez');
+    expect(sheet?.subtitle).toBe('Administrador');
+    expect(sheet?.actions.map((a) => a.label)).toEqual([
+      'Mi cuenta',
+      'Abrir panel actual',
+      'Cerrar sesión',
+    ]);
+    expect(sheet?.actions.at(-1)?.variant).toBe('danger');
+
+    sheet?.actions[1].onClick?.();
+    expect(leaveTo).toHaveBeenCalledExactlyOnceWith('/admin/');
+  });
+
+  it('leaves the legacy panel out of the account menu when nothing is left there', async () => {
+    shell.legacy = [];
+    render(AdminShellHarness);
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Tu cuenta' }));
+
+    expect(actionSheet.current?.actions.map((a) => a.label)).toEqual([
+      'Mi cuenta',
+      'Cerrar sesión',
+    ]);
+  });
+
+  it('Cerrar sesión from the account menu asks first', async () => {
+    render(AdminShellHarness);
+    await fireEvent.click(screen.getByRole('button', { name: 'Tu cuenta' }));
+
+    actionSheet.current?.actions.at(-1)?.onClick?.();
+
+    expect(await screen.findByRole('dialog', { name: '¿Cerrar sesión?' })).toBeInTheDocument();
+  });
+
+  it('the bar shows the title only once the large title has scrolled under it', () => {
+    render(AdminShellHarness);
+    const title = screen.getByRole('banner').querySelector('.adm-topbar__title');
+    expect(title).not.toHaveClass('is-shown');
+
+    setTitleCollapsed(true);
     flushSync();
+    expect(title).toHaveClass('is-shown');
 
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(document.activeElement).toBe(burger());
-    expect(bodyScrollLockDepth()).toBe(0);
-  });
-
-  it('picking a page closes it by navigating, and leaves focus to the navigation', async () => {
-    render(AdminShellHarness);
-    await fireEvent.click(burger());
-    // jsdom does not follow links; the router's part is played below.
-    const stopNavigation = (event: Event) => event.preventDefault();
-    document.addEventListener('click', stopNavigation);
-
-    await fireEvent.click(within(drawer()).getByRole('link', { name: 'Mi cuenta' }));
-    // What the router then does: the new page, in the entry the drawer had.
-    page.url = new URL('http://localhost/admin/cuenta/');
-    page.state = {};
+    setTitleCollapsed(false);
     flushSync();
-    document.removeEventListener('click', stopNavigation);
-
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(history.back).not.toHaveBeenCalled();
-    expect(document.activeElement).not.toBe(burger());
-    expect(navLink('Mi cuenta')).toHaveAttribute('aria-current', 'page');
+    expect(title).not.toHaveClass('is-shown');
   });
 
-  it('traps Tab inside: past the last control back to the first, and the other way', async () => {
-    render(AdminShellHarness);
-    await fireEvent.click(burger());
-    const panel = drawer();
-    const close = within(panel).getByRole('button', { name: 'Cerrar menú' });
-    const logout = within(panel).getByRole('button', { name: 'Cerrar sesión' });
-
-    logout.focus();
-    await press('Tab');
-    expect(document.activeElement).toBe(close);
-
-    await press('Tab', { shiftKey: true });
-    expect(document.activeElement).toBe(logout);
-  });
-
-  it('a logout confirm opened from the drawer takes Escape first', async () => {
-    render(AdminShellHarness);
-    await fireEvent.click(burger());
-    await fireEvent.click(within(drawer()).getByRole('button', { name: 'Cerrar sesión' }));
-    await screen.findByRole('dialog', { name: '¿Cerrar sesión?' });
-
-    await press('Escape');
-
-    await waitFor(() =>
-      expect(screen.queryByRole('dialog', { name: '¿Cerrar sesión?' })).toBeNull(),
-    );
-    expect(drawer()).toBeInTheDocument();
-    expect(history.back).not.toHaveBeenCalled();
-  });
-
-  it('above 900px there is no drawer, whatever the history entry says', () => {
+  it('above 900px: the sidebar, and no tab bar', () => {
     viewport(false);
-    page.state = { drawer: true };
     render(AdminShellHarness);
 
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(burger()).toHaveAttribute('aria-expanded', 'false');
-    expect(bodyScrollLockDepth()).toBe(0);
-    // The sidebar is a column of the page, never inert.
-    expect(
-      isInert(screen.getByRole('navigation', { name: 'Navegación del panel' }).parentElement),
-    ).toBe(false);
+    expect(screen.getByRole('navigation', { name: 'Navegación del panel' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Secciones del panel' })).toBeNull();
   });
 });
 

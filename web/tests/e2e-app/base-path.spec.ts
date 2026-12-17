@@ -123,15 +123,17 @@ test.describe('signed out', () => {
     await page.goto('admin/acceso/');
     await page.getByRole('button', { name: 'Continuar con Google' }).click();
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Protege tu cuenta' })).toBeVisible();
+    // No authenticator on this account: setting one up is optional (D-033 as
+    // amended; admin-acceso.spec.ts expects the same at base '').
+    await expect(page.getByRole('heading', { level: 1, name: 'Inicio' })).toBeVisible();
     expect(redirectTo).toBe(`${APP_ORIGIN}${under('admin/acceso/oauth/')}`);
-    expect(address(page)).toBe(under('admin/acceso/verificar/'));
+    expect(address(page)).toBe(under('admin/'));
     expect(api.bodies('POST /auth/v1/token')[0]).toMatchObject({ auth_code: 'app-auth-code' });
   });
 });
 
 test.describe('signed in', () => {
-  // The sidebar, not the drawer: the nav's links are on screen in every project.
+  // The sidebar, not the tab bar: the nav's links are on screen in every project.
   test.use({ viewport: { width: 1280, height: 900 } });
 
   const nav = (page: Page) => page.getByRole('navigation', { name: 'Navegación del panel' });

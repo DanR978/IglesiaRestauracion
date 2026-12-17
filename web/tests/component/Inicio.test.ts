@@ -17,6 +17,7 @@ import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pageTitle } from '#lib/components/admin/shell/page-title.svelte.js';
 import { LEGACY_PANEL_HREF, documentTitle } from '#lib/components/admin/shell/shell.js';
+import { clearQueries } from '#lib/stores/query.svelte.js';
 import Inicio from '../../src/routes/(admin)/admin/(app)/+page.svelte';
 
 const h = vi.hoisted(() => ({
@@ -117,6 +118,7 @@ beforeEach(() => {
   for (const fn of Object.values(h)) fn.mockReset();
   answerEverything();
   resetSession();
+  clearQueries();
 });
 
 afterEach(() => {

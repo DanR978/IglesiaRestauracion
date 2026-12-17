@@ -254,13 +254,14 @@ test('an unsaved name survives a switch of section; another page asks first', as
   await expect(name).toHaveValue('Ana María Pérez');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 
-  // A link to another page of the app, handled by the client router.
+  // A link to another page of the app, handled by the client router. At the
+  // top of <main>: its very end is under the phone tab bar.
   await page.evaluate(() => {
     const link = document.createElement('a');
     link.href = '/kit/button/';
     link.textContent = 'Otra página';
     link.id = 'e2e-elsewhere';
-    document.querySelector('main')?.append(link);
+    document.querySelector('main')?.prepend(link);
   });
   const leave = page.getByRole('dialog', { name: '¿Salir sin guardar los cambios?' });
 

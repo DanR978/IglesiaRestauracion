@@ -66,7 +66,9 @@ export default defineConfig({
       BASE_PATH,
     },
   },
-  use: { baseURL: INTEGRATION_ORIGIN, trace: 'retain-on-failure' },
+  // The admin's worker (S37b) answers requests before page.route() sees
+  // them; the mocks must see every request.
+  use: { baseURL: INTEGRATION_ORIGIN, trace: 'retain-on-failure', serviceWorkers: 'block' },
   projects: [
     { name: 'totp-vectors', testMatch: VECTORS },
     {

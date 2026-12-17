@@ -27,6 +27,8 @@ export const ROUTES = {
   home: page('admin/'),
   /** Mi cuenta (S45). */
   account: page('admin/cuenta/'),
+  /** Más: every place that has no tab of its own on a phone (S37b, D-045). */
+  more: page('admin/mas/'),
   /** Sign in: email + password, Google, Microsoft (S39). */
   login: page('admin/acceso/'),
   /** The second factor: challenge or first enrollment (S39). */
