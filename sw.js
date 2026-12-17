@@ -11,7 +11,7 @@
 //
 // Bumping CACHE_VERSION invalidates everything on the next install.
 
-const CACHE_VERSION = 'ird-v13';
+const CACHE_VERSION = 'ird-v14';
 const CACHE_NAME    = `ird-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -21,6 +21,19 @@ const APP_SHELL = [
   '/js/include.js',
   '/js/utils/load-icons.js',
   '/js/app/scroll-reveal.js',
+  // Redesign chrome (D-042): new files, so no stale copy can mix with them.
+  '/js/app/site.js',
+  '/js/app/loader.js',
+  '/js/app/site-nav.js',
+  '/js/app/a11y.js',
+  '/js/app/motion.js',
+  '/js/app/rhythm.js',
+  '/js/app/season-ui.js',
+  '/js/app/season-sky.js',
+  '/js/components/countdown.js',
+  '/js/lib/seasons.js',
+  '/fonts/geist/geist-latin.woff2',
+  '/fonts/newsreader/newsreader-latin.woff2',
   '/resources/icons/icons.svg',  // SVG sprite — footer logo + <use> icons
   '/src/header.html',
   '/src/footer.html',
@@ -115,7 +128,8 @@ function handle(event, req, url, direct = false) {
           }
           return resp;
         })
-        .catch(() => caches.match(req))
+        // ignoreSearch: deploy appends ?v=<hash> to style.css; the precache holds the bare URL.
+        .catch(() => caches.match(req, { ignoreSearch: true }))
     );
   }
 

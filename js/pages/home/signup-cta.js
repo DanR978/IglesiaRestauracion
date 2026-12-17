@@ -1,6 +1,6 @@
 // js/pages/home/signup-cta.js
 // ─────────────────────────────────────────────────────────────────────────────
-// Homepage event promo, near the top of the page.
+// Homepage special-event promo, at the head of the Eventos section.
 //   • 1 live event  → a big featured banner.
 //   • 2+ live events → a heading + responsive grid of cards that wraps as more
 //                      events are added.
@@ -69,11 +69,9 @@ function kicker(ev, phase) {
 function cta(ev, phase) {
   const album = phase === 'ended' ? eventAlbum(ev) : null;
   if (album) return { href: albumUrl(album), label: 'Ver fotos', icon: 'fa-images' };
-  if (isRegistrationOpen(ev)) return { href: eventUrl(ev), label: '¡Regístrate ahora!' };
+  if (isRegistrationOpen(ev)) return { href: eventUrl(ev), label: 'Inscríbete' };
   return { href: eventUrl(ev), label: 'Ver detalles' };
 }
-
-const ARROW = `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>`;
 
 function badgeHtml(k, cls) {
   return `<span class="${cls}">
@@ -87,7 +85,7 @@ function renderFeatured(ev) {
   const phase = eventPhase(ev);
   const k     = kicker(ev, phase);
   const c     = cta(ev, phase);
-  const meta  = [fmtRange(ev), ev.location].filter(Boolean).map(esc).join(' · ');
+  const date  = fmtRange(ev);
   return `
     <a class="home-signup__card" href="${esc(c.href)}" aria-label="${esc(`${k.text}: ${ev.title}`)}">
       ${ev.image_url ? `
@@ -97,8 +95,9 @@ function renderFeatured(ev) {
       <div class="home-signup__body">
         ${badgeHtml(k, 'home-signup__kicker')}
         <h2 class="home-signup__title" id="homeSignupTitle">${esc(ev.title)}</h2>
-        ${meta ? `<p class="home-signup__meta">${meta}</p>` : ''}
-        <span class="ird-btn home-signup__btn">
+        ${date ? `<p class="home-signup__meta">${esc(date)}</p>` : ''}
+        ${ev.location ? `<p class="home-signup__meta">${esc(ev.location)}</p>` : ''}
+        <span class="ird-btn ird-btn--ink home-signup__btn">
           ${c.icon ? `<i class="fas ${c.icon}" aria-hidden="true"></i> ` : ''}${esc(c.label)}
         </span>
       </div>
@@ -125,7 +124,7 @@ function card(ev) {
           ${date ? `<span><i class="fas fa-calendar" aria-hidden="true"></i> ${esc(date)}</span>` : ''}
           ${ev.location ? `<span><i class="fas fa-location-dot" aria-hidden="true"></i> ${esc(ev.location)}</span>` : ''}
         </p>
-        <span class="seh-card__cta">${esc(c.label)} ${ARROW}</span>
+        <span class="seh-card__cta">${esc(c.label)}</span>
       </div>
     </a>`;
 }
@@ -134,12 +133,11 @@ function renderGrid(events) {
   // Say what's actually true of the set, rather than always promising sign-ups.
   const anyOpen = events.some(isRegistrationOpen);
   return `
-    <div class="home-signup__head">
-      <span class="home-signup__eyebrow">
-        <i class="fas ${anyOpen ? 'fa-bullhorn' : 'fa-calendar-star'}" aria-hidden="true"></i>
-        ${anyOpen ? 'Inscripciones abiertas' : 'Nuestros eventos'}
-      </span>
-      <h2 class="home-signup__heading" id="homeSignupTitle">Eventos con inscripción</h2>
+    <div class="section-head home-signup__head">
+      <h2 class="section-head__title home-signup__heading" id="homeSignupTitle">Eventos especiales</h2>
+      <p class="section-head__note">${anyOpen
+        ? 'Las inscripciones están abiertas. Aparta tu lugar.'
+        : 'Fechas y detalles de lo que viene.'}</p>
     </div>
     <div class="home-signup__grid">
       ${events.map(card).join('')}

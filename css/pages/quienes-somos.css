@@ -1,127 +1,282 @@
-/* =========================================================
-   PAGE: QUIENES SOMOS  (/quienes-somos/)
-   Editorial about-body. Same visual language as /pastor/
-   so the two pages feel like part of the same section.
-   ========================================================= */
+/* ============================================================================
+ * pages/quienes-somos.css — /quienes-somos/ (D-042)
+ * «¿Por qué Restauración?», who
+ * we are, the pastor (#nuestro-pastor, target of /pastor/) and his bio. The
+ * nations section between them is css/components/naciones.css.
+ * ========================================================================== */
 
-.about-body {
-  padding: clamp(3.5rem, 6vw + 1rem, 6.5rem) var(--pd-md, 1.25rem);
-  background: var(--color-bg-light, #fff);
+/* ── «¿Por qué Restauración?» ───────────────────────────────────────────── */
+.qs-story {
+  --qs-rule: color-mix(in srgb, var(--night-ink) 14%, transparent);
 }
 
-@media (prefers-color-scheme: dark) {
-  .about-body {
-    background: var(--color-bg-light, #121c1f);
-  }
+.qs-story__head {
+  max-width: 44rem;
 }
 
-.about-body__inner {
-  max-width: 760px;
-  margin: 0 auto;
+.qs-story__head .section-head__title,
+.qs-about .section-head__title {
+  text-wrap: balance;
 }
 
-/* --- Lead paragraph -------------------------------------------------- */
-.about-body__lead {
-  margin: 0 0 2.4rem;
-  font-family: var(--font-Lexend);
-  font-weight: 400;
-  font-size: clamp(1.05rem, 0.5vw + 0.95rem, 1.2rem);
-  line-height: 1.7;
-  color: var(--color-text, #394548);
+.qs-story__lead {
+  margin-top: 1.25rem;
+  color: var(--color-muted);
 }
 
-.about-body__lead strong { font-weight: 600; }
-
-/* Shared inline-link treatment */
-.about-body__lead a,
-.about-body__block a {
-  color: var(--color-text, #394548);
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-secondary, #c89858);
-  transition: color 0.22s ease, border-color 0.22s ease;
+/* «Dios restaura…» — each line completes the sentence. */
+.qs-restore__intro {
+  margin: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
 }
 
-.about-body__lead a:hover,
-.about-body__block a:hover {
-  color: var(--color-secondary, #c89858);
-}
-
-/* --- Section blocks -------------------------------------------------- */
-.about-body__block {
-  margin: 0 0 2rem;
-  padding: 0 0 0 1.25rem;
-  border-left: 2px solid rgba(200, 152, 88, 0.35);
-}
-
-.about-body__section-title {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-Signika);
-  font-weight: 600;
-  font-size: clamp(1.15rem, 0.8vw + 0.9rem, 1.4rem);
-  letter-spacing: -0.005em;
-  color: var(--color-text, #394548);
-}
-
-.about-body__block p {
-  margin: 0;
-  font-family: var(--font-Lexend);
-  font-weight: 300;
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--color-text, #394548);
-}
-
-/* --- List block (service times) ------------------------------------- */
-.about-body__list {
-  list-style: none;
-  margin: 0;
+.qs-restore {
+  margin: 0.75rem 0 0;
   padding: 0;
-  font-family: var(--font-Lexend);
-  font-weight: 300;
-  font-size: 1rem;
-  line-height: 1.9;
-  color: var(--color-text, #394548);
+  list-style: none;
+  border-top: 1px solid var(--qs-rule);
 }
 
-.about-body__list li {
-  position: relative;
-  padding-left: 1.4rem;
+.qs-restore__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
+  border-bottom: 1px solid var(--qs-rule);
 }
 
-.about-body__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.78em;
-  width: 8px;
-  height: 8px;
-  background: var(--color-secondary, #c89858);
-  border-radius: 50%;
+.qs-restore__phrase {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--night-ink);
+  text-wrap: balance;
 }
 
-.about-body__list strong { font-weight: 600; }
-
-/* --- CTA row --------------------------------------------------------- */
-.about-body__cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 2.6rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(57, 69, 72, 0.08);
+.qs-restore__verse {
+  margin: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  .about-body__cta-row {
-    border-top-color: rgba(255, 255, 255, 0.08);
+.qs-restore__verse .verse__text p {
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.qs-restore__verse .verse__ref {
+  margin-top: 0.5rem;
+}
+
+/* The ending: the whole mark, the motto beneath. */
+.qs-end {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.qs-end__mark {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  aspect-ratio: 1440 / 590;
+  overflow: visible;
+  color: var(--night-ink);
+}
+
+.qs-story__motto {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .qs-restore__item {
+    grid-template-columns: 1fr;
   }
-  .about-body__block { border-left-color: rgba(200, 152, 88, 0.5); }
 }
 
-/* --- Mobile ---------------------------------------------------------- */
+@media (max-width: 480px) {
+  .qs-restore__phrase {
+    font-size: var(--fs-3xl);
+  }
+}
+
+/* ── Who we are ─────────────────────────────────────────────────────────── */
+.qs-about__intro {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.qs-about__lead {
+  max-width: 60ch;
+}
+
+.qs-about__photo {
+  margin: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0 0;
+}
+
+.qs-about__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 559;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.qs-about__photo figcaption {
+  margin-top: 0.875rem;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.qs-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 1rem + 4vw, 6rem);
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+
+.qs-fact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.qs-fact__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.qs-fact__body {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+}
+
+.qs-fact .rhythm {
+  width: 100%;
+}
+
+/* ── Our pastor ─────────────────────────────────────────────────────────── */
+.qs-pastor__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2.5rem, 1rem + 6vw, 7rem);
+}
+
+.qs-pastor__photo {
+  width: 100%;
+  max-width: 28rem;
+}
+
+/* Initials sit under the photo; if it fails to load, story.js removes it. */
+.qs-pastor__initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--night-ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-5xl);
+  letter-spacing: 0.04em;
+}
+
+.qs-pastor__photo > img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 18%;
+}
+
+.qs-pastor__title {
+  margin: 0 0 1.75rem;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.qs-pastor__quote {
+  margin: 0;
+}
+
+.qs-pastor__quote p {
+  max-width: 28ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.qs-pastor__sign {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 1.75rem 0 0;
+}
+
+.qs-pastor__name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+}
+
+.qs-pastor__role {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.pastor-bio {
+  max-width: 52ch;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.pastor-bio__title {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+}
+
+.pastor-bio__text {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .qs-facts,
+  .qs-pastor__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qs-pastor__photo {
+    max-width: 22rem;
+  }
+}
+
 @media (max-width: 600px) {
-  .about-body { padding-inline: 1.1rem; }
-  .about-body__block { padding-left: 0.9rem; }
-  .about-body__cta-row { flex-direction: column; }
-  .about-body__cta-row .ird-btn { width: 100%; text-align: center; }
+  .qs-about__photo img {
+    aspect-ratio: 4 / 3;
+  }
 }

@@ -1,0 +1,51 @@
+/* ============================================================================
+ * pages/home/map.css — the MapLibre popup on the homepage map (js/pages/home/map.js)
+ * MapLibre paints the bubble white in both themes and sets no ink, so pin the
+ * ink a light fill needs; the global button reset would also shrink its close
+ * button to an 8px target.
+ * ========================================================================== */
+.home-location__map .maplibregl-popup-content {
+  padding: 0.75rem 2.25rem 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  color: #1F3A42;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  box-shadow: var(--shadow-md);
+}
+
+.home-location__map .maplibregl-popup-close-button {
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  color: inherit;
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.home-location__map .maplibregl-popup-close-button:hover {
+  background: rgb(127 127 127 / .12);
+}
+
+.home-location__map .maplibregl-popup-close-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
+}
+
+/* Base shape of the church pin; size and colours are in home.css (.hm-visit__map). */
+.ird-pin__dot {
+  display: block;
+  border-radius: 50%;
+}
+
+/* The map host (and its no-JS iframe): full width, and its own stacking
+   context so MapLibre controls stay under the site chrome. */
+.home-location__map {
+  display: block;
+  width: 100%;
+  border: 0;
+  position: relative;
+  z-index: 0;
+}

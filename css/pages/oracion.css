@@ -1,0 +1,862 @@
+/* ============================================================================
+ * pages/oracion.css — «Oramos por ti» (D-042)
+ * /oracion/: why we pray for each person (Scripture beside our own words);
+ * the request — one slip of paper, one step at a time, under «la veta», which
+ * fills with each step and closes when the slip rises into it; the FAQ; the
+ * Lord's Prayer prayed line by line on night; the Friday prayer service and
+ * its countdown. Behaviour: js/pages/oracion/request.js and prayer.js.
+ * ========================================================================== */
+
+/* ── Por qué oramos por cada persona ───────────────────────────────────── */
+.ora-why {
+  padding-bottom: 0;
+}
+
+.ora-why__title {
+  max-width: 18ch;
+  margin: 0 0 clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.ora-why__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The Word first, our words beside it, like a margin note in a Bible. */
+.ora-why__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 1rem clamp(2rem, 1rem + 5vw, 7rem);
+  padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.ora-why__item:last-child {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.ora-why__verse .verse__text {
+  font-size: var(--fs-xl);
+}
+
+.ora-why__verse .verse__text p {
+  max-width: 32ch;
+}
+
+.ora-why__verse .verse__ref {
+  margin-top: 0.85rem;
+}
+
+.ora-why__text {
+  max-width: 42ch;
+  margin: 0;
+  padding-top: 0.3rem;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+/* ── Escribe tu petición ───────────────────────────────────────────────── */
+.ora-request {
+  padding-bottom: 0;
+}
+
+.ora-request__inner {
+  width: min(100% - 2 * var(--gutter), 42rem);
+  margin-inline: auto;
+}
+
+.ora-request__title {
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.ora-request__lead {
+  max-width: 46ch;
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.ora-card {
+  margin-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+}
+
+/* Without JS the request cannot be sent: only the note in <noscript> shows. */
+html:not(.js) .ora-progress,
+html:not(.js) .ora-stage {
+  display: none;
+}
+
+.ora-nojs {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  line-height: var(--lh-body);
+}
+
+.ora-nojs a {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+}
+
+.ora-progress {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.ora-progress__count {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* «La veta» as the hero draws its horizon: the line is a mask, the gold a
+   background that grows to --progress over a hairline track. (A dashed SVG
+   stroke would drift here: pathLength and non-scaling-stroke disagree once
+   the line is stretched to the column.) */
+.ora-veta {
+  --progress: 4%;
+  --veta-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M1.5 7.5C40 3 70 3 105 6.5S175 10.5 210 6.5 270 2.5 298.5 5.5' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  display: block;
+  height: 0.875rem;
+  background:
+    linear-gradient(var(--seam), var(--seam)) 0 0 / var(--progress) 100% no-repeat,
+    var(--color-hairline);
+  -webkit-mask: var(--veta-mask) center / 100% 100% no-repeat;
+  mask: var(--veta-mask) center / 100% 100% no-repeat;
+  transition: background-size 700ms var(--ease-standard);
+}
+
+/* The slip: the form itself. Its top edge is what rises into the line. */
+.ora-sheet {
+  position: relative;
+  padding: clamp(1.25rem, 0.85rem + 1.8vw, 2.5rem);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  transform-origin: 50% 0;
+}
+
+.ora-step__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+}
+
+/* A programmatic focus target (the step that just opened), not a control. */
+.ora-step__title:focus {
+  outline: none;
+}
+
+.ora-step__hint {
+  max-width: 54ch;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+}
+
+/* Step 1 — topics: toggle buttons, a plus that becomes a check. */
+.ora-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.ora-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem 0.5rem 0.8rem;
+  border: 1px solid rgb(127 127 127 / .45);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.ora-topic:hover {
+  border-color: rgb(127 127 127 / .8);
+}
+
+.ora-topic[aria-pressed="true"] {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-paper);
+}
+
+.ora-topic:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.ora-topic__icon {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ora-topic__icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.ora-topic__check,
+.ora-topic[aria-pressed="true"] .ora-topic__plus {
+  opacity: 0;
+}
+
+.ora-topic[aria-pressed="true"] .ora-topic__check {
+  opacity: 1;
+}
+
+/* Fields. The element rules in sections/contact-form.css (a dimmed input,
+   a large bold label) are older than this page; these classes restate all. */
+.ora-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.ora-field--name {
+  margin-top: 1.75rem;
+}
+
+.ora-field__label {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+}
+
+.ora-field__optional {
+  color: var(--color-muted);
+  font-weight: var(--fw-regular);
+}
+
+.ora-field__hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.ora-input {
+  width: 100%;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(127 127 127 / .45);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  opacity: 1;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.ora-input--area {
+  min-height: 11rem;
+  resize: vertical;
+}
+
+.ora-input:hover {
+  border-color: rgb(127 127 127 / .7);
+}
+
+.ora-input:focus-visible {
+  border-color: var(--color-text);
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+.ora-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.ora-input[aria-invalid="true"]:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+.ora-counter {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ora-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+}
+
+/* Step 3 — contact: two choices, then (if yes) a phone and/or an email. */
+.ora-choices {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.ora-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgb(127 127 127 / .45);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.ora-choice:hover {
+  border-color: rgb(127 127 127 / .8);
+}
+
+.ora-choice:has(input:checked) {
+  border-color: var(--color-text);
+  background-color: rgb(127 127 127 / .08);
+}
+
+.ora-choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.ora-choice input {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  opacity: 1;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ora-choice input::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: scale(0);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.ora-choice input:checked::before {
+  transform: scale(1);
+}
+
+.ora-choice input:focus-visible {
+  outline: none;
+}
+
+.ora-reach {
+  margin-top: 1rem;
+  padding: 1rem 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: rgb(127 127 127 / .08);
+}
+
+.ora-reach__hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.ora-reach__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.ora-reach .ora-field {
+  margin-top: 0.85rem;
+}
+
+.ora-reach > .ora-error {
+  margin-top: 0.85rem;
+}
+
+/* Step 4 — the review. */
+.ora-review {
+  margin: 1.25rem 0 0;
+}
+
+.ora-review__row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: 0.35rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.ora-review dt {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.ora-review dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.ora-review dd > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ora-review__text {
+  white-space: pre-line;
+}
+
+.ora-review__edit {
+  flex: none;
+  font-size: var(--fs-sm);
+}
+
+/* The way through: back as a text action, forward as the button. */
+.ora-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.ora-nav__next {
+  margin-left: auto;
+}
+
+.ora-honey {
+  display: none;
+}
+
+.ora-send-error:not(:empty) {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: rgb(127 127 127 / .1);
+}
+
+.ora-send-error__text {
+  margin: 0;
+  line-height: var(--lh-body);
+}
+
+.ora-send-error__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0.35rem 0 0;
+}
+
+.ora-send-error__ways a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Sent: the church's word to the person, set whole in serif. */
+.ora-done {
+  padding-top: 0.75rem;
+}
+
+.ora-done__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+/* `pretty`, not `balance`: a narrow line should break as «Estamos orando /
+   por ti.», never leave «Estamos» alone. */
+.ora-done__line {
+  display: block;
+  text-wrap: pretty;
+}
+
+.ora-done__title:focus {
+  outline: none;
+}
+
+.ora-done__note {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+}
+
+.ora-done__verse {
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.ora-done__verse .verse__text p {
+  max-width: 40ch;
+}
+
+.ora-done__invite {
+  max-width: 44ch;
+  margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) 0 0;
+  font-size: var(--fs-md);
+}
+
+.ora-done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.ora-privacy {
+  max-width: 52ch;
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+/* The questions share the request's column, so both left edges line up. */
+.ora-faq .accordion-faq__wrapper {
+  max-width: 42rem;
+}
+
+/* ── Ora ahora (night) ─────────────────────────────────────────────────── */
+.ora-pray__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 2.5rem clamp(2rem, 1rem + 5vw, 7rem);
+}
+
+.ora-pray__title {
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.ora-pray__lead {
+  max-width: 38ch;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.ora-pray__photo {
+  width: min(100%, 17rem);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.ora-pray__photo img {
+  object-position: 54% 50%;
+}
+
+.ora-prayer__verse {
+  padding: 0;
+}
+
+.ora-prayer__verse .verse__text p {
+  max-width: 36ch;
+}
+
+/* Guided: one line at a time. Every line shares one grid cell, so the cell
+   is as tall as the longest line and nothing below it moves. */
+.ora-prayer.is-guided .verse__text p {
+  display: grid;
+  max-width: none;
+}
+
+.ora-prayer.is-guided .ora-prayer__opening {
+  grid-area: 1 / 1;
+  margin-bottom: 1.1rem;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  font-style: italic;
+}
+
+.ora-prayer.is-guided .ora-prayer__line {
+  grid-area: 2 / 1;
+  align-self: end;
+  max-width: 22ch;
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 450ms var(--ease-standard), visibility 0s linear 450ms;
+}
+
+.ora-prayer.is-guided .ora-prayer__line.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 800ms var(--ease-standard) 150ms, visibility 0s;
+}
+
+.ora-prayer.is-guided .verse__ref {
+  margin-top: 1rem;
+}
+
+.ora-prayer__guides {
+  display: grid;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ora-prayer__guide {
+  grid-area: 1 / 1;
+  max-width: 44ch;
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 450ms var(--ease-standard), visibility 0s linear 450ms;
+}
+
+.ora-prayer__guide.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 800ms var(--ease-standard) 300ms, visibility 0s;
+}
+
+.ora-prayer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.ora-prayer__count {
+  min-width: 4.5ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ora-prayer__end {
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(244 232 210 / .16);
+}
+
+.ora-prayer__end-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.ora-prayer__end-title:focus {
+  outline: none;
+}
+
+.ora-prayer__end-body {
+  max-width: 40ch;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+}
+
+.ora-prayer__end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ── Oramos juntos cada viernes ────────────────────────────────────────── */
+.ora-friday__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 1rem + 5vw, 7rem);
+}
+
+.ora-friday__title {
+  max-width: 16ch;
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.ora-friday__body {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.ora-friday__verse {
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.ora-friday__verse .verse__text p {
+  max-width: 40ch;
+}
+
+.ora-friday__clock {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.ora-friday__place {
+  max-width: 30ch;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ora-veta,
+  .ora-topic,
+  .ora-topic__icon path,
+  .ora-input,
+  .ora-choice,
+  .ora-choice input::before,
+  .ora-prayer.is-guided .ora-prayer__line,
+  .ora-prayer.is-guided .ora-prayer__line.is-current,
+  .ora-prayer__guide,
+  .ora-prayer__guide.is-current {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ora-why__item,
+  .ora-pray__grid,
+  .ora-friday__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ora-why__text {
+    padding-top: 0;
+  }
+
+  .ora-pray__photo {
+    display: none;
+  }
+
+  /* One column: the request and the questions take the full gutter-to-gutter
+     width like every other section, instead of sitting a few pixels inside. */
+  .ora-request__inner {
+    width: calc(100% - 2 * var(--gutter));
+  }
+
+  .ora-faq .accordion-faq__wrapper {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ora-reach__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ora-prayer.is-guided .ora-prayer__line {
+    font-size: var(--fs-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .ora-review__row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0.75rem;
+  }
+
+  .ora-nav__next {
+    flex: 1 1 auto;
+  }
+
+  /* Each sentence of the confirmation on one line from 360px up. */
+  .ora-done__title {
+    font-size: var(--fs-2xl);
+  }
+
+  /* The count on its own line, the two buttons sharing the row below. */
+  .ora-prayer__controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ora-prayer__count {
+    grid-column: 1 / -1;
+    order: -1;
+    text-align: left;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Así celebramos a Cristo como familia: vigilias de oración, campamento, Escuela Bíblica de Vacaciones, noches de jóvenes y de parejas, y nuestro aniversario.",
+  "canonical": "https://www.irdlex.org/galeria/",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      "name": "Galería · Iglesia Restauración Divina",
+      "description": "Archivo visual de la vida y ministerio de Iglesia Restauración Divina.",
+      "url": "https://www.irdlex.org/galeria",
+      "publisher": {
+        "@type": "Church",
+        "name": "Iglesia Restauración Divina",
+        "url": "https://www.irdlex.org"
+      }
+    }
+  ]
+}

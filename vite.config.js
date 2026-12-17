@@ -21,6 +21,16 @@ function discoverPages(root) {
     'visitanos',
     'discipulado',
     'galeria',
+    'calendario',
+    'contacto',
+    'doctrina',
+    'lideres',
+    'pastor',
+    'vision-valores',
+    'navidad',
+    'semana-santa',
+    'accion-de-gracias',
+    'oracion',
   ];
 
   // Nested page directories: <parent>/<child>/index.html

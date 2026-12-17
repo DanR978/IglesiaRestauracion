@@ -1,0 +1,112 @@
+/* ============================================================================
+ * components/cards.css — raised content and hairline grids (D-042)
+ * Elevation means interactivity: only navigable cards move on hover. Static
+ * groups use the hairline grid (.tiles) instead of a pile of floating boxes.
+ * ========================================================================== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.card__body {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+a.card {
+  text-decoration: none;
+  transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+    color: var(--color-text);
+  }
+}
+
+/* Hairline grid: gap:1px over the hairline colour draws the rules. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background-color: var(--color-hairline);
+}
+
+.tiles__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 100%;
+  padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  background-color: var(--color-paper);
+  color: var(--color-text);
+}
+
+.section--surface .tiles__item {
+  background-color: var(--color-surface);
+}
+
+.section--night .tiles {
+  background-color: rgb(244 232 210 / .14);
+}
+
+.section--night .tiles__item {
+  background-color: var(--color-night);
+}
+
+a.tiles__item {
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+a.tiles__item:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.section--night a.tiles__item:hover {
+  background-color: rgb(244 232 210 / .06);
+  color: var(--night-ink);
+}
+
+.tiles__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.tiles__body {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Sequence numerals, only for content that really is a sequence. */
+.step-num {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  color: var(--gold-ink);
+  font-variant-numeric: lining-nums;
+}

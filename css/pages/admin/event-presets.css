@@ -1,158 +1,216 @@
 /* admin/event-presets.css
    Calendario → Presets (js/pages/admin/event-presets.js): the preset panel,
    its card list, and the editor / "Programar" modals. Namespace: ep-.
-   Light panel + dark ink like every other admin card (--color-white surface,
-   --color-dark ink — both stay that way in dark mode). */
-
-.ep-panel,
-.ep-modal {
-  --ep-ink: var(--color-dark, #394548);
-  /* --color-muted is too faint on this always-light fill in dark mode. */
-  --ep-dim: color-mix(in srgb, var(--ep-ink) 78%, transparent);
-}
+   D-043: a panel with hairline cards; the gold button stays the toolbar's
+   «Agregar», so the panel's own actions take the quieter variants. Fields
+   and modals come from forms.css / modal.css. */
 
 /* .btn sets display:inline-flex, which would beat the bare [hidden] attribute. */
 .ep-panel[hidden],
 .ep-modal [hidden] { display: none; }
 
-/* forms.css / rich-text.css ink fields with --color-15 / --color-text, which
-   turn light in dark mode while this modal stays light — typed text would
-   vanish (same fix as .ldr-modal in leaders.css). */
-.ep-modal .form-group input,
-.ep-modal .form-group select,
-.ep-modal .form-group textarea,
-.ep-modal .tag-picker-btn,
-.ep-modal .rt-area,
-.ep-modal .rt-btn { color: var(--ep-ink); }
-
-.ep-modal .form-group label { color: var(--ep-dim); }
-
 /* ── Panel ───────────────────────────────────────────── */
 .ep-panel {
-  background: var(--color-white);
-  border: 1px solid rgba(127, 127, 127, 0.18);
+  margin-bottom: 1.25rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
-  padding: var(--pd-sm);
-  margin-bottom: 1rem;
+  background-color: var(--color-white);
 }
 
 .ep-panel__head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.1rem;
 }
 
-.ep-panel__title { font-size: var(--fs-base); font-weight: 700; margin: 0 0 0.25rem; }
-.ep-panel__hint  { font-size: var(--fs-xs); color: var(--ep-dim); margin: 0; max-width: 60ch; line-height: 1.45; }
+.ep-panel__title {
+  margin: 0 0 0.3rem;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.ep-panel__hint {
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* One gold action per view: «Agregar» in the toolbar. «Nuevo preset» takes
+   the ink solid, each card's «Programar» the outline (same class hooks). */
+.ep-panel__head .btn--primary {
+  --btn-bg: var(--color-dark);
+  --btn-ink: var(--color-white);
+  --btn-edge: transparent;
+  --btn-bg-hover: var(--color-link);
+}
+
+.ep-card__actions .btn--primary {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-text);
+  --btn-edge: var(--adm-edge);
+  --btn-bg-hover: var(--adm-tint);
+}
 
 /* ── Preset cards ────────────────────────────────────── */
 .ep-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr));
   gap: 0.75rem;
 }
 
 .ep-card {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 0.6rem 0.75rem;
-  padding: 0.85rem;
-  border: 1px solid rgba(127, 127, 127, 0.18);
-  border-radius: var(--radius-md);
-  background: var(--color-white);
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.75rem 0.85rem;
   min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
 }
 
 .ep-card__img {
-  width: 64px;
-  height: 64px;
+  width: 4rem;
+  height: 4rem;
   border-radius: var(--radius-sm);
+  background-color: var(--adm-hover);
   object-fit: cover;
-  background: rgba(127, 127, 127, 0.12);
 }
 
 .ep-card__img--empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ep-dim);
+  font-size: var(--fs-md);
+  color: var(--color-muted);
 }
 
-.ep-card__body  { min-width: 0; }
-.ep-card__title { font-size: var(--fs-base); font-weight: 700; line-height: 1.25; margin: 0 0 0.2rem; overflow-wrap: anywhere; }
-.ep-card__meta  { font-size: var(--fs-xs); color: var(--ep-dim); margin: 0.1rem 0 0; overflow-wrap: anywhere; }
-.ep-card__meta i { width: 1rem; text-align: center; opacity: 0.7; }
+.ep-card__body { min-width: 0; }
+
+.ep-card__title {
+  margin: 0 0 0.25rem;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.ep-card__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.ep-card__meta i {
+  flex: none;
+  width: 1rem;
+  text-align: center;
+}
 
 .ep-card__actions {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  grid-column: 1 / -1;
   align-items: center;
   gap: 0.5rem;
 }
 
-.ep-card__actions .btn { padding: 0.45rem 0.85rem; font-size: var(--fs-xs); }
+.ep-card__actions .btn {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  font-size: var(--fs-xs);
+}
 
 /* ── Modals ──────────────────────────────────────────── */
-.modal.ep-modal { max-width: 560px; }
+.modal.ep-modal { max-width: 35rem; }
 .ep-modal .modal__footer { flex-wrap: wrap; }
 .ep-spacer { flex: 1; }
 
 .ep-rule {
-  border: 1px solid rgba(127, 127, 127, 0.25);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 0.9rem 0.25rem;
-  margin: 0 0 1rem;
   min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem 0.25rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
 }
 
 .ep-rule__legend,
 .ep-label {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--ep-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text);
 }
 
 .ep-rule__legend { padding: 0 0.35rem; }
-.ep-label        { display: block; margin-bottom: 0.35rem; }
+.ep-label        { display: block; margin-bottom: 0.4rem; }
 
-.ep-hint { font-size: var(--fs-xs); color: var(--ep-dim); margin: 0.25rem 0 0.75rem; line-height: 1.45; }
-.ep-hint--warn   { color: var(--color-dark); }
+.ep-hint {
+  margin: 0.25rem 0 0.75rem;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.ep-hint--warn   { color: var(--color-text); }
 .ep-hint--warn i { color: var(--color-warn); }
 
 /* ── Programar: months + dates ───────────────────────── */
-.ep-deploy__rule { font-weight: 600; margin: -0.5rem 0 1rem; }
+.ep-deploy__rule {
+  margin: -0.5rem 0 1rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
 
 .ep-deploy__head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
 }
 
 .ep-deploy__head .ep-label { margin-bottom: 0; }
 
 .ep-link {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
   background: none;
-  border: none;
-  padding: 0.35rem 0.4rem;
   font: inherit;
   font-size: var(--fs-xs);
-  color: var(--color-dark);
+  font-weight: var(--fw-semibold);
+  color: var(--color-link);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
+
+.ep-link:hover { background-color: var(--adm-tint); }
 
 .ep-months {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
   gap: 0.4rem;
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
 .ep-dates {
@@ -161,62 +219,75 @@
   gap: 0.4rem;
 }
 
+/* Toggle chips: an outline that fills with ink when pressed. */
 .ep-chip,
 .ep-date {
-  min-height: 40px;
-  padding: 0.4rem 0.7rem;
-  border: 1.5px solid rgba(127, 127, 127, 0.35);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-dark);
+  min-height: 2.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--adm-edge);
+  border-radius: var(--radius-full);
+  background-color: transparent;
   font: inherit;
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+  color: var(--color-text);
   cursor: pointer;
-  transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
 }
+
+.ep-chip:hover,
+.ep-date:hover { background-color: var(--adm-tint); }
 
 .ep-chip[aria-pressed="true"],
 .ep-date[aria-pressed="true"] {
-  background: var(--color-dark);
   border-color: var(--color-dark);
+  background-color: var(--color-dark);
   color: var(--color-white);
 }
 
-.ep-date small { font-weight: 400; }
+.ep-date small { font-weight: var(--fw-regular); }
 
 .ep-date--off {
   border-style: dashed;
-  color: var(--ep-dim);
+  color: var(--color-muted);
   text-decoration: line-through;
 }
 
 .ep-date--past,
-.ep-date--taken { opacity: 0.55; cursor: not-allowed; }
+.ep-date--taken {
+  opacity: .55;
+  cursor: not-allowed;
+}
 
 .ep-date--none {
   display: inline-flex;
   align-items: center;
   border-style: dashed;
-  color: var(--ep-dim);
+  color: var(--color-muted);
   cursor: default;
 }
+
+.ep-date--none:hover { background-color: transparent; }
 
 .ep-chip:focus-visible,
 .ep-date:focus-visible,
 .ep-link:focus-visible {
-  outline: 2px solid var(--color-dark);
+  outline: 2px solid var(--adm-focus);
   outline-offset: 2px;
 }
 
-@media (max-width: 480px) {
-  .ep-panel__head .btn  { width: 100%; }
-  .ep-card__actions .btn { flex: 1 1 auto; }
+@media (pointer: coarse) {
+  .ep-card__actions .btn,
+  .ep-link,
+  .ep-chip,
+  .ep-date { min-height: 2.75rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ep-chip,
-  .ep-date { transition: none; }
+@media (max-width: 480px) {
+  .ep-panel__head .btn   { width: 100%; }
+  .ep-card__actions .btn { flex: 1 1 auto; }
 }

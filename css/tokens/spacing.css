@@ -28,3 +28,12 @@
 
     --min-div-size: 320px;
 }
+/* Page rhythm (D-042). Fluid, so most layouts need no breakpoint. */
+:root {
+    --space-section:       clamp(4.5rem, 3.326rem + 5.217vw, 9rem);
+    --space-section-tight: clamp(3rem, 2.413rem + 2.609vw, 5.25rem);
+    --gutter:              clamp(1.25rem, 0.565rem + 3.043vw, 4rem);
+    --container:           80rem;
+    --container-wide:      100rem;
+    --header-h:            4.5rem;
+}

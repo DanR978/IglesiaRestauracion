@@ -1,4 +1,5 @@
 /* Verification-code dialog shown before the contact form sends (js/lib/captcha.js).
+   Brand (D-042): a surface panel over a night scrim; ink, not gold, marks focus.
    The rem floors under the fluid --fs-* tokens matter at phone width, where
    --fs-sm alone computes to ~9px. */
 
@@ -10,9 +11,9 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(0, 0, 0, .55);
+    background: rgb(var(--scrim-rgb) / .7);
     opacity: 0;
-    transition: opacity .2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity var(--dur-base) var(--ease-standard);
 }
 
 .cap-backdrop.show {
@@ -25,11 +26,11 @@
     padding: 2.5rem 1.5rem 1.75rem;
     background: var(--color-surface, #fff);
     color: var(--color-text, #394548);
-    border-radius: var(--radius-xl, 24px);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-float);
     text-align: center;
     transform: translateY(6px);
-    transition: transform .2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform var(--dur-base) var(--ease-standard);
 }
 
 .cap-backdrop.show .cap-modal {
@@ -58,7 +59,7 @@
 .cap-title {
     margin: 0;
     font-size: max(1.375rem, var(--fs-xl));
-    font-weight: var(--fw-bold, 700);
+    font-weight: var(--fw-semibold);
     line-height: 1.15;
     color: inherit;
 }
@@ -81,9 +82,10 @@
 }
 
 .cap-code__digits {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
     font-size: max(1.25rem, var(--fs-lg));
-    font-weight: var(--fw-bold, 700);
+    font-weight: var(--fw-semibold);
     letter-spacing: .08em;
 }
 
@@ -132,16 +134,16 @@
     color: var(--color-text, #394548);
     font: inherit;
     font-size: var(--fs-xl);
-    font-weight: var(--fw-bold, 700);
+    font-weight: var(--fw-semibold);
     text-align: center;
-    caret-color: var(--color-secondary, #9a6a2c);
+    caret-color: var(--color-text);
     transition: border-color .15s cubic-bezier(0.22, 1, 0.36, 1),
                 background-color .15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cap-pin__box:focus {
     outline: none;
-    border-color: var(--color-secondary, #9a6a2c);
+    border-color: var(--color-text);
     background: var(--color-surface, #fff);
 }
 
