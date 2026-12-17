@@ -18,11 +18,11 @@ const FAQ = {
     ['¿Dónde se reúnen y hay estacionamiento?', 'Nos reunimos en 2601 Clays Mill Rd, Lexington, KY 40503. Hay estacionamiento gratuito en el lugar.'],
     ['¿Los servicios son en español?', 'Sí, todos nuestros servicios son en español. Eres bienvenido sin importar tu nivel del idioma.'],
     ['¿Qué puedo esperar en mi primera visita?', 'Un ambiente cálido y familiar. Ven como estés — no hay código de vestimenta. Aquí eres recibido, no juzgado. <a href="/visitanos/" class="email-link">Planea tu visita</a>.'],
-    ['¿Tienen actividades para niños?', 'Sí. Tenemos escuela dominical para niños de 3:00 a 4:00 PM, donde aprenden la Palabra de Dios de forma apropiada para su edad.'],
+    ['¿Tienen actividades para niños?', 'Sí. Durante todo el servicio del domingo, de 2:00 a 4:00 PM, los niños tienen su propio ministerio, donde aprenden la Palabra de Dios a su nivel.'],
   ],
   'quienes-somos/index.html': [
     ['¿Qué tipo de iglesia es Iglesia Restauración Divina?', 'Somos una iglesia cristiana hispana en Lexington, KY, que se reúne cada domingo a las 2:00 PM para adorar en español como una familia de fe.'],
-    ['¿A qué denominación pertenecen?', 'Estamos afiliados al Kentucky Ministry Network, la red hispana de las Asambleas de Dios en Kentucky.'],
+    ['¿A qué denominación pertenecen?', 'Somos una iglesia cristiana no denominacional.'],
     ['¿Quién es el pastor?', 'El Pastor Raúl García Guerra es nuestro pastor principal. Conoce más en <a href="/quienes-somos/#nuestro-pastor" class="email-link">Nuestro Pastor</a>.'],
     ['¿En qué creen?', 'Creemos en Jesucristo como el Hijo de Dios y único Salvador, en la autoridad de la Biblia, en el bautismo en agua por inmersión y en la obra del Espíritu Santo. Lee más en <a href="/doctrina/" class="email-link">Doctrina</a>.'],
   ],
@@ -30,7 +30,7 @@ const FAQ = {
     ['¿Creen que la Biblia es la Palabra de Dios?', 'Sí. Creemos que toda la Escritura es inspirada por Dios y es nuestra autoridad final para la fe y la vida.'],
     ['¿Qué creen sobre la salvación?', 'La salvación es un regalo de Dios por gracia, mediante la fe en Jesucristo — no se gana por obras ni por buenas acciones.'],
     ['¿Practican el bautismo en agua?', 'Sí, por inmersión, como una declaración pública de fe para quienes ya han creído en Cristo.'],
-    ['¿Creen en el Espíritu Santo?', 'Sí. Como iglesia pentecostal, creemos en la persona y la obra continua del Espíritu Santo en la vida del creyente.'],
+    ['¿Creen en el Espíritu Santo?', 'Sí. Creemos en la persona y la obra continua del Espíritu Santo en la vida del creyente.'],
   ],
   'vision-valores/index.html': [
     ['¿Cuál es la misión de la iglesia?', 'Existimos para adorar a Dios, amar a nuestro prójimo y compartir las buenas nuevas de Jesús, formando discípulos que crezcan en su fe.'],

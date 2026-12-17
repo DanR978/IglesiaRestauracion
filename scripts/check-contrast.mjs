@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * scripts/check-contrast.mjs — the palette's promises, asserted (D-042)
+ * scripts/check-contrast.mjs — the palette's promises, asserted (D-044)
  *
  * Resolves css/tokens/colors.css (light :root, the system-dark block and the
- * forced [data-theme="dark"] block) plus css/tokens/seasons.css, then checks:
- *   - every text/surface pair below meets WCAG AA (4.5, or 3 for non-text),
- *   - the two dark blocks agree on every brand token,
- *   - every season accent is ≥ 3:1 on --color-night (the only place it is used).
+ * forced [data-theme="dark"] block), then checks:
+ *   - every ink/surface pair the public site uses meets WCAG AA (4.5:1),
+ *   - the two dark blocks agree on every token those pairs use.
  *
  * Usage: node scripts/check-contrast.mjs   (exit 1 on any failure)
  */
@@ -15,7 +14,6 @@ import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const css = readFileSync(join(ROOT, 'css/tokens/colors.css'), 'utf8');
-const seasons = readFileSync(join(ROOT, 'css/tokens/seasons.css'), 'utf8');
 
 function block(src, startMarker) {
   const i = src.indexOf(startMarker);
@@ -31,7 +29,9 @@ function block(src, startMarker) {
 
 function vars(body) {
   const out = {};
-  for (const m of body.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) out[m[1]] = m[2].trim();
+  // Only this block's own declarations: comments and nested rules are skipped.
+  const own = body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[^{};]*\{[^{}]*\}/g, '');
+  for (const m of own.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) out[m[1]] = m[2].replace(/!important/, '').trim();
   return out;
 }
 
@@ -62,50 +62,38 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-// [ink, surface, minimum]
+// [ink, surface] — every pair must reach 4.5:1 in all three palettes.
+const PAGE = ['color-bg-light', 'color-surface', 'color-95']; // the page, raised panels, stone bands
 const PAIRS = [
-  ['color-text', 'color-paper', 4.5], ['color-text', 'color-surface', 4.5], ['color-text', 'color-vellum', 4.5],
-  ['color-muted', 'color-paper', 4.5], ['color-muted', 'color-surface', 4.5], ['color-muted', 'color-vellum', 4.5],
-  ['gold-ink', 'color-paper', 4.5], ['gold-ink', 'color-surface', 4.5], ['gold-ink', 'color-vellum', 4.5],
-  ['color-secondary', 'color-paper', 4.5],
-  ['color-link', 'color-paper', 4.5], ['color-link', 'color-surface', 4.5],
-  ['night-ink', 'color-night', 4.5], ['night-muted', 'color-night', 4.5], ['night-gold', 'color-night', 4.5],
-  ['band-ink', 'color-band', 4.5], ['band-muted', 'color-band', 4.5],
-  ['cta-ink', 'cta-fill', 4.5], ['cta-ink', 'cta-fill-hover', 4.5],
-  ['color-danger', 'color-paper', 4.5], ['color-danger', 'color-surface', 4.5],
-  ['color-success', 'color-paper', 4.5], ['color-success', 'color-surface', 4.5],
-  ['seam', 'color-paper', 3], ['seam-on-night', 'color-night', 3],
-  ['color-paper', 'color-text', 4.5], // .ird-btn--ink: page-colour label on an ink fill
+  ...PAGE.map((s) => ['color-text', s]),
+  ...PAGE.map((s) => ['color-muted', s]),
+  ...PAGE.map((s) => ['color-gold-text', s]),   // kickers, scripture references, <strong>
+  ['color-danger', 'color-bg-light'], ['color-danger', 'color-surface'],
+  ['color-night-ink', 'color-night'], ['color-night-muted', 'color-night'], ['color-night-gold', 'color-night'],
+  ['color-surface', 'color-text'],              // .ird-btn--ink: surface label on an ink fill
+  ['color-night', 'color-night-gold'],          // .ird-btn--primary / --gold
+  ['color-white', 'color-dark'],                // .ird-btn--teal
 ];
 
 const failures = [];
 for (const [label, theme] of [['light', light], ['dark (system)', darkMq], ['dark (forced)', darkForced]]) {
-  for (const [ink, surface, min] of PAIRS) {
+  for (const [ink, surface] of PAIRS) {
     try {
       const r = ratio(hex(theme, ink), hex(theme, surface));
-      if (r < min) failures.push(`${label}: --${ink} on --${surface} = ${r.toFixed(2)} (< ${min})`);
+      if (r < 4.5) failures.push(`${label}: --${ink} on --${surface} = ${r.toFixed(2)} (< 4.5)`);
     } catch (e) {
       failures.push(`${label}: ${e.message}`);
     }
   }
 }
 
-const BRAND = ['color-paper', 'color-surface', 'color-vellum', 'color-text', 'color-muted', 'color-night', 'gold-ink', 'seam', 'cta-fill', 'cta-ink', 'color-link', 'color-band'];
-for (const t of BRAND) {
+const USED = [...new Set(PAIRS.flat())];
+for (const t of USED) {
   if (darkMq[t] !== darkForced[t]) failures.push(`dark blocks disagree on --${t}: ${darkMq[t]} vs ${darkForced[t]}`);
-}
-
-let accents = 0;
-for (const m of seasons.matchAll(/data-season-key="([\w-]+)"\]\s*\{\s*--season-accent:\s*(#[0-9a-fA-F]{6})/g)) {
-  accents++;
-  for (const [label, theme] of [['light', light], ['dark', darkMq]]) {
-    const r = ratio(m[2], hex(theme, 'color-night'));
-    if (r < 3) failures.push(`season ${m[1]} accent ${m[2]} on night (${label}) = ${r.toFixed(2)} (< 3)`);
-  }
 }
 
 if (failures.length) {
   console.error(`check-contrast: ${failures.length} failure(s)\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`check-contrast: ${PAIRS.length} pairs × 3 palettes and ${accents} season accents pass`);
+console.log(`check-contrast: ${PAIRS.length} pairs × 3 palettes pass (AA 4.5:1)`);

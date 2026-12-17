@@ -421,8 +421,13 @@ function renderStep5(host) {
     host.appendChild(el('div', { class: 'sw-sign__typed' }, state.sig_name));
   }
 
-  host.appendChild(el('p', { class: 'sw-legal' },
-    'Tu información solo la verá el liderazgo de la iglesia para organizar el evento.'));
+  host.appendChild(el('p', { class: 'sw-legal' }, [
+    'Tu información solo la verá el liderazgo de la iglesia para organizar el evento. ',
+    el('a', { href: '/poliza-de-privacidad/', target: '_blank', rel: 'noopener' }, [
+      'Política de privacidad',
+      el('span', { class: 'sr-only' }, ' (se abre en una pestaña nueva)'),
+    ]),
+  ]));
 
   host.appendChild(nav({
     back: '← Atrás', onBack: () => { step = 4; render(); },

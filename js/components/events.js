@@ -159,9 +159,9 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
     const hrefAttr = hasLink ? `href="${href}"` : '';
 
     article.innerHTML = `
-      <${tag} class="event__linkwrap" ${hrefAttr} aria-label="${esc(title)}">
+      <${tag} class="event__linkwrap" ${hrefAttr}>
         <div class="event__media">
-          <img src="${esc(ev.image || '')}" alt="${esc(title)}" loading="lazy" decoding="async">
+          <img src="${esc(ev.image || '')}" alt="" loading="lazy" decoding="async">
         </div>
 
         <div class="event__body">

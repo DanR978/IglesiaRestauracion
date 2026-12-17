@@ -106,8 +106,13 @@ function renderForm() {
 
   body.appendChild(grid);
 
-  body.appendChild(el('p', { class: 'sw-legal' },
-    'Tu información solo la verá el pastor y el liderazgo de la iglesia.'));
+  body.appendChild(el('p', { class: 'sw-legal' }, [
+    'Tu información solo la verá el pastor y el liderazgo de la iglesia. ',
+    el('a', { href: '/poliza-de-privacidad/', target: '_blank', rel: 'noopener' }, [
+      'Política de privacidad',
+      el('span', { class: 'sr-only' }, ' (se abre en una pestaña nueva)'),
+    ]),
+  ]));
 
   body.appendChild(nav({
     next: 'Enviar', nextId: 'ipSubmit',

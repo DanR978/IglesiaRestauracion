@@ -8,7 +8,8 @@
 //   • consecutive sections cramped together, or an empty void between them
 //   • buttons in a row or stack with no room between them
 //   • tap targets below 44px on touch layouts (≤1180px), links below 24px,
-//     form fields under 16px text on phones (iOS zooms them)
+//     form fields under 16px text on phones (iOS zooms them); the days of a
+//     month calendar sit edge to edge by design and need WCAG's 24px
 //   • an icon off-centre in its circle, text spilling out of its box,
 //     siblings overlapping
 //
@@ -91,6 +92,9 @@ function inspect() {
       return o.left < cx + 12 && o.right > cx - 12 && o.top < cy + 12 && o.bottom > cy - 12;
     });
   };
+  // A day of a month calendar: a button in a seven-column grid.
+  const monthDay = (el) => el.tagName === 'BUTTON' && !!el.parentElement
+    && getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length === 7;
 
   const overflow = document.documentElement.scrollWidth - W;
   if (overflow > 0) found.push(`horizontal scroll: ${overflow}px`);
@@ -144,6 +148,9 @@ function inspect() {
       const control = tag === 'BUTTON' || field || (tag === 'A' && cs.display !== 'inline');
       const iconOnly = (tag === 'A' || tag === 'BUTTON') && !el.textContent.trim();
       if (field && r.height < 43.5) found.push(`field ${Math.round(r.height)}px tall (min 44) ${name(el)}`);
+      else if (tag === 'BUTTON' && monthDay(el)) {
+        if (r.width < 23.5 || r.height < 23.5) found.push(`calendar day ${Math.round(r.width)}×${Math.round(r.height)} (min 24) ${name(el)}`);
+      }
       else if ((tag === 'BUTTON' || iconOnly) && (r.height < 43.5 || (iconOnly && r.width < 43.5))) found.push(`tap target ${Math.round(r.width)}×${Math.round(r.height)} (min 44) ${name(el)}`);
       else if (control && tag === 'A' && r.height < 23.5 && !spaced(el, r)) found.push(`link ${Math.round(r.height)}px tall, crowded (min 24) ${name(el)}`);
       if (field && W <= 768 && parseFloat(cs.fontSize) < 16) found.push(`field text ${cs.fontSize} (min 16px on phones) ${name(el)}`);
@@ -151,8 +158,10 @@ function inspect() {
   }
 
   // Siblings in flow overlapping each other; buttons in a row or stack touching.
-  const isButton = (el) => el.tagName === 'BUTTON' || el.getAttribute('role') === 'button'
-    || /(^|[\s_-])(btn|button|cta)([\s_-]|$)/i.test(el.className || '') || /ird-btn/.test(el.className || '');
+  // Tabs in a tablist sit side by side by design (a segmented control), and so
+  // do the days of a month (monthDay, checked against WCAG 2.5.8's 24px above).
+  const isButton = (el) => el.getAttribute('role') !== 'tab' && !monthDay(el) && (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button'
+    || /(^|[\s_-])(btn|button|cta)([\s_-]|$)/i.test(el.className || '') || /ird-btn/.test(el.className || ''));
   const seen = new Set();
   for (const el of all) {
     const parent = el.parentElement;
@@ -178,8 +187,9 @@ function inspect() {
     }
   }
 
-  // Containers whose left and right gutters differ.
-  for (const el of document.querySelectorAll('.site-head__bar, .site-foot__inner, main [class*="__inner"], main .wrapper, main .container')) {
+  // Page-level containers whose left and right gutters differ (a hero body is
+  // one column of a two-column grid, so it is left out).
+  for (const el of document.querySelectorAll('.site-head__bar, .site-foot__inner, main > * > [class*="__inner"], main > * > .container:not(.page-hero__body), main .wrapper')) {
     if (!visible(el) || closed(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width >= W - 1) continue;
@@ -190,14 +200,29 @@ function inspect() {
   }
 
   // The space between consecutive sections, measured between their content.
-  // Content: text, media, controls, and placeholders that draw a block (a map
-  // before it loads is role="img"; anything else can opt in).
+  // Content: any element holding text, media, controls, and placeholders that
+  // draw a block (a map before it loads is role="img"; anything else can opt in).
   const CONTENT = 'h1, h2, h3, h4, p, li, img, video, iframe, picture, figure, form, button, a, input, textarea, select, table, svg, canvas, [role="img"], [data-layout-content]';
+  // What an element actually draws: its box cut by every ancestor that clips
+  // overflow (the text of a collapsed accordion answer draws nothing).
+  const drawn = (el) => {
+    let { top, bottom, left, right } = el.getBoundingClientRect();
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      if (!/(hidden|clip|auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
+      const p = a.getBoundingClientRect();
+      top = Math.max(top, p.top); bottom = Math.min(bottom, p.bottom);
+      left = Math.max(left, p.left); right = Math.min(right, p.right);
+    }
+    return bottom - top > 0.5 && right - left > 0.5 ? { top, bottom } : null;
+  };
   const extent = (section) => {
     let top = Infinity, bottom = -Infinity;
-    for (const c of section.querySelectorAll(CONTENT)) {
+    for (const c of section.querySelectorAll('*')) {
+      if (!c.matches(CONTENT) && !hasText(c)) continue;
       if (closed(c) || !visible(c)) continue;
-      const r = c.getBoundingClientRect();
+      const r = drawn(c);
+      if (!r) continue;
       top = Math.min(top, r.top);
       bottom = Math.max(bottom, r.bottom);
     }
@@ -231,20 +256,36 @@ for (const scheme of SCHEMES) {
   // A visitor who already answered the cookie banner (it would cover the page).
   await ctx.addInitScript(() => {
     try { localStorage.setItem('ird.consent', JSON.stringify({ policy: 1, analytics: false, media: false, at: '2026-01-01T00:00:00Z' })); } catch { /* private mode */ }
+    // Measure the layout at rest: older pages fade blocks in as they scroll
+    // into view, and a half-revealed block reads as an empty void.
+    document.addEventListener('DOMContentLoaded', () => {
+      const at = document.createElement('style');
+      at.textContent = `*, *::before, *::after { transition: none !important; }
+        [class*="animate-"]:not(.animate-fade-out), .fade-in, .scroll-fade-up, .autoShow { opacity: 1 !important; transform: none !important; animation: none !important; }`;
+      document.head.appendChild(at);
+    });
   });
   const page = await ctx.newPage();
+  // Scroll once so lazy images and data-driven blocks reach their final size.
+  const measure = async () => {
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 900) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForTimeout(350);
+    return page.evaluate(inspect);
+  };
   for (const path of PAGES) {
     await page.setViewportSize({ width: WIDTHS[0], height: 800 });
     await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 45_000 }).catch(() => {});
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width < 700 ? 800 : 900 });
-      // Scroll once so lazy images and data-driven blocks reach their final size.
-      await page.evaluate(async () => {
-        for (let y = 0; y < document.documentElement.scrollHeight; y += 900) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
-        window.scrollTo(0, 0);
-      });
-      await page.waitForTimeout(350);
-      const problems = [...new Set(await page.evaluate(inspect))];
+      // A dev server reloads the page when a file changes mid-run: measure again.
+      const problems = [...new Set(await measure().catch(async () => {
+        await page.waitForLoadState('load');
+        await page.waitForTimeout(1000);
+        return measure();
+      }))];
       if (problems.length) {
         failures += problems.length;
         console.log(`\n✗ ${path} @${width} ${scheme}`);

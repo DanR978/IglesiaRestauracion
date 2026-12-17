@@ -2,7 +2,9 @@
  * components/buttons.css — the site's one button family (D-044)
  * Pill-shaped like the header and footer actions, sized to the label (never
  * a fixed width), 44px tall, 16px text at every size. No glow, no lift: hover
- * changes colour. Class names and variants are unchanged from before.
+ * changes colour. The old class names and variants are unchanged; ink, ghost,
+ * primary, link, light and ghost-light serve the page heroes and the prayer
+ * and holiday pages.
  * ========================================================================== */
 .ird-btn {
   display: inline-flex;
@@ -107,6 +109,78 @@
   border-color: var(--color-white);
   background-color: transparent;
   color: var(--color-white);
+}
+
+/* === On the page colour (page heroes, the prayer and holiday pages) ===
+   Ink and ghost follow --color-text, so they reverse with the theme. */
+.ird-btn--ink {
+  background-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+.ird-btn--ink:hover {
+  background-color: color-mix(in srgb, var(--color-text) 82%, var(--color-surface));
+  color: var(--color-surface);
+}
+
+.ird-btn--ghost {
+  border-color: currentColor;
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.ird-btn--ghost:hover {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+/* The main call to action: the gold of «Planea tu visita». */
+.ird-btn--primary {
+  background-color: var(--color-night-gold);
+  color: var(--color-night);
+}
+
+.ird-btn--primary:hover {
+  background-color: #e7c48e;
+  color: var(--color-night);
+}
+
+/* A quiet action that reads as a link (back, edit). */
+.ird-btn--link {
+  padding-inline: 0.25rem;
+  background-color: transparent;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ird-btn--link:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* On night bands. */
+.ird-btn--light {
+  background-color: var(--color-night-ink);
+  color: var(--color-night);
+}
+
+.ird-btn--light:hover {
+  background-color: #ffffff;
+  color: var(--color-night);
+}
+
+.ird-btn--ghost-light {
+  border-color: var(--color-night-ink);
+  background-color: transparent;
+  color: var(--color-night-ink);
+}
+
+.ird-btn--ghost-light:hover {
+  background-color: var(--color-night-ink);
+  color: var(--color-night);
 }
 
 /* === Buttons container === */

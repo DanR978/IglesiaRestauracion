@@ -174,8 +174,3 @@
     border: 0;
   }
 }
-
-/* No photo behind these titles: a plain night band. */
-.page-legal #header .header-grid {
-  background: var(--color-night);
-}

@@ -9,7 +9,8 @@
   font-family: var(--font-DM-Sans);
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--color-secondary);
+  /* On the dark finale band in both themes: the night gold reads there. */
+  color: var(--color-night-gold);
   padding-bottom: var(--pd-xs);
 }
 

@@ -41,6 +41,16 @@
   outline-offset: 2px;
 }
 
+/* Inner pages open on the page colour, not a photo: until the page scrolls,
+   the bar reads in ink (hero.css, components/page-hero.css). */
+#header[data-hero-size="bar"] .site-head:not(.is-solid):not(.has-panel) {
+  color: var(--color-text);
+}
+
+#header[data-hero-size="bar"] .site-head:not(.is-solid):not(.has-panel) :focus-visible {
+  outline-color: var(--color-text);
+}
+
 /* ── Brand: the mark and the name, one colour ─────────────────────────── */
 .site-head__brand {
   display: inline-flex;

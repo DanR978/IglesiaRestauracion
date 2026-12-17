@@ -49,11 +49,11 @@
   .hero-video { display: none !important; }
 }
 
-/* ── Hero text ──────────────────────────────────────────────────────────
-   Sits over the photo (or video) in the lower part of the hero. Titles wrap
-   and keep the case they are written in; a soft shadow keeps white type
-   readable on any photo. Home: title, one line, two buttons. Inner pages:
-   .hero__page-title (+ optional .hero__page-subtitle). */
+/* ── Hero text (home) ───────────────────────────────────────────────────
+   Sits over the photo (or video) in the lower part of the hero. The title
+   wraps and keeps the case it is written in; a soft shadow keeps white type
+   readable on any photo. Title, one line, two buttons. Inner pages open
+   with their own section.page-hero (components/page-hero.css). */
 .hero-content {
   position: absolute;
   top: 75%;
@@ -68,8 +68,7 @@
   transform: translate(-50%, -50%);
 }
 
-.hero-content .hero-title,
-.hero__page-title {
+.hero-content .hero-title {
   margin: 0;
   color: #ffffff;
   font-weight: var(--fw-bold);
@@ -77,23 +76,8 @@
   letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: anywhere;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
-}
-
-.hero-content .hero-title {
   font-size: clamp(2.25rem, 4vw + 1rem, 4.25rem);
-}
-
-.hero__page-title {
-  font-size: clamp(1.75rem, 3vw + 1rem, 3rem);
-}
-
-.hero__page-subtitle {
-  margin: 0.5rem 0 0;
-  color: #ffffff;
-  font-size: 1.0625rem;
-  line-height: 1.4;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
 .hero-content--home {
@@ -129,27 +113,17 @@
 }
 
 /* ───────────────────────────────────────────────────────────────
-   INTERIOR PAGE HERO SIZE
+   INNER PAGES: THE BAR ONLY
    The home hero is full-height (base.css `#header { min-height:100svh }`).
-   Interior pages opt into a short hero with `data-hero-size="page"`.
-   Scoping these to `#header` (id) gives them higher specificity than the
-   base `#header` / `.header-grid` / `.hero-content` rules, so CSS owns the
-   sizing outright — no inline styles, no `!important` war.
+   Inner pages open with their own section.page-hero, so their header,
+   `data-hero-size="bar"`, keeps only the fixed bar floating over it. The id
+   in the selector outranks the base `#header` rule without `!important`.
    ─────────────────────────────────────────────────────────────── */
-#header[data-hero-size="page"] {
-  height: 30vh;
-  min-height: 30vh;
-  max-height: 30vh;
-  overflow: hidden;
+#header[data-hero-size="bar"] {
+  min-height: 0;
+  background: none;
 }
 
-/* The injected .header-grid is the containing block for the absolutely
-   positioned .hero-content, so it must be clamped too. */
-#header[data-hero-size="page"] .header-grid {
-  height: 30vh;
-  min-height: 30vh;
-}
-
-#header[data-hero-size="page"] + .hero-content {
-  top: 20%;
+#header[data-hero-size="bar"] .header-grid {
+  display: none;
 }

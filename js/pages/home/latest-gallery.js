@@ -53,10 +53,10 @@ function render(album, photos) {
     <div class="hg-spread">
 
       <!-- Feature cover -->
-      <a class="hg-feature" href="${href}" aria-label="Ver álbum ${esc(album.title)}">
+      <a class="hg-feature" href="${href}">
         <div class="hg-feature__frame">
           <img src="${esc(pickSrc(feature))}"
-               alt="${esc(album.title)}"
+               alt="Ver el álbum ${esc(album.title)}"
                loading="lazy"
                decoding="async">
           <div class="hg-feature__shade"></div>
@@ -80,7 +80,7 @@ function render(album, photos) {
         ${sidekick.length ? `
           <div class="hg-side__strip">
             ${sidekick.map((p, i) => `
-              <a class="hg-thumb" href="${href}" aria-label="Ver más fotos">
+              <a class="hg-thumb" href="${href}" aria-label="${(i === sidekick.length - 1 && extra > 0) ? `+${extra} fotos más` : 'Ver más fotos'}">
                 <img src="${esc(pickSrc(p))}" alt="" loading="lazy" decoding="async">
                 ${(i === sidekick.length - 1 && extra > 0)
                     ? `<span class="hg-thumb__more">+${extra}</span>`

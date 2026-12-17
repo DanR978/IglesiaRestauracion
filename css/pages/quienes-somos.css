@@ -120,7 +120,7 @@
 
 /* --- Mobile ---------------------------------------------------------- */
 @media (max-width: 600px) {
-  .about-body { padding-inline: 1.1rem; }
+  .about-body { padding-inline: 1.25rem; }
   .about-body__block { padding-left: 0.9rem; }
   .about-body__cta-row { flex-direction: column; }
   .about-body__cta-row .ird-btn { width: 100%; text-align: center; }

@@ -6,6 +6,11 @@
      The bright original lives on as --gold-bright for decorative, non-text use. */
   --color-secondary: #9a6a2c;
   --gold-bright: #c89858;
+  /* Gold TEXT that reverses: kickers, scripture references, <strong>.
+     --color-secondary stays the same in both themes for the gold buttons,
+     which leaves it 3.7:1 on the dark page. This one is 5.1:1 on the stone
+     band (--color-95) here and 8.6:1 on the dark page. */
+  --color-gold-text: #8a5f24;
   --color-accent: #be660e;
   --color-info: #2d4e57;
   --color-muted: #736960;
@@ -159,6 +164,7 @@
     --color-info: #2d4e57;
     --color-muted: #aa9b8c;     /* warmer light brown that reads on dark */
     --color-danger: #f87171;    /* error text: 5.6:1 on the dark surface */
+    --color-gold-text: #d9b072;
     --color-dark: #313537;
     /* Foreground text auto-reverses to light here. */
     --color-text: #f0f5f7;
@@ -277,6 +283,7 @@
   --color-info: #2d4e57;
   --color-muted: #aa9b8c;
   --color-danger: #f87171;
+  --color-gold-text: #d9b072;
   --color-dark: #313537;
   --color-text: #f0f5f7;
   --color-surface: #1a262a;

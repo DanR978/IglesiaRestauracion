@@ -54,6 +54,11 @@
   line-height: 1.7;
 }
 
+/* Emphasis on the dark card: the night gold (the page gold is too dark here). */
+.vv-mission-card__text strong {
+  color: var(--color-night-gold);
+}
+
 .vv-mission-card::after {
   content: "";
   position: absolute;

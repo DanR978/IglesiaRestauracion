@@ -9,6 +9,7 @@ import { esc } from '/js/utils/escape.js';
 
 import { YT_API_KEY, YT_CHANNEL_HANDLE } from '/js/lib/supabase.js';
 import { $ } from '/js/utils/dom.js';
+import { videoFacade } from '/js/components/video-facade.js';
 
 const YT_API = 'https://www.googleapis.com/youtube/v3';
 
@@ -143,7 +144,7 @@ function renderPlaylistGrid(container) {
   if (back) back.innerHTML = '';
 
   const title = $('sermonPageTitle');
-  if (title) title.textContent = 'SERMONES';
+  if (title) title.textContent = 'Sermones';
 
   if (!_playlists.length) {
     container.innerHTML = `
@@ -230,12 +231,7 @@ async function showPlaylistVideos(playlistId, playlistTitle) {
         </div>
 
         <div class="sermon-player">
-          <div class="sermon-player__frame">
-            <iframe
-              src="https://www.youtube.com/embed/${encodeURIComponent(activeVideo.videoId)}?autoplay=1&rel=0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen loading="lazy"></iframe>
-          </div>
+          <div class="sermon-player__frame">${videoFacade({ id: activeVideo.videoId, title: activeVideo.title })}</div>
 
           <div class="sermon-player__content">
             <h2 class="sermon-player__title">${esc(activeVideo.title)}</h2>
@@ -275,6 +271,12 @@ async function showPlaylistVideos(playlistId, playlistTitle) {
         renderPlaylistGrid(container);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+
+      // The player loads only through the facade (js/components/video-facade.js).
+      // Visitors who already allowed videos get it playing, as before.
+      if (window.IRDConsent?.has('media')) {
+        container.querySelector('.video-facade__play')?.click();
+      }
     }
 
     renderVideoView();

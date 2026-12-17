@@ -4,20 +4,7 @@
 
 .evhub {
   width: min(1080px, 92vw);
-  margin: clamp(1.5rem, 4vw, 2.5rem) auto;
-}
-
-/* No hero photo here: the bar is solid from the start, and the header keeps
-   the bar's height so the toolbar starts below it. */
-.page-events-hub #header,
-.page-events-hub #header .header-grid { min-height: 0 !important; height: auto !important; }
-.page-events-hub #header { height: 4.75rem !important; }
-.page-events-hub #header .hero,
-.page-events-hub #header .overlay,
-.page-events-hub .hero-content { display: none !important; }
-.page-events-hub .site-head { background: var(--color-night); }
-@media (max-width: 1180px) {
-  .page-events-hub #header { height: 4rem !important; }
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto;
 }
 
 /* Category colors → exposed as --c so dots/placeholders share one source. */
@@ -39,6 +26,7 @@
   /* Custom chevron so it isn't glued to the border (the native arrow ignores
      padding-right and sits flush against the edge). */
   -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  min-height: 44px;
   padding: .6rem 2.6rem .6rem 1.25rem;
   border: 1.5px solid var(--gray-50, rgba(127, 127, 127, .3));
   border-radius: var(--radius-full);
@@ -48,11 +36,12 @@
   background-position: right 1rem center;
   background-size: .8rem;
   color: var(--color-text);
-  font-size: var(--fs-sm); font-family: var(--font-base);
+  font-size: 1rem; font-family: var(--font-base);
   cursor: pointer;
 }
 .evhub__views { display: inline-flex; gap: .25rem; }
 .evhub__view {
+  display: inline-flex; align-items: center; min-height: 44px;
   border: 1.5px solid transparent; background: transparent;
   padding: .45rem 1rem; border-radius: var(--radius-full);
   font-family: var(--font-Signika); font-weight: 600; font-size: var(--fs-sm);
@@ -105,7 +94,8 @@
 }
 .evhub-mini__label { font-family: var(--font-Signika); font-weight: 700; font-size: var(--fs-md); }
 .evhub-mini__nav {
-  width: 30px; height: 30px; border: none; background: transparent; cursor: pointer;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; line-height: 1; border: none; background: transparent; cursor: pointer;
   color: var(--color-muted); border-radius: var(--radius-full); font-size: .8rem;
 }
 .evhub-mini__nav:not(:disabled):hover { background: rgba(127, 127, 127, .12); color: var(--color-text); }

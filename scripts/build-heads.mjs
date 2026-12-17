@@ -65,6 +65,10 @@ const PAGES = {
   'terminos/index.html':            { title: `Términos y condiciones · ${BRAND}` },
   'cookies/index.html':             { title: `Política de cookies · ${BRAND}` },
   'accesibilidad/index.html':       { title: `Accesibilidad · ${BRAND}` },
+  'oracion/index.html':             { title: `Pide oración · ${BRAND}` },
+  'navidad/index.html':             { title: `Navidad: Emanuel, Dios con nosotros · ${BRAND}` },
+  'semana-santa/index.html':        { title: `Semana Santa: de la cruz a la tumba vacía · ${BRAND}` },
+  'accion-de-gracias/index.html':   { title: `Acción de Gracias · ${BRAND}` },
 };
 
 // Short breadcrumb labels per route segment (used to emit a BreadcrumbList on
@@ -91,6 +95,10 @@ const CRUMB = {
   'terminos':             'Términos y condiciones',
   'cookies':              'Política de cookies',
   'accesibilidad':        'Accesibilidad',
+  'oracion':              'Pide oración',
+  'navidad':              'Navidad',
+  'semana-santa':         'Semana Santa',
+  'accion-de-gracias':    'Acción de Gracias',
 };
 
 // Build a BreadcrumbList JSON-LD for an inner page from its folder path.
@@ -164,6 +172,9 @@ function buildHead(page, data, headHtml) {
   return `${START}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Marks that JavaScript runs, before first paint: styles can then hide
+         no-JS fallbacks (and show them when it doesn't). -->
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="robots" content="${attr(robots)}">
     <title>${data.title}</title>
     <meta name="description" content="${attr(description)}">

@@ -1,43 +1,55 @@
 /* ============================================================================
- * sections/contact-form.css — «Escríbenos», the contact form (D-044)
+ * sections/contact-form.css — «Contáctanos», the contact form (D-044)
  * Markup: src/contact-form.html, inlined into <section id="contact-form"> on
  * the pages that end with it. Behaviour and validation: js/lib/forms.js
  * (inline errors .form-error, the character count .form-count).
- * Labels sit above their fields; every field is 48px tall and 16px text; the
- * consent box is required. All rules are scoped: no global element styles.
+ * The site's long-standing look: a centred title, outlined fields whose
+ * label floats onto the border, one dark button, the envelope illustration
+ * beside it. Every field is at least 48px tall with 16px text; the consent
+ * box is required. All rules are scoped: no global element styles.
  * ========================================================================== */
-.contact-block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  align-items: start;
+.contact-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: clamp(2rem, 6vw, 5rem);
   max-width: 72rem;
   margin: 0 auto;
   padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem);
 }
 
-.contact-block__title {
-  margin: 0 0 0.75rem;
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 26rem);
+}
+
+.contact-info__title {
+  margin: 0 0 0.5rem;
   color: var(--color-text);
-  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
-  font-weight: var(--fw-semibold);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.5rem);
+  font-weight: var(--fw-bold);
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  text-align: center;
 }
 
-.contact-block__lead,
-.contact-block__alt {
-  max-width: 30rem;
-  margin: 0 0 1rem;
+.contact-info__subtitle {
+  margin: 0 0 1.5rem;
   color: var(--color-text);
-  line-height: 1.6;
+  font-size: 1.1875rem;
+  text-align: center;
 }
 
-.contact-block__alt {
+.contact-info__alt {
+  margin: 1.5rem 0 0;
   color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
-.contact-block__alt a {
+.contact-info__alt a {
   color: var(--color-text);
   font-weight: var(--fw-semibold);
   text-underline-offset: 0.2em;
@@ -47,19 +59,20 @@
 /* ── The form ─────────────────────────────────────────────────────────── */
 .contact-form {
   display: grid;
-  gap: 1.25rem;
+  width: 100%;
+  gap: 1.5rem;
 }
 
 .contact-form .form-note {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 .contact-form .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
+  gap: 1.5rem;
 }
 
 .contact-form .form-group {
@@ -68,31 +81,58 @@
   min-width: 0;
 }
 
-.contact-form .form-group--full {
-  grid-column: 1 / -1;
-}
-
-.contact-form .form-label {
-  margin: 0;
-  color: var(--color-text);
-  font-size: 0.9375rem;
-  font-weight: var(--fw-semibold);
+/* Outlined field; the label sits inside it and floats onto the border once
+   the field has focus or a value. The label stays the field's name. */
+.contact-form .float-field {
+  position: relative;
 }
 
 .contact-form .form-input {
+  display: block;
   width: 100%;
-  min-height: 48px;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(127, 127, 127, 0.55);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  min-height: 52px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(127, 127, 127, 0.6);
+  border-radius: 10px;
+  background: transparent;
   color: var(--color-text);
+  font: inherit;
   font-size: 1rem;
   line-height: 1.4;
+  transition: border-color 0.18s ease;
 }
 
 .contact-form textarea.form-input {
-  min-height: 9rem;
+  min-height: 8.5rem;
+  padding-bottom: 1.9rem;
+  resize: vertical;
+}
+
+.contact-form .form-input::placeholder {
+  color: transparent;
+}
+
+.contact-form .float-label {
+  position: absolute;
+  top: 26px;
+  left: 0.65rem;
+  padding: 0 0.3rem;
+  background: var(--color-bg-light);
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: top 0.18s ease, font-size 0.18s ease, color 0.18s ease;
+}
+
+.contact-form .form-input:focus + .float-label,
+.contact-form .form-input:not(:placeholder-shown) + .float-label,
+.contact-form .form-input:-webkit-autofill + .float-label {
+  top: 0;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
 }
 
 .contact-form .form-input:hover {
@@ -105,16 +145,22 @@
   outline-offset: 1px;
 }
 
-.contact-form .form-hint,
-.contact-form .form-count {
+.contact-form .form-hint {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.875rem;
 }
 
-.contact-form .form-count {
-  justify-self: end;
+/* The character count sits in the corner of the message box. */
+.contact-form .float-field .form-count {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.55rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 /* Consent: a real checkbox with its sentence beside it. */
@@ -171,24 +217,68 @@
 .contact-form .form-noscript {
   margin: 0;
   color: var(--color-text);
+  text-align: center;
 }
 
-.contact-form > .ird-btn {
-  justify-self: start;
+.contact-form__submit {
+  width: 100%;
+  min-height: 52px;
+}
+
+/* ── The illustration ─────────────────────────────────────────────────── */
+.contact-svg {
+  flex: 0 1 30rem;
+  min-width: 0;
+}
+
+.contact-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact-svg .cs-envelope {
+  animation: contact-float 2.4s ease-in-out infinite;
+}
+
+.contact-svg .cs-star {
+  animation: contact-blink 1.2s ease-in-out infinite alternate;
+}
+
+.contact-svg .cs-star--2 { animation-delay: 100ms; }
+.contact-svg .cs-star--3 { animation-delay: 500ms; }
+.contact-svg .cs-star--4 { animation-delay: 700ms; }
+.contact-svg .cs-star--5 { animation-delay: 300ms; }
+.contact-svg .cs-star--6 { animation-delay: 200ms; }
+
+@keyframes contact-float {
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes contact-blink {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 900px) {
-  .contact-block {
-    grid-template-columns: minmax(0, 1fr);
+  .contact-wrapper {
+    flex-direction: column;
+  }
+
+  .contact-svg {
+    flex-basis: auto;
+    width: min(100%, 22rem);
   }
 }
 
-@media (max-width: 600px) {
-  .contact-form .form-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (prefers-reduced-motion: reduce) {
+  .contact-svg .cs-envelope,
+  .contact-svg .cs-star {
+    animation: none;
   }
 
-  .contact-form > .ird-btn {
-    justify-self: stretch;
+  .contact-form .form-input,
+  .contact-form .float-label {
+    transition: none;
   }
 }

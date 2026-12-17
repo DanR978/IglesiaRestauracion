@@ -11,8 +11,9 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 30px 15px;
-  background: url("https://raw.githubusercontent.com/DanR978/IglesiaRestauracion/refs/heads/main/resources/media/images/linktree.png") no-repeat center center fixed;
+  padding: 30px clamp(1rem, 5vw, 1.5rem);
+  /* The church's own photo (the old GitHub-hosted image is gone). */
+  background: url("/resources/media/img/alabanza-1280.webp") no-repeat center center fixed;
   background-size: cover;
 }
 

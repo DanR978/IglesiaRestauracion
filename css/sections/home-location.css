@@ -35,6 +35,12 @@
   background: rgba(127, 127, 127, 0.15);
 }
 
+/* No map could load (map.js): the box holds a link to Google Maps instead. */
+.home-location__map--link {
+  display: grid;
+  place-items: center;
+}
+
 @media (max-width: 900px) {
   .home-location__inner {
     grid-template-columns: minmax(0, 1fr);

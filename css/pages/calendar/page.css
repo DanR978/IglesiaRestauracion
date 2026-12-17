@@ -7,13 +7,6 @@
   padding: 2.5rem 1.25rem 5rem;
 }
 
-.cal-page__subtitle {
-  text-align: center;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-  margin-bottom: 2rem;
-}
-
 .cal-error {
   background: #fde8ea;
   color: #b02030;

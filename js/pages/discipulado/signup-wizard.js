@@ -312,8 +312,13 @@ function renderStep4(host) {
 
   host.appendChild(review);
 
-  host.appendChild(el('p', { class: 'sw-legal' },
-    'Tu información solo la verá el pastor y el liderazgo de la iglesia. No la compartimos con nadie más.'));
+  host.appendChild(el('p', { class: 'sw-legal' }, [
+    'Tu información solo la verá el pastor y el liderazgo de la iglesia. No la compartimos con nadie más. ',
+    el('a', { href: '/poliza-de-privacidad/', target: '_blank', rel: 'noopener' }, [
+      'Política de privacidad',
+      el('span', { class: 'sr-only' }, ' (se abre en una pestaña nueva)'),
+    ]),
+  ]));
 
   host.appendChild(nav({
     back: '← Atrás', onBack: () => { step = 3; render(); },
