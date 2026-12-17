@@ -425,7 +425,7 @@
 
 
       <!-- ───────────── Active / upcoming groups ───────────── -->
-      <section class="container--centered-text-block">
+      <section class="container--centered-text-block" id="dscpGroupsHead" hidden>
         <div class="centered-text-block__inner">
           <h5 class="centered-text-block__subtitle animate-fade-in" data-threshold="1">GRUPOS ACTIVOS</h5>
           <h2 class="centered-text-block__title animate-fade-in" data-threshold="1">
@@ -434,12 +434,8 @@
         </div>
       </section>
 
-      <section class="dscp-groups">
-        <div id="dscpGroups" class="dscp-groups__grid">
-          <div class="dscp-loading">
-            <i class="fas fa-spinner fa-spin"></i> Cargando grupos...
-          </div>
-        </div>
+      <section class="dscp-groups" id="dscpGroupsBand" hidden>
+        <div id="dscpGroups" class="dscp-groups__grid"></div>
       </section>
 
       <!-- ───────────── Weekly Schedule preview ───────────── -->

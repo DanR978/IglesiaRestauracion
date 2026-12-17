@@ -37,14 +37,11 @@ function renderGroups(groups) {
   const root = document.getElementById('dscpGroups');
   if (!root) return;
 
-  if (!groups.length) {
-    root.innerHTML = `
-      <div class="dscp-empty">
-        <p class="dscp-empty__title">Pronto anunciaremos nuevos grupos</p>
-        <p>Llena el formulario abajo y te avisaremos cuando abramos el siguiente grupo.</p>
-      </div>`;
-    return;
-  }
+  // No group to show: the band and its heading stay hidden (a failed load
+  // reads as none too); «Estoy interesado» below still reaches the pastor.
+  const any = groups.length > 0;
+  for (const id of ['dscpGroupsHead', 'dscpGroupsBand']) document.getElementById(id)?.toggleAttribute('hidden', !any);
+  if (!any) return;
 
   root.innerHTML = groups.map(g => {
     const meta = levelMeta(g.level);
