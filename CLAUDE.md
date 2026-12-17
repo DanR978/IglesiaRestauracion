@@ -38,7 +38,7 @@ Client-side role checks are **UX only** — never the guard. Every table needs R
 | `js/utils/` | Zero-dependency, domain-free primitives. Must not import Supabase. |
 | `js/lib/` | App-domain services: knows the DB, the church, the CDN engines. |
 | `js/components/` | Reusable UI widgets. |
-| `js/app/` | Public-site chrome. `site.js` (loaded from every head; header/menu, seasons UI, motion, rhythm — no Supabase import) and `intro.js` (home), plus the legacy `ui.js`/`floating-ui.js` used by `js/main.js`. |
+| `js/app/` | Public-site chrome. `site.js` (loaded from every head; the loader, header/menu, seasons UI, motion, rhythm, the countdown — no Supabase import), plus the legacy `ui.js` and the retired `floating-ui.js` (an empty export kept for cached `main.js` copies). |
 | `js/pages/<page>/` | Page entry modules. One HTML page ⇄ one entry script. |
 | `js/pages/admin/` | The admin SPA — the only part that's a real "app". |
 | `css/tokens/` | `:root` custom properties **only**. |
@@ -65,10 +65,11 @@ Client-side role checks are **UX only** — never the guard. Every table needs R
 | `css/style.css` | `scripts/build.sh` (+ CI) — edit the source file under `css/*/` |
 | `sitemap.xml` | `scripts/build-sitemap.mjs` |
 | `<!-- BUILD-HEAD -->` … `<!-- /BUILD-HEAD -->` in any page | `scripts/build-heads.mjs` — edit the page's `seo/heads/<slug>.json`; FAQPage is generated from the visible FAQ |
-| `<!-- BUILD-INLINE:x -->` … `<!-- /BUILD-INLINE:x -->` | `scripts/inline-includes.mjs` (source: `src/*.html`) |
+| `<!-- BUILD-INLINE:x -->` … `<!-- /BUILD-INLINE:x -->` | `scripts/inline-includes.mjs` (source: `src/*.html`: header, footer, contact-form, domingo, naciones) |
 | `js/lib/config.js` | gitignored; CI writes it from GitHub secrets |
+| `resources/discipulado/*.pdf` and `<!-- BUILD-MATERIALES -->` … in `discipulado/index.html` | `scripts/discipulado/build-pdfs.mjs` (needs `--playwright <path>`) — edit `scripts/discipulado/fuentes/*.html`. The study text there is the pastor's, verbatim: style it, never correct or reword it |
 | `dist/` | `vite build` |
-| `css/admin-base.css` | **Frozen** byte copy of the pre-redesign bundle, linked only by `admin/index.html` so the legacy admin keeps its look (D-042). Never edit, rebuild or link it from a public page; it goes with the admin in S65. |
+| `css/admin-base.css` | **Frozen** byte copy of the pre-redesign bundle, linked only by `admin/index.html` as the admin's base layer (D-042). Never edit, rebuild or link it from a public page; it goes with the admin in S65. The admin's brand look (D-043) is layered on top by `css/pages/admin/tokens.css` (token re-pointing, light + dark) and the admin CSS files. |
 
 `css/admin.css` is a **dead, orphaned artifact** — tracked in git, built by nothing, linked by
 nothing. Never edit it, never link it. (See open questions.)
@@ -112,8 +113,9 @@ public visitors don't download it. A new admin CSS file **must be added as a `<l
 
 ### Dark mode — one mechanism only
 
-Dark mode is a **token override in [`css/tokens/colors.css`](css/tokens/colors.css)**, which is the
-only file that mentions `data-theme`. Everything else consumes `var(--color-*)` and reverses for free.
+Dark mode is a **token override in [`css/tokens/colors.css`](css/tokens/colors.css)** (and, for the admin
+only, its brand layer `css/pages/admin/tokens.css`) — the only files that mention `data-theme`.
+Everything else consumes `var(--color-*)` and reverses for free.
 
 **Never add `@media (prefers-color-scheme: dark)` to a component/section/page file.** It silently
 breaks the admin's forced-theme override (`<html data-theme="dark">`). ~27 such blocks already exist
@@ -347,10 +349,16 @@ feat/<slug>  →  develop  →  main
 
 - **New public page ⇒ update five places:** `vite.config.js` `pageDirs`, `build-heads.mjs` `PAGES` +
   `CRUMB`, `build-sitemap.mjs` `PAGES`, and a `seo/heads/<slug>.json` sidecar. Start the page with an
-  empty `<head></head>`, `<header id="header" data-tone="over-hero|solid"></header>` and
+  empty `<head></head>`, `<header id="header"></header>` and
   `<footer id="footer"></footer>`; the builders fill them. Single page: `node scripts/build-heads.mjs --only <path>`
   and `node scripts/inline-includes.mjs --only <path>`.
 - **Changed anything in the SW app shell? Bump `CACHE_VERSION` in [sw.js:14](sw.js#L14).**
+- **Page openings and endings (D-043).** A page opens with `.page-hero` «el umbral» (photo in the arch window,
+  never text on a photo) and, when it invites a visit, ends with `<section id="domingo" class="domingo-band"
+  aria-labelledby="domingoTitle"></section>` (the Sunday invitation + countdown, filled by inline-includes).
+  Countdowns are `<div class="countdown" data-countdown data-dow data-start data-end data-name>` — the math is
+  `js/lib/service-clock.js` (tested). Photos come from `resources/media/img/` (built from the public gallery
+  albums by `scripts/media/build-media.mjs`) with truthful alt text — never hotlink storage.
 
 ### Commands
 
@@ -358,17 +366,20 @@ feat/<slug>  →  develop  →  main
 npm run dev          # Vite dev server (NEVER use VS Code Live Server — import.meta.env crashes)
 npm run build:css    # rebuild css/style.css after editing any css/ source
 npm run build:site   # css + heads + sitemap + inline includes
+npm test             # node tests (seasons, service clock, events, treasury)
+npm run test:layout  # every page × 320–1440 × light/dark: icon centring, overflow, edges, overlaps, gutters
+                     # (needs a running site: BASE=http://localhost:5173, and Playwright — see tests/layout.mjs)
 ```
 
 ### What must pass before "done"
 
-**Be honest: there is no lint, no test suite, no type checker, and no CI gate.** The only automated
-checks are "`build.sh` succeeds" and "Pages deploys". So:
+**Be honest: there is no lint, no type checker, and no CI gate.** `npm test` runs the node tests and
+`npm run test:layout` the browser layout checks, but nothing runs them for you. So:
 
 1. If you touched `css/`, run `npm run build:css` and commit the regenerated `css/style.css`
    (CI would otherwise do it in a follow-up `chore: rebuild style.css [skip ci]` commit).
 2. Verify in the browser via `npm run dev` — this is the real gate. Check the flow you changed,
-   at ~360px wide, and in both light and dark.
+   at ~360px wide, and in both light and dark, then run `npm test` and `npm run test:layout`.
 3. Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `feat(treasury):`) — the recent convention.
 
 ---
