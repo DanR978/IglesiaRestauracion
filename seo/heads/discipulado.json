@@ -1,0 +1,31 @@
+{
+  "description": "Conoce nuestro ministerio de discipulado. Cinco niveles de crecimiento espiritual, grupos pequeños que se reúnen semanalmente en hogares para estudiar la Palabra y crecer juntos en Cristo.",
+  "canonical": "https://www.irdlex.org/discipulado/",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOccupationalProgram",
+      "name": "Discipulado · Iglesia Restauración Divina",
+      "description": "Programa de discipulado cristiano en cinco niveles. Grupos pequeños que se reúnen semanalmente en hogares para estudiar la Palabra de Dios.",
+      "provider": {
+        "@type": "Church",
+        "name": "Iglesia Restauración Divina",
+        "url": "https://www.irdlex.org",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2601 Clays Mill Rd",
+          "addressLocality": "Lexington",
+          "addressRegion": "KY",
+          "postalCode": "40503",
+          "addressCountry": "US"
+        }
+      },
+      "url": "https://www.irdlex.org/discipulado/",
+      "inLanguage": "es",
+      "educationalLevel": "Beginner to Advanced",
+      "occupationalCategory": "Discipleship",
+      "programType": "Group study",
+      "isAccessibleForFree": true
+    }
+  ]
+}

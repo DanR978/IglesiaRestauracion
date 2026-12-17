@@ -1,51 +1,134 @@
-/* ═══════════════════════════════════════════════
-   IRD Logo Loader — edge-chase + comet + radiance
-   ═══════════════════════════════════════════════ */
-
+/* ============================================================================
+ * components/loader.css — «el hilo», the page loader (D-042)
+ * The mark drawn the way a hand would draw it: from the left end of the
+ * horizon, up and over the door, down the road, around the cross and out to the
+ * right end. What appears is the real mark (#ird-mark), revealed through a mask
+ * whose pen follows the mark's centre line — so the drawing is exactly the
+ * logo, joins included. If the page is still loading, it clears left to right
+ * and draws again.
+ * The line crosses itself once, at the lower right: the arch's foot runs on
+ * under the road, and the road's right line comes down across it to become
+ * the right horizon. So the pen is two passes — before and after the cross's
+ * stem — and each pass may only uncover its own part of the mark
+ * (#ird-zone-1/2): the first draws that crossing as one clean stroke, the
+ * second crosses over it at the end. One pen would show the start of the
+ * right horizon early, as a stub.
+ * Markup: src/header.html (.ird-loader, inside the fixed #header, above the
+ * bar and the menu). The boot script in every head adds html.is-loading before
+ * first paint — a session's first page, an internal link, back/forward — and
+ * sets --loader-elapsed so a page reached by a link continues the drawing its
+ * link started. js/app/loader.js lifts it (html.is-lifting) only when the
+ * mark is whole.
+ * ========================================================================== */
 .ird-loader {
-  --ird-loader-size: 48px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  place-items: center;
+  background-color: var(--color-night);
 }
 
-.ird-loader svg {
-  display: block;
-  width: var(--ird-loader-size);
-  height: calc(var(--ird-loader-size) * 1.547);
+/* The canvas goes night too, so nothing light flashes before the loader paints. */
+html.is-loading {
+  background-color: var(--color-night);
 }
 
-/* ---- size presets ---- */
-.ird-loader[data-size="xs"]  { --ird-loader-size: 20px; }
-.ird-loader[data-size="sm"]  { --ird-loader-size: 28px; }
-.ird-loader[data-size="md"]  { --ird-loader-size: 48px; }
-.ird-loader[data-size="lg"]  { --ird-loader-size: 64px; }
-.ird-loader[data-size="xl"]  { --ird-loader-size: 96px; }
-
-/* ---- with-label layout ---- */
-.ird-loader[data-label] { width: auto; }
-.ird-loader[data-label]::before {
-  content: attr(data-label);
-  order: 1;
-  font-size: var(--fs-sm, 0.875rem);
-  color: var(--color-muted, #736960);
-  white-space: nowrap;
+html.is-loading .ird-loader {
+  display: grid;
+  /* Failsafe: if loader.js never runs, the page still shows. */
+  animation: ird-loader-failsafe 0s linear 6s forwards;
 }
 
-/* ---- centering helper ---- */
-.ird-loader--center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
+html.is-entering .ird-loader {
+  animation:
+    ird-loader-in 180ms var(--ease-standard) both,
+    ird-loader-failsafe 0s linear 8s forwards;
 }
 
-/* ---- reduced motion ---- */
+html.is-lifting .ird-loader {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 420ms var(--ease-standard),
+    visibility 0s linear 420ms;
+}
+
+.ird-loader__mark {
+  width: min(72vw, 19rem);
+  height: auto;
+  overflow: visible;
+}
+
+.ird-loader__ink {
+  color: var(--night-ink);
+}
+
+/* The pen inside the mask: wide enough (38 units) to uncover the whole line,
+   its joins and its sharp corners at any pixel density. Its pass's zone
+   decides what it may uncover, so it never shows a neighbouring stroke early.
+   The dash is the whole path and the gap is longer than it, so nothing shows
+   at either end of the cycle. */
+.ird-loader__pen {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  animation: ird-draw 4500ms infinite;
+  animation-delay: calc(-1 * var(--loader-elapsed, 0ms));
+}
+
+/* The second pass is the last 24.4% of the line (pathLength in
+   src/header.html): its dash is shifted by the first pass's 75.6%, so both
+   draw and clear as one line. */
+.ird-loader__pen--late {
+  stroke-dashoffset: 1.806;
+  animation-name: ird-draw-late;
+}
+
+html.is-lifting .ird-loader__pen {
+  animation-play-state: paused;
+}
+
+/* Drawn left to right in 2.5 s (0–55.6%), the whole mark for 0.6 s (to 68.9%),
+   cleared left to right (to 95.6%), then again. js/app/loader.js lifts inside
+   the whole-mark window. */
+@keyframes ird-draw {
+  0%     { stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  55.6%  { stroke-dashoffset: 0; }
+  68.9%  { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.55, 0, .45, 1); }
+  95.6%  { stroke-dashoffset: -1.05; }
+  100%   { stroke-dashoffset: -1.05; }
+}
+
+@keyframes ird-draw-late {
+  0%     { stroke-dashoffset: 1.806; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  55.6%  { stroke-dashoffset: 0.756; }
+  68.9%  { stroke-dashoffset: 0.756; animation-timing-function: cubic-bezier(.55, 0, .45, 1); }
+  95.6%  { stroke-dashoffset: -0.294; }
+  100%   { stroke-dashoffset: -0.294; }
+}
+
+@keyframes ird-loader-in {
+  from { opacity: 0; }
+}
+
+@keyframes ird-loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ird-loader svg .ird-comet,
-  .ird-loader svg .ird-radiance { display: none; }
-  .ird-loader svg .ird-cross { opacity: 1 !important; }
+  .ird-loader {
+    display: none !important;
+  }
+
+  html.is-loading {
+    background-color: transparent;
+  }
 }

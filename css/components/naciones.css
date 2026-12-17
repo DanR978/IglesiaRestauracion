@@ -1,0 +1,66 @@
+/* ============================================================================
+ * components/naciones.css — «Una familia de muchas naciones» (D-042)
+ * Markup: src/naciones.html, inlined into <section id="naciones"
+ * class="naciones" aria-labelledby="nacionesTitle"> on Quiénes somos by
+ * scripts/inline-includes.mjs. A night band: the call to be one family of
+ * all nations beside Efesios 2:19.
+ * ========================================================================== */
+.naciones {
+  padding-block: var(--space-section);
+  background-color: var(--color-night);
+  color: var(--night-ink);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
+  --color-link: var(--night-ink);
+  --gold-ink: var(--night-gold);
+  --seam: var(--seam-on-night);
+}
+
+/* Wide: the call beside the Word. */
+.naciones__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(2.5rem, 0.5rem + 5vw, 6rem);
+  align-items: center;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.naciones__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+.naciones__lead {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  color: var(--night-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+/* verse.css loads after this file: one more class outranks .verse and
+   .verse--inline. */
+.naciones .naciones__verse {
+  margin: 0;
+}
+
+.naciones .naciones__verse .verse__text {
+  font-size: var(--fs-xl);
+}
+
+.naciones .naciones__verse .verse__text p {
+  max-width: 28ch;
+}
+
+@media (max-width: 768px) {
+  .naciones__layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+}

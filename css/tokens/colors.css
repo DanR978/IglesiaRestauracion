@@ -1,20 +1,17 @@
 :root {
   /* --color-primary is intentionally removed. Use --color-dark instead. */
-  /* Brand gold, darkened from #c89858 (2.6:1) to an AA-compliant caramel.
-     At this luminance it clears 4.5:1 BOTH as white-text-on-gold (the DONAR /
-     PLANEA TU VISITA buttons) AND as gold-text-on-white (<strong>, kickers).
-     The bright original lives on as --gold-bright for decorative, non-text use. */
-  --color-secondary: #9a6a2c;
+  /* Gold INK (text on limestone/surface/vellum, AA ≥ 4.5). Fills use --cta-fill. */
+  --color-secondary: #835A22;
   --gold-bright: #c89858;
   --color-accent: #be660e;
   --color-info: #2d4e57;
-  --color-muted: #736960;
-  --color-dark: #394548;
+  --color-muted: #56605F;
+  --color-dark: #1F3A42;
   /* --color-text is the AUTO-REVERSING foreground text color.
      Light mode → dark slate. Dark mode → light off-white.
      Use this for headings/body text that should always read against the
      page background. (--color-dark is a fixed slate used for surfaces.) */
-  --color-text: #394548;
+  --color-text: #1F3A42;
   /* --color-surface is the AUTO-REVERSING panel color: cards, modals, toasts,
      form fields — anything raised off the page background.
      Light mode → white. Dark mode → a slate lifted just off --color-bg-light.
@@ -22,13 +19,13 @@
      Do NOT use --color-white for a panel: that token stays light in both
      themes on purpose (it is the WHITE INK used on dark/teal fills), so a
      panel built on it strands --color-text as light-on-light in dark mode. */
-  --color-surface: #ffffff;
+  --color-surface: #FAFBF8;
   --color-white: #ffffff;
   --color-black: #000000;
   --color-darkmode-font: #c2e6ff;
 
-  --color-bg-light: #ffffff;
-  --mobile-menu-bg: #ffffff;
+  --color-bg-light: var(--color-paper);
+  --mobile-menu-bg: var(--color-night);
   --color-add: #72BB72;
 
 
@@ -102,8 +99,8 @@
   --gray-0: #FFFFFF;
 
 
-  --color-danger:          #dc2626;
-  --color-success:         #16a34a;
+  --color-danger:          #B42318;
+  --color-success:         #1B6E3E;
   --color-warn:            #d97706;
 
   --cat-servicio:          #e0f0ef;
@@ -121,9 +118,6 @@
 
   --color-transparent: transparent;
 
-  --btn-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  --container-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  --image-shadow: 0 0px 10px rgba(0, 0, 0, 0.25);
 
   /* Decorative rail gradients (home / events / sermons) neutralised from teal
      to slate-gray so they read less "green". Purely decorative — no text. */
@@ -132,8 +126,34 @@
   --rail-g3: #aab2b8;
 
   --static-black: #000000;
+  /* ── Brand «Amar hasta restaurar» (D-042) ─────────────────────────────────
+     Limestone page, deep-teal ink, night bands, one gold line. Pairs and
+     ratios are asserted by scripts/check-contrast.mjs. */
+  color-scheme: light;
+  --color-paper: #EEF0EA;          /* page — Kentucky limestone, cool on purpose */
+  --color-vellum: #F4E8D2;         /* scripture plates only (the mark's cream) */
+  --color-hairline: rgb(31 58 66 / .14);
+  --color-link: #2D4E57;
+  --color-band: #2D4E57;           /* heritage teal band */
+  --band-ink: #F4E8D2;
+  --band-muted: #C9D6DA;
+  --color-night: #10262C;          /* menu, footer, loader, spotlight */
+  --night-ink: #F4E8D2;
+  --night-muted: #B9C9CC;
+  --night-gold: #E2C08F;
+  --gold-ink: #835A22;             /* gold as text */
+  --seam: #B07A35;                 /* la veta — non-text line */
+  --seam-on-night: #C89858;
+  --cta-fill: #C89858;             /* the one gold fill: primary CTA */
+  --cta-ink: #241A10;
+  --cta-fill-hover: #E4BC80;
+  --cta-edge: #835A22;             /* 1px edge: the fill alone is < 3:1 on limestone */
+  --on-photo: #FFFFFF;             /* text over photos, on the scrim */
+  --scrim-rgb: 16 38 44;
+  --shadow-ink: 16 38 44;
+  --mark-cream: #F4E8D2;
+  --static-white: #FFFFFF;
 }
-
 @media (prefers-color-scheme: dark) {
   /* Applies only in "system" theme mode — i.e. when <html> has no data-theme
      override. A forced light/dark theme is handled by the [data-theme] blocks
@@ -142,24 +162,24 @@
     /* --color-primary is intentionally removed. Use --color-dark instead. */
     /* Same AA caramel in dark mode so the gold buttons keep white-text
        contrast (white on the old bright gold was 2.6:1 here too). */
-    --color-secondary: #9a6a2c;
+    --color-secondary: #D9AB66;
     --gold-bright: #c89858;
     --color-accent: #be660e;
     --color-info: #2d4e57;
-    --color-muted: #aa9b8c;     /* warmer light brown that reads on dark */
-    --color-dark: #313537;
+    --color-muted: #B3A898;     /* warmer light brown that reads on dark */
+    --color-dark: #1C3036;
     /* Foreground text auto-reverses to light here. */
-    --color-text: #f0f5f7;
+    --color-text: #F1E9DC;
     /* Panels lift just off --color-bg-light (#121c1f) rather than going white:
        1.12:1 against the page (a visible edge, not a glare), while --color-text
        clears 14.1:1 and --color-muted 5.7:1 on top of it. */
-    --color-surface: #1a262a;
+    --color-surface: #16292E;
     --color-white: #dfdedc;
     --color-black: #dfdedc;
     --color-darkmode-font: #e6faff;
 
-    --color-bg-light: #121c1f !important;
-    --mobile-menu-bg: #121c1f;
+    --color-bg-light: var(--color-paper);
+    --mobile-menu-bg: var(--color-night);
 
     --color-0: #ffffff;
     --color-5: #eef5f6;
@@ -227,12 +247,32 @@
     --gray-0: #ffffff;
 
     --color-transparent: transparent;
-    --btn-shadow: 0 2px 6px rgba(255, 255, 255, 0.25);
-    --container-shadow: 0 10px 30px rgba(255, 255, 255, 0.25);
-    --image-shadow: 0 0px 10px rgba(255, 255, 255, 0.25);
 
     --static-black: #000000;
     --static-white: #ffffff;
+    /* Brand «la vigilia»: gold gains light at night (Juan 1:5). */
+    color-scheme: dark;
+    --color-paper: #0E1D21;
+    --color-vellum: #1D3137;
+    --color-hairline: rgb(241 233 220 / .12);
+    --color-link: #8FC1CF;
+    --color-band: #1D333B;
+    --band-ink: #F4E8D2;
+    --band-muted: #C9D6DA;
+    --color-night: #08171B;
+    --night-ink: #F4E8D2;
+    --night-muted: #B9C9CC;
+    --night-gold: #E2C08F;
+    --gold-ink: #D9AB66;
+    --seam: #C89858;
+    --seam-on-night: #C89858;
+    --cta-fill: #D9AB66;
+    --cta-ink: #241A10;
+    --cta-fill-hover: #E4BC80;
+    --cta-edge: transparent;
+    --shadow-ink: 0 0 0;
+    --color-danger: #F97066;
+    --color-success: #4ADE80;
   }
 
   :root:not([data-theme="light"]):not([data-theme="dark"]) .theme-image-thorns {
@@ -246,7 +286,7 @@
      block needs to restate it, and the low specificity there lets the admin
      (light panels, dark ink) override it cleanly. */
   :root:not([data-theme="light"]):not([data-theme="dark"]) body {
-    background-color: var(--color-bg-light) !important;
+    background-color: var(--color-bg-light);
   }
 }
 
@@ -259,20 +299,20 @@
      can still choose the dark panel. Kept next to the source above so the two
      stay in sync. Public pages never set data-theme, so they are unaffected. */
 :root[data-theme="dark"] {
-  --color-secondary: #9a6a2c;
+  --color-secondary: #D9AB66;
   --gold-bright: #c89858;
   --color-accent: #be660e;
   --color-info: #2d4e57;
-  --color-muted: #aa9b8c;
-  --color-dark: #313537;
-  --color-text: #f0f5f7;
-  --color-surface: #1a262a;
+  --color-muted: #B3A898;
+  --color-dark: #1C3036;
+  --color-text: #F1E9DC;
+  --color-surface: #16292E;
   --color-white: #dfdedc;
   --color-black: #dfdedc;
   --color-darkmode-font: #e6faff;
 
-  --color-bg-light: #121c1f;
-  --mobile-menu-bg: #121c1f;
+  --color-bg-light: var(--color-paper);
+  --mobile-menu-bg: var(--color-night);
 
   --color-0: #ffffff;
   --color-5: #eef5f6;
@@ -338,10 +378,29 @@
   --gray-20: #f0f0f0;
   --gray-10: #f8f8f8;
   --gray-0: #ffffff;
-
-  --btn-shadow: 0 2px 6px rgba(255, 255, 255, 0.25);
-  --container-shadow: 0 10px 30px rgba(255, 255, 255, 0.25);
-  --image-shadow: 0 0px 10px rgba(255, 255, 255, 0.25);
+  /* Brand «la vigilia»: gold gains light at night (Juan 1:5). */
+  color-scheme: dark;
+  --color-paper: #0E1D21;
+  --color-vellum: #1D3137;
+  --color-hairline: rgb(241 233 220 / .12);
+  --color-link: #8FC1CF;
+  --color-band: #1D333B;
+  --band-ink: #F4E8D2;
+  --band-muted: #C9D6DA;
+  --color-night: #08171B;
+  --night-ink: #F4E8D2;
+  --night-muted: #B9C9CC;
+  --night-gold: #E2C08F;
+  --gold-ink: #D9AB66;
+  --seam: #C89858;
+  --seam-on-night: #C89858;
+  --cta-fill: #D9AB66;
+  --cta-ink: #241A10;
+  --cta-fill-hover: #E4BC80;
+  --cta-edge: transparent;
+  --shadow-ink: 0 0 0;
+  --color-danger: #F97066;
+  --color-success: #4ADE80;
 }
 
 :root[data-theme="dark"] .theme-image-thorns {
@@ -350,5 +409,5 @@
 
 /* Ink deliberately omitted — see the note on the media-query block above. */
 :root[data-theme="dark"] body {
-  background-color: var(--color-bg-light) !important;
+  background-color: var(--color-bg-light);
 }

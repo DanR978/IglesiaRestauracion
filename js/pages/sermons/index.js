@@ -9,6 +9,7 @@ import { esc } from '/js/utils/escape.js';
 
 import { YT_API_KEY, YT_CHANNEL_HANDLE } from '/js/lib/supabase.js';
 import { $ } from '/js/utils/dom.js';
+import { SOCIALS } from '/js/lib/church.js';
 
 const YT_API = 'https://www.googleapis.com/youtube/v3';
 
@@ -136,6 +137,16 @@ function fmtDate(iso) {
   } catch { return ''; }
 }
 
+const CHANNEL_URL = SOCIALS.youtube;
+
+/** Bring the series section (not the tall page hero) into view after a view swap. */
+function scrollToLibrary() {
+  const section = $('sermonContent');
+  if (!section) return;
+  const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  section.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+}
+
 // ── Render: playlist grid ───────────────────────────────────────────────────
 function renderPlaylistGrid(container) {
   _currentView = 'grid';
@@ -143,34 +154,32 @@ function renderPlaylistGrid(container) {
   if (back) back.innerHTML = '';
 
   const title = $('sermonPageTitle');
-  if (title) title.textContent = 'SERMONES';
+  if (title) title.textContent = 'Sermones';
 
   if (!_playlists.length) {
     container.innerHTML = `
-      <div class="sermon-empty">
-        <i class="fas fa-video-slash"></i>
-        <p>No hay series todavía.</p>
+      <div class="empty-state">
+        <i class="fas fa-video-slash" aria-hidden="true"></i>
+        <p>Aún no hay series publicadas aquí. Mientras tanto, puedes ver los mensajes en <a href="${CHANNEL_URL}" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
       </div>`;
     return;
   }
 
-  const PLAY_ICON = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
-  const LIST_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>`;
+  const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
 
   container.innerHTML = `
     <div class="sermon-grid">
       ${_playlists.map(p => `
-        <div class="sermon-card animate-fade-in" data-playlist-id="${esc(p.id)}" data-threshold="0.1">
-          <div class="sermon-card__thumb">
-            <img src="${esc(p.thumbnail)}" alt="${esc(p.title)}" loading="lazy">
-            <div class="sermon-card__count">${LIST_ICON} ${esc(p.videoCount)} videos</div>
-            <div class="sermon-card__play">${PLAY_ICON}</div>
-          </div>
-          <div class="sermon-card__body">
-            <div class="sermon-card__title">${esc(p.title)}</div>
-            <div class="sermon-card__meta">${esc(p.description.slice(0, 100))}</div>
-          </div>
-        </div>`).join('')}
+        <button type="button" class="sermon-card" data-playlist-id="${esc(p.id)}">
+          <span class="sermon-card__thumb">
+            <img src="${esc(p.thumbnail)}" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="sermon-card__play">${PLAY_ICON}</span>
+          </span>
+          <span class="sermon-card__body">
+            <span class="sermon-card__title">${esc(p.title)}</span>
+            <span class="sermon-card__count">${esc(p.videoCount)} ${Number(p.videoCount) === 1 ? 'mensaje' : 'mensajes'}</span>
+          </span>
+        </button>`).join('')}
     </div>`;
 
   // Wire clicks
@@ -178,12 +187,13 @@ function renderPlaylistGrid(container) {
     card.addEventListener('click', () => {
       const id = card.dataset.playlistId;
       const pl = _playlists.find(p => p.id === id);
-      showPlaylistVideos(id, pl?.title || 'Videos');
+      scrollToLibrary();
+      showPlaylistVideos(id, pl?.title || 'Mensajes').then(() => {
+        scrollToLibrary();
+        container.querySelector('#sermonBackBtn')?.focus({ preventScroll: true });
+      });
     });
   });
-
-  // Trigger scroll animations
-  if (window.initAnimations) requestAnimationFrame(() => window.initAnimations());
 }
 
 // ── Render: videos in a playlist ────────────────────────────────────────────
@@ -196,17 +206,30 @@ async function showPlaylistVideos(playlistId, playlistTitle) {
   if (title) title.textContent = playlistTitle;
 
   // Loading state
-  container.innerHTML = `<div class="sermon-loading"><i class="fas fa-spinner fa-spin"></i> Cargando videos...</div>`;
+  container.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando mensajes...</div>`;
+
+  const BACK_BTN = `
+          <button type="button" class="ird-btn ird-btn--link sermon-back" id="sermonBackBtn">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Todas las series
+          </button>`;
+  const wireBack = () => $('sermonBackBtn')?.addEventListener('click', () => {
+    renderPlaylistGrid(container);
+    scrollToLibrary();
+    container.querySelector('.sermon-card')?.focus({ preventScroll: true });
+  });
 
   try {
     const videos = await fetchPlaylistVideos(playlistId);
 
     if (!videos.length) {
       container.innerHTML = `
-        <div class="sermon-empty">
-          <i class="fas fa-video-slash"></i>
-          <p>No hay videos en esta serie.</p>
+        <div class="sermon-header-row">${BACK_BTN}</div>
+        <div class="empty-state">
+          <i class="fas fa-video-slash" aria-hidden="true"></i>
+          <p>Esta serie todavía no tiene mensajes. Vuelve a todas las series para elegir otra.</p>
         </div>`;
+      wireBack();
       return;
     }
 
@@ -217,47 +240,46 @@ async function showPlaylistVideos(playlistId, playlistTitle) {
       const activeVideo = videos.find(v => v.videoId === activeId) || videos[0];
 
       container.innerHTML = `
-        <div class="sermon-header-row">
-          <button class="ird-btn ird-btn--teal gap" id="sermonBackBtn">
-            <i class="fas fa-arrow-left"></i>
-            Todas las series
-          </button>
-
-          <h3 class="sermon-header__title">
+        <div class="sermon-header-row">${BACK_BTN}
+          <h2 class="sermon-header__title">
             ${esc(playlistTitle)}
-            <span class="sermon-header__count">${videos.length} videos</span>
-          </h3>
+            <span class="sermon-header__count">${videos.length} ${videos.length === 1 ? 'mensaje' : 'mensajes'}</span>
+          </h2>
         </div>
 
-        <div class="sermon-player">
-          <div class="sermon-player__frame">
-            <iframe
-              src="https://www.youtube.com/embed/${encodeURIComponent(activeVideo.videoId)}?autoplay=1&rel=0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen loading="lazy"></iframe>
-          </div>
-
-          <div class="sermon-player__content">
-            <h2 class="sermon-player__title">${esc(activeVideo.title)}</h2>
-            <p class="sermon-player__meta">${esc(fmtDate(activeVideo.publishedAt))}</p>
-            ${activeVideo.description ? `<p class="sermon-player__desc">${esc(activeVideo.description.slice(0, 400))}</p>` : ''}
-          </div>
-        </div>
-
-        <div class="sermon-video-list">
-          ${videos.map(v => `
-            <div class="sermon-video${v.videoId === activeId ? ' sermon-video--active' : ''}"
-                data-vid="${esc(v.videoId)}">
-              <div class="sermon-video__thumb">
-                <img src="${esc(v.thumbnail)}" alt="${esc(v.title)}" loading="lazy">
-              </div>
-              <div class="sermon-video__info">
-                <div class="sermon-video__title">${esc(v.title)}</div>
-                <div class="sermon-video__meta">${esc(fmtDate(v.publishedAt))}</div>
-                ${v.description ? `<div class="sermon-video__desc">${esc(v.description.slice(0, 120))}</div>` : ''}
-              </div>
+        <div class="sermon-stage">
+          <div class="sermon-player">
+            <div class="sermon-player__frame">
+              <iframe
+                title="${esc(activeVideo.title)}"
+                src="https://www.youtube.com/embed/${encodeURIComponent(activeVideo.videoId)}?autoplay=1&rel=0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
             </div>
-          `).join('')}
+
+            <div class="sermon-player__content">
+              <h3 class="sermon-player__title">${esc(activeVideo.title)}</h3>
+              <p class="sermon-player__meta">${esc(fmtDate(activeVideo.publishedAt))}</p>
+              ${activeVideo.description ? `<p class="sermon-player__desc">${esc(activeVideo.description.slice(0, 400))}</p>` : ''}
+            </div>
+          </div>
+
+          <ol class="sermon-video-list" aria-label="Mensajes de la serie">
+            ${videos.map(v => `
+              <li>
+                <button type="button" class="sermon-video${v.videoId === activeId ? ' sermon-video--active' : ''}"
+                    data-vid="${esc(v.videoId)}"${v.videoId === activeId ? ' aria-current="true"' : ''}>
+                  <span class="sermon-video__thumb">
+                    <img src="${esc(v.thumbnail)}" alt="" width="480" height="360" loading="lazy" decoding="async">
+                  </span>
+                  <span class="sermon-video__info">
+                    <span class="sermon-video__title">${esc(v.title)}</span>
+                    <span class="sermon-video__meta">${esc(fmtDate(v.publishedAt))}</span>
+                  </span>
+                </button>
+              </li>
+            `).join('')}
+          </ol>
         </div>
       `;
 
@@ -266,25 +288,24 @@ async function showPlaylistVideos(playlistId, playlistTitle) {
         el.addEventListener('click', () => {
           activeId = el.dataset.vid;
           renderVideoView();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToLibrary();
+          container.querySelector('.sermon-player__frame iframe')?.focus({ preventScroll: true });
         });
       });
 
-      // Wire back button
-      $('sermonBackBtn').addEventListener('click', () => {
-        renderPlaylistGrid(container);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      wireBack();
     }
 
     renderVideoView();
 
   } catch (err) {
     container.innerHTML = `
-      <div class="sermon-empty">
-        <i class="fas fa-exclamation-triangle"></i>
-        <p>Error: ${esc(err.message)}</p>
+      <div class="sermon-header-row">${BACK_BTN}</div>
+      <div class="empty-state">
+        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>No pudimos cargar esta serie (${esc(err.message)}). Inténtalo de nuevo en un momento o mírala en <a href="${CHANNEL_URL}" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
       </div>`;
+    wireBack();
   }
 }
 
@@ -293,35 +314,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   const container = $('sermonContent');
   if (!container) return;
 
-  // Check for API key
+  // No API key in this build: point visitors at the channel instead.
   if (!YT_API_KEY || YT_API_KEY === 'your-youtube-api-key-here') {
+    console.warn('[sermones] YouTube API key missing (VITE_YOUTUBE_API_KEY).');
     container.innerHTML = `
-      <div class="sermon-empty">
-        <i class="fas fa-key"></i>
-        <p style="margin-bottom:.5rem">Configura tu YouTube API Key</p>
-        <p style="font-size:.8rem;max-width:400px;margin:0 auto">
-          Agrega <code>VITE_YOUTUBE_API_KEY</code> a tu archivo <code>.env</code>
-          o edita los defaults en <code>js/lib/supabase.js</code>.
-          <br><br>
-          Obtén tu clave en
-          <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a>
-          → habilita "YouTube Data API v3" → crea una API Key.
-        </p>
+      <div class="empty-state">
+        <i class="fas fa-video-slash" aria-hidden="true"></i>
+        <p>Los mensajes no se pueden mostrar aquí por ahora. Puedes verlos en <a href="${CHANNEL_URL}" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
       </div>`;
     return;
   }
 
   // Load playlists
-  container.innerHTML = `<div class="sermon-loading"><i class="fas fa-spinner fa-spin"></i> Cargando series...</div>`;
+  container.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando series...</div>`;
 
   try {
     _playlists = await fetchPlaylists();
     renderPlaylistGrid(container);
   } catch (err) {
     container.innerHTML = `
-      <div class="sermon-empty">
-        <i class="fas fa-exclamation-triangle"></i>
-        <p>Error al cargar: ${esc(err.message)}</p>
+      <div class="empty-state">
+        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+        <p>No pudimos cargar las series (${esc(err.message)}). Inténtalo de nuevo en un momento o visita <a href="${CHANNEL_URL}" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
       </div>`;
   }
 });

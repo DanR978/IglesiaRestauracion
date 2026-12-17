@@ -1,16 +1,15 @@
-<!-- Events (Upcoming-only) -->
-<section class="events l-container" aria-labelledby="events-title-home" data-events data-limit="4">
-  <div class="event__header">
-    <h2 id="events-title-home" class="animate-fade-in" data-threshold="1">Proximos Eventos</h2>
-    <div class="event__header__actions animate-fade-in" data-threshold="1">
-      <a class="ird-btn ird-btn--teal" href="eventos">Más eventos</a>
-      <a class="ird-btn ird-btn--teal" href="/calendario">Ver Calendario</a>
-    </div>
+<!-- Homepage events: the next one as a large flyer, the following five as rows that
+     preview into it (js/components/events.js, data-events-style="spotlight") -->
+<div class="events hm-events__list" data-events data-events-style="spotlight" data-limit="6">
+  <div class="hm-events__head">
+    <h2 id="events-title-home" class="hm-events__title">Próximos eventos</h2>
+    <a class="ird-btn ird-btn--link hm-events__more" href="/eventos/">Ver todos</a>
   </div>
 
-  <div class="events__grid" id="events-grid" role="list"></div>
+  <div class="events__grid" id="events-grid" role="list" aria-labelledby="events-title-home"></div>
 
   <div class="events__empty" hidden>
-    <p class="animate-fade-in" data-threshold="1">No hay eventos próximos por ahora. ¡Vuelve pronto!</p>
+    <p>Pronto anunciaremos lo que viene. Mientras tanto, te esperamos cada domingo a las 2:00 PM.</p>
+    <a class="ird-btn ird-btn--link hm-events__calendar" href="/eventos/?view=month">Ver el calendario</a>
   </div>
-</section>
+</div>

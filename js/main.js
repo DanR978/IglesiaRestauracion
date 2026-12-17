@@ -40,16 +40,13 @@ import * as Validators from "./lib/validators.js";
 import * as Forms from "./lib/forms.js";
 
 import {
-  loadExternalScripts,
   setCurrentYear,
   setupBurgerMenu,
   setupStickyNav,
   setupFAQAccordion,
-  loadRandomVerse,
   initAnimations,
   setupDirectionsButton,
 } from "./app/ui.js";
-import { initFloatingUI } from "./app/floating-ui.js";
 import { initNewsletter } from "./lib/newsletter.js";
 
 // Expose namespace for legacy/partials
@@ -68,9 +65,10 @@ function wirePageOnce() {
   if (wired) return;
   wired = true;
 
-  loadExternalScripts?.();
+  // loadExternalScripts() loaded jQuery + Bootstrap 4, which nothing on the
+  // site uses. loadRandomVerse() fetched a 5 MB Bible per page view; the home
+  // page reads the small daily-verses file instead (js/app/daily-verse.js).
   setCurrentYear?.();
-  loadRandomVerse?.();
   initAnimations?.();
   setupFAQAccordion?.();
   setupDirectionsButton?.();
@@ -91,7 +89,6 @@ document.addEventListener("header:ready", () => {
 
 // Floating UI cluster (WhatsApp FAB + mobile bar) — lives in the footer
 // include, observes #header for hero-exit. Auto-boots on includes:ready.
-document.addEventListener("includes:ready", () => initFloatingUI?.());
 
 
 // ---------------------------------------------------------------------------
@@ -160,14 +157,16 @@ async function refreshEvents() {
 // NOTE: new signal is "events:ready" (not "rail:ready")
 document.addEventListener("events:ready", refreshEvents);
 
-// Realtime updates (enable Realtime for `public.events` in Supabase Studio)
-try {
-  sb.channel("events-changes")
-    .on("postgres_changes", { event: "*", schema: "public", table: "events" }, refreshEvents)
-    .subscribe();
-} catch (e) {
-  console.warn("[events] realtime subscribe skipped:", e);
+// Realtime + polling only where an events list is on the page (the homepage);
+// every other page used to hold a socket open and poll for nothing.
+const hasEventsList = () => !!(document.getElementById("events-home") || document.querySelector("[data-events]"));
+if (hasEventsList()) {
+  try {
+    sb.channel("events-changes")
+      .on("postgres_changes", { event: "*", schema: "public", table: "events" }, refreshEvents)
+      .subscribe();
+  } catch (e) {
+    console.warn("[events] realtime subscribe skipped:", e);
+  }
+  setInterval(refreshEvents, 120000);
 }
-
-// Simple polling fallback every 2 minutes
-setInterval(refreshEvents, 120000);

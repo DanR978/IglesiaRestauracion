@@ -12,6 +12,8 @@ A change lands in the **legacy** (live) codebase **only if** it is one of:
 
 Everything else — features, redesigns, nice-to-haves — **waits for the new site** and is filed as a `post-migration` issue. **No new features in the legacy codebase.** Every feature request during the port is a reason to prioritize that surface's migration, not to patch the old one.
 
+Recorded owner-approved exceptions (each says what the port owes): D-026 analytics · D-027 ministry-shared treasury · D-028 Líderes · **D-042 the public-site redesign «Amar hasta restaurar»** (spec: [`BRAND-RESTAURACION.md`](BRAND-RESTAURACION.md)) · **D-043 its round 2 and the legacy admin restyle** (brand only, no feature changes).
+
 ## Where a critical fix lands
 
 - **Surface not yet cut over:** fix the legacy (live) code, *and* immediately mirror the fix into the new port — either in the port branch if it exists, or as an issue tagged `dual-fix` so the porting session applies it. 

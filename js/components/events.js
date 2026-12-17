@@ -11,15 +11,9 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
 
   const TZ = 'America/New_York';
 
-  const ICON_CAL = `
-    <svg aria-hidden="true" viewBox="0 0 448 512"><path fill="currentColor"
-    d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24v40H64c-35.3 0-64 28.7-64 64v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64h-40V24c0-13.3-10.7-24-24-24s-24 10.7-24 24v40H152V24zM48 192h352v256c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"/></svg>`;
-  const ICON_CLOCK = `
-    <svg aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor"
-    d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm12-328h-24c-6.6 0-12 5.4-12 12v116c0 4.2 2.2 8.1 5.8 10.3l88 52c5.7 3.4 13.1 1.6 16.5-4.1l12-20c3.4-5.7 1.6-13.1-4.1-16.5l-82.2-48.6V140c0-6.6-5.4-12-12-12z"/></svg>`;
-  const ICON_LOC = `
-    <svg aria-hidden="true" viewBox="0 0 384 512"><path fill="currentColor"
-    d="M168 0C75.1 0 0 75.1 0 168c0 87.7 141.7 293.9 160.8 321.2c3 4.3 8 6.8 13.2 6.8s10.2-2.5 13.2-6.8C182.3 461.9 324 255.7 324 168C324 75.1 248.9 0 156 0h12zM168 256a88 88 0 1 1 0-176 88 88 0 1 1 0 176z"/></svg>`;
+  const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  // Events at the church don't repeat its address on every row.
+  const AT_CHURCH = /2601\s+clays\s+mill/i;
 
   /* ========== date helpers ========== */
   const todayKey = () => {
@@ -45,7 +39,10 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
   // MM/DD/YYYY
   const fmtDate = (dateStr) => {
     const [y, m, d] = (dateStr || '').split('-').map(Number);
-    return (y && m && d) ? `${pad(m)}/${pad(d)}/${y}` : (dateStr || '');
+    if (!(y && m && d)) return dateStr || '';
+    // "jueves, 18 de diciembre" — a calendar date, so no timezone conversion.
+    const s = new Date(y, m - 1, d).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+    return s.charAt(0).toUpperCase() + s.slice(1);
   };
 
   /* ========== time parsing & calendar link (Google) ========== */
@@ -144,36 +141,164 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
     return `https://calendar.google.com/calendar/render?${qs.toString()}`;
   }
 
-  function makeCard(ev) {
+  // One compact row: the date (a serif numeral over the month), the title with
+  // the weekday and time (and where, if not at the church), and the flyer as a
+  // thumbnail. The whole row opens the event. Screen readers get the full date.
+  // rail = a swipeable card led by the flyer (data-events-style="rail").
+  // thumb = false drops the flyer thumbnail (the spotlight shows it large).
+  function makeCard(ev, rail = false, thumb = true) {
     const title = ev.title || 'Evento';
-    const article = el('article', 'event');
+    const article = el('article', rail ? 'event event--rail' : 'event');
     article.setAttribute('role', 'listitem');
 
-    // Link to event detail page if event has an ID
     const hasLink = !!ev.id;
     const tag = hasLink ? 'a' : 'div';
-    const href = hasLink ? `/eventos/evento.html?id=${encodeURIComponent(ev.id)}` : '';
-    const hrefAttr = hasLink ? `href="${href}"` : '';
+    const hrefAttr = hasLink ? `href="/eventos/evento.html?id=${encodeURIComponent(ev.id)}"` : '';
+    const [y, m, d] = (ev.date || '').split('-').map(Number);
+    // "7:00 PM" never breaks before the PM.
+    const time = ev.time ? String(ev.time).replace(/\s+(?=(AM|PM|a\.\s?m\.|p\.\s?m\.)$)/i, ' ') : '';
+    const weekday = d ? new Date(y, m - 1, d).toLocaleDateString('es', { weekday: 'long' }) : '';
+    const short = [weekday && weekday[0].toUpperCase() + weekday.slice(1), time].filter(Boolean).join(', ');
+    const full = [fmtDate(ev.date), time].filter(Boolean).join(', ');
+    const place = ev.location && !AT_CHURCH.test(ev.location) ? ev.location : '';
+
+    const date = d ? `<span class="event__date" aria-hidden="true"><span class="event__day">${d}</span><span class="event__month">${MONTHS_SHORT[(m || 1) - 1]}</span></span>` : '';
+    const body = `<div class="event__body">
+          <h3 class="event__title">${esc(title)}</h3>
+          <span class="event__when"><span aria-hidden="true">${esc(d ? short : full)}</span><span class="sr-only">${esc(full)}</span></span>
+          ${place ? `<span class="event__place">${esc(place)}</span>` : ''}
+        </div>`;
+
+    if (rail) {
+      article.innerHTML = `
+      <${tag} class="event__linkwrap" ${hrefAttr}>
+        <span class="event__poster">${ev.image ? `<img src="${esc(ev.image)}" alt="" loading="lazy" decoding="async" width="480" height="480">` : ''}</span>
+        <div class="event__meta">${date}${body}</div>
+      </${tag}>`;
+      return article;
+    }
 
     article.innerHTML = `
-      <${tag} class="event__linkwrap" ${hrefAttr} aria-label="${esc(title)}">
-        <div class="event__media">
-          <img src="${esc(ev.image || '')}" alt="${esc(title)}" loading="lazy" decoding="async">
-        </div>
-
-        <div class="event__body">
-          <h3 class="event__title">${esc(title)}</h3>
-
-          <div class="event__row">${ICON_CAL}<span>${esc(fmtDate(ev.date))}</span></div>
-          ${ev.time ? `<div class="event__row">${ICON_CLOCK}<span>${esc(ev.time)}</span></div>` : ''}
-          ${ev.location ? `<div class="event__row">${ICON_LOC}<span>${esc(ev.location)}</span></div>` : ''}
-        </div>
+      <${tag} class="event__linkwrap" ${hrefAttr}>
+        ${date}
+        ${body}
+        ${ev.image && thumb ? `<span class="event__thumb"><img src="${esc(ev.image)}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>` : ''}
       </${tag}>
     `;
-
-    article.style.cursor = hasLink ? 'pointer' : 'default';
-
     return article;
+  }
+
+  // Spotlight (data-events-style="spotlight"): the next event as a large flyer,
+  // the following ones as rows beside it. Hovering a row (fine pointers) or
+  // focusing it previews that event in the large slot; leaving the rows brings
+  // the next event back. A tap or click on a row opens it, as everywhere.
+  const SPOT_ROWS = 5;
+  const spotHover = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+  const spotReduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+  // "Hoy" / "Mañana" / "En 3 días", counted in church days.
+  function relativeDay(dateStr) {
+    const [y, m, d] = (dateStr || '').split('-').map(Number);
+    const [ty, tm, td] = todayKey().split('-').map(Number);
+    if (!(y && m && d)) return '';
+    const days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
+    if (days <= 0) return 'Hoy';
+    if (days === 1) return 'Mañana';
+    if (days < 14) return `En ${days} días`;
+    const weeks = Math.round(days / 7);
+    return weeks <= 8 ? `En ${weeks} semanas` : '';
+  }
+
+  function spotInner(ev) {
+    const href = ev.id ? `/eventos/evento.html?id=${encodeURIComponent(ev.id)}` : '';
+    const tag = href ? 'a' : 'div';
+    const [, m, d] = (ev.date || '').split('-').map(Number);
+    const time = ev.time ? String(ev.time).replace(/\s+(?=(AM|PM|a\.\s?m\.|p\.\s?m\.)$)/i, ' ') : '';
+    const when = [fmtDate(ev.date), time].filter(Boolean).join(', ');
+    const place = ev.location && !AT_CHURCH.test(ev.location) ? ev.location : '';
+    const rel = relativeDay(ev.date);
+    const media = ev.image
+      ? `<img class="event-spot__img" src="${esc(ev.image)}" alt="" width="1200" height="1000" decoding="async">`
+      : (d ? `<span class="event-spot__date" aria-hidden="true"><span class="event-spot__day">${d}</span><span class="event-spot__month">${MONTHS_SHORT[(m || 1) - 1]}</span></span>` : '');
+    return `
+      <${tag} class="event-spot__link"${href ? ` href="${esc(href)}"` : ''}>
+        <span class="event-spot__media">${media}${rel ? `<span class="event-spot__rel">${esc(rel)}</span>` : ''}</span>
+        <span class="event-spot__body">
+          <h3 class="event-spot__title">${esc(ev.title || 'Evento')}</h3>
+          <span class="event-spot__when">${esc(when)}</span>
+          ${place ? `<span class="event-spot__place">${esc(place)}</span>` : ''}
+          ${href ? '<span class="event-spot__more">Ver detalles</span>' : ''}
+        </span>
+      </${tag}>`;
+  }
+
+  function showSpot(grid, i) {
+    const items = grid._spotItems;
+    const feature = grid.querySelector('.event-spot');
+    if (!items?.[i] || !feature || grid._spotShown === i) return;
+    grid._spotShown = i;
+    grid.querySelectorAll('.event[data-spot]').forEach(row => row.classList.toggle('is-previewed', Number(row.dataset.spot) === i));
+    const swap = () => {
+      feature.innerHTML = spotInner(items[grid._spotShown]);
+      feature.classList.remove('is-swapping');
+    };
+    clearTimeout(grid._spotTimer);
+    if (spotReduce?.matches) { swap(); return; }
+    feature.classList.add('is-swapping');
+    grid._spotTimer = setTimeout(swap, 120);
+  }
+
+  function wireSpotlight(grid) {
+    if (grid._spotWired) return;
+    grid._spotWired = true;
+    const rowOf = (node) => node?.closest?.('.event[data-spot]');
+    const preload = () => {
+      if (grid._spotPreloaded) return;
+      grid._spotPreloaded = true;
+      (grid._spotItems || []).forEach(ev => { if (ev.image) new Image().src = ev.image; });
+    };
+    grid.addEventListener('pointerover', (e) => {
+      if (!spotHover?.matches) return;
+      const row = rowOf(e.target);
+      if (!row) return;
+      preload();
+      showSpot(grid, Number(row.dataset.spot));
+    });
+    grid.addEventListener('pointerleave', () => {
+      if (!rowOf(document.activeElement) || !grid.contains(document.activeElement)) showSpot(grid, 0);
+    });
+    grid.addEventListener('focusin', (e) => {
+      const row = rowOf(e.target);
+      if (row) showSpot(grid, Number(row.dataset.spot));
+    });
+    grid.addEventListener('focusout', (e) => {
+      if (!grid.contains(e.relatedTarget)) showSpot(grid, 0);
+    });
+  }
+
+  function renderSpotlight(container, list) {
+    if (!container) return;
+    const items = list.slice(0, SPOT_ROWS + 1);
+    container.classList.add('events__grid--spotlight');
+    container.hidden = false;
+
+    const feature = el('article', 'event-spot');
+    feature.setAttribute('role', 'listitem');
+    feature.innerHTML = spotInner(items[0]);
+
+    const frag = document.createDocumentFragment();
+    frag.appendChild(feature);
+    items.slice(1).forEach((ev, i) => {
+      const row = makeCard(ev, false, false);
+      row.dataset.spot = String(i + 1);
+      frag.appendChild(row);
+    });
+    container.replaceChildren(frag);
+
+    container._spotItems = items;
+    container._spotShown = 0;
+    container._spotPreloaded = false;
+    wireSpotlight(container);
   }
 
   function makeMonthAccordionItem(ymKey, events, startOpen = false) {
@@ -225,8 +350,9 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
     return item;
   }
 
-  function renderSimpleGrid(container, list) {
+  function renderSimpleGrid(container, list, rail = false) {
     if (!container) return;
+    container.classList.toggle('events__grid--rail', rail);
     container.hidden = false;
     container.innerHTML = '';
 
@@ -234,7 +360,7 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
     container.style.alignContent = 'start';
 
     const frag = document.createDocumentFragment();
-    list.forEach(ev => frag.appendChild(makeCard(ev)));
+    list.forEach(ev => frag.appendChild(makeCard(ev, rail)));
     container.appendChild(frag);
 
     if (window.initAnimations) requestAnimationFrame(() => window.initAnimations());
@@ -300,7 +426,8 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
     if (empty) empty.hidden = true;
 
     if (monthMode) renderMonthAccordion(section, list);
-    else renderSimpleGrid(grid, list);
+    else if (section.dataset.eventsStyle === 'spotlight') renderSpotlight(grid, list);
+    else renderSimpleGrid(grid, list, section.dataset.eventsStyle === 'rail');
   }
 
   const getSections = () => $all('[data-events]');
@@ -310,7 +437,13 @@ import { richToPlain } from '/js/lib/sanitize-html.js';
       getSections().forEach(sec => renderInto(sec, allEvents));
     },
     init(section) {
-      if (section) renderInto(section, []);
+      // Loading until main.js hands over the rows (an empty array then shows
+      // the empty message; a failed fetch does the same).
+      if (!section) return;
+      const grid = section.querySelector('.events__grid, #events-grid');
+      const empty = section.querySelector('.events__empty');
+      if (empty) empty.hidden = true;
+      if (grid) grid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>';
     },
     buildGoogleCalUrl
   });

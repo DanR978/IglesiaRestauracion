@@ -1,0 +1,22 @@
+/* ============================================================================
+ * tokens/seasons.css — one accent per season / holiday (D-042)
+ * Set by js/app/season-ui.js as <html data-season-key="…">. These accents are
+ * for glyphs and dots on --color-night ONLY (≥ 3:1 there); they fail on the
+ * band and on limestone, so never use them elsewhere or as text.
+ * ========================================================================== */
+:root { --season-accent: #C89858; }
+
+:root[data-season-key="adviento"]          { --season-accent: #A99BD6; }
+:root[data-season-key="navidad"]           { --season-accent: #E07A6F; }
+:root[data-season-key="ano-nuevo"]         { --season-accent: #E8D9B0; }
+:root[data-season-key="reyes"]             { --season-accent: #E8D9B0; }
+:root[data-season-key="semana-santa"]      { --season-accent: #C98A9A; }
+:root[data-season-key="resurreccion"]      { --season-accent: #F0A88A; }
+:root[data-season-key="pentecostes"]       { --season-accent: #E8915F; }
+:root[data-season-key="dia-madres"]        { --season-accent: #E3A3B4; }
+:root[data-season-key="dia-padre"]         { --season-accent: #8FBDD0; }
+:root[data-season-key="accion-de-gracias"] { --season-accent: #D99A5B; }
+:root[data-season-key="invierno"]          { --season-accent: #A9C7D6; }
+:root[data-season-key="primavera"]         { --season-accent: #9CCB98; }
+:root[data-season-key="verano"]            { --season-accent: #E9B949; }
+:root[data-season-key="otono"]             { --season-accent: #D58B54; }

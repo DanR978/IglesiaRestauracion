@@ -1,249 +1,283 @@
-/* ═══════════════════════════════════════════════
-   Sermons — modern, clean, scalable UI
-   ═══════════════════════════════════════════════ */
-
-/* ── Layout tokens ── */
-:root {
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
-  --shadow-md: 0 8px 26px rgba(0,0,0,0.12);
-  --shadow-lg: 0 12px 40px rgba(0,0,0,0.18);
-
-  --transition-fast: 0.18s ease;
-  --transition-med: 0.28s cubic-bezier(.4, 0, .2, 1);
+/* ============================================================================
+ * pages/sermons/sermon.css — /sermones/ (D-042, round 2)
+ * Two views rendered by js/pages/sermons/index.js into #sermonContent:
+ *   grid   — the series (.sermon-grid > button.sermon-card); on phones a
+ *            compact list: a small poster beside the title and count
+ *   series — back link + series title, the player beside the message list
+ *            (.sermon-stage > .sermon-player + ol.sermon-video-list)
+ * The page's own values live on .page-sermones, never :root — this file is
+ * concatenated into the site-wide bundle. Gold: the seam under Romanos 10:17.
+ * ========================================================================== */
+.page-sermones {
+  --sermon-thumb-radius: var(--radius-xl);
+  --sermon-row-radius: var(--radius-lg);
+  --sermon-list-w: 24rem;
 }
 
-/* ═══════════════════════════════════════════════
-   Header
-   ═══════════════════════════════════════════════ */
-
-.sermon-header {
-  max-width: 900px;
-  margin: 1.75rem auto 0.75rem;
-  padding: 0 1rem;
+/* The library heading belongs to the grid view; a series shows its own. */
+.sermon-library:has(.sermon-header-row) .sermon-library__head {
+  display: none;
 }
 
-.sermon-header__title {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--color-text);
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
+.sermon-library__head {
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
 }
 
-.sermon-header__count {
-  font-size: 0.72rem;
-  font-weight: 600;
+.sermon-library__head .section-head__title {
+  margin: 0;
+}
+
+.sermon-library__note {
+  max-width: 48ch;
+  margin: 1rem 0 0;
   color: var(--color-muted);
-  background: rgba(0,0,0,0.06);
-  padding: 3px 9px;
-  border-radius: 999px;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
 }
 
-/* ═══════════════════════════════════════════════
-   Playlist Grid
-   ═══════════════════════════════════════════════ */
+#sermonContent {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
 
+/* ── Series grid ─────────────────────────────────────────────────────────── */
 .sermon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.4rem;
-  padding: 0 1rem;
-  max-width: 1200px;
-  margin: 2rem auto 4rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(2rem, 1.25rem + 2vw, 3rem) clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
 }
 
 .sermon-card {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: linear-gradient(145deg, var(--rail-g1), var(--color-dark), var(--color-dark));
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-med), box-shadow var(--transition-med);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  color: var(--color-white);
 }
 
-.sermon-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* Thumbnail */
 .sermon-card__thumb {
   position: relative;
+  display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: var(--sermon-thumb-radius);
+  background-color: rgb(127 127 127 / .12);
 }
 
 .sermon-card__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.sermon-card:hover img {
-  transform: scale(1.06);
-}
-
-/* Overlay elements */
-.sermon-card__count {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: rgba(0,0,0,0.75);
+  transition: transform var(--dur-reveal) var(--ease-standard);
 }
 
 .sermon-card__play {
   position: absolute;
-  inset: 0;
+  right: 0.875rem;
+  bottom: 0.875rem;
   display: grid;
   place-items: center;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.sermon-card__play::before {
-  content: '';
-  width: 54px;
-  height: 54px;
+  width: 3rem;
+  height: 3rem;
   border-radius: 50%;
-  background: rgba(0,0,0,0.55);
-  position: absolute;
+  background-color: var(--night-ink);
+  color: var(--color-night);
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--dur-base) var(--ease-standard);
 }
 
+/* The triangle's visual weight sits left of its box: nudge it to the centre. */
 .sermon-card__play svg {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  fill: #fff;
+  width: 1.05rem;
+  height: 1.05rem;
+  transform: translateX(0.08rem);
+  fill: currentColor;
 }
 
-.sermon-card:hover .sermon-card__play {
-  opacity: 1;
-}
-
-/* Card body */
 .sermon-card__body {
-  padding: 1rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
 }
 
 .sermon-card__title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
 }
 
-.sermon-card__meta {
-  font-size: 0.78rem;
-  opacity: 0.7;
+.sermon-card__count {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
 }
 
-/* ═══════════════════════════════════════════════
-   Player
-   ═══════════════════════════════════════════════ */
+.sermon-card:focus-visible {
+  outline: none;
+}
+
+.sermon-card:focus-visible .sermon-card__thumb {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sermon-card:hover .sermon-card__thumb img {
+    transform: scale(1.03);
+  }
+
+  .sermon-card:hover .sermon-card__play {
+    transform: scale(1.08);
+  }
+
+  .sermon-card:hover .sermon-card__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ── Series view ─────────────────────────────────────────────────────────── */
+.sermon-header-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+}
+
+.sermon-back {
+  margin-left: -0.15em;
+}
+
+.sermon-header__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-snug);
+}
+
+.sermon-header__count {
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+}
+
+.sermon-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sermon-list-w);
+  align-items: start;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+}
 
 .sermon-player {
-  max-width: 900px;
-  margin: 0.5rem auto 1.75rem;
-  padding: 0 1rem;
+  min-width: 0;
 }
 
 .sermon-player__frame {
-  width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
 }
 
 .sermon-player__frame iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  border: none;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-night);
 }
 
 .sermon-player__content {
-  margin-top: 0.9rem;
+  max-width: var(--measure);
+  margin-top: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
 }
 
 .sermon-player__title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--color-text);
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
 }
 
 .sermon-player__meta {
-  font-size: 0.78rem;
+  margin: 0.5rem 0 0;
   color: var(--color-muted);
-  margin: 0.3rem 0 0.6rem;
+  font-size: var(--fs-sm);
 }
 
 .sermon-player__desc {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--color-text);
-  max-width: 720px;
+  margin: 1.25rem 0 0;
+  line-height: var(--lh-prose);
+  white-space: pre-line;
 }
 
-/* ═══════════════════════════════════════════════
-   Video List
-   ═══════════════════════════════════════════════ */
-
+/* Message list: hairline rows; the playing one is marked by ink, not colour. */
 .sermon-video-list {
-  max-width: 900px;
-  margin: 1rem auto 4rem;
-  padding: 0 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  max-height: min(70vh, 44rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid var(--color-hairline);
+  overscroll-behavior: contain;
+}
+
+.sermon-video-list > li {
+  border-bottom: 1px solid var(--color-hairline);
 }
 
 .sermon-video {
   display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 0.9rem;
-  padding: 0.65rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-light);
-  border: 1px solid rgba(0,0,0,0.04);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.85rem 0.6rem;
+  border: 0;
+  border-radius: var(--sermon-row-radius);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 
 .sermon-video:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  background-color: rgb(127 127 127 / .1);
 }
 
-/* Active */
-.sermon-video--active {
-  border-left: 3px solid var(--color-dark);
-  background: linear-gradient(90deg, rgba(0,120,255,0.08), transparent);
+.sermon-video:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
 }
 
-/* Thumbnail */
 .sermon-video__thumb {
+  display: block;
   aspect-ratio: 16 / 9;
-  border-radius: 6px;
   overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: rgb(127 127 127 / .12);
 }
 
 .sermon-video__thumb img {
@@ -252,129 +286,121 @@
   object-fit: cover;
 }
 
-/* Info */
 .sermon-video__info {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
 }
 
 .sermon-video__title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.3;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .sermon-video__meta {
-  font-size: 0.72rem;
   color: var(--color-muted);
+  font-size: var(--fs-xs);
 }
 
-.sermon-video__desc {
-  font-size: 0.78rem;
-  color: var(--color-muted);
-  line-height: 1.4;
-  margin-top: 0.1rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+.sermon-video--active {
+  background-color: var(--color-surface);
+  box-shadow: inset 3px 0 0 var(--color-text);
 }
 
-/* ═══════════════════════════════════════════════
-   States
-   ═══════════════════════════════════════════════ */
-
-.sermon-loading,
-.sermon-empty {
+/* ── Scripture: one plate, centred, as wide as the words ─────────────────── */
+.sermon-word__verse {
+  max-width: 44rem;
+  margin-inline: auto;
   text-align: center;
-  padding: 3rem 1rem;
-  color: var(--color-muted);
-  font-size: 0.9rem;
 }
 
-.sermon-empty i {
-  font-size: 2.4rem;
-  opacity: 0.25;
-  margin-bottom: 0.6rem;
+.sermon-word__verse .verse__text {
+  font-size: var(--fs-2xl);
 }
 
-/* ═══════════════════════════════════════════════
-   Responsive
-   ═══════════════════════════════════════════════ */
+.sermon-word__verse .verse__text p {
+  max-width: 26ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
 
-@media (max-width: 640px) {
+.sermon-word__verse .seam {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .sermon-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sermon-video-list {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* Phones: the series become a compact list — a small poster, the title and
+   the count — so ten series fit in a screen or two instead of ten. */
+@media (max-width: 600px) {
   .sermon-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .sermon-card {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
     gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .sermon-card__thumb {
+    border-radius: var(--radius-md);
+  }
+
+  .sermon-card__play {
+    display: none;
+  }
+
+  .sermon-card__body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .sermon-card__title {
+    font-size: var(--fs-md);
+  }
+
+  .sermon-card:focus-visible .sermon-card__thumb {
+    outline-offset: 2px;
   }
 
   .sermon-video {
-    grid-template-columns: 120px 1fr;
-    gap: 0.6rem;
-    padding: 0.5rem;
-  }
-
-  .sermon-player__title {
-    font-size: 1.05rem;
-  }
-
-  .sermon-video__desc {
-    display: none;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-inline: 0.25rem;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .sermon-card__thumb img,
+  .sermon-card__play,
+  .sermon-video {
+    transition: none;
+  }
 
-/* Header row (button + title aligned) */
-.sermon-header-row {
-  max-width: 900px;
-  margin: 1.5rem auto 1rem;
-  padding: 0 1rem;
-
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Back button (clean pill style) */
-.sermon-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-text);
-
-  background: rgba(0, 120, 255, 0.08);
-  border: 1px solid rgba(0, 120, 255, 0.18);
-  border-radius: 999px;
-
-  padding: 0.35rem 0.7rem;
-  cursor: pointer;
-
-  transition: all 0.2s ease;
-}
-
-.sermon-back:hover {
-  background: rgba(0, 120, 255, 0.14);
-  border-color: rgba(0, 120, 255, 0.35);
-  transform: translateY(-1px);
-}
-
-/* Icon tweak */
-.sermon-back i {
-  font-size: 0.7rem;
-}
-
-/* Title alignment tweak */
-.sermon-header__title {
-  margin: 0;
-}
-
-.gap {
-  gap: 10px;
+  .sermon-card:hover .sermon-card__thumb img,
+  .sermon-card:hover .sermon-card__play {
+    transform: none;
+  }
 }
