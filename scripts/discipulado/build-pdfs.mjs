@@ -12,11 +12,14 @@
  *   discipulado/index.html, between <!-- BUILD-MATERIALES --> markers: the
  *     download list (page count, size, ?v= content hash so the service
  *     worker never serves a stale copy of a re-rendered PDF)
- *   index.html, between <!-- BUILD-CUADERNOS --> markers: the first level's
- *     workbooks as the homepage shelf (same links)
+ *   index.html, between <!-- BUILD-CUADERNOS --> markers: the homepage
+ *     bookcase, one shelf per level (js/lib/discipleship.js): a level with
+ *     workbooks shows them as a pile of books (same links), one without shows
+ *     a note taped to the shelf, «Pronto» (components/bookshelf.css)
  * A new week: add its source file, run this, commit the PDF and both pages.
  *
  * Usage: node scripts/discipulado/build-pdfs.mjs --playwright <path-to-playwright/index.mjs>
+ *        node scripts/discipulado/build-pdfs.mjs --lists-only    (PDFs unchanged)
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -35,9 +38,12 @@ const START = '<!-- BUILD-MATERIALES -->';
 const END = '<!-- /BUILD-MATERIALES -->';
 
 const { argv } = process;
+// --lists-only: keep the PDFs as they are and rewrite only the two lists
+// (pages, size and ?v= hash read from the existing files).
+const listsOnly = argv.includes('--lists-only');
 const pwPath = argv[argv.indexOf('--playwright') + 1];
-if (!argv.includes('--playwright') || !pwPath) {
-  console.error('discipulado: pass --playwright <path to playwright/index.mjs>');
+if (!listsOnly && (!argv.includes('--playwright') || !pwPath)) {
+  console.error('discipulado: pass --playwright <path to playwright/index.mjs> (or --lists-only)');
   process.exit(1);
 }
 
@@ -103,45 +109,54 @@ ${raw(d.body)}
 </body>
 </html>`);
 
-const { chromium } = await import(pathToFileURL(pwPath).href);
-const browser = await chromium.launch();
-const page = await browser.newPage();
-
-// The workbook resolves /fonts, /resources and /scripts like the site does,
-// served straight from the repo (and nowhere outside it).
-let current = '';
-await page.route(`${ORIGIN}/**`, (route) => {
-  const { pathname } = new URL(route.request().url());
-  if (pathname === '/__cuaderno') {
-    return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
-  }
-  const file = join(ROOT, decodeURIComponent(pathname));
-  if (!file.startsWith(ROOT + sep)) return route.fulfill({ status: 403 });
-  return route.fulfill({ path: file, contentType: MIME[extname(file)] });
-});
-
-mkdirSync(OUT, { recursive: true });
-for (const d of docs) {
-  current = workbook(d);
-  await page.goto(`${ORIGIN}/__cuaderno`, { waitUntil: 'networkidle' });
-  await page.evaluate(() => document.fonts.ready);
-  const missing = await page.evaluate(() =>
-    ['600 12px Geist', '500 12px Newsreader'].filter((f) => !document.fonts.check(f)));
-  if (missing.length) throw new Error(`discipulado: fonts not loaded (${missing.join(', ')})`);
-
-  const pdf = await page.pdf({
-    printBackground: true,
-    preferCSSPageSize: true,
-    tagged: true,
-    outline: true,
-  });
-  writeFileSync(join(OUT, `${d.name}.pdf`), pdf);
+/** Page count, size and content hash of a workbook's PDF. */
+function measure(d, pdf) {
   d.pages = pdf.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g)?.length ?? 0;
   d.kb = Math.round(pdf.length / 1024);
   d.hash = createHash('sha256').update(pdf).digest('hex').slice(0, 10);
-  console.log(`discipulado: ${d.name}.pdf (${d.pages} pages, ${d.kb} KB)`);
 }
-await browser.close();
+
+if (listsOnly) {
+  for (const d of docs) measure(d, readFileSync(join(OUT, `${d.name}.pdf`)));
+} else {
+  const { chromium } = await import(pathToFileURL(pwPath).href);
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+
+  // The workbook resolves /fonts, /resources and /scripts like the site does,
+  // served straight from the repo (and nowhere outside it).
+  let current = '';
+  await page.route(`${ORIGIN}/**`, (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname === '/__cuaderno') {
+      return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
+    }
+    const file = join(ROOT, decodeURIComponent(pathname));
+    if (!file.startsWith(ROOT + sep)) return route.fulfill({ status: 403 });
+    return route.fulfill({ path: file, contentType: MIME[extname(file)] });
+  });
+
+  mkdirSync(OUT, { recursive: true });
+  for (const d of docs) {
+    current = workbook(d);
+    await page.goto(`${ORIGIN}/__cuaderno`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const missing = await page.evaluate(() =>
+      ['600 12px Geist', '500 12px Newsreader'].filter((f) => !document.fonts.check(f)));
+    if (missing.length) throw new Error(`discipulado: fonts not loaded (${missing.join(', ')})`);
+
+    const pdf = await page.pdf({
+      printBackground: true,
+      preferCSSPageSize: true,
+      tagged: true,
+      outline: true,
+    });
+    writeFileSync(join(OUT, `${d.name}.pdf`), pdf);
+    measure(d, pdf);
+    console.log(`discipulado: ${d.name}.pdf (${d.pages} pages, ${d.kb} KB)`);
+  }
+  await browser.close();
+}
 
 /* ── The download list on /discipulado/ ──────────────────────────────────── */
 const levels = [...new Set(docs.map((d) => d.level))];
@@ -164,18 +179,51 @@ ${docs.filter((d) => d.level === level).map((d) => html`    <li class="dscp-mate
 </div>
 `)}`);
 
-/* ── The shelf on the homepage: the first level, where everyone starts ──── */
-const firstLevel = Math.min(...levels);
+/* ── The bookcase on the homepage: a shelf per level ─────────────────────── */
+// The pile is a depth carousel (js/components/bookshelf.js): --d is a book's
+// place in it, 0 in front; the static values are the pile without JavaScript.
+const ARROW = (d) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+const meta = (d) => `PDF de ${d.pages} páginas`;
+const book = (d, i) => html`        <a class="book" href="/resources/discipulado/${d.name}.pdf?v=${d.hash}" download="discipulado-${d.name}.pdf" style="--d: ${i}"
+           data-week="Semana ${d.week}" data-title="${d.title}" data-meta="${meta(d)}">
+          <span class="book__cover" aria-hidden="true">
+            <svg class="book__mark" viewBox="0 0 2142 858" focusable="false"><use href="#ird-mark"></use></svg>
+            <span class="book__level">Nivel ${d.level}</span>
+            <span class="book__week">Semana ${d.week}</span>
+            <span class="book__title">${d.title}</span>
+          </span>
+          <span class="sr-only">Descargar el cuaderno de la semana ${d.week}, ${d.title} (${meta(d)})</span>
+        </a>
+`;
 const shelf = String(html`
-<ol class="home-books">
-${docs.filter((d) => d.level === firstLevel).map((d) => html`  <li class="home-book">
-    <a class="home-book__link" href="/resources/discipulado/${d.name}.pdf?v=${d.hash}" download="discipulado-${d.name}.pdf">
-      <span class="home-book__cover" aria-hidden="true"><span class="home-book__word">Semana</span><span class="home-book__num">${d.week}</span></span>
-      <span class="home-book__title">${d.title}</span>
-      <span class="home-book__meta">PDF de ${d.pages} páginas<span class="sr-only">: semana ${d.week} del Nivel ${d.level}</span></span>
-    </a>
+<ol class="shelves">
+${[...levelNames.keys()].sort((a, b) => a - b).map((level) => {
+  const mine = docs.filter((d) => d.level === level);
+  const name = html`<h4 class="shelf__label">Nivel ${level}: ${levelNames.get(level)}</h4>`;
+  if (!mine.length) {
+    return html`  <li class="shelf shelf--soon">
+    ${name}
+    <div class="shelf__space"><p class="shelf__note">Pronto<span class="sr-only">: aquí estarán los cuadernos de este nivel</span></p></div>
   </li>
-`)}</ol>
+`;
+  }
+  const [front] = mine;
+  return html`  <li class="shelf">
+    ${name}
+    <div class="shelf__space">
+      <div class="books" data-books style="--n: ${mine.length}">
+${mine.map(book)}      </div>
+      <div class="books__panel">
+        <p class="books__now" aria-live="polite"><span class="books__week">Semana ${front.week}</span> <span class="books__title">${front.title}</span> <span class="books__meta">${meta(front)}</span></p>
+        <div class="books__nav">
+          <button type="button" class="books__arrow" data-prev aria-label="Cuaderno anterior">${ARROW('M15 6l-6 6 6 6')}</button>
+          <button type="button" class="books__arrow" data-next aria-label="Cuaderno siguiente">${ARROW('M9 6l6 6-6 6')}</button>
+        </div>
+      </div>
+    </div>
+  </li>
+`;
+})}</ol>
 `);
 
 function writeRegion(file, start, end, body) {
@@ -191,5 +239,6 @@ function writeRegion(file, start, end, body) {
 
 writeRegion(PAGE, START, END, list);
 console.log(`discipulado: ${relative(ROOT, PAGE)} lists ${docs.length} workbooks`);
-writeRegion(HOME, '<!-- BUILD-CUADERNOS -->', '          <!-- /BUILD-CUADERNOS -->', shelf);
-console.log(`discipulado: ${relative(ROOT, HOME)} shelves the Nivel ${firstLevel} workbooks`);
+// The end marker keeps its indentation inside the Discipulado column.
+writeRegion(HOME, '<!-- BUILD-CUADERNOS -->', '<!-- /BUILD-CUADERNOS -->', `${shelf}            `);
+console.log(`discipulado: ${relative(ROOT, HOME)} shelves ${docs.length} workbooks on ${levelNames.size} levels`);

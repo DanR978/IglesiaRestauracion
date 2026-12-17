@@ -1,0 +1,319 @@
+/* ============================================================================
+ * components/bookshelf.css — the study workbooks on their shelves (D-044)
+ * Markup: scripts/discipulado/build-pdfs.mjs (BUILD-CUADERNOS, index.html);
+ * behaviour: js/components/bookshelf.js. A shelf per level: the level is
+ * lettered on the shelf's front edge; the books stand on it (the one in front
+ * shows its cover, the others stand behind it, a step to the right, so each
+ * shows a little); a level still to come has a note taped on: «Pronto».
+ * Wood, paper and the books keep their colours in both themes.
+ * ========================================================================== */
+.shelves {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The label comes first in the markup (it is read first) and is drawn below
+   the books, as the shelf's front edge. */
+.shelf {
+  display: grid;
+  grid-template-areas:
+    "space"
+    "label";
+}
+
+.shelf__space {
+  grid-area: space;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+  min-height: 5rem;
+  padding: 0 0.75rem;
+}
+
+.shelf__label {
+  grid-area: label;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: 0.15rem 0.75rem;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(#bd915f, #a97d4e);
+  box-shadow: 0 14px 16px -12px rgba(20, 12, 4, 0.55), inset 0 1px 0 rgba(255, 236, 205, 0.35);
+  color: #1e1208;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+}
+
+/* The top of the plank, seen from a little above. */
+.shelf__label::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 0.5rem;
+  background: linear-gradient(#e2c59e, #cba678);
+  clip-path: polygon(0.75% 0, 99.25% 0, 100% 100%, 0 100%);
+}
+
+/* ── The books ───────────────────────────────────────────────────────── */
+.books {
+  --book-w: 6.75rem;
+  --book-h: 8.75rem;
+  --book-step: 1.35rem;
+  position: relative;
+  flex: none;
+  width: calc(var(--book-w) + (var(--n, 1) - 1) * var(--book-step) + 0.35rem);
+  height: calc(var(--book-h) + 0.5rem);
+  touch-action: pan-y;
+}
+
+.book {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: calc(10 - var(--d, 0));
+  width: var(--book-w);
+  height: var(--book-h);
+  color: #f4e8d2;
+  text-decoration: none;
+  filter: brightness(calc(1 - var(--d, 0) * 0.14));
+  transform: translateX(calc(var(--d, 0) * var(--book-step))) scale(calc(1 - var(--d, 0) * 0.035));
+  transform-origin: 0 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.book:hover {
+  color: #f4e8d2;
+  text-decoration: none;
+}
+
+/* The front book rises a little under the pointer or the keyboard. */
+.book[data-depth="0"]:hover,
+.book[data-depth="0"]:focus-visible {
+  transform: translateY(-0.4rem);
+}
+
+.book:not([data-depth="0"]):hover {
+  filter: brightness(0.95);
+}
+
+.book:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* The block of pages along the open edge. */
+.book::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  right: -0.25rem;
+  bottom: 0.2rem;
+  z-index: -1;
+  width: 0.35rem;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(#f3ead8 0 1px, #d6c9ae 1px 2px);
+}
+
+.book__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.7rem 0.55rem 0.65rem 0.85rem;
+  border-radius: 2px 5px 5px 2px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.1) 0.3rem, rgba(0, 0, 0, 0.14) 0.45rem, transparent 0.75rem),
+    #10262c;
+  box-shadow: 0.25rem 0.45rem 0.8rem -0.3rem rgba(0, 0, 0, 0.6);
+}
+
+/* The gold line across the cover, as on the printed workbooks. */
+.book__cover::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: 0;
+  left: 0;
+  height: 0.5rem;
+  background-color: #c89858;
+  -webkit-mask: var(--book-line) center / 100% 100% no-repeat;
+  mask: var(--book-line) center / 100% 100% no-repeat;
+  --book-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 5C18 2 36 2 52 4.5S82 7 100 3.5' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.book__mark {
+  width: 2.5rem;
+  height: auto;
+  color: #f4e8d2;
+}
+
+.book__level {
+  margin-top: auto;
+  color: #a9c3c9;
+  font-size: 0.5625rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.book__week {
+  margin-top: 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.book__title {
+  margin-top: 0.3rem;
+  color: #dad1c1;
+  font-size: 0.625rem;
+  line-height: 1.25;
+}
+
+/* ── Beside the pile: the book in front, and the way through ─────────── */
+.books__panel {
+  flex: 1 1 9rem;
+  min-width: 0;
+  padding-bottom: 0.35rem;
+}
+
+.books__now {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.books__week {
+  color: var(--color-gold-text);
+  font-size: 0.75rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.books__title {
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.books__meta {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* The arrows need JavaScript (bookshelf.js marks the shelf .is-live). */
+.books__nav {
+  display: none;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.shelf.is-live .books__nav {
+  display: flex;
+}
+
+.books__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.books__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.books__arrow:hover {
+  border-color: var(--color-text);
+  background-color: rgba(127, 127, 127, 0.12);
+}
+
+.books__arrow:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* ── A level still to come: a note taped on ──────────────────────────── */
+.shelf__note {
+  position: relative;
+  margin: 0 0 0.5rem 0.25rem;
+  padding: 0.7rem 1.15rem 0.55rem;
+  background: #fbfaf5;
+  box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.45);
+  color: #1d2a2e;
+  font-family: "Permanent Marker", "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: rotate(-3deg);
+}
+
+.shelf--soon:nth-child(odd) .shelf__note {
+  margin-left: 0.75rem;
+  transform: rotate(2.5deg);
+}
+
+/* Masking tape. */
+.shelf__note::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 3rem;
+  height: 1rem;
+  background: rgba(232, 220, 182, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+/* Phones: the four shelves still to come stand two by two, shorter, so the
+   case doesn't fill the screen; the first level keeps the full width. */
+@media (max-width: 600px) {
+  .shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+
+  .shelf:not(.shelf--soon) {
+    grid-column: 1 / -1;
+  }
+
+  .shelf--soon .shelf__space {
+    min-height: 3.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .shelf--soon .shelf__note {
+    padding: 0.5rem 0.8rem 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .shelf--soon .shelf__label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .books__arrow {
+    transition: none;
+  }
+}

@@ -23,6 +23,7 @@ import { WAIVER_VERSION, renderWaiverPrintDoc } from '/js/lib/waiver.js';
 import { celebrateModal } from '/js/lib/celebrate.js';
 import { el } from '/js/utils/dom.js';
 import { trackEvent } from '/js/lib/track.js';
+import { checkDraw } from '/js/components/check-draw.js';
 
 const TOTAL_STEPS = 5;
 const DEFAULT_LOC = '2601 Clays Mill Rd, Lexington, KY 40503';
@@ -506,7 +507,7 @@ function renderSuccess(name, count = 1) {
     : 'Hemos recibido la información correctamente.';
   body.innerHTML = `
     <div class="sw-thanks" role="status" aria-live="polite">
-      <div class="sw-thanks__icon" aria-hidden="true"><i class="fas fa-circle-check"></i></div>
+      <div class="sw-thanks__icon sw-thanks__icon--check" aria-hidden="true">${checkDraw()}</div>
       <h2 class="sw-thanks__title">¡Inscripción enviada${first ? ', ' + escapeHtml(first) : ''}!</h2>
       <p class="sw-thanks__body">Gracias. ${msg}</p>
       <div class="sw-nav">

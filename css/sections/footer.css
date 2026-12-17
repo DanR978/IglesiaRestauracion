@@ -3,7 +3,8 @@
  * Markup: src/footer.html, inlined into every page's <footer id="footer">.
  * A night band: the invitation, the church's business card (the owner's
  * printed card, rebuilt in HTML so its phone, email and address are links),
- * the link columns with the weekly schedule, the newsletter, the legal row.
+ * whose «Horarios» button turns it over to the weekly schedule), the link
+ * columns, the newsletter, the legal row.
  * Desktop: the card stands in its own column beside the rest.
  * ========================================================================== */
 .site-foot {
@@ -77,22 +78,37 @@
    in cqi, a share of the card's own width, so it scales like the print.
    Background: resources/brand/card-pattern.svg (the gradient, the fish, the
    waves). Century Gothic when the device has it, as printed; Geist if not.
-   «— IGLESIA —» is lightened from the print's #b3babd to pass AA (4.5:1). */
+   «— IGLESIA —» and the back's service names are lightened from the print's
+   #b3babd, and its times from #cc9954 to the card's light gold, to pass AA.
+   The back (businesscard_back_v2.svg, without its QR code) turns on a 3D
+   axis; js/components/biz-card.js keeps the face out of view inert. */
 .biz-card {
   grid-area: card;
   container-type: inline-size;
-  position: relative;
   width: 100%;
+  perspective: 1600px;
+}
+
+.biz-card__inner {
+  position: relative;
   aspect-ratio: 153 / 261;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #345964 url("/resources/brand/card-pattern.svg") center / cover no-repeat;
-  box-shadow: var(--card-shadow);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.biz-card.is-turned .biz-card__inner {
+  transform: rotateY(180deg);
 }
 
 .biz-card__face {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #345964 url("/resources/brand/card-pattern.svg") center / cover no-repeat;
+  box-shadow: var(--card-shadow);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -100,6 +116,17 @@
   color: #ffffff;
   font-family: "Century Gothic", "CenturyGothic", Futura, "Avenir Next", var(--font-sans);
   font-weight: var(--fw-bold);
+}
+
+/* The back's art waits until the card is near (biz-card.js), so its 100 KB
+   isn't fetched on every page for a face most visitors never turn. */
+.biz-card__back {
+  background: #345964 linear-gradient(150deg, #345964, #394548);
+  transform: rotateY(180deg);
+}
+
+.biz-card.is-near .biz-card__back {
+  background: #345964 url("/resources/brand/card-pattern-back.svg") center / cover no-repeat;
 }
 
 .biz-card__logo {
@@ -191,6 +218,130 @@ a.biz-card__row:hover > span {
   outline-offset: 2px;
 }
 
+.biz-card__title {
+  margin: 5.6cqi 0 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 5.88cqi;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.biz-card__title:focus {
+  outline: none;
+}
+
+.biz-card__title:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.biz-card__times {
+  display: grid;
+  align-self: stretch;
+  gap: 7cqi;
+  margin: 9.3cqi 0 0;
+  padding: 0 0 0 18.4cqi;
+  list-style: none;
+}
+
+.biz-card__times li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 45.4cqi auto;
+  row-gap: 2.2cqi;
+  line-height: 1;
+}
+
+/* The print's gold bullet, drawn so screen readers skip it. */
+.biz-card__times li::before {
+  content: "";
+  position: absolute;
+  top: 1.9cqi;
+  left: -5.45cqi;
+  width: 2.1cqi;
+  height: 2.1cqi;
+  border-radius: 50%;
+  background: #cc9954;
+}
+
+.biz-card__day {
+  font-size: 5.88cqi;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.biz-card__hour {
+  color: #e3c69f;
+  font-size: 5.88cqi;
+  letter-spacing: 0.02em;
+}
+
+.biz-card__what {
+  grid-column: 1 / -1;
+  color: #c5cbce;
+  font-size: 4.575cqi;
+  letter-spacing: 0.02em;
+}
+
+.biz-card__site {
+  position: absolute;
+  bottom: 11.4cqi;
+  margin: 0;
+  font-size: 5.88cqi;
+  letter-spacing: 0.02em;
+}
+
+/* Same spot on both faces, where the print's QR code was, so the pointer
+   that turns the card can turn it back. */
+.biz-card__turn {
+  position: absolute;
+  top: 131cqi;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4cqi;
+  min-height: 44px;
+  padding: 0 5.2cqi;
+  border: 1px solid rgba(227, 198, 159, 0.7);
+  border-radius: 999px;
+  background: rgba(16, 38, 44, 0.35);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.6cqi;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.biz-card__turn[hidden] {
+  display: none;
+}
+
+.biz-card__turn svg {
+  width: 5.4cqi;
+  height: 5.4cqi;
+  fill: none;
+  stroke: #e3c69f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.biz-card__turn:hover {
+  border-color: #e3c69f;
+  background: rgba(16, 38, 44, 0.6);
+}
+
+.biz-card__turn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 /* ── Link columns ─────────────────────────────────────────────────────── */
 .site-foot__nav {
   grid-area: nav;
@@ -211,24 +362,57 @@ a.biz-card__row:hover > span {
 
 .site-foot__links {
   display: grid;
+  justify-items: start;
   gap: 0.1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Text at rest, never boxed; a small chevron says each one goes somewhere,
+   and the pointer or focus lifts it onto a soft highlight. The negative
+   margin keeps the text in line with the heading above. */
 .site-foot__links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  gap: 0.55rem;
+  min-height: 44px;
+  margin-inline: -0.6rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
   color: var(--color-night-ink);
+  font-weight: var(--fw-medium);
   text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-foot__links a::after {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  opacity: 0.5;
+  transform: rotate(45deg);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .site-foot__links a:hover {
+  background-color: rgba(238, 243, 243, 0.08);
   color: var(--color-night-gold);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+}
+
+.site-foot__links a:hover::after {
+  color: var(--color-night-gold);
+  opacity: 1;
+  transform: translateX(3px) rotate(45deg);
+}
+
+.site-foot__links a:focus-visible {
+  outline: 2px solid var(--color-night-gold);
+  outline-offset: 2px;
 }
 
 /* ── Newsletter + social ──────────────────────────────────────────────── */
@@ -394,37 +578,40 @@ a.biz-card__row:hover > span {
   display: none;
 }
 
+/* Narrow: the card closes the footer, after the pages and the newsletter,
+   like a card handed over at the door, at a size a hand would hold. */
 @media (max-width: 900px) {
   .site-foot__inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "invite"
-      "card"
       "nav"
       "connect"
+      "card"
       "legal";
   }
 
   .biz-card {
-    width: min(100%, 19rem);
+    justify-self: center;
+    width: min(72%, 16rem);
   }
 
   .site-foot__nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  /* The schedule needs the full width for its «Hoy» / «Mañana» tags. */
-  .site-foot__col:last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 480px) {
-  .site-foot__field {
-    flex-direction: column;
+  .site-foot__submit {
+    padding-inline: 1rem;
   }
+}
 
-  .site-foot__links a {
-    min-height: 44px;
+@media (prefers-reduced-motion: reduce) {
+  .biz-card__inner,
+  .biz-card__turn,
+  .site-foot__links a,
+  .site-foot__links a::after {
+    transition: none;
   }
 }

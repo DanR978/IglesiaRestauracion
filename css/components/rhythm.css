@@ -1,9 +1,9 @@
 /* ============================================================================
  * components/rhythm.css — the weekly schedule list (D-044)
  * <ul class="rhythm" data-rhythm> in the desktop menu card, the mobile menu,
- * the footer and the homepage. js/app/rhythm.js appends a status chip
- * («Hoy», «Mañana», «Reunidos ahora») to the matching row.
- * .rhythm--night: on a night surface (mobile menu, footer).
+ * and the homepage. js/app/rhythm.js appends a status chip
+ * («Hoy», «Reunidos ahora») to the matching row.
+ * .rhythm--night: on a night surface (the mobile menu).
  * ========================================================================== */
 .rhythm {
   display: grid;

@@ -1,17 +1,17 @@
 /* ============================================================================
  * pages/home/home.css — the homepage sections (D-044)
- * Each section says one thing in its own form: today's season, this week
- * (a live countdown and the latest message), the mission (the crown of
- * thorns and its five steps, one at a time), the verse of the day (the logo,
- * the verse in italic), discipleship (the statement, a photo in the arch and
- * the study workbooks as the PDFs open), the leaders (real faces), giving
- * (the verse and how to give, on the gold horizon), where we meet,
- * questions. The church's small gold label names the sections that carry
+ * Each section says one thing in its own form: the mission (the crown of
+ * thorns and its five steps, one at a time), this week (a live countdown and
+ * the latest message), the verse of the day (the mark, the verse in italic),
+ * the church's one-line drawing (components/line-animation.css), the events
+ * (components/event-carousel.css), discipleship (the statement and the study
+ * workbooks on their shelves, components/bookshelf.css), the leaders (their
+ * faces fanning out), giving (the verse and how to give, on the gold
+ * horizon), where we meet, questions. The church's small gold label names the sections that carry
  * one; bands alternate page and stone to separate them.
  * ========================================================================== */
 
 /* ── Shared ───────────────────────────────────────────────────────────── */
-.home-season,
 .home-week,
 .home-mission,
 .home-verse,
@@ -24,7 +24,6 @@
   padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
-.home-season__inner,
 .home-week__inner,
 .home-mission__inner,
 .home-verse__inner,
@@ -123,87 +122,13 @@
   content: "– ";
 }
 
-/* Stone bands: the verse, the leaders, where we meet. */
-.home-verse,
+/* Stone bands, between page bands: this week, the events, the leaders,
+   where we meet. */
+.home-week,
+#events-home,
 .home-leaders,
 .home-location {
   background: var(--color-95);
-}
-
-/* ── Today's season (night band) ──────────────────────────────────────── */
-.home-season {
-  background: var(--color-night);
-  color: var(--color-night-ink);
-}
-
-.home-season__inner {
-  max-width: 48rem;
-  text-align: center;
-}
-
-.home-season__name {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.75rem;
-  color: var(--color-night-gold);
-  font-weight: var(--fw-semibold);
-}
-
-.home-season__glyph {
-  display: inline-flex;
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.home-season__glyph svg {
-  width: 100%;
-  height: 100%;
-}
-
-.home-season__title {
-  margin: 0 0 1.5rem;
-  color: var(--color-night-ink);
-  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
-  font-weight: var(--fw-semibold);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.home-season__verse {
-  margin: 0 0 1.5rem;
-}
-
-.home-season__verse blockquote {
-  margin: 0;
-}
-
-.home-season__verse p {
-  margin: 0;
-  color: var(--color-night-ink);
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1vw + 1rem, 1.6rem);
-  line-height: 1.45;
-}
-
-.home-season__verse figcaption {
-  margin-top: 0.75rem;
-  color: var(--color-night-muted);
-  font-size: 0.9375rem;
-  font-weight: var(--fw-semibold);
-}
-
-.home-season__message {
-  max-width: 36rem;
-  margin: 0 auto 1.75rem;
-  color: var(--color-night-muted);
-  line-height: 1.6;
-}
-
-.home-season :focus-visible {
-  outline: 2px solid var(--color-night-gold);
-  outline-offset: 3px;
 }
 
 /* ── This week ────────────────────────────────────────────────────────── */
@@ -221,14 +146,6 @@
 
 .home-week__when .home-title {
   margin-bottom: 0;
-}
-
-.home-week__note {
-  max-width: 34rem;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
 }
 
 .latest-sermon {
@@ -319,11 +236,12 @@
   text-align: center;
 }
 
-.home-verse__logo {
-  width: 4.5rem;
-  height: auto;
-  margin-bottom: 1.25rem;
-  color: var(--color-text);
+/* The church's one-line drawing (components/line-animation.css) stands in
+   for the logo, drawn in the page's ink with the gold pen tip. */
+.home-verse__line {
+  --ird-line-color: var(--color-text);
+  width: clamp(16rem, 12rem + 16vw, 24rem);
+  margin-bottom: 0.5rem;
 }
 
 .home-verse .home-kicker {
@@ -376,7 +294,7 @@
 /* ── Discipleship ─────────────────────────────────────────────────────── */
 .home-dscp__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2.5rem, 6vw, 5rem);
 }
@@ -404,118 +322,12 @@
   line-height: 1.6;
 }
 
-.home-dscp__media {
-  justify-self: end;
-  --arch-focus: 66% 50%;
-}
-
-/* The workbooks, drawn as the PDFs open: a green tile with the week in
-   serif on the gold line. The list is written by build-pdfs.mjs. */
-.home-dscp__shelf {
-  max-width: 72rem;
-  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
-  padding-inline: clamp(1rem, 4vw, 2.5rem);
-}
-
-.home-dscp__shelf-title {
-  margin: 0 0 0.35rem;
+/* The study bookcase (components/bookshelf.css), where a photo stood. */
+.home-dscp__case-title {
+  margin: 0 0 1.75rem;
   color: var(--color-text);
   font-size: 1.25rem;
   font-weight: var(--fw-semibold);
-}
-
-.home-dscp__shelf-note {
-  margin: 0 0 1.5rem;
-  color: var(--color-muted);
-  line-height: 1.55;
-}
-
-.home-books {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-book__link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: 1fr 1fr;
-  column-gap: 1rem;
-  height: 100%;
-  padding: 0.75rem;
-  border: 1px solid rgba(127, 127, 127, 0.25);
-  border-radius: var(--radius-lg);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-
-.home-book__link:hover {
-  border-color: var(--color-text);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.home-book__link:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
-.home-book__cover {
-  position: relative;
-  grid-row: 1 / 3;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.2rem;
-  width: 4.25rem;
-  aspect-ratio: 3 / 4;
-  border-radius: 6px;
-  background: var(--color-night);
-  color: var(--color-night-ink);
-}
-
-/* The gold line along the foot of the tile. */
-.home-book__cover::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 14%;
-  height: 0.5rem;
-  background-color: var(--gold-bright);
-  -webkit-mask: var(--home-book-line) center / 100% 100% no-repeat;
-  mask: var(--home-book-line) center / 100% 100% no-repeat;
-  --home-book-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 5C18 2 36 2 52 4.5S82 7 100 3.5' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-}
-
-.home-book__word {
-  color: var(--color-night-muted);
-  font-size: 0.5625rem;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.home-book__num {
-  margin-bottom: 0.6rem;
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 1;
-}
-
-.home-book__title {
-  align-self: end;
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-}
-
-.home-book__meta {
-  align-self: start;
-  margin-top: 0.2rem;
-  color: var(--color-muted);
-  font-size: 0.875rem;
 }
 
 /* ── Leaders ──────────────────────────────────────────────────────────── */
@@ -523,19 +335,37 @@
   margin-bottom: 2rem;
 }
 
+/* One row that scrolls sideways (swipe on a phone) instead of a wall of
+   faces; on a wide screen it simply fits. */
 .home-leaders__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-  gap: 2rem 1.5rem;
+  grid-auto-columns: 9rem;
+  grid-auto-flow: column;
+  gap: 1.5rem;
   margin: 0 0 1.5rem;
-  padding: 0;
+  padding: 0.75rem 0.25rem 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
   list-style: none;
 }
 
+/* The faces fan out from a gathered hand (leaders-teaser.js sets --fx, --fy,
+   --fr and --i, and removes .is-gathered once the list is in view). The ring
+   is the band's own colour, so overlapping faces read as separate. */
 .home-leaders__person {
   display: grid;
+  align-content: start;
+  scroll-snap-align: start;
   justify-items: center;
   text-align: center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 60ms);
+}
+
+.home-leaders__list.is-gathered .home-leaders__person {
+  transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg));
+  transition: none;
 }
 
 .home-leaders__photo {
@@ -543,9 +373,30 @@
   height: auto;
   aspect-ratio: 1;
   margin-bottom: 0.75rem;
+  border: 4px solid var(--color-95);
   border-radius: 50%;
   object-fit: cover;
   background: rgba(127, 127, 127, 0.15);
+  box-shadow: 0 12px 22px -14px rgba(9, 22, 26, 0.55);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+/* Under the pointer a face rises and tilts a little, its ring turns gold. */
+.home-leaders__person:hover .home-leaders__photo {
+  border-color: var(--gold-bright);
+  box-shadow: 0 22px 30px -16px rgba(9, 22, 26, 0.6);
+  transform: translateY(-6px) rotate(-3deg) scale(1.06);
+}
+
+.home-leaders__name,
+.home-leaders__role {
+  transition: opacity 0.45s ease calc(0.35s + var(--i, 0) * 60ms);
+}
+
+.home-leaders__list.is-gathered .home-leaders__name,
+.home-leaders__list.is-gathered .home-leaders__role {
+  opacity: 0;
+  transition: none;
 }
 
 .home-leaders__name {
@@ -688,15 +539,50 @@
     width: min(70%, 18rem);
   }
 
-  .home-dscp__media,
   .home-give__media {
     justify-self: end;
     width: min(84%, 22rem);
   }
 }
 
+/* Phones: each way is a row, icon beside its words, and the photo smaller. */
 @media (max-width: 600px) {
   .home-give__ways {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .home-give__way {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+    row-gap: 0.15rem;
+  }
+
+  .home-give__icon {
+    grid-row: span 2;
+    margin: 0.1rem 0 0;
+  }
+
+  .home-give__media {
+    width: min(70%, 16rem);
+  }
+
+  .home-leaders__list {
+    grid-auto-columns: 7.5rem;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-leaders__person,
+  .home-leaders__photo,
+  .home-leaders__name,
+  .home-leaders__role {
+    transition: none;
+  }
+
+  .home-leaders__person:hover .home-leaders__photo {
+    transform: none;
   }
 }

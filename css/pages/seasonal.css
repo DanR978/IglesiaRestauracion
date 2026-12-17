@@ -2297,3 +2297,11 @@ html:not(.js) :where(.page-oracion, .page-holiday) .ora-stage {
     text-align: left;
   }
 }
+
+/* The request arrived: the checkmark draws itself (components/check-draw.css). */
+.page-oracion .ora-done__check {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-gold-text);
+}

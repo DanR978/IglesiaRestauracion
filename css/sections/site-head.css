@@ -18,8 +18,8 @@
               transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.site-head.is-solid,
-.site-head.has-panel {
+/* Only scrolling paints the bar; opening a panel leaves it as it was (owner). */
+.site-head.is-solid {
   background: var(--color-night);
   box-shadow: 0 1px 0 var(--color-night-line);
 }
@@ -43,11 +43,11 @@
 
 /* Inner pages open on the page colour, not a photo: until the page scrolls,
    the bar reads in ink (hero.css, components/page-hero.css). */
-#header[data-hero-size="bar"] .site-head:not(.is-solid):not(.has-panel) {
+#header[data-hero-size="bar"] .site-head:not(.is-solid) {
   color: var(--color-text);
 }
 
-#header[data-hero-size="bar"] .site-head:not(.is-solid):not(.has-panel) :focus-visible {
+#header[data-hero-size="bar"] .site-head:not(.is-solid) :focus-visible {
   outline-color: var(--color-text);
 }
 
@@ -111,9 +111,10 @@
   cursor: pointer;
 }
 
+/* A soft, neutral highlight on the item, on a light or a dark bar alike. */
 .site-nav__trigger:hover,
 .site-nav__item.is-open .site-nav__trigger {
-  background: rgba(238, 243, 243, 0.14);
+  background: rgba(127, 127, 127, 0.14);
 }
 
 .site-nav__chevron {

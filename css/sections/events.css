@@ -73,60 +73,7 @@
   margin: 0 auto;
 }
 
-/* ===== HOME (4-events) RESPONSIVE RULES =====
-   Goal:
-   - <= 450px: ALWAYS try to fit 2 cards per row (2-up)
-   - <= 350px: switch to 1 per row (vertical)
-   - Text shrinks proportionally using your clamp variables
-*/
-@media (max-width: 480px) {
-  /* Tighten spacing so 2-up is realistic */
-  .events[aria-labelledby="events-title-home"] {
-    --card-max: var(--card-max-sm);
-  }
-
-  /* Force the grid to behave like 2-up by capping overall width to 2 cards */
-  .events[aria-labelledby="events-title-home"] .events__grid {
-    max-width: calc((2 * var(--card-max)) + (1 * var(--ev-gap)));
-    margin-bottom: var(--mg-lg);
-  }
-
-  /* Shrink typography + padding to keep aspect ratio clean */
-  .events[aria-labelledby="events-title-home"] .event__body {
-    padding: var(--size-xs);
-    gap: var(--mg-xxs);
-  }
-
-  .events[aria-labelledby="events-title-home"] .event__title {
-    font-size: var(--size-sm);
-    line-height: 1.1;
-    margin-bottom: 0.25rem;
-  }
-
-  .events[aria-labelledby="events-title-home"] .event__row {
-    font-size: var(--fs-xs);
-    line-height: 2.3;
-    gap: 0.35rem;
-  }
-
-  .events[aria-labelledby="events-title-home"] .event__row svg {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
-  }
-}
-
-/* <= 350px: go vertical (1-up) */
-@media (max-width: 350px) {
-  .events[aria-labelledby="events-title-home"] {
-    --ev-gap: var(--mg-xs);
-    --card-max: var(--card-max-xs);
-  }
-
-  .events[aria-labelledby="events-title-home"] .events__grid {
-    max-width: var(--card-max);
-  }
-}
+/* The homepage shows the events as a carousel: components/event-carousel.css. */
 
 /* =========================================================
    CARD

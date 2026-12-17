@@ -50,65 +50,95 @@
 }
 
 /* ── Hero text (home) ───────────────────────────────────────────────────
-   Sits over the photo (or video) in the lower part of the hero. The title
-   wraps and keeps the case it is written in; a soft shadow keeps white type
-   readable on any photo. Title, one line, two buttons. Inner pages open
-   with their own section.page-hero (components/page-hero.css). */
+   Low on the video, at the left of the screen: the church's name in
+   capitals, the tagline, the Sunday hour, two buttons side by side. Only the
+   name and the hour are bold; a soft shadow keeps the type readable on any
+   frame. Inner pages open with their own section.page-hero
+   (components/page-hero.css). */
 .hero-content {
   position: absolute;
-  top: 75%;
-  left: 50%;
+  right: max(1.25rem, 6vw);
+  bottom: clamp(3rem, 11vh, 7.5rem);
+  left: max(1.25rem, 6vw);
   z-index: var(--z-base);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: min(92vw, 48rem);
-  color: var(--color-white);
-  text-align: center;
-  transform: translate(-50%, -50%);
+  align-items: flex-start;
+  max-width: 62rem;
+  color: #ffffff;
+  text-align: left;
 }
 
 .hero-content .hero-title {
   margin: 0;
   color: #ffffff;
+  font-size: clamp(2.25rem, 1rem + 5.4vw, 5.6rem);
   font-weight: var(--fw-bold);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   text-wrap: balance;
-  overflow-wrap: anywhere;
-  font-size: clamp(2.25rem, 4vw + 1rem, 4.25rem);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  overflow-wrap: break-word;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
 }
 
-.hero-content--home {
-  top: 70%;
-}
-
-.hero-lead {
-  max-width: 34rem;
-  margin: 1rem 0 1.75rem;
+.hero-tagline {
+  margin: 0.75rem 0 0;
   color: #ffffff;
-  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
-  line-height: 1.5;
+  font-size: clamp(1.25rem, 0.95rem + 1.3vw, 2rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+}
+
+.hero-service {
+  margin: 0.9rem 0 0;
+  color: #ffffff;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
 }
 
+.hero-actions .ird-btn {
+  min-height: 52px;
+  padding: 0.9rem 1.6rem;
+  font-weight: var(--fw-medium);
+}
+
+.hero-actions__play {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: -0.2rem;
+  fill: currentColor;
+}
+
+/* The words sit at the bottom left: the scrim leans that way too. */
+#header:not([data-hero-size]) .overlay {
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 65%),
+    linear-gradient(to top, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.3) 35%, rgb(0 0 0 / 0.12) 60%, rgb(0 0 0 / 0.2) 100%);
+}
+
+/* Phones: the two buttons stay side by side, a little tighter. */
 @media (max-width: 480px) {
-  .hero-content--home {
-    top: 66%;
+  .hero-actions {
+    gap: 0.6rem;
   }
 
-  .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
+  .hero-actions .ird-btn {
+    padding: 0.85rem 1rem;
+    font-size: 0.9375rem;
   }
 }
 

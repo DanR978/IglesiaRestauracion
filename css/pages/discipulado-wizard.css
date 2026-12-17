@@ -481,6 +481,17 @@
   font-size: 1.6rem;
 }
 
+/* Done: the checkmark draws itself (components/check-draw.css). */
+.sw-thanks__icon--check {
+  background: none;
+  color: var(--color-gold-text);
+}
+
+.sw-thanks__icon--check .check-draw {
+  width: 64px;
+  height: 64px;
+}
+
 .sw-thanks__title {
   margin: 0 0 0.6rem;
   font-family: var(--font-Signika);

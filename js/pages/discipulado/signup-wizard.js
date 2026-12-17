@@ -18,6 +18,7 @@ import { escapeHtml } from '/js/utils/escape.js';
 import { submitInterest } from '/js/lib/discipleship.js';
 import { trackEvent } from '/js/lib/track.js';
 import { el } from '/js/utils/dom.js';
+import { checkDraw } from '/js/components/check-draw.js';
 
 const TOTAL_STEPS = 4;
 
@@ -374,7 +375,7 @@ function renderSuccess(name) {
   const body  = rootEl.querySelector('#swBody');
   body.innerHTML = `
     <div class="sw-thanks" role="status" aria-live="polite">
-      <div class="sw-thanks__icon" aria-hidden="true"><i class="fas fa-heart"></i></div>
+      <div class="sw-thanks__icon sw-thanks__icon--check" aria-hidden="true">${checkDraw()}</div>
       <h2 class="sw-thanks__title">¡Gracias${first ? ', ' + escapeHtml(first) : ''} por tu interés!</h2>
       <p class="sw-thanks__body">El pastor recibió tu solicitud y se pondrá en contacto contigo pronto.</p>
       <blockquote class="sw-thanks__verse">
