@@ -3,11 +3,19 @@
  * Markup: scripts/discipulado/build-pdfs.mjs (BUILD-CUADERNOS, index.html);
  * behaviour: js/components/bookshelf.js. A shelf per level: the level is
  * lettered on the shelf's front edge; the books stand on it (the one in front
- * shows its cover, the others stand behind it, a step to the right, so each
- * shows a little); a level still to come has a note taped on: «Pronto».
+ * shows its cover, the others fan out behind it, each a step to the right and
+ * leaning a little further, so each shows); a level still to come has a note
+ * taped on: «Pronto».
  * Wood, paper and the books keep their colours in both themes.
  * ========================================================================== */
 .shelves {
+  /* A book's size, shared by the piles and, on a phone, by the empty shelves
+     that keep a pile's height. */
+  --book-w: 10.125rem;
+  --book-h: 13.125rem;
+  --book-step: 2.625rem;
+  --book-fan: 1.5deg;
+  container-type: inline-size;
   display: grid;
   gap: 1.25rem;
   margin: 0;
@@ -16,12 +24,21 @@
 }
 
 /* The label comes first in the markup (it is read first) and is drawn below
-   the books, as the shelf's front edge. */
+   the books, as the shelf's front edge. Download and preview come under it on
+   a narrow case, beside the pile on a wide one (the container query at the
+   end). */
 .shelf {
   display: grid;
   grid-template-areas:
     "space"
     "label";
+}
+
+.shelf:not(.shelf--soon) {
+  grid-template-areas:
+    "space"
+    "label"
+    "panel";
 }
 
 .shelf__space {
@@ -64,19 +81,27 @@
 }
 
 /* ── The books ───────────────────────────────────────────────────────── */
-/* Everything on a cover is sized in em from the book's own font size, which
-   follows its width, so changing --book-w scales the whole book. */
-.books {
-  --book-w: 10.125rem;
-  --book-h: 13.125rem;
-  --book-step: 2.25rem;
+/* The pile, with an arrow on each of its edges (below). */
+.books__stage {
   position: relative;
+  isolation: isolate;
   flex: none;
-  width: calc(var(--book-w) + (var(--n, 1) - 1) * var(--book-step) + 0.55rem);
+}
+
+/* Everything on a cover is sized in em from the book's own font size, which
+   follows its width, so changing --book-w scales the whole book. A pile shows
+   its first three books: any more wait behind the third and come forward as
+   it turns (the min() below), so a pile is never wider than three and the
+   room it leaves beside it stays the same. */
+.books {
+  position: relative;
+  width: calc(var(--book-w) + (min(var(--n, 1), 3) - 1) * (var(--book-step) + 0.35rem) + 0.55rem);
   height: calc(var(--book-h) + 0.6rem);
   touch-action: pan-y;
 }
 
+/* A book behind stands a step further right and leans a little further
+   (--book-fan), turning on its bottom-right corner so it stays on the shelf. */
 .book {
   position: absolute;
   bottom: 0;
@@ -87,9 +112,12 @@
   color: #f4e8d2;
   font-size: calc(var(--book-w) / 6.75);
   text-decoration: none;
-  filter: brightness(calc(1 - var(--d, 0) * 0.14));
-  transform: translateX(calc(var(--d, 0) * var(--book-step))) scale(calc(1 - var(--d, 0) * 0.035));
-  transform-origin: 0 100%;
+  filter: brightness(calc(1 - min(var(--d, 0), 2) * 0.14));
+  transform:
+    translateX(calc(min(var(--d, 0), 2) * var(--book-step)))
+    rotate(calc(min(var(--d, 0), 2) * var(--book-fan)))
+    scale(calc(1 - min(var(--d, 0), 2) * 0.035));
+  transform-origin: 100% 100%;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
 }
 
@@ -199,29 +227,89 @@
   line-height: 1.25;
 }
 
-/* ── Beside the pile: download and preview for the book in front ─────── */
+/* ── The arrows, on the pile's edges ─────────────────────────────────── */
+/* Half over the books, level with the middle of the one in front. They need
+   JavaScript (bookshelf.js marks the shelf .is-live), and only a mouse or
+   keyboard screen gets them: a phone swipes the pile. */
+.books__arrow {
+  position: absolute;
+  top: calc(100% - var(--book-h) / 2);
+  z-index: 11;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.2s ease;
+}
+
+.books__arrow--prev {
+  left: 0;
+}
+
+.books__arrow--next {
+  left: 100%;
+}
+
+.books__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.books__arrow:hover {
+  border-color: var(--color-text);
+}
+
+.books__arrow:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* The half of each arrow past the pile takes the place of the shelf's own
+   margin. */
+.shelf.is-live .shelf__space {
+  padding-inline: 0;
+}
+
+.shelf.is-live .books__stage {
+  margin-inline: 22px;
+}
+
+.shelf.is-live .books__arrow {
+  display: grid;
+}
+
+/* ── Download and preview for the book in front ─────────────────────── */
+/* Side by side, under the shelf (beside the pile on a wide case: the
+   container query at the end). */
 .books__panel {
+  grid-area: panel;
   display: flex;
-  flex: 1 1 5rem;
-  flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
   min-width: 0;
-  padding-bottom: 0.75rem;
+  padding: 0.85rem 0.75rem 0;
 }
 
 .books__action {
   display: grid;
+  flex: none;
   justify-items: center;
-  gap: 0.35rem;
-  width: 5.5rem;
-  max-width: 100%;
+  gap: 0.3rem;
+  min-width: 4.25rem;
   color: var(--color-text);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: var(--fw-semibold);
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .books__action:hover {
@@ -238,16 +326,16 @@
 .books__action-icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border: 1px solid rgba(127, 127, 127, 0.45);
   border-radius: 50%;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .books__action-icon svg {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 /* Downloading is the main thing: its circle is filled. */
@@ -264,46 +352,6 @@
 .books__action:not(.books__action--download):hover .books__action-icon {
   border-color: var(--color-text);
   background-color: rgba(127, 127, 127, 0.12);
-}
-
-/* The arrows need JavaScript (bookshelf.js marks the shelf .is-live), and
-   only a mouse or keyboard screen gets them: a phone swipes the pile. */
-.books__nav {
-  display: none;
-  gap: 0.5rem;
-}
-
-.shelf.is-live .books__nav {
-  display: flex;
-}
-
-.books__arrow {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid rgba(127, 127, 127, 0.45);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--color-text);
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.books__arrow svg {
-  width: 18px;
-  height: 18px;
-}
-
-.books__arrow:hover {
-  border-color: var(--color-text);
-  background-color: rgba(127, 127, 127, 0.12);
-}
-
-.books__arrow:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
 }
 
 /* ── A level still to come: a note taped on ──────────────────────────── */
@@ -345,25 +393,20 @@
 }
 
 @media (max-width: 768px) {
-  .shelf.is-live .books__nav {
+  .shelf.is-live .shelf__space {
+    padding-inline: 0.75rem;
+  }
+
+  .shelf.is-live .books__stage {
+    margin-inline: 0;
+  }
+
+  .shelf.is-live .books__arrow {
     display: none;
   }
 }
 
 @media (max-width: 600px) {
-  /* A little smaller than on a wide screen, so download and preview still
-     stand beside the pile. */
-  .books {
-    --book-w: 9.25rem;
-    --book-h: 12rem;
-    --book-step: 1.75rem;
-  }
-
-  .shelf__space {
-    column-gap: 0.75rem;
-    padding: 0 0.5rem;
-  }
-
   /* Without JavaScript: the four shelves still to come stand two by two,
      shorter, so the case doesn't fill the screen; the first level keeps the
      full width. */
@@ -400,7 +443,7 @@
 
   .shelves.is-carousel > .shelf {
     grid-area: 1 / 1;
-    align-self: end;
+    align-self: start;
     opacity: 0;
     visibility: hidden;
     transform: translateX(calc(var(--ld, 1) * 100%));
@@ -414,8 +457,15 @@
     transition-delay: 0s;
   }
 
-  /* A level still to come: its note in the middle of the empty shelf. */
+  /* Every shelf as tall as a pile, so the plank stays put as the levels turn.
+     A pile and its buttons stand in the middle, and so does the note on a
+     level still to come. */
   .shelves.is-carousel .shelf--soon .shelf__space {
+    min-height: calc(var(--book-h) + 0.6rem);
+  }
+
+  .shelves.is-carousel .shelf__space,
+  .shelves.is-carousel .books__panel {
     justify-content: center;
   }
 
@@ -461,6 +511,23 @@
   .shelves__level:focus-visible {
     outline: 2px solid var(--color-text);
     outline-offset: 2px;
+  }
+}
+
+/* ── A wide case: download and preview beside the pile ───────────────── */
+/* 30rem holds a pile of three, its arrows and the two buttons. */
+@container (min-width: 30rem) {
+  .shelf:not(.shelf--soon) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "space panel"
+      "label label";
+    column-gap: 0.75rem;
+  }
+
+  .books__panel {
+    align-self: center;
+    padding: 0;
   }
 }
 

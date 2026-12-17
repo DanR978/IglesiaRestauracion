@@ -3,11 +3,12 @@
  * ----------------------------------------------------------------------------
  * Each pile ([data-books], written by scripts/discipulado/build-pdfs.mjs) is a
  * depth carousel in stack mode (js/components/depth-carousel.js): the book in
- * front shows its cover, the others stand behind it, a step to the right.
+ * front shows its cover, the others fan out behind it, a step to the right.
  * A tap on a book behind brings it forward; a tap on the front one downloads
- * it; a swipe, the arrows (mouse and keyboard screens) and the arrow keys go
- * through the pile. «Descargar» and «Vista previa» beside the pile follow the
- * book in front, and a screen reader hears its name. The first time a pile is
+ * it; a swipe, the arrows on the pile's edges (mouse and keyboard screens) and
+ * the arrow keys go through the pile. «Descargar» and «Vista previa» (beside
+ * the pile, or under the shelf) follow the book in front, and a screen reader
+ * hears its name. The first time a pile is
  * fully in view it turns to the next book and back, once, to show it turns.
  * Without JavaScript the pile stays as written and every book is a plain
  * download link.
