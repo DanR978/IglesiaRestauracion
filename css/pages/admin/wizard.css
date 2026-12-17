@@ -1,123 +1,60 @@
 /* ═══════════════════════════════════════════════
-   Admin wizards — step-by-step creation (D-043)
-   Event (wizard.js), gallery album (gallery-wizard.js), discipleship group
-   (discipleship-wizard.js) and the generic form wizard (form-wizard.js) share
-   this shell: a panel dialog over the ink scrim, a progress line, option
-   cards that fill with the selected tint, and the modal's field and footer
-   language (forms.css / modal.css).
+   Admin Wizard — Step-by-step event creation
    ═══════════════════════════════════════════════ */
 
 .wizard-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  display: none;
-  align-items: center;
-  justify-content: center;
+  position: fixed; inset: 0;
+  z-index: var(--z-modal, 100);
+  background: rgba(0,0,0,.55);
+  display: none; align-items: center; justify-content: center;
   padding: 1rem;
-  background-color: rgb(var(--shadow-ink) / .45);
 }
-
 .wizard-backdrop.open { display: flex; }
 /* Hard guard: the wizard is an overlay — it must never sit in normal flow and
    leak its step text onto the page when it isn't open. */
 .wizard-backdrop:not(.open) { display: none !important; }
 
 .wizard {
-  position: relative;
-  width: 100%;
-  max-width: 35rem;
+  background: var(--color-bg-light, #fff);
+  border-radius: 16px;
+  width: 100%; max-width: 540px;
   max-height: 90vh;
-  max-height: 90dvh;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  color: var(--color-text);
-  box-shadow: var(--shadow-float);
-  animation: wiz-in var(--dur-base) var(--ease-standard);
-}
-
-@keyframes wiz-in {
-  from { opacity: 0; transform: translateY(12px); }
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  position: relative;
 }
 
 .wizard__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 1.25rem 1rem 1.5rem;
-  border-bottom: 1px solid var(--color-hairline);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 1.5rem 0.75rem;
+  border-bottom: 1px solid rgba(0,0,0,.06);
 }
-
 .wizard__header h3 {
-  margin: 0;
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
+  font-size: 1.1rem; font-weight: 700; margin: 0;
+  color: var(--color-dark);
 }
-
-.wizard__header h3 i { color: var(--color-muted); }
-
 .wizard__close {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-muted);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  background: none; border: none; font-size: 1.3rem;
+  cursor: pointer; color: var(--color-muted); padding: .25rem;
+  border-radius: 6px; line-height: 1;
 }
+.wizard__close:hover { background: rgba(0,0,0,.06); }
 
-.wizard__close:hover {
-  background-color: var(--adm-hover);
-  color: var(--color-text);
-}
-
-.wizard__close:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 2px;
-}
-
-/* Progress: done and current steps in ink, the rest a quiet track. */
+/* Progress bar */
 .wizard__progress {
-  display: flex;
-  gap: 0.3rem;
-  margin: 1rem 0 0.25rem;
-  padding: 0 1.5rem;
+  display: flex; gap: 4px; padding: 0 1.5rem; margin: .75rem 0;
 }
-
 .wizard__progress-dot {
-  flex: 1;
-  height: 0.25rem;
-  border-radius: var(--radius-full);
-  background-color: var(--gray-50);
-  transition: background-color var(--dur-base) var(--ease-standard);
+  flex: 1; height: 4px; border-radius: 2px;
+  background: rgba(0,0,0,.08);
+  transition: background .3s;
 }
-
-.wizard__progress-dot.active,
-.wizard__progress-dot.done { background-color: var(--color-dark); }
-
-/* wizard.js marks progress dots document-wide (the gallery and discipleship
-   wizards' dots come first in the DOM), so the event wizard's never get
-   .active/.done; derive them from its visible step instead. */
-#wizardBackdrop .wizard__progress-dot:first-child,
-#wizardBackdrop:has(#wizStep2.active) .wizard__progress-dot:nth-child(-n + 2),
-#wizardBackdrop:has(#wizStep3.active) .wizard__progress-dot:nth-child(-n + 3),
-#wizardBackdrop:has(#wizStep4.active) .wizard__progress-dot { background-color: var(--color-dark); }
+.wizard__progress-dot.active {
+  background: var(--color-dark, #394548);
+}
+.wizard__progress-dot.done {
+  background: var(--color-add, #72BB72);
+}
 
 .wizard__body { padding: 1rem 1.5rem 1.5rem; }
 
@@ -125,291 +62,169 @@
 .wiz-step { display: none; }
 .wiz-step.active { display: block; }
 
-/* ── Step caption ── */
-.wiz-step-label {
-  margin-bottom: 0.75rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  line-height: 1.4;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-muted);
-}
-
-/* ── Option cards (type, preset, category, level, album type) ──
-   A hairline card; hover tints it, the selected one takes the ink edge and
-   the active fill. No lift. */
-.wiz-type-card,
-.wiz-preset-card,
-.wiz-cat-card,
-.gwiz-type-card {
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  color: var(--color-text);
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
-}
-
-.wiz-type-card:hover,
-.wiz-preset-card:hover,
-.wiz-cat-card:hover,
-.gwiz-type-card:hover {
-  border-color: var(--adm-edge);
-  background-color: var(--adm-hover);
-}
-
-/* A 2px ink edge (border + inner outline, which also draws over a preset's
-   image) on the active fill. */
-.wiz-preset-card.selected,
-.wiz-cat-card.selected,
-.gwiz-type-card.selected {
-  border-color: var(--color-dark);
-  outline: 1px solid var(--color-dark);
-  outline-offset: -2px;
-  background-color: var(--adm-active);
-}
-
 /* ── Step 1: Type chooser ── */
 .wiz-type-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0.25rem 0 0.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
+  margin: .5rem 0;
 }
-
 .wiz-type-card {
-  padding: 1.5rem 1rem 1.35rem;
-  text-align: center;
+  border: 2px solid rgba(0,0,0,.08);
+  border-radius: 14px; padding: 1.5rem 1rem;
+  text-align: center; cursor: pointer;
+  transition: border-color .2s, transform .15s, box-shadow .2s;
+  background: var(--color-bg-light, #fff);
 }
-
+.wiz-type-card:hover {
+  border-color: var(--color-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52,90,101,.12);
+}
 .wiz-type-card i {
+  font-size: 2rem; margin-bottom: .6rem;
   display: block;
-  margin-bottom: 0.75rem;
-  font-size: var(--fs-xl);
-  color: var(--color-text);
 }
-
+.wiz-type-card.type-special i { color: var(--color-secondary); }
+.wiz-type-card.type-regular i { color: var(--color-dark); }
 .wiz-type-card__title {
-  margin-bottom: 0.3rem;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  font-weight: 700; font-size: .95rem;
+  margin-bottom: .3rem;
 }
-
 .wiz-type-card__desc {
-  font-size: var(--fs-xs);
-  line-height: 1.45;
-  color: var(--color-muted);
+  font-size: .78rem; color: var(--color-muted);
+  line-height: 1.35;
 }
 
 /* ── Step 2: Preset picker ── */
 .wiz-preset-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
-  gap: 0.6rem;
-  margin: 0.25rem 0 0.5rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .6rem; margin: .5rem 0;
 }
-
-.wiz-preset-card { overflow: hidden; }
-
+.wiz-preset-card {
+  border: 2px solid rgba(0,0,0,.06);
+  border-radius: 10px; overflow: hidden;
+  cursor: pointer; transition: border-color .2s, transform .15s;
+  background: var(--color-bg-light, #fff);
+}
+.wiz-preset-card:hover {
+  border-color: var(--color-dark);
+  transform: translateY(-2px);
+}
+.wiz-preset-card.selected {
+  border-color: var(--color-dark);
+  box-shadow: 0 0 0 2px rgba(52,90,101,.2);
+}
 .wiz-preset-card__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background-color: var(--adm-hover);
-  object-fit: cover;
+  width: 100%; aspect-ratio: 16/10; object-fit: cover;
+  display: block; background: #f0f0f0;
 }
-
 .wiz-preset-card__name {
-  overflow: hidden;
-  padding: 0.55rem 0.6rem;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  text-align: center;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  padding: .5rem .6rem; font-size: .8rem; font-weight: 600;
+  text-align: center; color: var(--color-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 /* ── Step 2 (regular): Category chooser ── */
 .wiz-cat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin: 0.25rem 0 0.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
+  margin: .5rem 0;
 }
-
 .wiz-cat-card {
-  padding: 1rem 0.75rem;
-  text-align: center;
+  border: 2px solid rgba(0,0,0,.06);
+  border-radius: 10px; padding: 1rem .75rem;
+  text-align: center; cursor: pointer;
+  transition: border-color .2s, transform .15s;
 }
-
-/* The colour comes from the data (inline); the ring keeps a dark one visible
-   on the dark panel. */
+.wiz-cat-card:hover { transform: translateY(-2px); }
+.wiz-cat-card.selected {
+  border-color: var(--color-dark);
+  box-shadow: 0 0 0 2px rgba(52,90,101,.15);
+}
 .wiz-cat-card__dot {
-  display: inline-block;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-bottom: 0.45rem;
-  border-radius: var(--radius-full);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  width: 12px; height: 12px; border-radius: 50%;
+  display: inline-block; margin-bottom: .4rem;
 }
-
 .wiz-cat-card__title {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  font-weight: 600; font-size: .88rem;
 }
-
 .wiz-cat-card__desc {
-  margin-top: 0.2rem;
-  font-size: var(--fs-xs);
-  line-height: 1.4;
-  color: var(--color-muted);
+  font-size: .72rem; color: var(--color-muted); margin-top: .2rem;
 }
 
-/* ── Step 3: Fields (the forms.css field language) ── */
-.wiz-field { margin-bottom: 1rem; }
-
+/* ── Step 3: Date/time ── */
+.wiz-field {
+  margin-bottom: .85rem;
+}
 .wiz-field label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-text);
+  display: block; font-size: .82rem; font-weight: 600;
+  margin-bottom: .3rem; color: var(--color-dark);
+  text-transform: none; letter-spacing: 0;
 }
-
-.wiz-field label i { color: var(--color-muted); }
-
-.wiz-field input:where(:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"])),
-.wiz-field textarea,
-.wiz-field select {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--adm-edge);
-  border-radius: var(--radius-md);
-  background-color: var(--adm-field);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  transition: border-color var(--dur-fast) var(--ease-standard);
+.wiz-field input, .wiz-field textarea, .wiz-field select {
+  width: 100%; padding: .6rem .75rem;
+  border: 1.5px solid rgba(0,0,0,.12);
+  border-radius: 8px; font-size: .9rem;
+  background: var(--color-bg-light, #fff);
+  color: var(--color-dark, #333);
+  transition: border-color .2s;
 }
-
-.wiz-field textarea {
-  min-height: 5rem;
-  line-height: 1.5;
-  resize: vertical;
+.wiz-field input:focus, .wiz-field textarea:focus {
+  border-color: var(--color-dark);
+  outline: none;
 }
-
-.wiz-field input::placeholder,
-.wiz-field textarea::placeholder {
-  color: var(--color-muted);
-  opacity: .85;
+.wiz-field .wiz-hint {
+  font-size: .72rem; color: var(--color-muted);
+  margin-top: .2rem;
 }
-
-.wiz-field input:focus-visible,
-.wiz-field textarea:focus-visible,
-.wiz-field select:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: 1px;
-  border-color: var(--adm-focus);
-}
-
-.wiz-hint {
-  margin-top: 0.3rem;
-  font-size: var(--fs-xs);
-  line-height: 1.45;
-  color: var(--color-muted);
-}
-
 .wiz-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 0.75rem;
-}
-
-/* ≥ 16px on phones (iOS zooms below that): admin-base's phone rule reaches
-   inputs at (0,4,1) but selects and textareas only at (0,0,1). */
-@media (max-width: 768px) {
-  .wiz-field textarea,
-  .wiz-field select { font-size: var(--fs-base); }
+  display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
 }
 
 /* ── Step 4: Review ── */
 .wiz-review {
-  overflow: hidden;
-  margin: 0.25rem 0 0.5rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(0,0,0,.08);
+  border-radius: 12px; overflow: hidden;
+  margin: .5rem 0;
 }
-
 .wiz-review__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 8;
-  background-color: var(--adm-hover);
-  object-fit: cover;
+  width: 100%; aspect-ratio: 16/8; object-fit: cover;
+  display: block; background: #f0f0f0;
 }
-
-.wiz-review__body { padding: 0.9rem 1rem 1rem; }
-
+.wiz-review__body { padding: .85rem 1rem; }
 .wiz-review__title {
-  margin-bottom: 0.5rem;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
+  font-weight: 700; font-size: 1rem;
+  margin-bottom: .4rem;
 }
-
 .wiz-review__row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
+  display: flex; align-items: center; gap: .5rem;
+  font-size: .82rem; color: var(--color-muted);
+  margin-bottom: .2rem;
 }
+.wiz-review__row i { width: 16px; text-align: center; opacity: .6; }
 
-.wiz-review__row i {
-  flex: none;
-  width: 1rem;
-  text-align: center;
-}
-
-/* ── Navigation: the modal footer ── */
+/* ── Navigation ── */
 .wiz-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-hairline);
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 1.25rem; gap: .5rem;
 }
-
-.wiz-nav .btn { min-width: 6.25rem; }
+.wiz-nav .btn { min-width: 100px; }
 .wiz-nav__spacer { flex: 1; }
 
-/* ── Custom name input when "Personalizado" is selected ── */
-.wiz-custom-name { margin-top: 0.75rem; }
+/* ── Step label ── */
+.wiz-step-label {
+  font-size: .75rem; color: var(--color-muted);
+  text-transform: uppercase; letter-spacing: .06em;
+  font-weight: 700; margin-bottom: .5rem;
+}
 
-@media (pointer: coarse) {
-  .wizard__close { width: 2.75rem; height: 2.75rem; }
+/* ── Custom name input when "Personalizado" is selected ── */
+.wiz-custom-name {
+  margin-top: .6rem;
 }
 
 @media (max-width: 480px) {
-  .wizard-backdrop { padding: 0.75rem; }
-  .wizard__header { padding: 1rem 1rem 0.9rem 1.25rem; }
-  .wizard__progress { padding: 0 1.25rem; }
-  .wizard__body { padding: 1rem 1.25rem 1.25rem; }
-  .wiz-type-grid,
-  .wiz-row { grid-template-columns: minmax(0, 1fr); }
+  .wiz-type-grid { grid-template-columns: 1fr; }
+  .wiz-row { grid-template-columns: 1fr; }
+  .wizard { max-width: 100%; border-radius: 12px; }
 }
 
 /* ═══════════════════════════════════════════════
@@ -418,58 +233,55 @@
 
 /* Level picker: 5 cards in a clean grid */
 .dwiz-level-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .55rem;
 }
-
-.dwiz-level-grid .wiz-cat-card { padding: 1.1rem 0.6rem; }
-
+.dwiz-level-grid .wiz-cat-card {
+  padding: 1.1rem .6rem;
+}
 .dwiz-level-grid .wiz-cat-card__dot {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-bottom: 0.55rem;
+  width: 22px; height: 22px;
+  margin-bottom: .55rem;
 }
-
-.dwiz-level-grid .wiz-cat-card__title { font-size: var(--fs-sm); }
+.dwiz-level-grid .wiz-cat-card__title {
+  font-size: .92rem;
+  font-weight: 700;
+}
 
 @media (max-width: 480px) {
-  .dwiz-level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dwiz-level-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* Review summary on the last step (also the generic wizard's review) */
+/* Review summary on step 4 */
 .dwiz-review {
-  margin-top: 1rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--adm-hover);
+  margin-top: 1.1rem;
+  padding: .95rem 1rem;
+  background: rgba(52, 90, 101, .05);
+  border: 1px solid rgba(52, 90, 101, .15);
+  border-radius: 10px;
 }
-
 .dwiz-review__title {
-  margin-bottom: 0.55rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-text);
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--color-dark);
+  margin-bottom: .55rem;
 }
-
 .dwiz-review__row {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.25rem 0;
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
+  gap: .55rem;
+  padding: .22rem 0;
+  font-size: .85rem;
+  color: var(--color-dark);
 }
-
 .dwiz-review__row i {
-  flex-shrink: 0;
-  width: 1.1rem;
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
+  width: 18px;
   text-align: center;
+  color: var(--color-secondary);
+  font-size: .78rem;
+  flex-shrink: 0;
 }
 
 /* ═══════════════════════════════════════════════
@@ -479,9 +291,9 @@
 /* Type picker grid — compact icon cards (14 categories) */
 .gwiz-type-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.875rem, 1fr));
-  gap: 0.5rem;
-  margin: 0.25rem 0 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: .5rem;
+  margin: .5rem 0;
 }
 
 .gwiz-type-card {
@@ -489,78 +301,67 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  min-height: 5.5rem;
-  padding: 0.85rem 0.55rem;
+  gap: .35rem;
+  padding: .85rem .55rem;
+  border: 2px solid rgba(0, 0, 0, .08);
+  border-radius: 10px;
+  background: var(--color-bg-light, #fff);
+  cursor: pointer;
   text-align: center;
+  transition: border-color .18s, transform .15s, background-color .18s;
+}
+
+.gwiz-type-card:hover {
+  border-color: var(--color-dark);
+  transform: translateY(-2px);
+}
+
+.gwiz-type-card.selected {
+  border-color: var(--color-dark);
+  background: rgba(52, 90, 101, .06);
+  box-shadow: 0 0 0 2px rgba(52, 90, 101, .15);
 }
 
 .gwiz-type-card i {
-  font-size: var(--fs-lg);
-  color: var(--color-muted);
+  font-size: 1.35rem;
+  color: var(--color-secondary);
 }
 
-.gwiz-type-card.selected i { color: var(--color-text); }
+.gwiz-type-card.selected i {
+  color: var(--color-dark);
+}
 
 .gwiz-type-card__name {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.25;
-  color: var(--color-text);
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  line-height: 1.2;
 }
 
-/* After-create note on the last step */
+/* After-create note on step 4 */
 .gwiz-after-note {
-  margin: 1rem 0 0;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--adm-hover);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--color-text);
+  margin: .85rem 0 0;
+  padding: .65rem .85rem;
+  background: rgba(207, 102, 31, .08);
+  border-left: 3px solid var(--color-secondary, #cf661f);
+  border-radius: 6px;
+  font-size: .82rem;
+  color: var(--color-dark);
+  line-height: 1.45;
 }
 
 .gwiz-after-note i {
-  margin-right: 0.4rem;
-  color: var(--color-muted);
+  margin-right: .35rem;
+  color: var(--color-secondary);
 }
 
 /* ═══════════════════════════════════════════════
    Generic form wizard (form-wizard.js)
    ═══════════════════════════════════════════════ */
-.fw-money {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.fw-money span {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  color: var(--color-muted);
-}
-
-/* The amount is the step: keep it large on phones too, which takes this
-   (0,4,1) to outrank admin-base's 16px phone rule for inputs. */
-.wizard .wiz-field .fw-money input[type="number"] {
-  padding: 0.6rem 0.85rem;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-}
-
-.fw-err {
-  min-height: 1.1em;
-  margin-top: 0.75rem;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-danger);
-}
-
+.fw-money { display: flex; align-items: center; gap: .45rem; }
+.fw-money span { font-size: 1.4rem; font-weight: 700; color: var(--color-muted); }
+.fw-money input { font-size: 1.4rem; font-weight: 700; padding: .65rem .8rem; }
+.fw-err { color: #b02030; font-size: .85rem; font-weight: 600; min-height: 1.1em; margin-top: .7rem; }
 /* Bigger, friendlier choice cards in the generic wizard */
-.fw-choice .wiz-cat-card { padding: 1.15rem 0.8rem; }
-.fw-choice .wiz-cat-card__title { font-size: var(--fs-base); }
-
-@media (prefers-reduced-motion: reduce) {
-  .wizard { animation: none; }
-}
+.fw-choice .wiz-cat-card { padding: 1.15rem .8rem; }
+.fw-choice .wiz-cat-card__title { font-size: .98rem; }

@@ -1,221 +1,188 @@
-/* ============================================================================
- * pages/linktree.css — /linktree/, the link-in-bio page (D-042)
- * A standalone page (no site header/footer) on the site's own limestone,
- * opened mostly inside Instagram/TikTok/Facebook in-app browsers: the mark,
- * the tagline, the countdown to Sunday with the one gold invitation, then
- * the links as one quiet list. Every target is ≥ 44px; the column ≤ 30rem.
- * ========================================================================== */
-html:has(body.page-linktree) {
-  background-color: var(--color-paper);
-}
-
+/* Local custom props scoped to this page only */
 .lt {
-  min-height: 100svh;
-  padding:
-    max(clamp(2.5rem, 2rem + 3vw, 4.5rem), env(safe-area-inset-top))
-    var(--gutter)
-    max(2.5rem, env(safe-area-inset-bottom));
+  --stagger-step: 340ms;
+  --fade-ease: cubic-bezier(.22, .61, .36, 1);
 }
 
-.lt__inner {
+/* Page background + layout wrapper */
+.lt {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 15px;
+  background: url("https://raw.githubusercontent.com/DanR978/IglesiaRestauracion/refs/heads/main/resources/media/images/linktree.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Dark overlay for readability */
+.lt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+/* Container */
+.lt .linktree-container {
+  max-width: 420px;
   width: 100%;
-  max-width: 30rem;
-  margin-inline: auto;
-}
-
-/* ── The mark and the name ───────────────────────────────────────────────── */
-.lt__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   text-align: center;
+  position: relative;
+  z-index: 1;
+  /* above overlay */
 }
 
-.lt__brand {
-  display: inline-block;
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-}
-
-.lt__brand:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 6px;
-}
-
-.lt__mark {
-  display: block;
-  width: clamp(9rem, 7rem + 8vw, 11.5rem);
-  height: auto;
-  aspect-ratio: 2142 / 858;
-  fill: currentColor;
-}
-
-.lt__name {
-  margin: 1.5rem 0 0;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-}
-
-.lt__tagline {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-regular);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  font-optical-sizing: auto;
-  text-wrap: balance;
-}
-
-.lt__head .seam {
-  margin-block: 1.25rem 0;
-}
-
-/* ── This Sunday ─────────────────────────────────────────────────────────── */
-.lt__sunday {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-  text-align: center;
-}
-
-.lt__countdown {
-  justify-items: center;
-}
-
-.lt__countdown .countdown__week {
-  margin-inline: auto;
-}
-
-.lt__visit {
-  margin-top: 1.5rem;
-}
-
-.lt__visit-note {
-  margin: 0.75rem 0 0;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  text-wrap: balance;
-}
-
-/* ── Links ───────────────────────────────────────────────────────────────── */
-.lt__group {
-  margin-top: clamp(2.25rem, 1.75rem + 2vw, 3rem);
-}
-
-.lt__group-title {
-  margin: 0 0 0.25rem;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0;
-}
-
-.lt__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lt__list > li + li {
-  border-top: 1px solid var(--color-hairline);
-}
-
-.lt-link {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  align-items: center;
-  column-gap: 1rem;
-  min-height: 4rem;
-  padding-block: 0.6rem;
-  color: var(--color-text);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-.lt-link__icon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--color-hairline);
+/* Optional logo (kept here if you add it later) */
+.lt .logo {
+  width: 100px;
   border-radius: 50%;
-  color: var(--color-text);
-  font-size: var(--fs-base);
-  transition:
-    background-color var(--dur-fast) var(--ease-standard),
-    border-color var(--dur-fast) var(--ease-standard);
+  margin-bottom: 15px;
+  border: 3px solid var(--color-white);
 }
 
-.lt-link__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+/* Titles */
+.lt .lt-title {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--fs-2xl);
+  font-family: var(--font-Signika);
+  color: var(--color-white);
 }
 
-.lt-link__note {
-  margin-top: 0.2rem;
-  overflow-wrap: anywhere;
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
-}
-
-.lt-link:hover {
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.lt-link:hover .lt-link__icon {
-  border-color: currentColor;
-  background-color: rgb(127 127 127 / .12);
-}
-
-.lt-link:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
-}
-
-/* ── Address ─────────────────────────────────────────────────────────────── */
-.lt__foot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-hairline);
-  color: var(--color-muted);
-  font-size: var(--fs-sm);
-  text-align: center;
-}
-
-.lt__foot p {
+.lt .lt-connect {
+  font-size: var(--fs-2xl);
+  font-family: var(--font-Signika);
+  color: var(--color-white);
   margin: 0;
 }
 
-.lt__directions {
-  display: inline-flex;
+/* Links layout */
+.lt .links {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  height: 80vh;
+  max-height: 100%;
+}
+
+/* Buttons */
+.lt .btn {
+  display: flex;
   align-items: center;
-  min-height: 2.75rem;
-  color: var(--color-text);
-  font-weight: var(--fw-semibold);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s;
+  width: 100%;
+  max-width: 350px;
+  /* fixed; replaced invalid minmax() usage */
+  margin: 0 auto;
+  /* center within column */
+  font-family: var(--font-Signika);
 }
 
-.lt__directions:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-  border-radius: var(--radius-xs);
+/* Icon size */
+.lt .btn i {
+  font-size: 1.2rem;
 }
 
+/* Mobile title sizing */
+@media (max-width: 480px) {
+  .lt .lt-connect {
+    font-size: var(--fs-3xl);
+  }
+}
+
+/* Platform hover styles */
+.lt .btn[aria-label="Facebook"]:hover {
+  background: #1877F2;
+  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.4);
+  transform: translateY(3px);
+  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
+}
+
+.lt .btn[aria-label="TikTok"]:hover {
+  background: linear-gradient(to right, #69C9D0, #EE1D52);
+  box-shadow: 0 4px 10px rgba(238, 29, 82, 0.4);
+  transform: translateY(3px);
+  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
+}
+
+.lt .btn[aria-label="YouTube"]:hover {
+  background: #FF0000;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+  transform: translateY(3px);
+  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
+}
+
+.lt .btn[aria-label="Instagram"]:hover {
+  background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
+  box-shadow: 0 4px 10px rgba(253, 29, 29, 0.4);
+  transform: translateY(3px);
+  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
+}
+
+.lt .btn[aria-label="Website"]:hover {
+  background: linear-gradient(to right, #2a6e4d, #34a853);
+  box-shadow: 0 4px 10px rgba(15, 157, 88, 0.4);
+  transform: translateY(3px);
+  transition: background-color 0.7s, transform 0.5s, box-shadow 0.4s;
+}
+
+/* Animations */
+.lt .fade-in {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeInUp .55s var(--fade-ease) forwards;
+}
+
+/* Cascading order */
+.lt .links>.btn:nth-of-type(1) {
+  animation-delay: calc(var(--stagger-step) * 1);
+}
+
+.lt .links>.btn:nth-of-type(2) {
+  animation-delay: calc(var(--stagger-step) * 2);
+}
+
+.lt .links>.btn:nth-of-type(3) {
+  animation-delay: calc(var(--stagger-step) * 3);
+}
+
+.lt .links>.btn:nth-of-type(4) {
+  animation-delay: calc(var(--stagger-step) * 4);
+}
+
+.lt .links>.btn:nth-of-type(5) {
+  animation-delay: calc(var(--stagger-step) * 5);
+}
+
+/* CONNECTATE comes after buttons */
+.lt .lt-connect.fade-in {
+  animation-delay: calc(var(--stagger-step) * 6);
+}
+
+/* Keyframes (global by spec, but harmless) */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .lt-link__icon {
-    transition: none;
+  .lt .fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

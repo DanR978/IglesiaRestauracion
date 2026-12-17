@@ -22,20 +22,11 @@
   if (!document.querySelector('meta[name="theme-color"]')) {
     const meta = document.createElement('meta');
     meta.name = 'theme-color';
-    meta.content = '#10262C';
+    meta.content = '#2d4e57';
     document.head.appendChild(meta);
   }
 
-  // 3. Register the service worker. Under the Vite dev server (local review)
-  //    never register it — and remove any left over — so every edit shows up
-  //    on the next reload instead of one stale-while-revalidate load later.
-  //    import.meta.env is undefined in production, so this is dev-only.
-  if (import.meta.env?.DEV && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations()
-      .then((regs) => regs.forEach((r) => r.unregister()))
-      .catch(() => {});
-    return;
-  }
+  // 3. Register the service worker.
   if ('serviceWorker' in navigator) {
     const isLocalhost = ['localhost', '127.0.0.1'].includes(location.hostname);
     const isHttps = location.protocol === 'https:';

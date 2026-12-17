@@ -1,354 +1,210 @@
 /* css/pages/admin/special-events.css
-   Eventos → Registraciones (D-043). Reuses .btn, .cat-badge, .kebab-btn,
-   .icon-btn__admin, .form-card, the .img-* picker, the modal and the action
-   bar; this file adds the event list, the detail header + Opciones menu, the
-   QR card and the registration rows. */
+   Admin "Registraciones" tab. Reuses .events-table, .form-card, .btn, .cat-badge,
+   .img-* picker styles and the action bar. Only adds the bits unique to this
+   tab: the QR card, the filter bar, sortable headers and the toggle switch. */
 
 /* Local view switcher (list / form / detail) — mirrors .view-panel */
 #tab-special-events .se-view { display: none; }
 #tab-special-events .se-view.active { display: block; }
 
-/* ── Event list: one row card per event ───────────────── */
-.se-evlist {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
+/* Event list — responsive cards (works the same on desktop + mobile, no
+   table-transform quirks). */
+.se-evlist { display: flex; flex-direction: column; gap: .6rem; }
 .se-evcard {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.75rem 0.75rem 0.75rem 0.85rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+  display: flex; align-items: center; gap: .85rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--gray-40, rgba(127, 127, 127, .16));
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  cursor: pointer; transition: box-shadow .15s, border-color .15s;
 }
-
-.se-evcard:hover {
-  border-color: var(--adm-edge);
-  background-color: var(--adm-hover);
-}
-
+.se-evcard:hover { box-shadow: 0 4px 14px rgba(14, 45, 56, .08); border-color: rgba(57, 69, 72, .25); }
 .se-evcard__img {
-  flex: none;
-  width: 4rem;
-  height: 3rem;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
+  width: 64px; height: 48px; flex: 0 0 auto;
+  object-fit: cover; border-radius: 6px;
 }
-
 .se-evcard__img--empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--adm-hover);
-  color: var(--color-muted);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gray-20, rgba(127, 127, 127, .1)); color: var(--color-muted);
 }
-
 .se-evcard__body { flex: 1; min-width: 0; }
+.se-evcard__title { font-family: var(--font-Signika); font-weight: 700; }
+.se-evcard__meta { color: var(--color-muted); font-size: .82rem; margin-top: .1rem; }
+.se-evcard__badges { margin-top: .35rem; }
+.se-evcard__menu { flex: 0 0 auto; }
+.se-evcard.is-cancelled .se-evcard__title { text-decoration: line-through; color: var(--color-muted); }
 
-.se-evcard__title {
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.se-evcard__meta {
-  margin-top: 0.15rem;
-  font-size: var(--fs-xs);
-  color: var(--color-muted);
-}
-
-.se-evcard__badges { margin-top: 0.4rem; }
-.se-evcard__menu   { flex: none; }
-
-/* ── Detail view ─────────────────────────────────────── */
-.se-detail__head {
+/* ── Detail view ────────────────────────────────────────────────────────── */
+.se-detail__meta {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  color: var(--color-muted);
+  font-size: .9rem;
+  margin: 0 0 1rem;
 }
+.se-detail__meta i { margin-right: .35rem; }
 
-.se-detail__title {
-  margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-  text-wrap: balance;
-}
-
-/* Action bar: Editar inline; share / exports / print behind «Opciones». */
+/* Action bar — secondary panels tuck behind toggles; primary actions inline.
+   Convention: keep QR/share + filters collapsed by default (see admin-ux.md). */
 .se-actionbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.25rem;
+  gap: .45rem;
+  margin: 0 0 1rem;
 }
-
 .se-actionbar__spacer { flex: 1 1 auto; }
-
-/* An open toggle, as .filter-btn shows it. */
+/* Active state for an open toggle */
 .se-actionbar .btn.is-active {
-  border-color: var(--color-dark);
-  background-color: var(--adm-active);
-  color: var(--color-text);
+  background: var(--color-dark);
+  color: var(--color-white);
 }
 
+/* Overflow "Opciones" menu — share / exports / print behind one button. */
 .se-menu { position: relative; }
-
 .se-menu__pop {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  right: 0;
-  z-index: var(--z-overlay);
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  min-width: 14rem;
-  padding: 0.35rem;
-  border: 1px solid var(--color-hairline);
+  position: absolute; right: 0; top: calc(100% + .4rem);
+  z-index: 30; min-width: 220px;
+  display: flex; flex-direction: column; gap: .1rem;
+  padding: .35rem;
+  background: var(--color-white);
+  border: 1px solid var(--gray-40, rgba(127, 127, 127, .18));
   border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-lg);
-  animation: se-pop-in var(--dur-fast) var(--ease-standard);
+  box-shadow: 0 12px 32px rgba(14, 45, 56, .18);
+  animation: seCollapseIn .14s ease;
 }
-
 .se-menu__pop[hidden] { display: none; }
-
 .se-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  font: inherit;
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  text-align: left;
-  cursor: pointer;
+  display: flex; align-items: center; gap: .65rem;
+  width: 100%; text-align: left;
+  padding: .6rem .7rem;
+  border: none; background: none; cursor: pointer;
+  font: inherit; font-size: .9rem; color: var(--color-dark);
+  border-radius: var(--radius-sm, 6px);
 }
+.se-menu__item i { width: 1.15rem; text-align: center; color: var(--color-muted); }
+.se-menu__item:hover { background: var(--gray-20, rgba(127, 127, 127, .08)); }
 
-.se-menu__item i {
-  flex: none;
-  width: 1.15rem;
-  color: var(--color-muted);
-  text-align: center;
-}
-
-.se-menu__item:hover { background-color: var(--adm-hover); }
-
-.se-menu__item:focus-visible {
-  outline: 2px solid var(--adm-focus);
-  outline-offset: -2px;
-}
-
-@keyframes se-pop-in {
-  from { opacity: 0; transform: translateY(-4px); }
-}
-
-/* Collapsible panel (docs/admin-ux.md §1 reference; the detail view now
-   uses the Opciones menu above). */
+/* Collapsible panels (QR / filters) */
 .se-collapse {
   margin: 0 0 1rem;
-  animation: se-pop-in var(--dur-fast) var(--ease-standard);
+  animation: seCollapseIn .16s ease;
 }
-
 .se-collapse[hidden] { display: none; }
+@keyframes seCollapseIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-/* ── Share / QR (inside the modal) ───────────────────── */
+/* QR / share card — code + actions, stacked and centered */
 .se-qr-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
-  padding: 0.5rem 0 0.25rem;
-}
-
-/* A QR needs its light quiet zone to scan, in either theme. */
-.se-qr-img {
-  width: 13.75rem;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  padding: 0.5rem;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background-color: var(--static-white);
-}
-
-.se-qr-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-/* ── Registrations ───────────────────────────────────── */
-.se-regs-card { min-width: 0; }
-
-.se-regs-head { margin-bottom: 0.75rem; }
-
-.se-regs-head h3 {
-  margin: 0;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
-}
-
-.se-regs-count {
-  margin-left: 0.4rem;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0;
-  color: var(--color-muted);
-}
-
-/* Compact rows: the name + an info button (the details open in a modal). */
-.se-reglist {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--gray-40, rgba(127, 127, 127, .18));
   border-radius: var(--radius-lg);
-  background-color: var(--color-white);
+  padding: 1.4rem 1.2rem;
+  background: var(--color-white);
+}
+.se-qr-img {
+  width: 220px; height: 220px;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.se-qr-actions {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  justify-content: center; align-items: center;
 }
 
+/* Detail header — Regresar on top, big title below. */
+.se-detail__head { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-bottom: 1.1rem; }
+.se-detail__title { font-family: var(--font-Signika); font-weight: 700; font-size: var(--fs-2xl); margin: 0; line-height: 1.15; }
+
+/* Compact registration list — name + info button. */
+.se-reglist { display: flex; flex-direction: column; }
 .se-regrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 3.25rem;
-  padding: 0.4rem 0.6rem 0.4rem 1rem;
-  border-bottom: 1px solid var(--color-hairline);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem .25rem; border-bottom: 1px solid var(--gray-50, rgba(127, 127, 127, .16));
 }
+.se-regrow__name { font-weight: 600; font-size: var(--fs-md); }
+.se-regrow__info { flex: 0 0 auto; font-size: 1.1rem; color: var(--color-dark); }
 
-.se-regrow:last-child { border-bottom: 0; }
-
-.se-regrow__name {
-  min-width: 0;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.se-regrow__info { flex: none; }
-
-/* One registration's details (modal). */
+/* Registration detail modal rows. */
 .se-reginfo__row {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: .55rem 0; border-bottom: 1px solid var(--gray-40, rgba(127, 127, 127, .14));
+}
+.se-reginfo__row:last-child { border-bottom: none; }
+.se-reginfo__label { color: var(--color-muted); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; flex: 0 0 auto; }
+.se-reginfo__row a { color: var(--color-dark); word-break: break-word; }
+
+/* Registrations card */
+.se-regs-card { min-width: 0; }
+.se-regs-head { margin-bottom: .75rem; }
+.se-regs-head h3 { font-family: var(--font-Signika); margin: 0; font-size: 1.05rem; }
+.se-regs-count {
+  color: var(--color-muted);
+  font-weight: 500;
+  font-size: .8rem;
+  margin-left: .35rem;
+}
+
+/* Filter bar */
+.se-filter-bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--color-hairline);
-  font-size: var(--fs-sm);
+  gap: .5rem;
+  align-items: center;
+  padding: .75rem;
+  background: var(--gray-10, rgba(127, 127, 127, .06));
+  border-radius: var(--radius-md);
+}
+.se-filter-bar input,
+.se-filter-bar select {
+  padding: .5rem .6rem;
+  border: 1.5px solid var(--gray-50, rgba(127, 127, 127, .3));
+  border-radius: var(--radius-md);
+  font-size: .82rem;
+  background: var(--color-white);
   color: var(--color-text);
 }
-
-.se-reginfo__row:last-child { border-bottom: 0; }
-
-.se-reginfo__label {
-  flex: 0 0 auto;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  text-transform: none;
+.se-filter-bar input[type="search"] { flex: 1 1 180px; min-width: 140px; }
+.se-filter-bar input[type="number"] { width: 90px; }
+.se-filter-date {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .76rem;
   color: var(--color-muted);
 }
 
-/* (0,1,1) — beats admin-base's white mailto:/tel: links. */
-.se-reginfo__row a {
-  color: var(--color-link);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  overflow-wrap: anywhere;
-}
-
-/* Touch: a 44px tap area around the phone / email value, layout unchanged. */
-@media (pointer: coarse) {
-  .se-reginfo__row a {
-    display: inline-block;
-    margin-block: -0.875rem;
-    padding-block: 0.875rem;
-  }
-}
-
-.se-hint {
-  display: block;
-  margin: 0.4rem 0 0;
-  font-size: var(--fs-xs);
-  line-height: 1.45;
-  color: var(--color-muted);
-}
-
-/* ── Registrations table pattern (docs/admin-ux.md §2 reference) ──────────
-   No longer rendered (the detail view lists .se-regrow rows) but kept as
-   the documented card-row pattern: a table on wide screens; below 1100px
-   each row becomes a labelled card — never a sideways scroll. */
-.se-reg-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
+/* ── Registrations table — fully responsive, never scrolls sideways ──────────
+   Self-contained styling (no shared .events-table mobile rules to fight with).
+   Wide screens: a table; below 1100px each row becomes a labeled card. */
+.se-reg-table { width: 100%; border-collapse: collapse; }
 .se-reg-table th {
-  padding: 0.55rem 0.6rem;
-  border-bottom: 1px solid var(--color-hairline);
-  background-color: var(--adm-hover);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  color: var(--color-muted);
   text-align: left;
-  white-space: nowrap;
+  font-size: .72rem; font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase; letter-spacing: .05em;
+  padding: .55rem .6rem; white-space: nowrap;
+  border-bottom: 1px solid var(--gray-50, rgba(127, 127, 127, .25));
+  background: var(--gray-20, rgba(127, 127, 127, .06));
 }
-
 .se-reg-table td {
-  padding: 0.6rem;
-  border-bottom: 1px solid var(--color-hairline);
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  vertical-align: middle;
-  overflow-wrap: anywhere;
+  padding: .6rem; font-size: .85rem; vertical-align: middle;
+  word-break: break-word;
+  border-bottom: 1px solid var(--gray-50, rgba(127, 127, 127, .16));
 }
-
-.se-reg-table tbody tr:hover td { background-color: var(--adm-hover); }
+.se-reg-table tbody tr:hover td { background: var(--color-bg-light, rgba(127, 127, 127, .05)); }
 .se-reg-table .se-nowrap { white-space: nowrap; }
-
-.se-reg-table .se-email {
-  color: var(--color-link);
-  text-decoration: underline;
-  word-break: break-all;
-}
-
-.se-th-sort {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.se-th-sort:hover { color: var(--color-text); }
-
-.se-sort {
-  margin-left: 0.2rem;
-  font-size: var(--fs-xxs);
-  opacity: .7;
-}
+/* Email: legible link, no white-on-white, breaks instead of overflowing */
+.se-reg-table .se-email { color: var(--color-dark); text-decoration: underline; word-break: break-all; }
+.se-reg-table .se-email:hover { color: var(--color-secondary); }
+.se-th-sort { cursor: pointer; user-select: none; white-space: nowrap; }
+.se-th-sort:hover { color: var(--color-secondary); }
+.se-sort { font-size: .7rem; opacity: .6; margin-left: .2rem; }
 
 @media (max-width: 1100px) {
   .se-reg-table,
@@ -357,52 +213,51 @@
   .se-reg-table tr,
   .se-reg-table th,
   .se-reg-table td { display: block; }
-
   .se-reg-table thead { display: none; }
-
   .se-reg-table tr {
-    margin-bottom: 0.6rem;
-    padding: 0.55rem 0.85rem;
-    border: 1px solid var(--color-hairline);
+    background: var(--color-white);
+    border: 1px solid var(--gray-50, rgba(127, 127, 127, .2));
     border-radius: var(--radius-md);
-    background-color: var(--color-white);
+    padding: .55rem .85rem;
+    margin-bottom: .6rem;
   }
-
-  .se-reg-table tbody tr:hover td { background-color: transparent; }
-
+  .se-reg-table tbody tr:hover td { background: transparent; }
   .se-reg-table td {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.3rem 0;
-    border: 0;
-    text-align: right;
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: .3rem 0; border: none; text-align: right;
   }
-
   .se-reg-table td::before {
     content: attr(data-label);
-    flex: 0 0 auto;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    color: var(--color-muted);
-    text-align: left;
+    font-weight: 700; font-size: .7rem; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--color-muted);
+    text-align: left; flex: 0 0 auto;
   }
-
-  .se-reg-table td.se-rowact { justify-content: flex-end; padding-top: 0.5rem; }
+  .se-reg-table td.se-rowact { justify-content: flex-end; padding-top: .5rem; }
   .se-reg-table td.se-rowact::before { content: none; }
   .se-reg-table .se-email { text-align: right; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .se-menu__pop,
-  .se-collapse { animation: none; }
+/* Toggle switch (registration open) */
+.se-toggle-row { margin-top: .25rem; }
+.se-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.se-switch input { width: 1.05rem; height: 1.05rem; accent-color: var(--color-dark); }
+.se-hint {
+  font-size: .72rem;
+  color: var(--color-muted);
+  margin: .35rem 0 0;
 }
 
 /* The rich-text editor itself lives in css/pages/admin/rich-text.css (shared by
    every admin textbox that renders to the public site). */
 
-/* ── Print ───────────────────────────────────────────── */
+/* ── Print ──────────────────────────────────────────────────────────────── */
 @media print {
-  .adm-nav, .topbar, .se-actionbar, .se-collapse,
+  .adm-nav, .adm-topbar, .se-actionbar, .se-collapse,
   .toolbar-back, .action-bar { display: none !important; }
 }

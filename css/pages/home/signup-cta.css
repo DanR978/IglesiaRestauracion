@@ -1,55 +1,49 @@
-/* ============================================================================
- * pages/home/signup-cta.css — special-event promo at the head of Eventos
- * (js/pages/home/signup-cta.js). One live event → a featured panel; two or
- * more → a heading and a grid (a swipeable row on phones, so a season of
- * sign-ups never pushes the agenda a screen down). Hidden when nothing is live.
- * ========================================================================== */
+/* css/pages/home/signup-cta.css
+   Homepage "¡Regístrate ahora!" banner — surfaces the soonest open special
+   event near the top of the page. Teal card so the orange CTA pops; reuses the
+   existing .ird-btn and design tokens. Hidden until JS finds an open event. */
+
 .home-signup {
-  margin-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem) var(--mg-md);
+}
+.home-signup[hidden] { display: none; }
+
+.home-signup__inner {
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
-.home-signup[hidden] {
-  display: none;
-}
-
-/* ── Single featured event ───────────────────────────────────────────────── */
 .home-signup__card {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.85fr) 1.15fr;
+  align-items: stretch;
   overflow: hidden;
-  border-radius: var(--radius-2xl);
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-dark) 0%, #2d4e57 100%);
+  box-shadow: 0 18px 45px rgba(14, 45, 56, .28);
   text-decoration: none;
-  box-shadow: var(--shadow-soft);
-  transition: box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
+  color: var(--color-white);
+  transform: translateZ(0);
+  transition: transform .35s ease, box-shadow .35s ease;
 }
-
-.home-signup__card:hover {
-  color: var(--color-text);
-}
-
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .home-signup__card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-float);
+    transform: translateY(-4px);
+    box-shadow: 0 26px 60px rgba(14, 45, 56, .36);
   }
 }
-
 .home-signup__card:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
 }
 
 .home-signup__media {
-  align-self: stretch;
-  min-height: 18rem;
-  background-color: var(--color-night);
+  position: relative;
+  min-height: 200px;
 }
-
 .home-signup__media img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -59,238 +53,230 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.4rem;
-  padding: clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem);
-}
-
-.home-signup__kicker,
-.seh-card__phase {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.3em 0.8em;
-  border-radius: var(--radius-full);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.2;
+  justify-content: center;
+  gap: .55rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
 }
 
 .home-signup__kicker {
-  margin-bottom: 0.75rem;
-  background-color: rgb(127 127 127 / .12);
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .75rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: rgba(255, 255, 255, .92);
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
-
-.home-signup__kicker i {
-  opacity: .7;
-}
+.home-signup__kicker i { color: rgba(255, 255, 255, .7); }
 
 .home-signup__title {
-  margin: 0 0 0.5rem;
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-display);
-  line-height: var(--lh-snug);
-  text-wrap: balance;
+  margin: 0;
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  line-height: 1.1;
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.6rem);
+  color: var(--color-white);
 }
 
 .home-signup__meta {
   margin: 0;
-  color: var(--color-muted);
-  font-size: var(--fs-base);
+  color: rgba(255, 255, 255, .82);
+  font-size: var(--fs-sm);
+  text-transform: capitalize;
 }
 
-.home-signup__meta:first-letter {
-  text-transform: uppercase;
-}
-
+/* White CTA reads clean and premium on the teal card — no orange. */
 .home-signup__btn {
-  margin-top: 1.5rem;
-  pointer-events: none;
+  margin-top: .65rem;
+  pointer-events: none; /* whole card is the link; keep the button purely visual */
+  background: var(--color-white);
+  color: var(--color-dark);
+  border: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+  transition: background .25s ease, transform .35s ease, box-shadow .35s ease;
+}
+@media (hover: hover) {
+  .home-signup__card:hover .home-signup__btn {
+    background: #f2f4f5;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+  }
 }
 
-/* ── Two or more events ──────────────────────────────────────────────────── */
-/* The note sits under the heading, like the agenda's own. */
+@media (max-width: 760px) {
+  .home-signup__card { grid-template-columns: 1fr; }
+  .home-signup__media { min-height: 170px; }
+  .home-signup__body { align-items: center; text-align: center; }
+}
+
+/* ── Multiple open events: heading + responsive card grid ────────────────── */
 .home-signup__head {
-  display: grid;
-  justify-content: start;
-  gap: 0.9rem;
-  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  max-width: 1080px;
+  margin: 0 auto clamp(1rem, 2.5vw, 1.6rem);
+  text-align: center;
+}
+.home-signup__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .8rem;
+  border-radius: var(--radius-full);
+  background: rgba(127, 127, 127, .14);
+  color: var(--color-text);
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.home-signup__heading {
+  margin: .55rem 0 0;
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  line-height: 1.1;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.3rem);
+  color: var(--color-text);
 }
 
 .home-signup__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .seh-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid rgba(127, 127, 127, .16);
+  box-shadow: 0 10px 28px rgba(14, 45, 56, .08);
   text-decoration: none;
-  box-shadow: var(--shadow-soft);
-  transition: box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
-}
-
-.seh-card:hover {
   color: var(--color-text);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
-
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .seh-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-float);
-  }
-
-  .seh-card:hover .seh-card__cta {
-    text-decoration-thickness: 2px;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(14, 45, 56, .16);
+    border-color: rgba(57, 69, 72, .3);
   }
 }
-
-.seh-card:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 4px;
-}
+.seh-card:focus-visible { outline: 3px solid var(--color-dark); outline-offset: 3px; }
 
 .seh-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background-color: var(--color-night);
+  background: linear-gradient(135deg, var(--color-dark), #2d4e57);
 }
-
-.seh-card__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
+.seh-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .seh-card__placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--night-muted);
-  font-size: var(--fs-2xl);
-}
-
-.seh-card__phase {
-  position: absolute;
-  top: 0.85rem;
-  left: 0.85rem;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-}
-
-.seh-card__phase i {
-  opacity: .7;
-}
-
-.seh-card__phase--running {
-  background-color: var(--color-night);
-  color: var(--night-ink);
-}
-
-.seh-card__phase--ended {
-  color: var(--color-muted);
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255, 255, 255, .6); font-size: 2rem;
 }
 
 .seh-card__body {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.35rem 1.5rem 1.5rem;
+  gap: .45rem;
+  flex: 1;
+  padding: clamp(1rem, 2vw, 1.25rem);
 }
-
 .seh-card__title {
   margin: 0;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--lh-snug);
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  line-height: 1.2;
+  font-size: var(--fs-lg);
+  color: var(--color-text);
 }
-
 .seh-card__meta {
-  display: grid;
-  gap: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
   margin: 0;
   color: var(--color-muted);
   font-size: var(--fs-sm);
 }
-
-.seh-card__meta i {
-  width: 1em;
-  margin-right: 0.35rem;
-  opacity: .7;
-}
-
+.seh-card__meta i { width: 1em; margin-right: .35rem; opacity: .8; }
 .seh-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: .5rem;
+  color: var(--color-text);
+  font-family: var(--font-Signika);
+  font-weight: 700;
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+}
+.seh-card__cta svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .25s ease;
+}
+@media (hover: hover) {
+  .seh-card:hover .seh-card__cta svg { transform: translateX(4px); }
 }
 
-/* Live dot. Steady under reduced motion; the pulse is the only motion here. */
+/* ── Lifecycle badge: Próximamente → En curso → Recién terminado ──────────── */
+.seh-card__phase {
+  position: absolute;
+  top: .6rem;
+  left: .6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: calc(100% - 1.2rem);
+  padding: .3rem .65rem;
+  border-radius: var(--radius-full);
+  /* A raised panel → --color-surface + the reversing foreground tokens.
+     --color-white here would strand --color-muted light-on-light in dark mode. */
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text, #394548);
+  font-family: var(--font-Signika);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  box-shadow: 0 4px 12px rgba(14, 45, 56, .22);
+}
+.seh-card__phase i { opacity: .75; }
+
+/* Happening right now — the one state worth a solid fill. White ink on a dark
+   fill is exactly what --color-white is for, so this pair stays. */
+.seh-card__phase--running {
+  background: var(--color-dark, #394548);
+  color: var(--color-white, #ffffff);
+}
+.seh-card__phase--ended {
+  background: var(--color-surface, #ffffff);
+  color: var(--color-muted, #736960);
+}
+
+/* Live dot. Steady by default; the pulse is the only motion here. */
 .ev-live-dot {
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: .5rem;
+  height: .5rem;
   border-radius: var(--radius-full);
-  background-color: currentColor;
-  animation: ev-live-pulse 2s var(--ease-standard) infinite;
+  background: currentColor;
+  animation: ev-live-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-
 @keyframes ev-live-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
+  0%, 100% { opacity: 1;  transform: scale(1); }
   50%      { opacity: .45; transform: scale(.78); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .ev-live-dot { animation: none; }
-}
-
-@media (max-width: 768px) {
-  .home-signup__card {
-    grid-template-columns: 1fr;
-  }
-
-  .home-signup__media {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (max-width: 600px) {
-  .home-signup__grid {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: min(80vw, 18rem);
-    gap: 0.875rem;
-    margin-inline: calc(-1 * var(--gutter));
-    /* Room for the cards' shadow and focus ring inside the scroller. */
-    padding: 0.5rem var(--gutter) 1.5rem;
-    scroll-padding-inline: var(--gutter);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .home-signup__grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .seh-card {
-    scroll-snap-align: start;
-  }
 }

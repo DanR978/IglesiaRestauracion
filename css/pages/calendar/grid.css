@@ -1,173 +1,286 @@
-/* ============================================================================
- * pages/calendar/grid.css — the public month grid (CalendarGrid, mode public)
- * Used by the Mes view of /eventos/. The admin calendar has its own frozen
- * copy in css/admin-base.css, so nothing here reaches the admin.
- * One surface panel, hairline cells, ink numbers; category pills are ink on
- * a faint tint of the category hue with its dot (as in the agenda), and the
- * hub prints a legend under the grid.
- * ========================================================================== */
-.evhub-cal .cal-grid__weekdays,
-.evhub-cal .cal-grid__days {
-  border-inline: 1px solid var(--color-hairline);
-  background-color: var(--color-surface);
-}
+/* calendar/grid.css
+   The calendar grid: container, weekday headers, day cells,
+   event pills, mobile dots, category colors.
+   Used by: public calendar page, admin calendar tab.
+   Depends on tokens: colors, radius, typography. */
 
-.evhub-cal .cal-grid__weekdays {
-  border-top: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-.evhub-cal .cal-grid__days {
+.cal-grid-wrap {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  padding: 15px;
 }
 
-/* ── Weekday header ──────────────────────────────────── */
+.cal-grid {
+  border: 1px solid var(--gray-0);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  background: var(--color-surface);
+}
+
+/* ── Weekday header row ──────────────────────────────── */
+.cal-grid__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--color-dark);
+}
+
 .cal-grid__weekday {
-  padding: 0.75rem 0.5rem 0.6rem;
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  text-align: left;
+  text-align: center;
+  padding: 0.6rem 0.25rem;
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Day grid ────────────────────────────────────────── */
+.cal-grid__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
 }
 
 /* ── Day cell ────────────────────────────────────────── */
 .cal-day {
+  min-height: 80px;
+  padding: 6px 6px 4px;
+  border-right: 1px solid var(--gray-10);
+  border-bottom: 1px solid var(--gray-10);
   position: relative;
-  min-height: 7rem;
-  padding: 0.4rem 0.4rem 0.5rem;
-  border-top: 1px solid var(--color-hairline);
-  border-right: 1px solid var(--color-hairline);
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  transition: background 0.1s;
 }
 
-.cal-day:nth-child(7n) { border-right: 0; }
+.cal-day:nth-child(7n) { border-right: none; }
 
+.cal-day--past    { background: var(--gray-20); }
+.cal-day--empty   { background: var(--gray-10); min-height: 80px; }
+.cal-day--today   { background: #eff6ff; }
 .cal-day--has-events { cursor: pointer; }
+.cal-day--has-events:hover { background: var(--gray-20); }
+.cal-day--today.cal-day--has-events:hover { background: #dbeafe; }
 
-.cal-day--has-events:hover {
-  background-color: rgb(127 127 127 / .07);
-}
-
-.cal-day--neighbor {
-  background-color: rgb(127 127 127 / .05);
-  cursor: default;
-}
+/* Admin mode: all cells are pointer */
+.cal-day--admin         { cursor: pointer; }
+.cal-day--admin:active  { background: rgba(52, 90, 101, 0.07); }
 
 /* ── Day number ──────────────────────────────────────── */
 .cal-day__num {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-bottom: 0.25rem;
-  border-radius: 50%;
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
   color: var(--color-text);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-day--past .cal-day__num,
-.cal-day--neighbor .cal-day__num {
-  color: var(--color-muted);
-  opacity: .7;
+  line-height: 26px;
+  width: 26px;
+  height: 26px;
+  text-align: center;
+  margin-bottom: 3px;
 }
 
 .cal-day--today .cal-day__num {
-  background-color: var(--color-text);
-  color: var(--color-paper);
-  font-weight: var(--fw-semibold);
-  opacity: 1;
+  background: #2563eb;
+  color: var(--color-white);
+  border-radius: 50%;
+  font-weight: var(--fw-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* De-emphasised day numbers use --color-muted, not the --gray-* surface scale:
+   those tokens get DARKER in dark mode (--gray-120 → #505050), so a dimmed
+   number sank into the cell. --color-muted reverses with the text instead. */
+.cal-day--past .cal-day__num  { color: var(--color-muted); }
 .cal-day--empty .cal-day__num { visibility: hidden; }
 
-/* ── Event pills ─────────────────────────────────────── */
+/* ── Neighbor-month cells (iOS-style "ghost" days at the edges) ─── */
+.cal-day--neighbor {
+  background: var(--gray-10);
+  cursor: default;
+}
+.cal-day--neighbor .cal-day__num {
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+.cal-day--neighbor:hover { background: var(--gray-10); }
+
+/* ── Event pills (desktop) ───────────────────────────── */
 .cal-day__events {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 2px;
 }
 
-/* The agenda's language: the category as a dot beside ink, on a faint tint
-   of its hue that sits quietly on the panel in either theme. */
 .cal-event-pill {
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: opacity 0.15s;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.4rem;
-  overflow: hidden;
-  border-radius: var(--radius-xs);
-  background-color: color-mix(in oklab, var(--c, var(--cat-otro-t)) 12%, transparent);
-  color: var(--color-text);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-
-.cal-event-pill::before {
-  content: "";
-  flex: none;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background-color: color-mix(in oklab, var(--c, var(--color-muted)) 80%, var(--color-text));
+  gap: 2px;
 }
 
 .cal-event-pill--cancelled {
-  opacity: .5;
+  opacity: 0.45;
   text-decoration: line-through;
 }
 
+.cal-day__more {
+  font-size: 10px;
+  color: var(--color-text);
+  font-weight: var(--fw-semibold);
+  margin-top: 1px;
+  cursor: pointer;
+}
+
+/* ── Admin pill action buttons (hover) ───────────────── */
 .cal-ev__label {
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.cal-ev__actions { display: none; }
-
-.cal-day__more {
-  margin-top: 0.15rem;
-  color: var(--color-muted);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-semibold);
+.cal-ev__actions {
+  display: none;
+  flex-direction: row;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
-/* ── Dots (narrow grids) ─────────────────────────────── */
+.cal-event-pill:hover .cal-ev__actions { display: flex; }
+
+.cal-ev__btn {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  padding: 0;
+  line-height: 1;
+  transition: filter 0.1s;
+}
+
+.cal-ev__btn:hover               { filter: brightness(0.8); }
+.cal-ev__btn--edit   { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+.cal-ev__btn--cancel { background: rgba(245, 158, 11, 0.2); color: #d97706; }
+.cal-ev__btn--delete { background: rgba(220, 38, 38, 0.2);  color: #dc2626; }
+.cal-ev__btn--undo   { background: rgba(22, 163, 74, 0.2);  color: #16a34a; }
+
+/* ── Mobile dots ─────────────────────────────────────── */
 .cal-day__dot-row {
   display: none;
+  gap: 2px;
   flex-wrap: wrap;
-  gap: 0.15rem;
-  margin-top: 0.15rem;
+  margin-top: 2px;
 }
 
 .cal-day__dot-single {
-  flex-shrink: 0;
-  width: 0.375rem;
-  height: 0.375rem;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.cal-day__dot-single--cancelled { opacity: .35; }
+.cal-day__dot-single--cancelled { opacity: 0.35; }
 
-/* Category dots: the strong ink of each --cat-* pair. */
-.dot--servicio       { background-color: var(--cat-servicio-t); }
-.dot--estudio        { background-color: var(--cat-estudio-t); }
-.dot--oracion        { background-color: var(--cat-oracion-t); }
-.dot--evangelizacion { background-color: var(--cat-evangelizacion-t); }
-.dot--especial       { background-color: var(--cat-especial-t); }
-.dot--otro           { background-color: var(--cat-otro-t); }
+/* ── Category colors ─────────────────────────────────── */
+.cat--servicio       { background: #e0f0ef; color: #1e6b61; }
+.cat--estudio        { background: #e3eaf8; color: #2a4a9e; }
+.cat--oracion        { background: #ede8f5; color: #5c3d9c; }
+.cat--evangelizacion { background: #fef0e0; color: #a05a10; }
+.cat--especial       { background: #fde8ea; color: #b02030; }
+.cat--otro           { background: #f0f0f0; color: #555;    }
 
-@media (max-width: 768px) {
-  .cal-day { min-height: 5.5rem; }
+.dot--servicio       { background: #2aaa96; }
+.dot--estudio        { background: #4a6fd4; }
+.dot--oracion        { background: #7c52c8; }
+.dot--evangelizacion { background: #e07c18; }
+.dot--especial       { background: #d63045; }
+.dot--otro           { background: #999;    }
+
+/* ── Dark mode: invert the pill treatment ─────────────────────────────
+   Light pastel bg + saturated text doesn't read on a dark page. Switch
+   to translucent saturated bg + lighter text (same hue family), keeping
+   the category identity but flipping the contrast. */
+@media (prefers-color-scheme: dark) {
+  /* Calendar surface: solid card on the dark page (not translucent — looks
+     muddy when blended). Slightly lighter than the page bg so it reads as
+     a distinct surface. */
+  .cal-grid-wrap {
+    background: #1e272b;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+  }
+  .cal-grid {
+    background: #1e272b;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+
+  /* Day cells: distinct enough from the wrap to read as a grid */
+  .cal-day {
+    background: #232d31;
+    border-right-color: rgba(255, 255, 255, 0.05);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+  }
+  .cal-day--past  { background: #1c2528; }
+  .cal-day--empty { background: #1a2225; }
+  .cal-day--has-events:hover { background: #2a363b; }
+
+  /* Neighbor-month cells in dark mode */
+  .cal-day--neighbor { background: #1a2225; }
+  .cal-day--neighbor:hover { background: #1a2225; }
+
+  /* Day number — readable light text */
+  .cal-day__num { color: #e6ecee; }
+
+  /* Today: keep the solid blue circle on the number (already works in dark
+     since #2563eb is high-contrast on light text). The cell tint switches
+     to a translucent blue accent. */
+  .cal-day--today { background: rgba(37, 99, 235, 0.20); }
+  .cal-day--today.cal-day--has-events:hover { background: rgba(37, 99, 235, 0.30); }
+
+  /* Category pills — SOLID darker bg + bright readable text (not faded) */
+  .cat--servicio       { background: #1f3d3a; color: #74cfbe; }
+  .cat--estudio        { background: #1f2f54; color: #9ab3ed; }
+  .cat--oracion        { background: #2a224b; color: #bba6ed; }
+  .cat--evangelizacion { background: #3d2a16; color: #f4b372; }
+  .cat--especial       { background: #3a1f24; color: #f29ba8; }
+  .cat--otro           { background: rgba(255, 255, 255, 0.10); color: rgba(255, 255, 255, 0.82); }
+
+  /* Weekday header row already uses --color-dark which is correct in both modes */
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cal-day { transition: none; }
+/* ── Mobile overrides ────────────────────────────────── */
+@media (max-width: 480px) {
+  .cal-day {
+    min-height: 54px;
+    padding: 4px 3px 2px;
+  }
+
+  .cal-day__num {
+    font-size: 11px;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+  }
+
+  .cal-day--today .cal-day__num {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cal-day__events { display: none; }
+  .cal-day__dot-row { display: flex; padding: 0 5px; }
 }

@@ -2,32 +2,35 @@ import { escapeHtml } from '/js/utils/escape.js';
 // js/pages/discipulado/index.js
 // ─────────────────────────────────────────────────────────────────────────────
 // Public Discipulado page wiring:
-//   • «Cómo empieza un grupo» scenes (./flow.js) and the five-level plant
-//     (./growth.js, driven from LEVELS in lib/discipleship.js)
+//   • Renders the 5 levels grid (static content, but driven from lib/discipleship.js)
 //   • Loads & renders open/active groups from Supabase
 //   • Builds the 7-day schedule strip from those groups
 //
 // Signup happens per-group, via the wizard popup on /discipulado/grupo/.
-// General interest (no group yet) goes through the «Estoy interesado» popup.
+// There is no generic interest form on this hub page.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import {
-  WEEKDAYS,
+  LEVELS, WEEKDAYS,
   DISPLAY_STATUS_LABEL, displayStatus, spotsRemaining,
   fetchPublicGroups, subscribeGroups,
   formatSchedule, formatDateRange, levelMeta,
 } from '/js/lib/discipleship.js';
 import { openInterestPopup } from './interest-popup.js';
-import { initFlow } from './flow.js';
-import { initGrowth } from './growth.js';
-import { richToPlain } from '/js/lib/sanitize-html.js';
 
-// The shared formatters join with « · » and « → »; on this page they read as words.
-const scheduleText = (g) => formatSchedule(g).replace(' · ', ', ');
-const rangeText = (g) => {
-  const r = formatDateRange(g);
-  return r.includes(' → ') ? `Del ${r.replace(' → ', ' al ')}` : r;
-};
+/* ── Levels grid ──────────────────────────────────────────────────────────── */
+function renderLevels() {
+  const root = document.getElementById('dscpLevels');
+  if (!root) return;
+  root.innerHTML = LEVELS.map(l => `
+    <article class="dscp-level animate-fade-in" data-threshold="0.3">
+      <p class="dscp-level__badge">Nivel</p>
+      <p class="dscp-level__num">${l.n}</p>
+      <h3 class="dscp-level__label">${escapeHtml(l.label)}</h3>
+      <p class="dscp-level__blurb">${escapeHtml(l.blurb)}</p>
+    </article>
+  `).join('');
+}
 
 /* ── Groups list ──────────────────────────────────────────────────────────── */
 function renderGroups(groups) {
@@ -56,11 +59,11 @@ function renderGroups(groups) {
 
     let ctaHtml = '';
     if (display === 'open') {
-      ctaHtml = `<a class="dscp-group__cta" href="${detailUrl}">Quiero unirme</a>`;
+      ctaHtml = `<a class="dscp-group__cta" href="${detailUrl}">Quiero unirme <i class="fas fa-arrow-right"></i></a>`;
     } else if (display === 'full') {
-      ctaHtml = `<a class="dscp-group__cta dscp-group__cta--soft" href="${detailUrl}">Unirme a la lista de espera</a>`;
+      ctaHtml = `<a class="dscp-group__cta dscp-group__cta--soft" href="${detailUrl}">Unirme a lista de espera <i class="fas fa-arrow-right"></i></a>`;
     } else if (display === 'in_progress') {
-      ctaHtml = `<a class="dscp-group__cta dscp-group__cta--muted" href="${detailUrl}">Ver más información</a>`;
+      ctaHtml = `<a class="dscp-group__cta dscp-group__cta--muted" href="${detailUrl}"><i class="fas fa-clock"></i> Ya empezó · más información <i class="fas fa-arrow-right"></i></a>`;
     }
 
     // Capacity strip — only shown when capacity is set
@@ -80,16 +83,18 @@ function renderGroups(groups) {
     return `
       <article class="dscp-group animate-fade-in" data-threshold="0.3" data-group-status="${display}">
         <div class="dscp-group__top">
-          <span class="dscp-group__level">Nivel ${escapeHtml(g.level)}: ${escapeHtml(meta.label)}</span>
+          <span class="dscp-group__level">
+            <i class="fas fa-layer-group"></i> Nivel ${g.level} · ${escapeHtml(meta.label)}
+          </span>
           <span class="dscp-group__status dscp-group__status--${display}">${escapeHtml(DISPLAY_STATUS_LABEL[display] || '')}</span>
         </div>
         <h3 class="dscp-group__name">${escapeHtml(g.name)}</h3>
-        ${richToPlain(g.description) ? `<p class="dscp-group__desc">${escapeHtml(richToPlain(g.description))}</p>` : ''}
+        ${g.description ? `<p class="dscp-group__desc">${escapeHtml(g.description)}</p>` : ''}
         <ul class="dscp-group__meta">
-          <li><i class="fas fa-calendar-week" aria-hidden="true"></i> ${escapeHtml(scheduleText(g)) || 'Horario por definir'}</li>
-          ${g.location_name ? `<li><i class="fas fa-house" aria-hidden="true"></i> ${escapeHtml(g.location_name)}${g.location_address ? `, ${escapeHtml(g.location_address)}` : ''}</li>` : ''}
-          ${g.starts_on ? `<li><i class="fas fa-flag" aria-hidden="true"></i> ${escapeHtml(rangeText(g))}</li>` : ''}
-          ${g.leader_name ? `<li><i class="fas fa-user" aria-hidden="true"></i> Lidera: ${escapeHtml(g.leader_name)}</li>` : ''}
+          <li><i class="fas fa-calendar-week"></i> ${escapeHtml(formatSchedule(g)) || 'Horario por definir'}</li>
+          ${g.location_name ? `<li><i class="fas fa-house"></i> ${escapeHtml(g.location_name)}${g.location_address ? ` — ${escapeHtml(g.location_address)}` : ''}</li>` : ''}
+          ${g.starts_on ? `<li><i class="fas fa-flag"></i> ${escapeHtml(formatDateRange(g))}</li>` : ''}
+          ${g.leader_name ? `<li><i class="fas fa-user"></i> Lidera: ${escapeHtml(g.leader_name)}</li>` : ''}
         </ul>
         ${capacityHtml}
         ${ctaHtml}
@@ -128,14 +133,11 @@ async function refreshGroups() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  initFlow(document.getElementById('como-empieza'));
-  initGrowth(document.getElementById('niveles'));
-
-  // "Estoy interesado" CTA (and the last scene's «Déjanos tus datos») — the interest popup
-  document.getElementById('dscpInterestBtn')?.addEventListener('click', () => openInterestPopup());
-  document.querySelectorAll('[data-interest-open]').forEach((b) => b.addEventListener('click', () => openInterestPopup()));
-
+  renderLevels();
   await refreshGroups();
+
+  // "Estoy interesado" CTA — opens the simple interest popup
+  document.getElementById('dscpInterestBtn')?.addEventListener('click', () => openInterestPopup());
 
   // Realtime: re-render if pastor publishes/edits a group while user is on the page
   subscribeGroups(refreshGroups);

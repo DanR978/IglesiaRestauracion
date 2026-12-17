@@ -33,5 +33,3 @@ migrations/
 .claude/scratch/
 .claude/temp/
 .claude/brainstorm.md
-# CSS watcher temp output (scripts/build.sh with OUT=…)
-css/.style.tmp.css
