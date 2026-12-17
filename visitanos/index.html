@@ -268,55 +268,67 @@
           </div>
           <div class="page-hero__actions">
             <a class="ird-btn ird-btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503" target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-            <a class="ird-btn ird-btn--ghost" href="#service-times">Qué esperar</a>
+            <a class="ird-btn ird-btn--ghost" href="#que-esperar">Qué esperar</a>
           </div>
         </div>
       </section>
 
-      <section class="container--centered-text-block">
-        <div class="centered-text-block__inner">
-          <h5 class="centered-text-block__subtitle animate-fade-in" data-threshold="1">¿QUÉ PUEDO ESPERAR?</h5>
-          <h2 class="centered-text-block__title animate-fade-in" data-threshold="1">
-            QUEREMOS QUE TE SIENTAS COMO EN CASA, <br> CUANDO TE UNAS A NOSOTROS EN LA ADORACIÓN
-          </h2>
+      <section class="ird-band" id="que-esperar" aria-labelledby="expectTitle">
+        <div class="ird-band__inner">
+          <p class="home-kicker">Qué esperar</p>
+          <h2 class="home-title" id="expectTitle">Queremos que te sientas en casa</h2>
+          <ul class="ird-points">
+            <li class="ird-points__item">
+              <h3 class="ird-points__name">Domingo, 2:00 a 4:00 PM</h3>
+              <p>Un servicio de adoración en español: cantamos, oramos y escuchamos la Palabra de Dios juntos.</p>
+            </li>
+            <li class="ird-points__item">
+              <h3 class="ird-points__name">Tus niños, bien cuidados</h3>
+              <p>Durante todo el servicio los niños tienen su propio ministerio, donde aprenden la Biblia a su medida.</p>
+            </li>
+            <li class="ird-points__item">
+              <h3 class="ird-points__name">Entre semana</h3>
+              <p>Estudio bíblico los martes y servicio de oración los viernes, los dos a las 7:00 PM.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="container--list-block wrapper" id="service-times">
-          <div class="list-block__items">
-            <div class="list-block__item">
-              <h4 class="list-block__heading animate-fade-in" data-threshold="1">Estudio Biblico</h4>
-              <div class="list-block__body animate-fade-in" data-threshold="1">
-                <h5 class="animate-fade-in" data-threshold="1">2601 Clays Mill Road<br>Lexington, KY</h5>
-                <p class="animate-fade-in" data-threshold="1">Martes a las 7:00 PM (ET)</p>
-              </div>
-            </div>
-
-            <div class="list-block__item">
-              <h4 class="list-block__heading animate-fade-in" data-threshold="1">Domingos de adoración</h4>
-              <div class="list-block__body animate-fade-in" data-threshold="1">
-                <h5 class="animate-fade-in" data-threshold="1">2601 Clays Mill Road<br>Lexington, KY</h5>
-                <p class="animate-fade-in" data-threshold="1">Domingo a las 2:00 PM (ET)</p>
-              </div>
-            </div>
-
-            <div class="list-block__item">
-                <h4 class="list-block__heading animate-fade-in" data-threshold="1">Servicio de oración</h4>
-                <div class="list-block__body animate-fade-in" data-threshold="1">
-                  <h5 class="animate-fade-in" data-threshold="1">2601 Clays Mill Road<br>Lexington, KY</h5>
-                  <p class="animate-fade-in" data-threshold="1">Viernes a las 7:00 PM (ET)</p>
-                </div>
-            </div>
+      <section class="home-location" id="ubicacion" aria-labelledby="homeLocationTitle">
+        <div class="home-location__inner">
+          <div class="home-location__panel">
+            <h2 class="home-title" id="homeLocationTitle">Dónde nos reunimos</h2>
+            <address class="home-location__address">2601 Clays Mill Rd<br>Lexington, KY 40503</address>
+            <p class="home-location__note">Hay estacionamiento gratuito en el lugar.</p>
+            <!-- Google Maps by default; Apple Maps on iPhone/iPad (the maps app supplies the start). -->
+            <a id="comoLlegar" class="ird-btn ird-btn--teal"
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503"
+               target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            <script>
+              (function () {
+                var a = document.getElementById('comoLlegar');
+                if (!a) return;
+                var isAppleMobile =
+                  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); /* iPadOS */
+                if (isAppleMobile) {
+                  a.href = 'https://maps.apple.com/?daddr=' +
+                    encodeURIComponent('2601 Clays Mill Rd, Lexington, KY 40503') + '&dirflg=d';
+                }
+              })();
+            </script>
           </div>
-          <button id="getDirections" class="ird-btn ird-btn--white-fill ird-btn--outline">OBTENER DIRECCIONES</button> 
+          <!-- MapLibre + OpenFreeMap tiles, lazy-loaded by /js/pages/home/map.js (no cookies). -->
+          <div id="homeMap" class="home-location__map" role="img"
+               aria-label="Mapa de la ubicación: 2601 Clays Mill Rd, Lexington, KY 40503"></div>
+        </div>
       </section>
-
 
       <section class="section--accordion-faq">
         <div class="accordion-faq__wrapper">
           <div class="section-divider">
             <hr class="section-divider__line" />
-            <h2 class="section-divider__text animate-fade-in" data-threshold="1">Preguntas Frecuentes</h2>
+            <h2 class="section-divider__text">Preguntas frecuentes</h2>
             <hr class="section-divider__line" />
           </div>
 
@@ -610,33 +622,6 @@
       <a class="site-foot__cta" href="/visitanos/">Planea tu visita</a>
     </div>
 
-    <article class="biz-card" aria-labelledby="bizCardName" data-biz-card>
-      <div class="biz-card__inner">
-      <div class="biz-card__face biz-card__front">
-        <svg class="biz-card__logo" aria-hidden="true" focusable="false"><use href="#card-logo"/></svg>
-        <h2 class="biz-card__name" id="bizCardName"><span class="biz-card__pre">Iglesia</span> <span class="biz-card__main">Restauración Divina</span></h2>
-        <address class="biz-card__details">
-          <a class="biz-card__row" href="tel:+18592708521"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-phone"/></svg><span>(859) 270-8521</span></a>
-          <a class="biz-card__row" href="mailto:contactanos@irdlex.org"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-mail"/></svg><span>contactanos@irdlex.org</span></a>
-          <a class="biz-card__row" href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503" target="_blank" rel="noopener"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-pin"/></svg><span>2601 Clays Mill Rd,<br>Lexington, KY 40503<span class="sr-only"> (se abre en una pestaña nueva)</span></span></a>
-          <p class="biz-card__row"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-person"/></svg><span>Pastor Raúl García</span></p>
-        </address>
-        <button class="biz-card__turn" type="button" data-card-turn hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Horarios</button>
-      </div>
-      <div class="biz-card__face biz-card__back">
-        <svg class="biz-card__logo" aria-hidden="true" focusable="false"><use href="#card-logo"/></svg>
-        <h3 class="biz-card__title" tabindex="-1">Horarios</h3>
-        <ul class="biz-card__times">
-          <li><span class="biz-card__day">Domingo</span><span class="biz-card__hour">2:00 PM</span><span class="biz-card__what">Servicio de adoración</span></li>
-          <li><span class="biz-card__day">Martes</span><span class="biz-card__hour">7:00 PM</span><span class="biz-card__what">Estudio bíblico</span></li>
-          <li><span class="biz-card__day">Viernes</span><span class="biz-card__hour">7:00 PM</span><span class="biz-card__what">Servicio de oración</span></li>
-        </ul>
-        <button class="biz-card__turn" type="button" data-card-turn hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4"/></svg>Contacto</button>
-        <p class="biz-card__site">irdlex.org</p>
-      </div>
-      </div>
-    </article>
-
     <nav class="site-foot__nav" id="footer-nav" aria-label="Pie de página">
       <div class="site-foot__col">
         <h2 class="site-foot__heading">Nosotros</h2>
@@ -669,26 +654,56 @@
       </div>
     </nav>
 
-    <div class="site-foot__connect">
-      <section class="site-foot__news" aria-labelledby="footNewsTitle">
-        <h2 class="site-foot__heading" id="footNewsTitle">Avisos por correo</h2>
-        <p class="site-foot__news-text">Un resumen de eventos cada mes y recordatorios cuando hay algo especial.</p>
-        <form class="site-foot__form" data-newsletter novalidate>
-          <input type="text" name="company" class="newsletter__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="site-foot__label" for="footNewsEmail">Tu correo electrónico</label>
-          <div class="site-foot__field">
-            <input class="site-foot__input" id="footNewsEmail" type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="footNewsConsent">
-            <button class="site-foot__submit" type="submit">Suscribirme</button>
-          </div>
-          <p class="site-foot__consent" id="footNewsConsent">Al suscribirte aceptas recibir estos correos. Puedes darte de baja con el enlace que trae cada uno. <a href="/poliza-de-privacidad/">Política de privacidad</a></p>
-        </form>
-      </section>
-      <ul class="site-foot__social" aria-label="Redes sociales">
-        <li><a href="https://www.facebook.com/iglesiarestauracionlex1/" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook (se abre en una pestaña nueva)</span></a></li>
-        <li><a href="https://www.instagram.com/iglesiarestauracion.divina" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram (se abre en una pestaña nueva)</span></a></li>
-        <li><a href="https://www.youtube.com/@Lex.IglesiaRestauracionDivina" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube (se abre en una pestaña nueva)</span></a></li>
-        <li><a href="https://wa.me/18592708521" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span class="sr-only">WhatsApp (se abre en una pestaña nueva)</span></a></li>
-      </ul>
+    <!-- The card, and under it the newsletter and the social links. -->
+    <div class="site-foot__side">
+      <article class="biz-card" aria-labelledby="bizCardName" data-biz-card>
+        <div class="biz-card__inner">
+        <div class="biz-card__face biz-card__front">
+          <svg class="biz-card__logo" aria-hidden="true" focusable="false"><use href="#card-logo"/></svg>
+          <h2 class="biz-card__name" id="bizCardName"><span class="biz-card__pre">Iglesia</span> <span class="biz-card__main">Restauración Divina</span></h2>
+          <address class="biz-card__details">
+            <a class="biz-card__row" href="tel:+18592708521"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-phone"/></svg><span>(859) 270-8521</span></a>
+            <a class="biz-card__row" href="mailto:contactanos@irdlex.org"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-mail"/></svg><span>contactanos@irdlex.org</span></a>
+            <a class="biz-card__row" href="https://www.google.com/maps/dir/?api=1&amp;destination=2601%20Clays%20Mill%20Rd%2C%20Lexington%2C%20KY%2040503" target="_blank" rel="noopener"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-pin"/></svg><span>2601 Clays Mill Rd,<br>Lexington, KY 40503<span class="sr-only"> (se abre en una pestaña nueva)</span></span></a>
+            <p class="biz-card__row"><svg class="biz-card__icon" aria-hidden="true" focusable="false"><use href="#card-person"/></svg><span>Pastor Raúl García</span></p>
+          </address>
+          <button class="biz-card__turn" type="button" data-card-turn hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Horarios</button>
+        </div>
+        <div class="biz-card__face biz-card__back">
+          <svg class="biz-card__logo" aria-hidden="true" focusable="false"><use href="#card-logo"/></svg>
+          <h3 class="biz-card__title" tabindex="-1">Horarios</h3>
+          <ul class="biz-card__times">
+            <li><span class="biz-card__day">Domingo</span><span class="biz-card__hour">2:00 PM</span><span class="biz-card__what">Servicio de adoración</span></li>
+            <li><span class="biz-card__day">Martes</span><span class="biz-card__hour">7:00 PM</span><span class="biz-card__what">Estudio bíblico</span></li>
+            <li><span class="biz-card__day">Viernes</span><span class="biz-card__hour">7:00 PM</span><span class="biz-card__what">Servicio de oración</span></li>
+          </ul>
+          <button class="biz-card__turn" type="button" data-card-turn hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4"/></svg>Contacto</button>
+          <p class="biz-card__site">irdlex.org</p>
+        </div>
+        </div>
+      </article>
+
+      <div class="site-foot__connect">
+        <section class="site-foot__news" aria-labelledby="footNewsTitle">
+          <h2 class="site-foot__heading" id="footNewsTitle">Avisos por correo</h2>
+          <p class="site-foot__news-text">Un resumen de eventos cada mes y recordatorios cuando hay algo especial.</p>
+          <form class="site-foot__form" data-newsletter novalidate>
+            <input type="text" name="company" class="newsletter__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="site-foot__label" for="footNewsEmail">Tu correo electrónico</label>
+            <div class="site-foot__field">
+              <input class="site-foot__input" id="footNewsEmail" type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="footNewsConsent">
+              <button class="site-foot__submit" type="submit">Suscribirme</button>
+            </div>
+            <p class="site-foot__consent" id="footNewsConsent">Al suscribirte aceptas recibir estos correos. Puedes darte de baja con el enlace que trae cada uno. <a href="/poliza-de-privacidad/">Política de privacidad</a></p>
+          </form>
+        </section>
+        <ul class="site-foot__social" aria-label="Redes sociales">
+          <li><a href="https://www.facebook.com/iglesiarestauracionlex1/" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook (se abre en una pestaña nueva)</span></a></li>
+          <li><a href="https://www.instagram.com/iglesiarestauracion.divina" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram (se abre en una pestaña nueva)</span></a></li>
+          <li><a href="https://www.youtube.com/@Lex.IglesiaRestauracionDivina" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube (se abre en una pestaña nueva)</span></a></li>
+          <li><a href="https://wa.me/18592708521" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span class="sr-only">WhatsApp (se abre en una pestaña nueva)</span></a></li>
+        </ul>
+      </div>
     </div>
 
     <div class="site-foot__legal">
@@ -709,6 +724,7 @@
 </footer>
 
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/home/map.js"></script>
     <script type="module" src="/js/utils/load-icons.js"></script>
     <script type="module" src="/js/include.js"></script>
     <script type="module" src="/js/components/page-transition.js"></script>

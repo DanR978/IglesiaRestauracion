@@ -1,25 +1,51 @@
-/* =========================================================
-   PAGE: DOCTRINA
-   ========================================================= */
-
-/* Finale section eyebrow */
-.doctrina-finale__eyebrow {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  font-family: var(--font-DM-Sans);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  /* On the dark finale band in both themes: the night gold reads there. */
-  color: var(--color-night-gold);
-  padding-bottom: var(--pd-xs);
+/* ============================================================================
+ * pages/doctrina.css — /doctrina/ (D-044)
+ * The seven truths are components/row.css. This file holds what is only
+ * here: Juan 3:16 between the two halves as a verse plate (the homepage's
+ * verse of the day), and the seventh truth, the hope, on a stone band.
+ * ========================================================================== */
+.doc-band {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.doctrina-finale__ref {
-  font-size: var(--fs-xs);
-  font-family: var(--font-Signika);
-  font-weight: var(--fw-medium);
-  color: var(--color-white);
-  opacity: 0.6;
-  letter-spacing: 0.5px;
-  padding-top: 0.5rem;
+.doc-plate__verse {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.doc-plate__verse blockquote {
+  margin: 0 0 0.75rem;
+}
+
+.doc-plate__verse p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.05rem + 1.5vw, 2.125rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.doc-plate__verse figcaption,
+.doc-hope__refs {
+  color: var(--color-gold-text);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.doc-plate__verse figcaption::before {
+  content: "– ";
+}
+
+.doc-hope .ird-points__name {
+  margin: 0;
+}
+
+.doc-hope__refs {
+  margin: 2rem 0 0;
 }

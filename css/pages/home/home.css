@@ -6,9 +6,10 @@
  * the church's one-line drawing (components/line-animation.css), the events
  * (components/event-carousel.css), discipleship (the statement and the study
  * workbooks on their shelves, components/bookshelf.css), the leaders (their
- * faces fanning out into a carousel in depth), giving (the verse and how to give, on the gold
- * horizon), where we meet, questions. The church's small gold label names the sections that carry
- * one; bands alternate page and stone to separate them.
+ * faces fanning out into a carousel in depth), where we meet, questions. The church's small gold
+ * label names the sections that carry one; bands alternate page and stone to separate them.
+ * The giving block (.home-give: the verse and how to give, on the gold horizon) left the
+ * homepage; /donacion/ keeps it as «Formas de dar».
  * ========================================================================== */
 
 /* ── Shared ───────────────────────────────────────────────────────────── */

@@ -23,7 +23,7 @@ function renderLevels() {
   const root = document.getElementById('dscpLevels');
   if (!root) return;
   root.innerHTML = LEVELS.map(l => `
-    <article class="dscp-level animate-fade-in" data-threshold="0.3">
+    <article class="dscp-level">
       <p class="dscp-level__badge">Nivel</p>
       <p class="dscp-level__num">${l.n}</p>
       <h3 class="dscp-level__label">${escapeHtml(l.label)}</h3>
@@ -78,7 +78,7 @@ function renderGroups(groups) {
       </div>` : '';
 
     return `
-      <article class="dscp-group animate-fade-in" data-threshold="0.3" data-group-status="${display}">
+      <article class="dscp-group" data-group-status="${display}">
         <div class="dscp-group__top">
           <span class="dscp-group__level">
             <i class="fas fa-layer-group"></i> Nivel ${g.level} · ${escapeHtml(meta.label)}
@@ -106,12 +106,15 @@ function renderSchedule(groups) {
   // Count active groups per weekday
   const byDay = Object.fromEntries(WEEKDAYS.map(w => [w.value, 0]));
   groups.forEach(g => { if (g.meeting_day && g.meeting_day in byDay) byDay[g.meeting_day]++; });
+  // Seven zeros say nothing: the strip and its heading wait for a group with a day.
+  const any = Object.values(byDay).some(Boolean);
+  for (const id of ['dscpScheduleHead', 'dscpScheduleBand']) document.getElementById(id)?.toggleAttribute('hidden', !any);
 
   root.innerHTML = WEEKDAYS.map(w => {
     const count = byDay[w.value];
     const has = count > 0;
     return `
-      <div class="dscp-day ${has ? 'dscp-day--has-event' : ''} animate-fade-in" data-threshold="0.3">
+      <div class="dscp-day${has ? ' dscp-day--has-event' : ''}">
         <span class="dscp-day__name">${w.label.slice(0, 3)}</span>
         <span class="dscp-day__count ${has ? '' : 'dscp-day__count--zero'}">${count}</span>
         <span class="dscp-day__label">${has ? (count === 1 ? 'grupo' : 'grupos') : '—'}</span>

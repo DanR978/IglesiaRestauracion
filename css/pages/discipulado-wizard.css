@@ -53,16 +53,14 @@
 }
 
 /* =========================================================
-   "ESTOY INTERESADO" CTA — bottom of /discipulado/ hub page
-   Opens the lightweight interest popup. Slightly tinted bg
-   so it visually separates from the schedule strip above.
+   "ESTOY INTERESADO" — bottom of /discipulado/ (D-044)
+   Opens the lightweight interest popup. A stone band in the
+   homepage's language, like its «Dónde nos reunimos».
    ========================================================= */
 
 .dscp-interest-cta {
-  padding: clamp(3rem, 5vw + 1rem, 5rem) var(--pd-md, 1.25rem);
-  background:
-    radial-gradient(ellipse 60% 70% at 50% 0%, rgba(200, 152, 88, 0.06), transparent 70%),
-    var(--color-bg-light, #fff);
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  background: var(--color-95);
 }
 
 /* With no group to show, the groups and their schedule are hidden
@@ -75,48 +73,17 @@
 }
 
 .dscp-interest-cta__inner {
-  max-width: 560px;
+  max-width: 72rem;
   margin: 0 auto;
-  text-align: center;
-}
-
-.dscp-interest-cta__title {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-Signika);
-  font-weight: 700;
-  font-size: clamp(1.55rem, 2vw + 0.85rem, 2.1rem);
-  letter-spacing: -0.012em;
-  color: var(--color-text, #394548);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
 .dscp-interest-cta__lead {
-  margin: 0 auto 1.6rem;
-  max-width: 42ch;
-  font-family: var(--font-Lexend);
-  font-weight: 300;
-  font-size: 1rem;
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+  font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--color-muted);
-}
-
-.dscp-interest-cta .ird-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  /* Override the global .ird-btn clamp width so the label never wraps —
-     size to content and stay on one line at every breakpoint. */
-  width: auto;
-  max-width: 100%;
-  white-space: nowrap;
-  padding: 0.85em 1.9em;
-}
-
-@media (prefers-color-scheme: dark) {
-  .dscp-interest-cta {
-    background:
-      radial-gradient(ellipse 60% 70% at 50% 0%, rgba(200, 152, 88, 0.08), transparent 70%),
-      var(--color-bg-light, #121c1f);
-  }
 }
 
 /* =========================================================

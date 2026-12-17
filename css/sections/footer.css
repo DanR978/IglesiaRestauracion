@@ -5,7 +5,8 @@
  * printed card, rebuilt in HTML so its phone, email and address are links),
  * whose «Horarios» button turns it over to the weekly schedule), the link
  * columns, the newsletter, the legal row.
- * Desktop: the card stands in its own column beside the rest.
+ * Desktop: the card stands in its own column beside the rest, with the
+ * newsletter and the social links under it.
  * ========================================================================== */
 .site-foot {
   background: var(--color-night);
@@ -15,11 +16,11 @@
 .site-foot__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(17rem, 23vw, 19rem);
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "invite  card"
-    "nav     card"
-    "connect card"
-    "legal   legal";
+    "invite side"
+    "nav    side"
+    "legal  legal";
   align-items: start;
   gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 6vw, 5rem);
   max-width: 76rem;
@@ -82,8 +83,16 @@
    #b3babd, and its times from #cc9954 to the card's light gold, to pass AA.
    The back (businesscard_back_v2.svg, without its QR code) turns on a 3D
    axis; js/components/biz-card.js keeps the face out of view inert. */
+/* The card, then the newsletter and social links under it. */
+.site-foot__side {
+  grid-area: side;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(2rem, 4vw, 2.5rem);
+}
+
 .biz-card {
-  grid-area: card;
   container-type: inline-size;
   width: 100%;
   perspective: 1600px;
@@ -417,18 +426,16 @@ a.biz-card__row:hover > span {
 
 /* ── Newsletter + social ──────────────────────────────────────────────── */
 .site-foot__connect {
-  grid-area: connect;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--color-night-line);
+  gap: 1.5rem 2rem;
 }
 
 .site-foot__news {
-  flex: 1 1 22rem;
+  flex: 1 1 min(22rem, 100%);
+  min-width: 0;
   max-width: 34rem;
 }
 
@@ -578,16 +585,16 @@ a.biz-card__row:hover > span {
   display: none;
 }
 
-/* Narrow: the card closes the footer, after the pages and the newsletter,
-   like a card handed over at the door, at a size a hand would hold. */
+/* Narrow: after the pages, the card at a size a hand would hold, the
+   newsletter and the social links under it. */
 @media (max-width: 900px) {
   .site-foot__inner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     grid-template-areas:
       "invite"
       "nav"
-      "connect"
-      "card"
+      "side"
       "legal";
   }
 

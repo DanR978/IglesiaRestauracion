@@ -41,6 +41,14 @@
   place-items: center;
 }
 
+/* Touch layouts: MapLibre's zoom buttons (29px) grow to a 44px target. */
+@media (max-width: 1180px) {
+  .home-location__map .maplibregl-ctrl-group button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (max-width: 900px) {
   .home-location__inner {
     grid-template-columns: minmax(0, 1fr);

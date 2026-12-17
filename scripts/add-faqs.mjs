@@ -1,5 +1,5 @@
 // scripts/add-faqs.mjs
-// One-off generator: adds a page-specific "Preguntas Frecuentes" accordion
+// One-off generator: adds a page-specific "Preguntas frecuentes" accordion
 // (matching the visitanos component) + matching FAQPage JSON-LD to each page.
 //
 // Idempotent: re-running skips any page that already has the auto FAQ marker.
@@ -113,7 +113,7 @@ function buildSection(items) {
         <div class="accordion-faq__wrapper">
           <div class="section-divider">
             <hr class="section-divider__line" />
-            <h2 class="section-divider__text animate-fade-in" data-threshold="1">Preguntas Frecuentes</h2>
+            <h2 class="section-divider__text animate-fade-in" data-threshold="1">Preguntas frecuentes</h2>
             <hr class="section-divider__line" />
           </div>
 ${blocks}

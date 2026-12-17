@@ -17,7 +17,7 @@
  *
  * --plain: no photo (legal pages): the text over the horizon only.
  * style="--hero-focus: 50% 30%" moves the photo inside the window.
- * .on-horizon: any other band (the homepage's «Dar») drawn on the same line.
+ * .on-horizon: any other band (/donacion/'s «Formas de dar») drawn on the same line.
  * ========================================================================== */
 .page-hero {
   /* The fixed bar's height (site-head.css), cleared above the text. */

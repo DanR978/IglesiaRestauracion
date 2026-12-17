@@ -1,0 +1,123 @@
+/* ============================================================================
+ * components/row.css — a photo in the arch beside its text (D-044)
+ * The homepage's discipleship/giving pairing, repeated down a page for a
+ * sequence (the seven truths of /doctrina/, the steps of /proximos-pasos/):
+ * a gold serif numeral, the name, the verse in the serif with its gold
+ * reference, the explanation. Rows alternate sides; on a phone the photo
+ * sits small above its text.
+ *
+ * Usage:
+ *   <div class="ird-rows">
+ *     <article class="ird-row">
+ *       <div class="home-arch ird-row__media"><img …></div>
+ *       <div class="ird-row__body">
+ *         <p class="ird-row__num">01</p>
+ *         <h3 class="ird-row__title">…</h3>
+ *         <figure class="ird-verse" data-verse-ref="Juan 1:14">
+ *           <blockquote class="verse__text"><p>…</p></blockquote>
+ *           <figcaption>Juan 1:14</figcaption>
+ *         </figure>
+ *         <p class="ird-row__text">…</p>
+ *       </div>
+ *     </article>
+ *   </div>
+ * data-verse-ref marks a whole verse quoted verbatim, for
+ * scripts/check-verses.mjs; an excerpt goes without it.
+ * ========================================================================== */
+.ird-rows {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 6rem);
+}
+
+.ird-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.ird-row:nth-child(even) .ird-row__media {
+  order: 2;
+}
+
+.ird-row > .ird-row__media {
+  justify-self: center;
+  width: min(100%, 20rem);
+}
+
+.ird-row__num {
+  margin: 0 0 0.5rem;
+  color: var(--color-gold-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ird-row__title {
+  margin: 0 0 1.25rem;
+  color: var(--color-text);
+  font-size: clamp(1.5rem, 1.5vw + 1rem, 2.125rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.ird-row__text {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.65;
+}
+
+.ird-row__body > .ird-btn {
+  margin-top: 1.5rem;
+}
+
+.ird-verse {
+  margin: 0 0 1.25rem;
+}
+
+.ird-verse blockquote {
+  margin: 0 0 0.5rem;
+}
+
+.ird-verse p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ird-verse figcaption {
+  color: var(--color-gold-text);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ird-verse figcaption::before {
+  content: "– ";
+}
+
+@media (max-width: 768px) {
+  .ird-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ird-row:nth-child(even) .ird-row__media {
+    order: 0;
+  }
+
+  .ird-row > .ird-row__media {
+    justify-self: start;
+    width: min(40%, 9rem);
+  }
+}

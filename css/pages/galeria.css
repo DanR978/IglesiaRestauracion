@@ -2,19 +2,6 @@
    PUBLIC: Galería overview + Album detail (uses existing tokens only)
    ============================================================================= */
 
-/* ── Intro paragraph fits the centered-text-block pattern, but extend it ── */
-.centered-text-block__body {
-  font-family: var(--font-Geist);
-  font-weight: var(--fw-light);
-  font-size: var(--fs-base);
-  line-height: 1.65;
-  color: var(--color-muted);
-  max-width: 720px;
-  margin: 1rem auto 0;
-  text-align: center;
-  padding: 0 var(--pd-md, 1.25rem);
-}
-
 /* ── Filter bar ──────────────────────────────────────────────────────── */
 .gal-filters {
   max-width: 1180px;

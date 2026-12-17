@@ -161,7 +161,7 @@ function renderPlaylistGrid(container) {
   container.innerHTML = `
     <div class="sermon-grid">
       ${_playlists.map(p => `
-        <div class="sermon-card animate-fade-in" data-playlist-id="${esc(p.id)}" data-threshold="0.1">
+        <div class="sermon-card" data-playlist-id="${esc(p.id)}">
           <div class="sermon-card__thumb">
             <img src="${esc(p.thumbnail)}" alt="${esc(p.title)}" loading="lazy">
             <div class="sermon-card__count">${LIST_ICON} ${esc(p.videoCount)} videos</div>

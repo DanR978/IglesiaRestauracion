@@ -4,18 +4,17 @@
  *
  * Source of truth: scripts/discipulado/fuentes/nivel-<n>-semana-<m>.html — the
  * study text exactly as the pastor wrote it, marked up with the classes in
- * cuaderno.css. <title> and <meta name="description"> are the card on
- * /discipulado/; the body is the workbook.
+ * cuaderno.css. <title> is the workbook's name on its book; the body is the
+ * workbook.
  * Writes:
  *   resources/discipulado/nivel-<n>-semana-<m>.pdf   Letter, tagged, with a
  *     bookmark outline, rendered in Chromium with the self-hosted fonts
- *   discipulado/index.html, between <!-- BUILD-MATERIALES --> markers: the
- *     download list (page count, size, ?v= content hash so the service
- *     worker never serves a stale copy of a re-rendered PDF)
- *   index.html, between <!-- BUILD-CUADERNOS --> markers: the homepage
- *     bookcase, one shelf per level (js/lib/discipleship.js): a level with
- *     workbooks shows them as a pile of books (same links), one without shows
- *     a note taped to the shelf, «Pronto» (components/bookshelf.css)
+ *   index.html and discipulado/index.html, between <!-- BUILD-CUADERNOS -->
+ *     markers: the bookcase, one shelf per level (js/lib/discipleship.js): a
+ *     level with workbooks shows them as a pile of books, each a download link
+ *     with a ?v= content hash so the service worker never serves a stale copy
+ *     of a re-rendered PDF; one without shows a note taped to the shelf,
+ *     «Pronto» (components/bookshelf.css)
  * A new week: add its source file, run this, commit the PDF and both pages.
  *
  * Usage: node scripts/discipulado/build-pdfs.mjs --playwright <path-to-playwright/index.mjs>
@@ -34,8 +33,6 @@ const PAGE = join(ROOT, 'discipulado/index.html');
 const HOME = join(ROOT, 'index.html');
 const ORIGIN = 'https://cuaderno.irdlex.local';
 const MIME = { '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-const START = '<!-- BUILD-MATERIALES -->';
-const END = '<!-- /BUILD-MATERIALES -->';
 
 const { argv } = process;
 // --lists-only: keep the PDFs as they are and rewrite only the two lists
@@ -70,7 +67,6 @@ const docs = readdirSync(SRC)
       level,
       week,
       title: tagText(src, 'title'),
-      description: src.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '',
       // Runs of underscores are the author's blanks; draw them as writing lines.
       body: tagText(src, 'body').replace(/>([^<]*)</g, (_, text) =>
         `>${text.replace(/(_{2,})([.,;:”]*)/g, (m, u, punct) => {
@@ -158,30 +154,11 @@ if (listsOnly) {
   await browser.close();
 }
 
-/* ── The download list on /discipulado/ ──────────────────────────────────── */
-const levels = [...new Set(docs.map((d) => d.level))];
-const list = String(html`
-${levels.map((level) => html`<div class="dscp-materials__level">
-  <h3 class="dscp-materials__level-title">Nivel ${level}: ${levelNames.get(level) ?? ''}</h3>
-  <ol class="dscp-materials__list">
-${docs.filter((d) => d.level === level).map((d) => html`    <li class="dscp-material">
-      <p class="dscp-material__week"><span class="dscp-material__week-label">Semana</span> <span class="dscp-material__num">${d.week}</span></p>
-      <div class="dscp-material__body">
-        <h4 class="dscp-material__title">${d.title}</h4>
-        <p class="dscp-material__desc">${d.description}</p>
-      </div>
-      <div class="dscp-material__action">
-        <a class="ird-btn ird-btn--outline ird-btn--teal dscp-material__link" href="/resources/discipulado/${d.name}.pdf?v=${d.hash}" download="discipulado-${d.name}.pdf">Descargar PDF<span class="sr-only">: semana ${d.week}, ${d.title}</span></a>
-        <p class="dscp-material__meta">${d.pages} páginas, ${d.kb} KB</p>
-      </div>
-    </li>
-`)}  </ol>
-</div>
-`)}`);
-
-/* ── The bookcase on the homepage: a shelf per level ─────────────────────── */
+/* ── The bookcase (homepage and /discipulado/): a shelf per level ─────────────────────── */
 // The pile is a depth carousel (js/components/bookshelf.js): --d is a book's
 // place in it, 0 in front; the static values are the pile without JavaScript.
+// data-layout-ignore: the books overlap and their page edges stand out past
+// the cover by design (tests/layout.mjs would report both).
 // An arrow on each edge of the pile. After the shelf, download and preview for
 // the book in front (bookshelf.js repoints them), drawn beside the pile or
 // under the shelf; the cover already names the book, so its name is said only
@@ -220,7 +197,7 @@ ${[...levelNames.keys()].sort((a, b) => a - b).map((level) => {
     <div class="shelf__space">
       <div class="books__stage">
         <button type="button" class="books__arrow books__arrow--prev" data-prev aria-label="Cuaderno anterior">${ICON('M15 6l-6 6 6 6')}</button>
-        <div class="books" data-books style="--n: ${mine.length}">
+        <div class="books" data-books data-layout-ignore style="--n: ${mine.length}">
 ${mine.map(book)}        </div>
         <button type="button" class="books__arrow books__arrow--next" data-next aria-label="Cuaderno siguiente">${ICON('M9 6l6 6-6 6')}</button>
       </div>
@@ -246,8 +223,8 @@ function writeRegion(file, start, end, body) {
   writeFileSync(file, pageHtml.slice(0, from + start.length) + body + pageHtml.slice(to));
 }
 
-writeRegion(PAGE, START, END, list);
-console.log(`discipulado: ${relative(ROOT, PAGE)} lists ${docs.length} workbooks`);
-// The end marker keeps its indentation inside the Discipulado column.
-writeRegion(HOME, '<!-- BUILD-CUADERNOS -->', '<!-- /BUILD-CUADERNOS -->', `${shelf}            `);
-console.log(`discipulado: ${relative(ROOT, HOME)} shelves ${docs.length} workbooks on ${levelNames.size} levels`);
+// The end marker keeps its indentation inside each page's bookcase column.
+for (const file of [HOME, PAGE]) {
+  writeRegion(file, '<!-- BUILD-CUADERNOS -->', '<!-- /BUILD-CUADERNOS -->', `${shelf}            `);
+  console.log(`discipulado: ${relative(ROOT, file)} shelves ${docs.length} workbooks on ${levelNames.size} levels`);
+}
