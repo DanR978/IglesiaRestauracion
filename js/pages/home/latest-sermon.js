@@ -1,4 +1,5 @@
 import { esc } from '/js/utils/escape.js';
+import { videoFacade } from '/js/components/video-facade.js';
 // js/pages/home/latest-sermon.js
 // Fetches and displays the most recent video from the channel on the homepage.
 
@@ -142,16 +143,9 @@ function renderLatestSermon(video) {
     return;
   }
 
+  // The player loads only on play, and only with consent (video-facade.js).
   playerEl.innerHTML = `
-    <div class="latest-sermon__frame">
-      <iframe
-        src="https://www.youtube.com/embed/${encodeURIComponent(video.videoId)}?rel=0"
-        title="${esc(video.title)}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
-    </div>`;
+    <div class="latest-sermon__frame">${videoFacade({ id: video.videoId, title: video.title })}</div>`;
 
   infoEl.innerHTML = `
     <h3 class="latest-sermon__title">${esc(video.title)}</h3>
@@ -179,7 +173,8 @@ export async function initLatestSermon() {
   if (!container) return;
 
   if (!YT_API_KEY) {
-    renderError('YouTube API key no configurada.');
+    console.warn('[latest-sermon] YT_API_KEY is not configured');
+    renderError('No pudimos cargar el último mensaje.');
     return;
   }
 
@@ -187,15 +182,15 @@ export async function initLatestSermon() {
     const { uploadsPlaylistId } = await resolveChannelId();
 
     if (!uploadsPlaylistId) {
-      renderError('No se pudo encontrar el canal.');
+      renderError('No pudimos cargar el último mensaje.');
       return;
     }
 
     const video = await fetchLatestVideo(uploadsPlaylistId);
     renderLatestSermon(video);
   } catch (err) {
-    console.error('Latest sermon error:', err);
-    renderError(`Error: ${err.message}`);
+    console.error('[latest-sermon]', err);
+    renderError('No pudimos cargar el último mensaje.');
   }
 }
 

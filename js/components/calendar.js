@@ -3,7 +3,6 @@
 
 import { sb }            from '/js/lib/supabase.js';
 import { CalendarGrid }  from '/js/components/CalendarGrid.js';
-import { setupStickyNav, setupBurgerMenu } from '/js/app/ui.js';
 import { esc }           from '/js/utils/escape.js';
 import { renderRichText, htmlIsEmpty } from '/js/lib/sanitize-html.js';
 import { pad2 as pad, ymd } from '/js/utils/date.js';
@@ -271,12 +270,6 @@ function initTabs() {
     });
   });
 }
-
-// ─── Sticky nav ───────────────────────────────────────────────────────────────
-document.addEventListener('header:ready', () => {
-  setupStickyNav();
-  setupBurgerMenu();
-});
 
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {

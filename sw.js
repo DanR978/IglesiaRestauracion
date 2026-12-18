@@ -11,7 +11,8 @@
 //
 // Bumping CACHE_VERSION invalidates everything on the next install.
 
-const CACHE_VERSION = 'ird-v15';
+// v16 belongs to the parked redesign branch (redesign/brand-restauracion).
+const CACHE_VERSION = 'ird-v17';
 const CACHE_NAME    = `ird-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -21,6 +22,11 @@ const APP_SHELL = [
   '/js/include.js',
   '/js/utils/load-icons.js',
   '/js/app/scroll-reveal.js',
+  '/js/app/chrome.js',
+  '/js/app/site-head.js',
+  '/js/lib/consent.js',
+  '/js/lib/metrics.js',
+  '/fonts/geist/geist-latin.woff2',
   '/resources/icons/icons.svg',  // SVG sprite — footer logo + <use> icons
   '/src/header.html',
   '/src/footer.html',

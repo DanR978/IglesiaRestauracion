@@ -1,0 +1,75 @@
+/* ============================================================================
+ * components/rhythm.css — the weekly schedule list (D-044)
+ * <ul class="rhythm" data-rhythm> in the desktop menu card, the mobile menu,
+ * and the homepage. js/app/rhythm.js appends a status chip
+ * («Hoy», «Reunidos ahora») to the matching row.
+ * .rhythm--night: on a night surface (the mobile menu).
+ * ========================================================================== */
+.rhythm {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Day, time and status share the first line when they fit; in a narrow
+   column the status drops below the time instead of spilling out. The name
+   always takes its own line. */
+.rhythm__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  color: var(--color-text);
+}
+
+.rhythm__day {
+  min-width: 4.75rem;
+  font-weight: var(--fw-semibold);
+}
+
+.rhythm__time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rhythm__name {
+  order: 1;
+  flex-basis: 100%;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.rhythm__status {
+  margin-left: auto;
+  padding: 0.05rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(127, 127, 127, 0.16);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+}
+
+.rhythm__status--now {
+  background: var(--color-secondary);
+  color: #ffffff;
+}
+
+.rhythm--night .rhythm__item {
+  color: var(--color-night-ink);
+}
+
+.rhythm--night .rhythm__name {
+  color: var(--color-night-muted);
+}
+
+.rhythm--night .rhythm__status {
+  background: var(--color-night-raised);
+  color: var(--color-night-ink);
+}
+
+.rhythm--night .rhythm__status--now {
+  background: var(--color-night-gold);
+  color: var(--color-night);
+}

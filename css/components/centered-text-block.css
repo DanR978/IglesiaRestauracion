@@ -1,32 +1,44 @@
 /* =========================================================
-   CENTERED TEXT BLOCK
+   STATEMENT BLOCK (.container--centered-text-block)
+   The inner pages' section opener, in the homepage's language
+   (D-044): the small gold label, then one sentence-case line.
+   The class name is historical; the block is left-aligned.
    --------------------------------------------------------- */
 .container--centered-text-block {
-  text-align: center;
-  padding: 4rem 1rem;
-  font-family: var(--font-base);
+  padding: clamp(3.5rem, 7vw, 6rem) 0 0;
 }
 
 .centered-text-block__inner {
-  max-width: 1100px;
-  min-width: var(--min-div-size);
+  max-width: 72rem;
   margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
 .centered-text-block__subtitle {
-  font-size: var(--fs-md);
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+  color: var(--color-gold-text);
+  font-size: 0.8125rem;
   font-weight: var(--fw-bold);
-  margin-bottom: 1rem;
-  color: var(--color-text);
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
 }
 
 .centered-text-block__title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-black);
-  line-height: 1.6;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
+  max-width: 24ch;
+  margin: 0;
   color: var(--color-text);
+  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.centered-text-block__body {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }

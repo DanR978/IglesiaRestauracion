@@ -1,82 +1,8 @@
 /* ═══════════════════════════════════════════════
-   NEWSLETTER — event news & reminders sign-up
-   A self-contained card on the page background, so it reads as its own
-   block — clearly separate from the dark donation band above it.
+   NEWSLETTER — the honeypot of the sign-up form in the footer
+   (src/footer.html; behaviour: js/lib/newsletter.js). The form itself is
+   styled with the footer (sections/footer.css).
    ═══════════════════════════════════════════════ */
-
-.newsletter {
-  padding: clamp(3rem, 6vw + 1rem, 5rem) 1.25rem;
-  background: transparent;          /* page background, NOT the dark donation band */
-  color: var(--color-text);
-}
-
-.newsletter__inner {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-  /* The card surface + border + shadow visually contain it. The translucent
-     tint adapts to both light and dark page backgrounds. */
-  background: rgba(57, 69, 72, 0.05);
-  border: 1px solid rgba(57, 69, 72, 0.14);
-  border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
-}
-
-.newsletter__title {
-  margin: 0;
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.newsletter__sub {
-  margin: 0;
-  max-width: 44ch;
-  font-size: var(--fs-md);
-  line-height: 1.55;
-  opacity: 0.85;   /* was 0.72 (~4.4:1); clears AA on the section background */
-}
-
-.newsletter__form {
-  display: flex;
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 460px;
-  margin-top: 0.5rem;
-}
-
-.newsletter__input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.85rem 1rem;
-  border: 1px solid rgba(57, 69, 72, 0.25);
-  border-radius: 10px;
-  background: var(--color-bg-light, #fff);
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  opacity: 1;
-}
-
-.newsletter__input::placeholder { color: rgba(57, 69, 72, 0.7); }  /* was 0.5 (~2.9:1) */
-
-.newsletter__input:focus-visible {
-  outline: 2px solid var(--color-secondary, #c89858);
-  outline-offset: 1px;
-  border-color: transparent;
-}
-
-.newsletter__form .ird-btn { white-space: nowrap; }
-
-.newsletter__note {
-  margin: 0;
-  font-size: var(--fs-xs);
-  opacity: 0.78;   /* was 0.55 (~2.9:1) */
-}
 
 /* Honeypot — off-screen so bots fill it, humans don't. */
 .newsletter__hp {
@@ -86,9 +12,4 @@
   height: 1px;
   opacity: 0;
   pointer-events: none;
-}
-
-@media (max-width: 540px) {
-  .newsletter__form { flex-direction: column; }
-  .newsletter__form .ird-btn { width: 100%; }
 }

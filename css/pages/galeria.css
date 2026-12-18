@@ -2,24 +2,11 @@
    PUBLIC: Galería overview + Album detail (uses existing tokens only)
    ============================================================================= */
 
-/* ── Intro paragraph fits the centered-text-block pattern, but extend it ── */
-.centered-text-block__body {
-  font-family: var(--font-Geist);
-  font-weight: var(--fw-light);
-  font-size: var(--fs-base);
-  line-height: 1.65;
-  color: var(--color-muted);
-  max-width: 720px;
-  margin: 1rem auto 0;
-  text-align: center;
-  padding: 0 var(--pd-md, 1.25rem);
-}
-
 /* ── Filter bar ──────────────────────────────────────────────────────── */
 .gal-filters {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.5rem var(--pd-md, 1.25rem) 0;
+  padding: clamp(2.5rem, 4vw, 3rem) var(--pd-md, 1.25rem) 0;
 }
 
 .gal-filterbar {
@@ -33,6 +20,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.62rem 1.15rem;
   background: var(--color-bg-light);
   border: 1px solid var(--gray-30);
@@ -314,7 +302,7 @@ body.gal-modal-open { overflow: hidden; }
 .gal-years {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1rem var(--pd-md, 1.25rem) 3rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--pd-md, 1.25rem) 3rem;
 }
 
 .gal-year-block {
@@ -442,7 +430,8 @@ body.gal-modal-open { overflow: hidden; }
   gap: 0.3rem;
   padding: 0.25rem 0.65rem;
   background: var(--color-secondary);
-  color: var(--color-white);
+  /* Pure white: --color-white dims in dark mode and drops to 3.5:1 on this gold. */
+  color: #ffffff;
   font-family: var(--font-Signika);
   font-size: 0.68rem;
   font-weight: var(--fw-bold);
@@ -453,6 +442,26 @@ body.gal-modal-open { overflow: hidden; }
 
 .gal-album__body {
   padding: 1rem 1.1rem 1.2rem;
+}
+
+/* A youth album wears the youth logo on a seal, half over its cover
+   (js/lib/youth-logo.js); the title keeps clear of it. */
+.gal-album--youth .gal-album__body { position: relative; }
+.gal-album--youth .gal-album__title { padding-right: 4.75rem; }
+
+.gal-album__seal {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  transform: translateY(-58%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gal-album:hover .gal-album__seal { transform: translateY(-58%) rotate(-10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-album__seal { transition: none; }
+  .gal-album:hover .gal-album__seal { transform: translateY(-58%); }
 }
 
 .gal-album__title {
@@ -527,7 +536,16 @@ body.gal-modal-open { overflow: hidden; }
 }
 
 .gal-detail-card {
+  display: flow-root;
   padding: 1.75rem 1.5rem;
+}
+
+/* A youth album's page carries the youth logo; the text wraps round it. */
+.gal-detail-card__logo {
+  float: right;
+  width: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  margin: -0.25rem 0 0.75rem 1rem;
+  shape-outside: circle(50%);
 }
 
 @media (min-width: 720px) {
